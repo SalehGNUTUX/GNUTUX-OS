@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=GNUTUX Waydroid apps setup
+Comment=Install F-Droid into Waydroid on first login
+Exec=/usr/libexec/gnutux-waydroid-apps
+NoDisplay=true
+X-KDE-autostart-phase=2
+OnlyShowIn=KDE;

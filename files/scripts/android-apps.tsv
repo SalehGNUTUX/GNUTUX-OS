@@ -1,0 +1,3 @@
+# GNUTUX OS — Android APKs shipped in the image (/usr/share/gnutux/android) and
+# installed into Waydroid on each user's first login. Fields: name, sha256, url (TAB).
+F-Droid	dac55a0d17b1edf7e7286b48cfbd70c7c52fbb32a00af062c68830a437c47959	https://f-droid.org/repo/org.fdroid.fdroid_2000053.apk

@@ -8,10 +8,10 @@
 - **الترميزات:** ترميزات كاملة من RPM Fusion مع تسريع الفيديو بالعتاد.
 - **الخطوط واللغات:** خطوط عربية ومكتبية، ولغتان هما العربية والفرنسية.
 - **التطبيقات الخارجية:** دعم AppImage، وحاويات Distrobox، وFlathub كاملاً.
-- **برامج غنوتوكس:** GT-STACER، وGT-SALAT، ومِشكاة.
+- **برامج غنوتوكس:** GT-STACER، وGT-SALAT، ومِشكاة، وGT-IpNet، وGT-MARKDAWIN.
 - **برامج أخرى:** مُطلق ArtCraft (يثبّت برامج Craft ويحدّثها)، ومدير التنزيل XDM.
 - **الألعاب:** Steam وLutris وHeroic وProtonUp-Qt، مع GameMode وMangoHud وGamescope وقواعد أذرع التحكم.
-- **تطبيقات أندرويد:** Waydroid، يُهيَّأ تلقائياً في الخلفية عند أول إقلاع.
+- **تطبيقات أندرويد:** Waydroid (نسخة بلا خدمات Google)، يُهيَّأ تلقائياً في الخلفية عند أول إقلاع، ويُثبَّت فيه متجر F-Droid عند أول دخول.
 - **تطبيقات Flatpak:** LibreOffice، وVLC، وOkular، وGwenview، وKCalc، وKdenlive، وOBS Studio، وEasyEffects، وAudacity، وGIMP، وInkscape، وBottles، وGear Lever، وBoxBuddy.
 
 > **حالة المشروع:** قيد الإعداد، ولم تُبنَ أي صورة بعد. انظر [PLAN-AR.md](PLAN-AR.md).

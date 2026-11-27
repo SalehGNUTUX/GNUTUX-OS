@@ -1,0 +1,47 @@
+#!/usr/bin/bash
+# GNUTUX OS — install the bundled APKs (F-Droid) into Waydroid once per user.
+# Started from XDG autostart. Waits for the first-boot image setup
+# (gnutux-waydroid-init.service), starts a Waydroid session, installs every APK
+# in /usr/share/gnutux/android, then stops the session again.
+set -u
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/gnutux"
+MARK="$STATE/waydroid-apps-done"
+APKS=/usr/share/gnutux/android
+[ -f "$MARK" ] && exit 0
+command -v waydroid >/dev/null || exit 0
+compgen -G "$APKS/*.apk" >/dev/null || exit 0
+[ -n "${WAYLAND_DISPLAY:-}" ] || exit 0   # Waydroid needs a Wayland session
+
+# Wait up to 3 hours for the Android image to be downloaded and initialised.
+for _ in $(seq 180); do
+    [ -f /var/lib/waydroid/waydroid.cfg ] && break
+    sleep 60
+done
+[ -f /var/lib/waydroid/waydroid.cfg ] || exit 0
+
+started=0
+if ! waydroid status 2>/dev/null | grep -q 'Session:.*RUNNING'; then
+    waydroid session start >/dev/null 2>&1 &
+    started=1
+fi
+# Wait for Android to finish booting (package manager answers).
+ready=0
+for _ in $(seq 60); do
+    if waydroid app list >/dev/null 2>&1; then ready=1; break; fi
+    sleep 5
+done
+
+ok=1
+if [ "$ready" = 1 ]; then
+    for apk in "$APKS"/*.apk; do
+        waydroid app install "$apk" || ok=0
+    done
+else
+    ok=0
+fi
+[ "$started" = 1 ] && waydroid session stop >/dev/null 2>&1
+
+if [ "$ok" = 1 ]; then
+    mkdir -p "$STATE" && touch "$MARK"
+    notify-send -a "GNUTUX OS" -i waydroid "أندرويد جاهز" "تم تثبيت متجر F-Droid في Waydroid." 2>/dev/null || true
+fi

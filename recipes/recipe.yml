@@ -55,10 +55,12 @@ modules:
       - "dnf5 -y install mesa-va-drivers-freeworld || echo 'Skipping mesa-va-drivers-freeworld (version skew)'"
 
   # 3. Default GNUTUX and third-party apps (pinned + SHA-256 verified):
-  #    GT-STACER, GT-SALAT, GT-MISHKATKIDS, ArtCraft Launcher, XDM
+  #    GT-STACER, GT-SALAT, GT-MISHKATKIDS, GT-IpNet, GT-MARKDAWIN, ArtCraft Launcher, XDM
+  #    plus the Android APKs (F-Droid) installed into Waydroid on first login
   - type: script
     scripts:
       - install-external-apps.sh
+      - install-android-apks.sh
 
   # GNUTUX system files (files/system -> /): Waydroid first-boot setup, firewall zone
   - type: files
