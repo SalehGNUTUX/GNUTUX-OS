@@ -1,0 +1,99 @@
+#!/usr/bin/bash
+# GNUTUX OS — boot menu (GRUB) look and entry names on an atomic system.
+#
+#   gnutux-boot-menu theme    copy the GRUB theme from the image to /boot and
+#                             enable it through /boot/grub2/custom.cfg
+#   gnutux-boot-menu titles   rename the ostree boot entries to "GNUTUX OS"
+#                             (no version) and "GNUTUX OS (previous)"
+#
+# /boot is not part of the image, so this runs from gnutux-boot-menu.service:
+# at boot (theme + titles) and again at shutdown right after ostree writes the
+# entries for a staged update (titles). grub.cfg itself is never modified; if
+# the theme is missing GRUB simply falls back to its plain menu.
+set -euo pipefail
+
+SRC=/usr/share/gnutux/grub-theme/gnutux
+GRUBDIR=/boot/grub2
+ENTRIES=/boot/loader/entries
+BEGIN="### BEGIN GNUTUX OS theme ###"
+END="### END GNUTUX OS theme ###"
+
+remounted=0
+ensure_rw() {
+    if [ ! -w /boot ] || ! touch /boot/.gnutux-rw-test 2>/dev/null; then
+        mount -o remount,rw /boot && remounted=1
+    fi
+    rm -f /boot/.gnutux-rw-test
+}
+restore_ro() { [ "$remounted" = 1 ] && mount -o remount,ro /boot || true; }
+trap restore_ro EXIT
+
+do_theme() {
+    [ -d "$GRUBDIR" ] && [ -f "$SRC/theme.txt" ] || return 0
+    local dst="$GRUBDIR/themes/gnutux"
+    if ! cmp -s "$SRC/VERSION" "$dst/VERSION" 2>/dev/null; then
+        ensure_rw
+        mkdir -p "$GRUBDIR/themes"
+        rm -rf "$dst.new"
+        cp -r "$SRC" "$dst.new"
+        rm -rf "$dst"
+        mv "$dst.new" "$dst"
+        echo "GRUB theme installed ($(cat "$SRC/VERSION"))"
+    fi
+    local cfg="$GRUBDIR/custom.cfg" block
+    block="$(cat <<'CFG'
+### BEGIN GNUTUX OS theme ###
+if [ -f "${prefix}/themes/gnutux/theme.txt" ]; then
+  insmod all_video
+  insmod gfxterm
+  insmod gfxmenu
+  insmod png
+  loadfont "${prefix}/themes/gnutux/gnutux-regular-16.pf2"
+  loadfont "${prefix}/themes/gnutux/gnutux-regular-20.pf2"
+  loadfont "${prefix}/themes/gnutux/gnutux-bold-20.pf2"
+  loadfont "${prefix}/themes/gnutux/gnutux-bold-34.pf2"
+  set gfxmode=auto
+  terminal_output gfxterm
+  set theme="${prefix}/themes/gnutux/theme.txt"
+  export theme
+fi
+### END GNUTUX OS theme ###
+CFG
+)"
+    local current=""
+    [ -f "$cfg" ] && current="$(sed -n "/^$BEGIN\$/,/^$END\$/p" "$cfg")"
+    if [ "$current" != "$block" ]; then
+        ensure_rw
+        local tmp="$cfg.gnutux.tmp"
+        { [ -f "$cfg" ] && sed "/^$BEGIN\$/,/^$END\$/d" "$cfg"; printf '%s\n' "$block"; } > "$tmp"
+        mv "$tmp" "$cfg"
+        echo "GRUB theme enabled in $cfg"
+    fi
+}
+
+do_titles() {
+    [ -d "$ENTRIES" ] || return 0
+    local f title n new
+    for f in "$ENTRIES"/ostree-*.conf; do
+        [ -f "$f" ] || continue
+        title="$(sed -n 's/^title[[:space:]]\+//p' "$f" | head -n1)"
+        case "$title" in "GNUTUX OS"*"(ostree:"*")") ;; *) continue ;; esac
+        n="$(printf '%s' "$title" | sed -n 's/.*(ostree:\([0-9]\+\))$/\1/p')"
+        [ -n "$n" ] || continue
+        case "$n" in
+            0) new="GNUTUX OS" ;;
+            1) new="GNUTUX OS (previous)" ;;
+            *) new="GNUTUX OS (previous $n)" ;;
+        esac
+        ensure_rw
+        sed -i "s|^title[[:space:]].*|title $new|" "$f"
+        echo "boot entry: '$title' -> '$new'"
+    done
+}
+
+case "${1:-all}" in
+    theme) do_theme ;;
+    titles) do_titles ;;
+    all) do_theme; do_titles ;;
+    *) echo "usage: $0 [theme|titles|all]" >&2; exit 2 ;;
+esac

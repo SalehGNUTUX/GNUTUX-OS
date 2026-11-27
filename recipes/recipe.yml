@@ -73,6 +73,7 @@ modules:
       enabled:
         - waydroid-container.service
         - gnutux-waydroid-init.service
+        - gnutux-boot-menu.service
 
   # 4. Flathub (full, unfiltered) and default Flatpaks
   - type: default-flatpaks
