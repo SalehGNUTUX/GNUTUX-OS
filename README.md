@@ -4,7 +4,10 @@
 
 توزيعة غنو/لينكس **ذرية (Atomic)** مبنية على **Fedora Kinoite 45** (KDE Plasma) بإطار [BlueBuild](https://blue-build.org/)، من [مشاريع غنوتوكس](https://salehgnutux.github.io/gnutux/).
 
+<p align="center"><img src="branding/gnutux-os.jpeg" width="240" alt="GNUTUX OS"></p>
+
 ## ما الذي تضيفه على Kinoite
+- **الهوية:** ثيم ذهبي وأسود لبلازما، وخلفية وشاشة إقلاع وأيقونات بشعار GNUTUX OS.
 - **الترميزات:** ترميزات كاملة من RPM Fusion مع تسريع الفيديو بالعتاد.
 - **الخطوط واللغات:** خطوط عربية ومكتبية، ولغتان هما العربية والفرنسية.
 - **التطبيقات الخارجية:** دعم AppImage، وحاويات Distrobox، وFlathub كاملاً.

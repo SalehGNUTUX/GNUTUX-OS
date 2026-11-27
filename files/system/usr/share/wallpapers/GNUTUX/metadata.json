@@ -1,0 +1,12 @@
+{
+  "KPlugin": {
+    "Id": "GNUTUX",
+    "Name": "GNUTUX OS",
+    "License": "GPL-3.0",
+    "Authors": [
+      {
+        "Name": "SalehGNUTUX"
+      }
+    ]
+  }
+}
