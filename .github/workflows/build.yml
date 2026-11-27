@@ -1,13 +1,16 @@
 name: build-gnutux-os
+# Automatic triggers are paused until the design is finalised: no build runs
+# on push, pull request or schedule. Start a build by hand from the Actions tab
+# (workflow_dispatch). To re-enable, restore the block below.
+#  schedule:
+#    - cron: "00 06 * * 1,4" # Mondays and Thursdays 06:00 UTC
+#  push:
+#    branches: [main]
+#    paths-ignore:
+#      - "**.md"
+#      - "docs/**"
+#  pull_request:
 on:
-  schedule:
-    - cron: "00 06 * * 1,4" # Mondays and Thursdays 06:00 UTC
-  push:
-    branches: [main]
-    paths-ignore:
-      - "**.md"
-      - "docs/**"
-  pull_request:
   workflow_dispatch:
 
 concurrency:

@@ -1,0 +1,17 @@
+[Unit]
+Description=GNUTUX OS: first-boot Waydroid (Android) setup
+Wants=network-online.target
+After=network-online.target waydroid-container.service
+ConditionPathExists=!/var/lib/waydroid/waydroid.cfg
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/gnutux-waydroid-init
+Restart=on-failure
+RestartSec=120
+TimeoutStartSec=infinity
+Nice=10
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+#!/usr/bin/bash
+# GNUTUX OS — download and initialise the Waydroid Android image once,
+# in the background on first boot, so Android apps work without manual setup.
+set -euo pipefail
+[ -f /var/lib/waydroid/waydroid.cfg ] && exit 0
+TYPE=VANILLA
+[ -r /etc/gnutux/waydroid.conf ] && . /etc/gnutux/waydroid.conf
+TYPE="${WAYDROID_SYSTEM_TYPE:-$TYPE}"
+echo "Initialising Waydroid (${TYPE})"
+waydroid init -s "$TYPE"
+systemctl restart waydroid-container.service

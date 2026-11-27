@@ -40,6 +40,12 @@ modules:
       - langpacks-ar
       - langpacks-fr
       - fastfetch
+      # Gaming (gamemode is already in Kinoite): overlay, compositor, controller udev rules
+      - mangohud
+      - gamescope
+      - steam-devices
+      # Android apps
+      - waydroid
 
   # Hardware video drivers from RPM Fusion: swap in place, never block the build
   # on a temporary Mesa/Intel version skew.
@@ -53,6 +59,18 @@ modules:
   - type: script
     scripts:
       - install-external-apps.sh
+
+  # GNUTUX system files (files/system -> /): Waydroid first-boot setup, firewall zone
+  - type: files
+    files:
+      - source: system
+        destination: /
+
+  - type: systemd
+    system:
+      enabled:
+        - waydroid-container.service
+        - gnutux-waydroid-init.service
 
   # 4. Flathub (full, unfiltered) and default Flatpaks
   - type: default-flatpaks
@@ -72,6 +90,18 @@ modules:
           - com.usebottles.bottles
           - it.mijorus.gearlever
           - io.github.dvlv.boxbuddyrs
+          # Media and graphics
+          - org.kde.kdenlive
+          - com.obsproject.Studio
+          - com.github.wwmm.easyeffects
+          - org.audacityteam.Audacity
+          - org.gimp.GIMP
+          - org.inkscape.Inkscape
+          # Games (Steam's Flatpak carries its own 32-bit runtime)
+          - com.valvesoftware.Steam
+          - net.lutris.Lutris
+          - com.heroicgameslauncher.hgl
+          - net.davidotek.pupgui2
 
   # 5. Identity: GNUTUX OS 26.12
   - type: script

@@ -10,7 +10,11 @@
 - **التطبيقات الخارجية:** دعم AppImage، وحاويات Distrobox، وFlathub كاملاً.
 - **برامج غنوتوكس:** GT-STACER، وGT-SALAT، ومِشكاة.
 - **برامج أخرى:** مُطلق ArtCraft (يثبّت برامج Craft ويحدّثها)، ومدير التنزيل XDM.
-- **تطبيقات Flatpak:** LibreOffice، وVLC، وOkular، وGwenview، وKCalc، وBottles، وGear Lever، وBoxBuddy.
+- **الألعاب:** Steam وLutris وHeroic وProtonUp-Qt، مع GameMode وMangoHud وGamescope وقواعد أذرع التحكم.
+- **تطبيقات أندرويد:** Waydroid، يُهيَّأ تلقائياً في الخلفية عند أول إقلاع.
+- **تطبيقات Flatpak:** LibreOffice، وVLC، وOkular، وGwenview، وKCalc، وKdenlive، وOBS Studio، وEasyEffects، وAudacity، وGIMP، وInkscape، وBottles، وGear Lever، وBoxBuddy.
+
+> **حالة المشروع:** قيد الإعداد، ولم تُبنَ أي صورة بعد. انظر [PLAN-AR.md](PLAN-AR.md).
 
 ## التحويل من أي نسخة Fedora Atomic
 
