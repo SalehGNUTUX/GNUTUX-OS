@@ -1,0 +1,8 @@
+# GNUTUX OS — external RPMs baked into the image (pinned: name, sha256, url).
+# Updated by hand for now; phase 4 adds a sync workflow that bumps these lines.
+# Lines starting with # are ignored. Fields are separated by a single TAB.
+gt-stacer	c6ab4700241bf067c94590a9777bcaabbd43ebc9d5d3eaf2e01b3f2a2501cf74	https://github.com/SalehGNUTUX/GT-STACER/releases/download/GT-STACER_26.12_STABLE/gt-stacer-26.12-1.x86_64.rpm
+gt-salat	ad8c912a423c66227c33277e7e69cd0c190314d341ec10a5910e8a0f601feb1b	https://github.com/SalehGNUTUX/GT-SALAT/releases/download/GT-SALAT-2.5.1/gt-salat-2.5.1-1.x86_64.rpm
+gt-mishkatkids	f423a9bcfd1c6b762552deb295baa17a50c33841c5494ebaf5eb69ba3598b18f	https://github.com/SalehGNUTUX/GT-MISHKATKIDS/releases/download/v1.10.0/GT-MISHKATKIDS-1.10.0-x86_64.rpm
+artcraft-launcher	d687ac0dbd4462df5e34a9fd866178575c683addcc7a707989cd24e4d74b778c	https://github.com/storytold/craft-launcher/releases/download/v0.20.3/artcraft-launcher-0.20.3-linux-x86_64.rpm
+xdm	e811d596ce1ca274e644df01c3db9ff0ebd374814af0ab9a9f2500049fe440a0	https://github.com/subhra74/xdm/releases/download/9.0.12/xdm-app-9.0.12-1.x86_64.rpm

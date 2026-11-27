@@ -1,0 +1,97 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
+# GNUTUX OS 26.12 — Fedora Kinoite (KDE Plasma) atomic image.
+# Phase 1: base image, codecs, fonts, languages, Flatpaks and the default GNUTUX apps.
+# Every package below was checked against Kinoite 45 (docs/kinoite-45-packages.txt):
+# only what Kinoite does NOT already ship is added.
+name: gnutux-os
+description: GNUTUX OS 26.12 - Fedora Kinoite atomic desktop with KDE Plasma
+base-image: quay.io/fedora-ostree-desktops/kinoite
+image-version: 45
+
+modules:
+  # 1. RPM Fusion (free + nonfree)
+  - type: rpm-ostree
+    keys:
+      - https://rpmfusion.org/keys?action=AttachFile&do=get&target=RPM-GPG-KEY-rpmfusion-free-fedora-2020
+      - https://rpmfusion.org/keys?action=AttachFile&do=get&target=RPM-GPG-KEY-rpmfusion-nonfree-fedora-2020
+    install:
+      - https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-%OS_VERSION%.noarch.rpm
+      - https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-%OS_VERSION%.noarch.rpm
+
+  # 2. Packages missing from Kinoite
+  - type: rpm-ostree
+    install:
+      # Full codecs (Kinoite only has the *-free builds)
+      - libavcodec-freeworld
+      - gstreamer1-plugins-bad-freeworld
+      - gstreamer1-plugins-ugly
+      - libheif-freeworld
+      # Archives (7zip is already there for Ark)
+      - unrar
+      # AppImage support (type-2 AppImages need libfuse.so.2) and containers
+      - fuse-libs
+      - distrobox
+      # Fonts: Kinoite already has Noto Arabic, Vazirmatn and Liberation
+      - amiri-fonts
+      - google-carlito-fonts
+      - google-crosextra-caladea-fonts
+      # Languages: Arabic and French (English is in the base)
+      - langpacks-ar
+      - langpacks-fr
+      - fastfetch
+
+  # Hardware video drivers from RPM Fusion: swap in place, never block the build
+  # on a temporary Mesa/Intel version skew.
+  - type: script
+    snippets:
+      - "dnf5 -y swap libva-intel-media-driver intel-media-driver || echo 'Skipping intel-media-driver swap'"
+      - "dnf5 -y install mesa-va-drivers-freeworld || echo 'Skipping mesa-va-drivers-freeworld (version skew)'"
+
+  # 3. Default GNUTUX and third-party apps (pinned + SHA-256 verified):
+  #    GT-STACER, GT-SALAT, GT-MISHKATKIDS, ArtCraft Launcher, XDM
+  - type: script
+    scripts:
+      - install-external-apps.sh
+
+  # 4. Flathub (full, unfiltered) and default Flatpaks
+  - type: default-flatpaks
+    configurations:
+      - scope: system
+        notify: true
+        repo:
+          name: flathub
+          title: Flathub
+          url: https://dl.flathub.org/repo/flathub.flatpakrepo
+        install:
+          - org.libreoffice.LibreOffice
+          - org.videolan.VLC
+          - org.kde.okular
+          - org.kde.gwenview
+          - org.kde.kcalc
+          - com.usebottles.bottles
+          - it.mijorus.gearlever
+          - io.github.dvlv.boxbuddyrs
+
+  # 5. Identity: GNUTUX OS 26.12
+  - type: script
+    snippets:
+      - |
+        for OS_REL in /usr/lib/os-release /etc/os-release; do
+          if [ -f "$OS_REL" ] && [ ! -L "$OS_REL" ]; then
+            sed -i 's|^NAME=.*|NAME="GNUTUX OS"|' "$OS_REL"
+            sed -i 's|^PRETTY_NAME=.*|PRETTY_NAME="GNUTUX OS 26.12"|' "$OS_REL"
+            sed -i 's|^DEFAULT_HOSTNAME=.*|DEFAULT_HOSTNAME="gnutux"|' "$OS_REL"
+            grep -q '^IMAGE_VERSION=' "$OS_REL" \
+              && sed -i 's|^IMAGE_VERSION=.*|IMAGE_VERSION="26.12"|' "$OS_REL" \
+              || echo 'IMAGE_VERSION="26.12"' >> "$OS_REL"
+            grep -q '^HOME_URL=' "$OS_REL" \
+              && sed -i 's|^HOME_URL=.*|HOME_URL="https://salehgnutux.github.io/gnutux/"|' "$OS_REL" \
+              || echo 'HOME_URL="https://salehgnutux.github.io/gnutux/"' >> "$OS_REL"
+          fi
+        done
+        # Drop Fedora's filtered Flatpak remotes; Flathub is configured above.
+        rm -f /etc/flatpak/remotes.d/fedora*.flatpakrepo 2>/dev/null || true
+
+  # 6. Signing policy (needs the SIGNING_SECRET repository secret + cosign.pub)
+  - type: signing
