@@ -2,3 +2,4 @@ cosign.key
 *.iso
 build-output/
 GTOSCID.txt
+__pycache__/
