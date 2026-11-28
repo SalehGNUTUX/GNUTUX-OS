@@ -288,7 +288,8 @@ class Welcome(Adw.Application):
 
     # ---- window --------------------------------------------------------------
     def present(self, start_page):
-        if self.win:
+        if self.win:  # already open (e.g. "What's new" from the menu): switch page
+            self.sidebar.select_row(self.sidebar.get_row_at_index(self.page_keys.index(start_page)))
             self.win.present()
             return
         Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.FORCE_DARK)
@@ -314,7 +315,7 @@ class Welcome(Adw.Application):
         for key, _title, _icon, build in pages:
             self.stack.add_named(build(), key)
 
-        sidebar = Gtk.ListBox(selection_mode=Gtk.SelectionMode.SINGLE)
+        sidebar = self.sidebar = Gtk.ListBox(selection_mode=Gtk.SelectionMode.SINGLE)
         sidebar.add_css_class("navigation-sidebar")
         self.page_keys = []
         for key, title, icon, _b in pages:
