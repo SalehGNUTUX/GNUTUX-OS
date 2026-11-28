@@ -12,6 +12,13 @@ name: build-gnutux-os
 #  pull_request:
 on:
   workflow_dispatch:
+    inputs:
+      recipe:
+        description: "Image to build (all = the six images)"
+        type: choice
+        default: recipe.yml
+        options: [all, recipe.yml, recipe-pro.yml, recipe-nvidia.yml, recipe-pro-nvidia.yml,
+                  recipe-nvidia-580.yml, recipe-pro-nvidia-580.yml]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref || github.run_id }}
@@ -37,6 +44,7 @@ jobs:
           - recipe-pro-nvidia-580.yml  # Pro, NVIDIA GTX 900 / GTX 10 (driver 580)
     steps:
       - name: Build and push with BlueBuild
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.recipe == 'all' || inputs.recipe == matrix.recipe }}
         uses: blue-build/github-action@v1.14
         with:
           recipe: ${{ matrix.recipe }}
