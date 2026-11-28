@@ -1,16 +1,17 @@
 # yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
 # GNUTUX OS Pro — gaming and Windows programs on top of the base.
 modules:
-  - type: rpm-ostree
+  - type: dnf
     install:
-      # Gaming (gamemode is already in Kinoite; steam-devices is in the base): overlay, compositor
-      - mangohud
-      - gamescope
-      # Windows apps and games: native Wine 11 (pulls its 32-bit libraries, ~0.7-1 GB),
-      # winetricks, and DXVK (Direct3D 9/10/11 over Vulkan) as Wine's default
-      - wine
-      - winetricks
-      - wine-dxvk
+      packages:
+        # Gaming (gamemode is already in Kinoite; steam-devices is in the base): overlay, compositor
+        - mangohud
+        - gamescope
+        # Windows apps and games: native Wine 11 (pulls its 32-bit libraries, ~0.7-1 GB),
+        # winetricks, and DXVK (Direct3D 9/10/11 over Vulkan) as Wine's default
+        - wine
+        - winetricks
+        - wine-dxvk
 
   # .exe/.msi open with Wine; Bottles under "Open with"
   - type: script

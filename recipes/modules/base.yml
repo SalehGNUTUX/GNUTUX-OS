@@ -2,36 +2,32 @@
 # GNUTUX OS — modules shared by every image (Fedora Kinoite and BlueBuild NVIDIA bases):
 # packages, GNUTUX apps, Android, system files and services.
 modules:
-  # 1. RPM Fusion (free + nonfree)
-  - type: rpm-ostree
-    keys:
-      - https://rpmfusion.org/keys?action=AttachFile&do=get&target=RPM-GPG-KEY-rpmfusion-free-fedora-2020
-      - https://rpmfusion.org/keys?action=AttachFile&do=get&target=RPM-GPG-KEY-rpmfusion-nonfree-fedora-2020
+  # 1-2. RPM Fusion (free + nonfree) and the packages missing from Kinoite.
+  # The dnf module works on both bases; rpm-ostree refuses to run on the
+  # BlueBuild NVIDIA bases ("not booted via libostree").
+  - type: dnf
+    repos:
+      nonfree: rpmfusion
     install:
-      - https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-%OS_VERSION%.noarch.rpm
-      - https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-%OS_VERSION%.noarch.rpm
-
-  # 2. Packages missing from Kinoite
-  - type: rpm-ostree
-    install:
-      # Archives (7zip is already there for Ark)
-      - unrar
-      # AppImage support (type-2 AppImages need libfuse.so.2) and containers
-      - fuse-libs
-      - distrobox
-      # Fonts: Kinoite already has Noto Arabic, Vazirmatn and Liberation
-      - amiri-fonts
-      - google-carlito-fonts
-      - google-crosextra-caladea-fonts
-      # Languages: Arabic and French (English is in the base)
-      - langpacks-ar
-      - langpacks-fr
-      - fastfetch
-      # Game controller udev rules (tiny): needed by Steam in both editions,
-      # including the Standard edition's optional gaming bundle
-      - steam-devices
-      # Android apps
-      - waydroid
+      packages:
+        # Archives (7zip is already there for Ark)
+        - unrar
+        # AppImage support (type-2 AppImages need libfuse.so.2) and containers
+        - fuse-libs
+        - distrobox
+        # Fonts: Kinoite already has Noto Arabic, Vazirmatn and Liberation
+        - amiri-fonts
+        - google-carlito-fonts
+        - google-crosextra-caladea-fonts
+        # Languages: Arabic and French (English is in the base)
+        - langpacks-ar
+        - langpacks-fr
+        - fastfetch
+        # Game controller udev rules (tiny): needed by Steam in both editions,
+        # including the Standard edition's optional gaming bundle
+        - steam-devices
+        # Android apps
+        - waydroid
 
   # 3. Default GNUTUX and third-party apps (pinned + SHA-256 verified):
   #    GT-STACER, GT-SALAT, GT-MISHKATKIDS, GT-IpNet, GT-MARKDAWIN, ArtCraft Launcher, XDM
