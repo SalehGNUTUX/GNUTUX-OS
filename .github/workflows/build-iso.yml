@@ -41,7 +41,11 @@ jobs:
             standard-*) recipe="recipe-${edition#standard-}.yml" ;;
             *) recipe="recipe-${edition}.yml" ;;
           esac
-          flatpaks="flatpaks-${edition%%-*}.yml"
+          # The live ISO preinstalls the Standard Flatpaks for every edition: the
+          # Pro set (Steam, Kdenlive, OBS...) does not fit the runner's disk in the
+          # live image, and the installed system adds the missing Pro apps from
+          # Flathub at first boot (default-flatpaks service).
+          flatpaks="flatpaks-standard.yml"
           name="$(yq -r '.name' "recipes/$recipe")"
           image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/${name}:${{ inputs.tag }}"
           echo "image=$image" >> "$GITHUB_OUTPUT"
