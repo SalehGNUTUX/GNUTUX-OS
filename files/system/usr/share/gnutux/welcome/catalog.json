@@ -41,10 +41,11 @@
     {
       "ids": [
         "gt-mishkatkids.desktop",
-        "GT-MISHKATKIDS.desktop"
+        "GT-MISHKATKIDS.desktop",
+        "tilmithi.desktop"
       ],
       "keyword": "mishkat",
-      "rpm": "gt-mishkatkids",
+      "rpm": "tilmithi",
       "icon": "gt-mishkatkids",
       "name": {
         "ar": "مشكاة",

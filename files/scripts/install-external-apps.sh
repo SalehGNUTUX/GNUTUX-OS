@@ -37,7 +37,24 @@ done < "$LIST"
 # Snapshot /var/opt so only what these packages add is relocated.
 before="$(ls -1A /var/opt)"
 
-dnf5 -y install --setopt=install_weak_deps=False "${rpms[@]}"
+install_one() {  # install_one <rpm file>
+    local f="$1"
+    dnf5 -y install --setopt=install_weak_deps=False "$f" && return 0
+    # Some third-party RPMs claim a system directory (e.g. /usr/share/metainfo)
+    # with different attributes than Fedora's "filesystem" package, which RPM
+    # reports as a file conflict. Install their dependencies, then the package
+    # itself with --replacefiles (it only shares the directory).
+    echo "==> $(basename "$f"): retrying with dependencies + rpm --replacefiles"
+    mapfile -t reqs < <(rpm -qp --requires "$f" 2>/dev/null | grep -v -e '^rpmlib(' -e '^/' | awk '{print $1}' | sort -u)
+    [ "${#reqs[@]}" -eq 0 ] || dnf5 -y install --setopt=install_weak_deps=False --skip-unavailable "${reqs[@]}"
+    rpm -Uvh --replacefiles "$f"
+}
+
+if ! dnf5 -y install --setopt=install_weak_deps=False "${rpms[@]}"; then
+    echo "==> installing the external RPMs one by one"
+    for f in "${rpms[@]}"; do install_one "$f"; done
+fi
+rpm -q gt-stacer gt-salat tilmithi gt-ipnet gt-markdawin artcraft-launcher xdm-app || true
 
 mkdir -p /usr/lib/opt /usr/lib/tmpfiles.d
 tmpconf=/usr/lib/tmpfiles.d/gnutux-opt.conf
