@@ -6,8 +6,8 @@
 #   gnutux-welcome              open normally
 #   gnutux-welcome --autostart  open on first login, or on the "What's new"
 #                               page when an update brought news not seen yet
-#   gnutux-welcome --page news  open on a page (home, news, apps, games, bundles,
-#                               hardware, system)
+#   gnutux-welcome --page news  open on a page (home, news, apps, customize, games,
+#                               bundles, hardware, system)
 # State: ~/.config/gnutux/welcome.json
 # SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -28,6 +28,8 @@ STATE_FILE = os.path.join(GLib.get_user_config_dir(), "gnutux", "welcome.json")
 # Helper tools (overridable for testing). The root helper /usr/libexec/gnutux-bundle
 # stays a fixed path: its polkit action is bound to it.
 LIBEXEC = os.environ.get("GNUTUX_LIBEXEC", "/usr/libexec")
+LAYOUTS_DIR = os.environ.get("GNUTUX_LAYOUTS", "/usr/share/gnutux/layouts")
+WALLPAPERS_DIR = os.environ.get("GNUTUX_WALLPAPERS", "/usr/share/wallpapers")
 
 
 def is_live():
@@ -78,6 +80,11 @@ UI = {
         "links": "روابط",
         "show_news": "اعرض «ما الجديد» بعد التحديثات",
         "start": "لنبدأ",
+        "customize": "التخصيص",
+        "customize_sub": "أنماط جاهزة لسطح المكتب بألوان GNUTUX، وخلفيات بالأسود والذهبي. التطبيق فوري، ويمكنك التغيير في أي وقت.",
+        "layouts": "أنماط سطح المكتب", "wallpapers": "الخلفيات",
+        "apply": "تطبيق", "applied": "طُبّق ✓", "apply_failed": "تعذّر التطبيق",
+        "layout_note": "يعيد التطبيق ترتيب الألواح فقط، وتبقى برامجك وملفاتك كما هي.",
         "hardware": "العتاد والتعريفات",
         "hw_sub": "ما في جهازك، والتعريف الذي يعمل لكل قطعة: حرّ أو مغلق، وما يمكن إضافته.",
         "hw_cpu": "المعالج", "hw_ram": "الذاكرة", "hw_kernel": "النواة", "hw_sb": "الإقلاع الآمن",
@@ -131,6 +138,11 @@ UI = {
         "links": "Links",
         "show_news": "Show \"What's new\" after updates",
         "start": "Get started",
+        "customize": "Customize",
+        "customize_sub": "Ready-made desktop layouts in the GNUTUX colors, and black and gold wallpapers. Applied instantly; change any time.",
+        "layouts": "Desktop layouts", "wallpapers": "Wallpapers",
+        "apply": "Apply", "applied": "Applied ✓", "apply_failed": "Could not apply",
+        "layout_note": "Applying only rearranges the panels; your apps and files stay as they are.",
         "hardware": "Hardware and drivers",
         "hw_sub": "What is in your computer, the driver each part uses (free or proprietary), and what you can add.",
         "hw_cpu": "Processor", "hw_ram": "Memory", "hw_kernel": "Kernel", "hw_sb": "Secure Boot",
@@ -184,6 +196,11 @@ UI = {
         "links": "Liens",
         "show_news": "Afficher « Nouveautés » après les mises à jour",
         "start": "Commencer",
+        "customize": "Personnaliser",
+        "customize_sub": "Des dispositions de bureau prêtes aux couleurs de GNUTUX, et des fonds noir et or. Application immédiate, modifiable à tout moment.",
+        "layouts": "Dispositions du bureau", "wallpapers": "Fonds d'écran",
+        "apply": "Appliquer", "applied": "Appliqué ✓", "apply_failed": "Application impossible",
+        "layout_note": "L'application ne réorganise que les barres ; vos applications et fichiers restent intacts.",
         "hardware": "Matériel et pilotes",
         "hw_sub": "Le contenu de votre ordinateur, le pilote de chaque composant (libre ou propriétaire) et ce que vous pouvez ajouter.",
         "hw_cpu": "Processeur", "hw_ram": "Mémoire", "hw_kernel": "Noyau", "hw_sb": "Secure Boot",
@@ -415,7 +432,8 @@ class Welcome(Adw.Application):
         autostart = "--autostart" in args
         start_page = "home"
         for i, a in enumerate(args):
-            if a == "--page" and i + 1 < len(args) and args[i + 1] in ("home", "news", "apps", "games", "bundles", "hardware", "system"):
+            if a == "--page" and i + 1 < len(args) and args[i + 1] in ("home", "news", "apps", "customize", "games", "bundles", "hardware",
+                                                   "system"):
                 start_page = args[i + 1]
         if autostart:
             newest = newest_news_date(self.news)
@@ -463,6 +481,8 @@ class Welcome(Adw.Application):
             ("system", tr("system"), "emblem-system-symbolic", self.build_system),
         ]
         pages.insert(4, ("hardware", tr("hardware"), "computer-symbolic", self.build_hardware))
+        pages.insert(3, ("customize", tr("customize"), "preferences-desktop-theme-global-symbolic",
+                         self.build_customize))
         if not LIVE:
             pages.insert(4, ("bundles", tr("bundles"), "list-add-symbolic", self.build_bundles))
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, hexpand=True, vexpand=True)
@@ -711,6 +731,106 @@ class Welcome(Adw.Application):
         box.append(label(tr("studio"), "news-date"))
         box.append(self.app_list(self.catalog.get("studio", [])))
         return outer
+
+    # ---- customize: desktop layouts and wallpapers ------------------------------
+    def build_customize(self):
+        outer, box = page_box(tr("customize"), tr("customize_sub"))
+        box.append(label(tr("layouts"), "news-date"))
+        box.append(label(tr("layout_note"), "muted"))
+        grid = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, max_children_per_line=2,
+                           min_children_per_line=1, column_spacing=14, row_spacing=14, homogeneous=True)
+        try:
+            with open(os.path.join(LAYOUTS_DIR, "layouts.json"), encoding="utf-8") as f:
+                layouts = json.load(f)
+        except (OSError, ValueError):
+            layouts = []
+        for lay in layouts:
+            card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+            card.add_css_class("glass")
+            inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_top=12, margin_bottom=12,
+                            margin_start=12, margin_end=12)
+            pic = Gtk.Picture.new_for_filename(os.path.join(LAYOUTS_DIR, lay["id"] + ".png"))
+            pic.set_content_fit(Gtk.ContentFit.CONTAIN)  # whole screen: the panels are the point
+            pic.set_size_request(320, 180)
+            inner.append(pic)
+            head = Gtk.Box(spacing=8)
+            head.append(label(loc(lay["name"]), "app-name", wrap=False))
+            head.append(Gtk.Box(hexpand=True))
+            status = label("", "news-date", wrap=False)
+            head.append(status)
+            btn = Gtk.Button(label=tr("apply"))
+            btn.add_css_class("gold")
+            btn.connect("clicked", self.apply_layout, lay["id"], status)
+            head.append(btn)
+            inner.append(head)
+            inner.append(label(loc(lay["desc"]), "muted"))
+            card.append(inner)
+            grid.append(card)
+        box.append(grid)
+
+        box.append(label(tr("wallpapers"), "news-date"))
+        wgrid = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, max_children_per_line=3,
+                            min_children_per_line=2, column_spacing=12, row_spacing=12, homogeneous=True)
+        names = sorted(n for n in os.listdir(WALLPAPERS_DIR) if n.startswith("GNUTUX")
+                       and n != "GNUTUX-Login") if os.path.isdir(WALLPAPERS_DIR) else []
+        names.sort(key=lambda n: (n != "GNUTUX-3D", n))  # the default first
+        for name in names:
+            path = os.path.join(WALLPAPERS_DIR, name)
+            shot = os.path.join(path, "contents", "screenshot.png")
+            if not os.path.exists(shot):
+                continue
+            btn = Gtk.Button()
+            btn.add_css_class("glass-btn")
+            v = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, margin_top=6, margin_bottom=6,
+                        margin_start=6, margin_end=6)
+            pic = Gtk.Picture.new_for_filename(shot)
+            pic.set_content_fit(Gtk.ContentFit.COVER)
+            pic.set_size_request(200, 112)
+            v.append(pic)
+            v.append(label(self.wallpaper_name(path, name), wrap=False, xalign=0.5))
+            btn.set_child(v)
+            btn.connect("clicked", self.apply_wallpaper, path)
+            wgrid.append(btn)
+        box.append(wgrid)
+        return outer
+
+    @staticmethod
+    def wallpaper_name(path, fallback):
+        try:
+            with open(os.path.join(path, "metadata.json"), encoding="utf-8") as f:
+                kp = json.load(f).get("KPlugin", {})
+            return kp.get(f"Name[{L}]") or kp.get("Name") or fallback
+        except (OSError, ValueError):
+            return fallback
+
+    def apply_layout(self, btn, lid, status):
+        btn.set_sensitive(False)
+        status.set_label(tr("b_working"))
+        argv = ["plasma-apply-lookandfeel", "--apply", f"org.gnutux.{lid}.desktop", "--resetLayout"]
+        try:
+            proc = Gio.Subprocess.new(argv, Gio.SubprocessFlags.STDOUT_SILENCE | Gio.SubprocessFlags.STDERR_SILENCE)
+        except GLib.Error:
+            status.set_label(tr("apply_failed"))
+            btn.set_sensitive(True)
+            return
+
+        def done(p, res):
+            ok = p.wait_finish(res) and p.get_exit_status() == 0
+            status.set_label(tr("applied") if ok else tr("apply_failed"))
+            btn.set_sensitive(True)
+            # a global theme resets the wallpaper: bring back the one chosen here
+            if ok and self.state.get("wallpaper"):
+                subprocess.Popen(["plasma-apply-wallpaperimage", self.state["wallpaper"]])
+
+        proc.wait_async(None, done)
+
+    def apply_wallpaper(self, _btn, path):
+        try:
+            subprocess.Popen(["plasma-apply-wallpaperimage", path])
+        except OSError:
+            return
+        self.state["wallpaper"] = path
+        save_state(self.state)
 
     # ---- extra bundles, NVIDIA driver and DaVinci Resolve -------------------
     def hw(self, refresh=False):
