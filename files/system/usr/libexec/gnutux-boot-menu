@@ -3,10 +3,12 @@
 #
 #   gnutux-boot-menu theme    copy the GRUB theme from the image to /boot and
 #                             enable it through /boot/grub2/custom.cfg
-#   gnutux-boot-menu titles   tidy the ostree boot entry names: keep
-#                             "GNUTUX OS <build date>" (from PRETTY_NAME), drop
-#                             ostree's extra version and "(ostree:N)" suffix,
-#                             and mark older deployments "(previous)"
+#   gnutux-boot-menu titles   tidy the ostree boot entry names: the current
+#                             system is just "GNUTUX OS"; older deployments
+#                             keep their build date, "GNUTUX OS 26.11.28
+#                             (previous)", so the user knows what they roll
+#                             back to. ostree's extra version and "(ostree:N)"
+#                             are dropped.
 #
 # /boot is not part of the image, so this runs from gnutux-boot-menu.service:
 # at boot (theme + titles) and again at shutdown right after ostree writes the
@@ -85,7 +87,11 @@ do_titles() {
         # "GNUTUX OS 26.12.05 45.20261205.0 (ostree:1)" -> "GNUTUX OS 26.12.05"
         new="$(printf '%s' "$title" | sed -n 's/^\(GNUTUX OS [0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\).*/\1/p')"
         [ -n "$new" ] || new="GNUTUX OS"
-        [ "$n" -ge 1 ] && new="$new (previous)"
+        if [ "$n" = 0 ]; then
+            new="GNUTUX OS"
+        else
+            new="$new (previous)"
+        fi
         ensure_rw
         sed -i "s|^title[[:space:]].*|title $new|" "$f"
         echo "boot entry: '$title' -> '$new'"
