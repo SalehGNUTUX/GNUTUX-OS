@@ -47,7 +47,9 @@ install_one() {  # install_one <rpm file>
     echo "==> $(basename "$f"): retrying with dependencies + rpm --replacefiles"
     mapfile -t reqs < <(rpm -qp --requires "$f" 2>/dev/null | grep -v -e '^rpmlib(' -e '^/' | awk '{print $1}' | sort -u)
     [ "${#reqs[@]}" -eq 0 ] || dnf5 -y install --setopt=install_weak_deps=False --skip-unavailable "${reqs[@]}"
-    rpm -Uvh --replacefiles "$f"
+    # --nosignature: these RPMs are unsigned; each one was already checked
+    # against its pinned SHA-256 above, which is stricter than a signature.
+    rpm -Uvh --replacefiles --nosignature "$f"
 }
 
 if ! dnf5 -y install --setopt=install_weak_deps=False "${rpms[@]}"; then
