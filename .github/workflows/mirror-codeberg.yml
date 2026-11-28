@@ -1,0 +1,58 @@
+name: mirror-to-codeberg
+# Keep https://codeberg.org/gnutux/GNUTUX-OS identical to this repository.
+# Needs the secret CODEBERG_TOKEN: a Codeberg access token of the "gnutux"
+# account with repository write permission (Codeberg > Settings > Applications).
+# Skipped while the secret is missing.
+on:
+  push:
+    branches: ["**"]
+    tags: ["**"]
+  workflow_dispatch:
+
+concurrency:
+  group: mirror-codeberg
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      CODEBERG_TOKEN: ${{ secrets.CODEBERG_TOKEN }}
+      OWNER: gnutux
+      REPO: GNUTUX-OS
+    steps:
+      - name: Check the token
+        id: check
+        run: |
+          if [ -z "$CODEBERG_TOKEN" ]; then
+            echo "::notice::CODEBERG_TOKEN is not set; skipping the Codeberg mirror"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.skip != 'true'
+        with:
+          fetch-depth: 0
+
+      - name: Create the Codeberg repository if missing
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          api=https://codeberg.org/api/v1
+          code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: token $CODEBERG_TOKEN" \
+                 "$api/repos/$OWNER/$REPO")
+          if [ "$code" = 404 ]; then
+            curl -fsS -X POST -H "Authorization: token $CODEBERG_TOKEN" -H "Content-Type: application/json" \
+              -d '{"name":"GNUTUX-OS","private":false,"default_branch":"main","description":"GNUTUX OS — atomic KDE distribution on Fedora Kinoite, with an Arabic identity (mirror of github.com/SalehGNUTUX/GNUTUX-OS)","website":"https://salehgnutux.github.io/GNUTUX-OS/"}' \
+              "$api/user/repos" > /dev/null
+            echo "created codeberg.org/$OWNER/$REPO"
+          fi
+
+      - name: Push branches and tags
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          git remote add codeberg "https://$OWNER:${CODEBERG_TOKEN}@codeberg.org/$OWNER/$REPO.git"
+          git push --force codeberg 'refs/remotes/origin/*:refs/heads/*'
+          git push --force --tags codeberg
+          git push codeberg --delete HEAD 2>/dev/null || true
