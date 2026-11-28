@@ -1,0 +1,12 @@
+# GNUTUX OS — system-wide Plasma defaults. Read by the login screen
+# (plasma-login-manager uses XDG_CONFIG_DIRS=/etc/xdg) and as a fallback for
+# user sessions (Fedora's kde-settings profile, which matches, comes first).
+[General]
+ColorScheme=GNUTUXGold
+
+[Icons]
+Theme=breeze-dark
+
+[KDE]
+LookAndFeelPackage=org.gnutux.desktop
+widgetStyle=Breeze

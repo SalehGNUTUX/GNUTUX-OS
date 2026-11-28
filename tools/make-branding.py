@@ -6,7 +6,7 @@ Outputs go to files/system (copied into the image). Re-run after replacing the
 source logo (a larger or SVG-rendered PNG gives sharper results).
 """
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import json
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -14,6 +14,8 @@ SRC = ROOT / "branding" / "gnutux-os.jpeg"
 SYS = ROOT / "files" / "system"
 BLACK = (0, 0, 0, 255)
 GOLD = (217, 170, 42)
+GOLD_HI = (238, 210, 41)
+FONT_BOLD = "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"
 
 # Gold disc inside the 1024x1024 source (measured), above the "GNUTUX-OS" text.
 CX, CY, R = 514, 462, 390
@@ -58,6 +60,32 @@ def wallpaper(logo, size):
     return bg.convert("RGB")
 
 
+def login_background(icon, size):
+    """Login / lock screen: the greeter puts clock, avatar and password in the
+    centre, so the brand mark goes top-left and the centre stays a soft glass glow."""
+    W, H = size
+    bg = Image.new("RGBA", size, BLACK)
+    glow = Image.new("L", size, 0)
+    d = ImageDraw.Draw(glow)
+    d.ellipse((W * 0.28, H * 0.18, W * 0.72, H * 0.86), fill=70)
+    d.ellipse((W * 0.75, H * 0.70, W * 1.15, H * 1.25), fill=45)
+    glow = glow.filter(ImageFilter.GaussianBlur(H // 7))
+    bg = Image.composite(Image.new("RGBA", size, GOLD + (255,)), bg, glow)
+    streaks = Image.new("L", size, 0)
+    sd = ImageDraw.Draw(streaks)
+    for x0, w, a in ((W * 0.10, W * 0.07, 16), (W * 0.58, W * 0.045, 11), (W * 0.80, W * 0.11, 9)):
+        sd.polygon([(x0, 0), (x0 + w, 0), (x0 + w - H * 0.6, H), (x0 - H * 0.6, H)], fill=a)
+    streaks = streaks.filter(ImageFilter.GaussianBlur(max(8, H // 36)))
+    bg = Image.composite(Image.new("RGBA", size, (255, 236, 170, 255)), bg, streaks)
+    # brand mark, top-left
+    s = max(48, H // 14)
+    m = max(24, H // 30)
+    bg.alpha_composite(icon.resize((s, s), Image.LANCZOS), (m, m))
+    font = ImageFont.truetype(FONT_BOLD, int(s * 0.42))
+    ImageDraw.Draw(bg).text((m + s + s // 4, m + s // 2), "GNUTUX OS", font=font, fill=GOLD_HI + (255,), anchor="lm")
+    return bg.convert("RGB")
+
+
 def main():
     src = Image.open(SRC).convert("RGBA")
     icon = disc_icon(src)
@@ -76,6 +104,14 @@ def main():
     meta = {"KPlugin": {"Id": "GNUTUX", "Name": "GNUTUX OS", "License": "GPL-3.0",
                         "Authors": [{"Name": "SalehGNUTUX"}]}}
     out(f"{wp}/metadata.json").write_text(json.dumps(meta, indent=2) + "\n")
+
+    # Login and lock screen background
+    lp = "usr/share/wallpapers/GNUTUX-Login"
+    for size in ((3840, 2160), (2560, 1440), (1920, 1080), (1080, 1920)):
+        login_background(icon, size).save(out(f"{lp}/contents/images/{size[0]}x{size[1]}.png"), optimize=True)
+    login_background(icon, (800, 450)).save(out(f"{lp}/contents/screenshot.png"), optimize=True)
+    meta["KPlugin"].update(Id="GNUTUX-Login", Name="GNUTUX OS Login")
+    out(f"{lp}/metadata.json").write_text(json.dumps(meta, indent=2) + "\n")
 
 
 if __name__ == "__main__":
