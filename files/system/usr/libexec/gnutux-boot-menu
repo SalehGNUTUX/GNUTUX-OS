@@ -12,7 +12,8 @@
 #
 # /boot is not part of the image, so this runs from gnutux-boot-menu.service:
 # at boot (theme + titles) and again at shutdown right after ostree writes the
-# entries for a staged update (titles). grub.cfg itself is never modified; if
+# entries for a staged update (titles). custom.cfg also keeps the menu visible
+# for 5 seconds on every boot. grub.cfg itself is never modified; if
 # the theme is missing GRUB simply falls back to its plain menu.
 set -euo pipefail
 
@@ -47,6 +48,9 @@ do_theme() {
     local cfg="$GRUBDIR/custom.cfg" block
     block="$(cat <<'CFG'
 ### BEGIN GNUTUX OS theme ###
+# Always show the menu for 5 seconds (overrides Fedora's menu auto-hide).
+set timeout_style=menu
+set timeout=5
 if [ -f "${prefix}/themes/gnutux/theme.txt" ]; then
   insmod all_video
   insmod gfxterm

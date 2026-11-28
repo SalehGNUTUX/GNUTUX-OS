@@ -1,3 +1,4 @@
 cosign.key
 *.iso
 build-output/
+GTOSCID.txt
