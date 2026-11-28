@@ -1,0 +1,23 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
+# GNUTUX OS Pro - the Standard edition plus gaming (Wine, Proton, Steam) and production apps
+# Shared parts live in recipes/modules/ (base, identity, flatpaks-*, pro).
+# Every package was checked against Kinoite 45 (docs/kinoite-45-packages.txt).
+name: gnutux-os-pro
+description: GNUTUX OS Pro - the Standard edition plus gaming (Wine, Proton, Steam) and production apps
+base-image: quay.io/fedora-ostree-desktops/kinoite
+image-version: 45
+
+modules:
+  - from-file: modules/base.yml
+  - from-file: modules/pro.yml
+
+  - type: script
+    snippets:
+      - "mkdir -p /usr/share/gnutux && echo pro > /usr/share/gnutux/edition"
+
+  - from-file: modules/flatpaks-pro.yml
+  - from-file: modules/identity.yml
+
+  # Signing policy (needs the SIGNING_SECRET repository secret + cosign.pub)
+  - type: signing

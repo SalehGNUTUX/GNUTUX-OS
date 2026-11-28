@@ -1,149 +1,22 @@
 ---
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
-# GNUTUX OS 26.12 — Fedora Kinoite (KDE Plasma) atomic image.
-# Phase 1: base image, codecs, fonts, languages, Flatpaks and the default GNUTUX apps.
-# Every package below was checked against Kinoite 45 (docs/kinoite-45-packages.txt):
-# only what Kinoite does NOT already ship is added.
+# GNUTUX OS (Standard) - Fedora Kinoite atomic desktop with KDE Plasma, GNUTUX apps, office, Android
+# Shared parts live in recipes/modules/ (base, identity, flatpaks-*, pro).
+# Every package was checked against Kinoite 45 (docs/kinoite-45-packages.txt).
 name: gnutux-os
-description: GNUTUX OS 26.12 - Fedora Kinoite atomic desktop with KDE Plasma
+description: GNUTUX OS (Standard) - Fedora Kinoite atomic desktop with KDE Plasma, GNUTUX apps, office, Android
 base-image: quay.io/fedora-ostree-desktops/kinoite
 image-version: 45
 
 modules:
-  # 1. RPM Fusion (free + nonfree)
-  - type: rpm-ostree
-    keys:
-      - https://rpmfusion.org/keys?action=AttachFile&do=get&target=RPM-GPG-KEY-rpmfusion-free-fedora-2020
-      - https://rpmfusion.org/keys?action=AttachFile&do=get&target=RPM-GPG-KEY-rpmfusion-nonfree-fedora-2020
-    install:
-      - https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-%OS_VERSION%.noarch.rpm
-      - https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-%OS_VERSION%.noarch.rpm
+  - from-file: modules/base.yml
 
-  # 2. Packages missing from Kinoite
-  - type: rpm-ostree
-    install:
-      # Full codecs (Kinoite only has the *-free builds)
-      - libavcodec-freeworld
-      - gstreamer1-plugins-bad-freeworld
-      - gstreamer1-plugins-ugly
-      - libheif-freeworld
-      # Archives (7zip is already there for Ark)
-      - unrar
-      # AppImage support (type-2 AppImages need libfuse.so.2) and containers
-      - fuse-libs
-      - distrobox
-      # Fonts: Kinoite already has Noto Arabic, Vazirmatn and Liberation
-      - amiri-fonts
-      - google-carlito-fonts
-      - google-crosextra-caladea-fonts
-      # Languages: Arabic and French (English is in the base)
-      - langpacks-ar
-      - langpacks-fr
-      - fastfetch
-      # Gaming (gamemode is already in Kinoite): overlay, compositor, controller udev rules
-      - mangohud
-      - gamescope
-      - steam-devices
-      # Windows apps and games: native Wine 11 (pulls its 32-bit libraries),
-      # winetricks, and DXVK (Direct3D 9/10/11 over Vulkan) as Wine's default
-      - wine
-      - winetricks
-      - wine-dxvk
-      # Android apps
-      - waydroid
-
-  # Hardware video drivers from RPM Fusion: swap in place, never block the build
-  # on a temporary Mesa/Intel version skew.
   - type: script
     snippets:
-      - "dnf5 -y swap libva-intel-media-driver intel-media-driver || echo 'Skipping intel-media-driver swap'"
-      - "dnf5 -y install mesa-va-drivers-freeworld || echo 'Skipping mesa-va-drivers-freeworld (version skew)'"
+      - "mkdir -p /usr/share/gnutux && echo standard > /usr/share/gnutux/edition"
 
-  # 3. Default GNUTUX and third-party apps (pinned + SHA-256 verified):
-  #    GT-STACER, GT-SALAT, GT-MISHKATKIDS, GT-IpNet, GT-MARKDAWIN, ArtCraft Launcher, XDM
-  #    plus the Android APKs (F-Droid) installed into Waydroid on first login
-  - type: script
-    scripts:
-      - install-external-apps.sh
-      - install-android-apks.sh
-      - gaming.sh
+  - from-file: modules/flatpaks-standard.yml
+  - from-file: modules/identity.yml
 
-  # GNUTUX system files (files/system -> /): Waydroid first-boot setup, firewall zone
-  - type: files
-    files:
-      - source: system
-        destination: /
-
-  - type: systemd
-    system:
-      enabled:
-        - waydroid-container.service
-        - gnutux-waydroid-init.service
-        - gnutux-boot-menu.service
-        - gnutux-gaming-setup.service
-
-  # 4. Flathub (full, unfiltered) and default Flatpaks
-  - type: default-flatpaks
-    configurations:
-      - scope: system
-        notify: true
-        repo:
-          name: flathub
-          title: Flathub
-          url: https://dl.flathub.org/repo/flathub.flatpakrepo
-        install:
-          - org.libreoffice.LibreOffice
-          - org.videolan.VLC
-          - org.kde.okular
-          - org.kde.gwenview
-          - org.kde.kcalc
-          - com.usebottles.bottles
-          - it.mijorus.gearlever
-          - io.github.dvlv.boxbuddyrs
-          # Media and graphics
-          - org.kde.kdenlive
-          - com.obsproject.Studio
-          - com.github.wwmm.easyeffects
-          - org.audacityteam.Audacity
-          - org.gimp.GIMP
-          - org.inkscape.Inkscape
-          # Games (Steam's Flatpak carries its own 32-bit runtime)
-          - com.valvesoftware.Steam
-          - net.lutris.Lutris
-          - com.heroicgameslauncher.hgl
-          - net.davidotek.pupgui2
-          - com.github.Matoking.protontricks
-
-  # 5. Identity: GNUTUX OS, version = build date YY.MM.DD (e.g. 26.12.05).
-  #    VERSION_ID stays Fedora's (45) so Fedora/RPM Fusion repos keep working.
-  - type: script
-    snippets:
-      - |
-        GNUTUX_VERSION="$(date -u +%y.%m.%d)"
-        echo "GNUTUX OS version ${GNUTUX_VERSION}"
-        set_key() {  # set_key FILE KEY VALUE
-          if grep -q "^$2=" "$1"; then sed -i "s|^$2=.*|$2=\"$3\"|" "$1"; else echo "$2=\"$3\"" >> "$1"; fi
-        }
-        for OS_REL in /usr/lib/os-release /etc/os-release; do
-          if [ -f "$OS_REL" ] && [ ! -L "$OS_REL" ]; then
-            set_key "$OS_REL" NAME "GNUTUX OS"
-            set_key "$OS_REL" PRETTY_NAME "GNUTUX OS ${GNUTUX_VERSION}"
-            set_key "$OS_REL" VERSION "${GNUTUX_VERSION}"
-            set_key "$OS_REL" IMAGE_VERSION "${GNUTUX_VERSION}"
-            set_key "$OS_REL" DEFAULT_HOSTNAME "gnutux"
-            set_key "$OS_REL" HOME_URL "https://salehgnutux.github.io/gnutux/"
-          fi
-        done
-        grep -E '^(NAME|PRETTY_NAME|VERSION|VERSION_ID|IMAGE_VERSION)=' /usr/lib/os-release
-        # Drop Fedora's filtered Flatpak remotes; Flathub is configured above.
-        rm -f /etc/flatpak/remotes.d/fedora*.flatpakrepo 2>/dev/null || true
-
-  # 6. Look: gold/black Plasma theme, wallpaper, Plymouth splash, logo
-  #    (assets in files/system, generated by tools/make-branding.py)
-  - type: script
-    scripts:
-      - branding.sh
-      - welcome.sh
-
-  # 7. Signing policy (needs the SIGNING_SECRET repository secret + cosign.pub)
+  # Signing policy (needs the SIGNING_SECRET repository secret + cosign.pub)
   - type: signing

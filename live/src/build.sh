@@ -141,4 +141,7 @@ sed -i '/<entry name="launchers" type="StringList">/,/<\/entry>/ s/<default>[^<]
 
 # 8. ISO configuration for Titanoboa / image-builder
 mkdir -p /usr/lib/bootc-image-builder
-cp "$SRC/iso.yaml" /usr/lib/bootc-image-builder/iso.yaml
+EDITION_NAME="$(. /usr/lib/os-release && echo "$NAME")"   # GNUTUX OS or GNUTUX OS Pro
+sed "s/name: \"\(Try\|Install\) GNUTUX OS/name: \"\1 ${EDITION_NAME}/" "$SRC/iso.yaml" \
+    > /usr/lib/bootc-image-builder/iso.yaml
+cat /usr/lib/bootc-image-builder/iso.yaml

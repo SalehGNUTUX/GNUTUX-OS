@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
+# GNUTUX OS — modules shared by every edition (base system, codecs, GNUTUX apps, Android).
+modules:
+  # 1. RPM Fusion (free + nonfree)
+  - type: rpm-ostree
+    keys:
+      - https://rpmfusion.org/keys?action=AttachFile&do=get&target=RPM-GPG-KEY-rpmfusion-free-fedora-2020
+      - https://rpmfusion.org/keys?action=AttachFile&do=get&target=RPM-GPG-KEY-rpmfusion-nonfree-fedora-2020
+    install:
+      - https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-%OS_VERSION%.noarch.rpm
+      - https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-%OS_VERSION%.noarch.rpm
+
+  # 2. Packages missing from Kinoite
+  - type: rpm-ostree
+    install:
+      # Full codecs (Kinoite only has the *-free builds)
+      - libavcodec-freeworld
+      - gstreamer1-plugins-bad-freeworld
+      - gstreamer1-plugins-ugly
+      - libheif-freeworld
+      # Archives (7zip is already there for Ark)
+      - unrar
+      # AppImage support (type-2 AppImages need libfuse.so.2) and containers
+      - fuse-libs
+      - distrobox
+      # Fonts: Kinoite already has Noto Arabic, Vazirmatn and Liberation
+      - amiri-fonts
+      - google-carlito-fonts
+      - google-crosextra-caladea-fonts
+      # Languages: Arabic and French (English is in the base)
+      - langpacks-ar
+      - langpacks-fr
+      - fastfetch
+      # Android apps
+      - waydroid
+
+  # Hardware video drivers from RPM Fusion: swap in place, never block the build
+  # on a temporary Mesa/Intel version skew.
+  - type: script
+    snippets:
+      - "dnf5 -y swap libva-intel-media-driver intel-media-driver || echo 'Skipping intel-media-driver swap'"
+      - "dnf5 -y install mesa-va-drivers-freeworld || echo 'Skipping mesa-va-drivers-freeworld (version skew)'"
+
+  # 3. Default GNUTUX and third-party apps (pinned + SHA-256 verified):
+  #    GT-STACER, GT-SALAT, GT-MISHKATKIDS, GT-IpNet, GT-MARKDAWIN, ArtCraft Launcher, XDM
+  #    plus the Android APKs (F-Droid) installed into Waydroid on first login
+  - type: script
+    scripts:
+      - install-external-apps.sh
+      - install-android-apks.sh
+
+  # GNUTUX system files (files/system -> /): services, theme, welcome, defaults
+  - type: files
+    files:
+      - source: system
+        destination: /
+
+  - type: systemd
+    system:
+      enabled:
+        - waydroid-container.service
+        - gnutux-waydroid-init.service
+        - gnutux-boot-menu.service

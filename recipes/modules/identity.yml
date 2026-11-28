@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
+# GNUTUX OS — identity and look, shared by every edition. The edition name
+# comes from /usr/share/gnutux/edition, written by each recipe.
+modules:
+  # Name and version (build date YY.MM.DD); VERSION_ID stays Fedora's (45)
+  - type: script
+    scripts:
+      - identity.sh
+
+  # Look: gold/black Plasma theme, wallpaper, Plymouth splash, logo; welcome screen
+  - type: script
+    scripts:
+      - branding.sh
+      - welcome.sh

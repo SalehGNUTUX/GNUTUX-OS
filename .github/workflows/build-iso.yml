@@ -4,10 +4,12 @@ name: build-gnutux-os-iso
 on:
   workflow_dispatch:
     inputs:
-      recipe:
-        description: "Recipe of the edition to package (in recipes/)"
+      edition:
+        description: "Edition to package"
+        type: choice
         required: true
-        default: recipe.yml
+        default: standard
+        options: [standard, pro]
       tag:
         description: "Image tag to package"
         required: true
@@ -32,12 +34,13 @@ jobs:
       - name: Resolve image and Flatpak list from the recipe
         id: meta
         run: |
-          name="$(yq -r '.name' "recipes/${{ inputs.recipe }}")"
+          case "${{ inputs.edition }}" in pro) recipe=recipe-pro.yml ;; *) recipe=recipe.yml ;; esac
+          name="$(yq -r '.name' "recipes/$recipe")"
           image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/${name}:${{ inputs.tag }}"
           echo "image=$image" >> "$GITHUB_OUTPUT"
           echo "name=$name" >> "$GITHUB_OUTPUT"
           yq -r '.modules[] | select(.type == "default-flatpaks") | .configurations[].install[]' \
-            "recipes/${{ inputs.recipe }}" > live/src/flatpaks
+            "recipes/modules/flatpaks-${{ inputs.edition }}.yml" > live/src/flatpaks
           echo "Image: $image"; cat live/src/flatpaks
 
       - name: Build the live image

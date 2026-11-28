@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
+# GNUTUX OS (Standard) — default Flatpaks.
+modules:
+  # 4. Flathub (full, unfiltered) and default Flatpaks
+  - type: default-flatpaks
+    configurations:
+      - scope: system
+        notify: true
+        repo:
+          name: flathub
+          title: Flathub
+          url: https://dl.flathub.org/repo/flathub.flatpakrepo
+        install:
+          - org.libreoffice.LibreOffice
+          - org.videolan.VLC
+          - org.kde.okular
+          - org.kde.gwenview
+          - org.kde.kcalc
+          - com.usebottles.bottles
+          - it.mijorus.gearlever
+          - io.github.dvlv.boxbuddyrs

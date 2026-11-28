@@ -29,7 +29,8 @@ jobs:
       fail-fast: false
       matrix:
         recipe:
-          - recipe.yml
+          - recipe.yml      # GNUTUX OS (Standard)
+          - recipe-pro.yml  # GNUTUX OS Pro
     steps:
       - name: Build and push with BlueBuild
         uses: blue-build/github-action@v1.14

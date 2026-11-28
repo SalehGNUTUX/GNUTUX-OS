@@ -6,6 +6,10 @@
 
 <p align="center"><img src="branding/gnutux-os.jpeg" width="240" alt="GNUTUX OS"></p>
 
+## الإصداران
+- **GNUTUX OS:** الإصدار القياسي، للعمل والدراسة والاستعمال اليومي، مع أندرويد وبرامج ويندوز عبر Bottles.
+- **GNUTUX OS Pro:** القياسي مع Wine 11 أصلي وProton وSteam وLutris وHeroic، وبرامج الإنتاج Kdenlive وOBS وAudacity وGIMP وInkscape.
+
 ## ما الذي تضيفه على Kinoite
 - **الهوية:** ثيم ذهبي وأسود لبلازما، وخلفية وشاشة إقلاع وأيقونات بشعار GNUTUX OS.
 - **ترحيب GNUTUX:** شاشة ترحيب عند أول دخول، تعرض «ما الجديد» بعد كل تحديث للنظام.
@@ -25,6 +29,7 @@
 </div>
 
 ```bash
+# GNUTUX OS (أو gnutux-os-pro لإصدار Pro)
 rpm-ostree rebase ostree-unverified-registry:ghcr.io/salehgnutux/gnutux-os:latest
 systemctl reboot
 # بعد أول إقلاع، للانتقال إلى الصورة الموقّعة:

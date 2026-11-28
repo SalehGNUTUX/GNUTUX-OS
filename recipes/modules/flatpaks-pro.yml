@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
+# GNUTUX OS Pro — default Flatpaks: the Standard set plus production and games.
+modules:
+  # 4. Flathub (full, unfiltered) and default Flatpaks
+  - type: default-flatpaks
+    configurations:
+      - scope: system
+        notify: true
+        repo:
+          name: flathub
+          title: Flathub
+          url: https://dl.flathub.org/repo/flathub.flatpakrepo
+        install:
+          - org.libreoffice.LibreOffice
+          - org.videolan.VLC
+          - org.kde.okular
+          - org.kde.gwenview
+          - org.kde.kcalc
+          - com.usebottles.bottles
+          - it.mijorus.gearlever
+          - io.github.dvlv.boxbuddyrs
+          # Media and graphics
+          - org.kde.kdenlive
+          - com.obsproject.Studio
+          - com.github.wwmm.easyeffects
+          - org.audacityteam.Audacity
+          - org.gimp.GIMP
+          - org.inkscape.Inkscape
+          # Games (Steam's Flatpak carries its own 32-bit runtime)
+          - com.valvesoftware.Steam
+          - net.lutris.Lutris
+          - com.heroicgameslauncher.hgl
+          - net.davidotek.pupgui2
+          - com.github.Matoking.protontricks

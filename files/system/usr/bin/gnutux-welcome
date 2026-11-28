@@ -39,17 +39,32 @@ def is_live():
 
 LIVE = is_live()
 
+
+def edition():
+    val = os.environ.get("GNUTUX_EDITION")
+    if not val:
+        try:
+            with open("/usr/share/gnutux/edition", encoding="utf-8") as f:
+                val = f.read().strip()
+        except OSError:
+            val = "standard"
+    return "pro" if val == "pro" else "standard"
+
+
+EDITION = edition()
+OS_NAME = "GNUTUX OS Pro" if EDITION == "pro" else "GNUTUX OS"
+
 UI = {
     "ar": {
-        "title": "مرحباً بك في GNUTUX OS",
+        "title": "مرحباً بك في {name}",
         "version": "الإصدار {v}",
         "intro": "نظام ذري سريع وآمن، بهوية عربية، جاهز للعمل والدراسة والألعاب منذ اللحظة الأولى.",
         "home": "البداية", "news": "ما الجديد", "apps": "برامج GNUTUX",
-        "games": "الألعاب وويندوز", "system": "النظام والمساعدة",
+        "games": "الألعاب والإنتاج", "system": "النظام والمساعدة",
         "news_sub": "آخر التغييرات في GNUTUX OS. تُحدَّث هذه الصفحة مع كل تحديث للنظام.",
         "new_badge": "جديد",
         "apps_sub": "برامج GNUTUX المثبّتة مسبقاً.",
-        "games_sub": "ألعاب Steam وبرامج ويندوز تعمل مباشرة، بإعدادات جاهزة.",
+        "games_sub": "ألعاب Steam وبرامج ويندوز وبرامج الإنتاج، تعمل مباشرة بإعدادات جاهزة.",
         "system_sub": "التحديثات والإعدادات والمساعدة.",
         "open": "فتح", "installing": "قيد التثبيت…", "unavailable": "غير متاح", "refresh": "تحديث القائمة",
         "tips": "نصائح",
@@ -60,19 +75,22 @@ UI = {
         "links": "روابط",
         "show_news": "اعرض «ما الجديد» بعد التحديثات",
         "start": "لنبدأ",
-        "install": "ثبّت GNUTUX OS",
-        "live_note": "أنت تجرّب GNUTUX OS دون تثبيت، ولن يُحفظ شيء بعد إعادة التشغيل.",
+        "install": "ثبّت {name}",
+        "live_note": "أنت تجرّب {name} دون تثبيت، ولن يُحفظ شيء بعد إعادة التشغيل.",
+        "games_std": "برامج ويندوز", "games_std_sub": "برامج ويندوز تعمل داخل Bottles في بيئات معزولة.",
+        "studio": "الإنتاج: الفيديو والصوت والتصميم",
+        "pro_note": "تريد ألعاب Steam وProton وWine الأصلي وبرامج الإنتاج؟ كلها جاهزة في إصدار GNUTUX OS Pro.",
     },
     "en": {
-        "title": "Welcome to GNUTUX OS",
+        "title": "Welcome to {name}",
         "version": "Version {v}",
         "intro": "A fast, safe atomic system, ready for work, study and games from the very first boot.",
         "home": "Start", "news": "What's new", "apps": "GNUTUX apps",
-        "games": "Games and Windows", "system": "System and help",
+        "games": "Games and production", "system": "System and help",
         "news_sub": "The latest changes in GNUTUX OS. This page updates with every system update.",
         "new_badge": "New",
         "apps_sub": "GNUTUX apps installed out of the box.",
-        "games_sub": "Steam games and Windows programs work straight away, already configured.",
+        "games_sub": "Steam games, Windows programs and production apps work straight away, already configured.",
         "system_sub": "Updates, settings and help.",
         "open": "Open", "installing": "Installing…", "unavailable": "Unavailable", "refresh": "Refresh",
         "tips": "Tips",
@@ -83,19 +101,22 @@ UI = {
         "links": "Links",
         "show_news": "Show \"What's new\" after updates",
         "start": "Get started",
-        "install": "Install GNUTUX OS",
-        "live_note": "You are trying GNUTUX OS without installing it; nothing is kept after a restart.",
+        "install": "Install {name}",
+        "live_note": "You are trying {name} without installing it; nothing is kept after a restart.",
+        "games_std": "Windows programs", "games_std_sub": "Windows programs run inside Bottles, in isolated environments.",
+        "studio": "Production: video, audio and design",
+        "pro_note": "Want Steam games, Proton, native Wine and production apps? They all come ready in GNUTUX OS Pro.",
     },
     "fr": {
-        "title": "Bienvenue dans GNUTUX OS",
+        "title": "Bienvenue dans {name}",
         "version": "Version {v}",
         "intro": "Un système atomique rapide et sûr, prêt pour le travail, les études et les jeux dès le premier démarrage.",
         "home": "Accueil", "news": "Nouveautés", "apps": "Applications GNUTUX",
-        "games": "Jeux et Windows", "system": "Système et aide",
+        "games": "Jeux et production", "system": "Système et aide",
         "news_sub": "Les derniers changements de GNUTUX OS. Cette page se met à jour à chaque mise à jour du système.",
         "new_badge": "Nouveau",
         "apps_sub": "Les applications GNUTUX installées d'origine.",
-        "games_sub": "Les jeux Steam et les programmes Windows fonctionnent directement, déjà configurés.",
+        "games_sub": "Jeux Steam, programmes Windows et applications de production fonctionnent directement, déjà configurés.",
         "system_sub": "Mises à jour, paramètres et aide.",
         "open": "Ouvrir", "installing": "Installation…", "unavailable": "Indisponible", "refresh": "Actualiser",
         "tips": "Astuces",
@@ -106,8 +127,11 @@ UI = {
         "links": "Liens",
         "show_news": "Afficher « Nouveautés » après les mises à jour",
         "start": "Commencer",
-        "install": "Installer GNUTUX OS",
-        "live_note": "Vous essayez GNUTUX OS sans l'installer ; rien n'est conservé après un redémarrage.",
+        "install": "Installer {name}",
+        "live_note": "Vous essayez {name} sans l'installer ; rien n'est conservé après un redémarrage.",
+        "games_std": "Programmes Windows", "games_std_sub": "Les programmes Windows s'exécutent dans Bottles, dans des environnements isolés.",
+        "studio": "Production : vidéo, audio et graphisme",
+        "pro_note": "Envie de jeux Steam, de Proton, de Wine natif et d'applications de production ? Tout est prêt dans GNUTUX OS Pro.",
     },
 }
 
@@ -172,7 +196,8 @@ L = lang()
 
 def tr(key, **kw):
     s = UI[L].get(key) or UI["en"][key]
-    return s.format(**kw) if kw else s
+    kw.setdefault("name", OS_NAME)
+    return s.format(**kw)
 
 
 def loc(d):
@@ -328,7 +353,7 @@ class Welcome(Adw.Application):
             ("home", tr("home"), "go-home-symbolic", self.build_home),
             ("news", tr("news"), "starred-symbolic", self.build_news),
             ("apps", tr("apps"), "view-app-grid-symbolic", lambda: self.build_apps("apps", tr("apps"), tr("apps_sub"))),
-            ("games", tr("games"), "input-gaming-symbolic", self.build_games),
+            ("games", tr("games") if EDITION == "pro" else tr("games_std"), "input-gaming-symbolic", self.build_games),
             ("system", tr("system"), "emblem-system-symbolic", self.build_system),
         ]
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, hexpand=True, vexpand=True)
@@ -352,7 +377,7 @@ class Welcome(Adw.Application):
         logo.set_pixel_size(72)
         logo.set_margin_top(24)
         side.append(logo)
-        side.append(label("GNUTUX OS", "page-title", xalign=0.5))
+        side.append(label(OS_NAME, "page-title", xalign=0.5))
         if self.version:
             side.append(label(tr("version", v=self.version), "muted", xalign=0.5))
         side.append(Gtk.Box(height_request=12))
@@ -412,6 +437,7 @@ class Welcome(Adw.Application):
                            min_children_per_line=1, column_spacing=12, row_spacing=12, homogeneous=True)
         for key, icon in (("news", "starred-symbolic"), ("apps", "view-app-grid-symbolic"),
                           ("games", "input-gaming-symbolic")):
+            title = tr(key) if key != "games" or EDITION == "pro" else tr("games_std")
             btn = Gtk.Button()
             btn.add_css_class("glass-btn")
             inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_top=14, margin_bottom=14,
@@ -419,7 +445,7 @@ class Welcome(Adw.Application):
             img = Gtk.Image.new_from_icon_name(icon)
             img.set_pixel_size(32)
             inner.append(img)
-            inner.append(label(tr(key), "app-name", wrap=False, xalign=0.5))
+            inner.append(label(title, "app-name", wrap=False, xalign=0.5))
             btn.set_child(inner)
             btn.connect("clicked", lambda _b, k=key: self.select(k))
             grid.append(btn)
@@ -472,6 +498,7 @@ class Welcome(Adw.Application):
         return outer
 
     def app_list(self, entries):
+        entries = [e for e in entries if EDITION in e.get("editions", ["standard", "pro"])]
         card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         card.add_css_class("glass")
         for e in entries:
@@ -550,10 +577,17 @@ class Welcome(Adw.Application):
         return card
 
     def build_games(self):
+        if EDITION != "pro":
+            outer, box = page_box(tr("games_std"), tr("games_std_sub"))
+            box.append(self.app_list(self.catalog.get("games", [])))
+            box.append(self.tips_card([("pro_note", None)]))
+            return outer
         outer, box = page_box(tr("games"), tr("games_sub"))
         box.append(self.app_list(self.catalog.get("games", [])))
         box.append(self.tips_card([("tip_games", "~/Games"), ("tip_mango", "MANGOHUD=1 %command%"),
                                    ("tip_gamemode", "gamemoderun %command%")]))
+        box.append(label(tr("studio"), "news-date"))
+        box.append(self.app_list(self.catalog.get("studio", [])))
         return outer
 
     def build_system(self):

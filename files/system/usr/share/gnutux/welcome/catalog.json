@@ -1,67 +1,478 @@
 {
   "apps": [
-    {"ids": ["gt-stacer.desktop", "GT-STACER.desktop"], "keyword": "stacer", "rpm": "gt-stacer", "icon": "gt-stacer",
-     "name": {"ar": "GT-STACER", "en": "GT-STACER", "fr": "GT-STACER"},
-     "desc": {"ar": "مراقبة النظام وتنظيفه وتحسين أدائه", "en": "Monitor, clean and optimize your system", "fr": "Surveiller, nettoyer et optimiser le système"}},
-    {"ids": ["gt-salat.desktop", "GT-SALAT.desktop"], "keyword": "salat", "rpm": "gt-salat", "icon": "gt-salat",
-     "name": {"ar": "GT-SALAT", "en": "GT-SALAT", "fr": "GT-SALAT"},
-     "desc": {"ar": "مواقيت الصلاة والأذان والأذكار", "en": "Prayer times, adhan and adhkar", "fr": "Heures de prière, adhan et adhkar"}},
-    {"ids": ["gt-mishkatkids.desktop", "GT-MISHKATKIDS.desktop"], "keyword": "mishkat", "rpm": "gt-mishkatkids", "icon": "gt-mishkatkids",
-     "name": {"ar": "مشكاة", "en": "Mishkat Kids", "fr": "Mishkat Kids"},
-     "desc": {"ar": "تعليم الأطفال بطريقة ممتعة", "en": "Fun learning for children", "fr": "Apprentissage ludique pour les enfants"}},
-    {"ids": ["gt-ipnet.desktop"], "keyword": "ipnet", "rpm": "gt-ipnet", "icon": "gt-ipnet",
-     "name": {"ar": "GT-IpNet", "en": "GT-IpNet", "fr": "GT-IpNet"},
-     "desc": {"ar": "التحكم في الشبكة ومراقبتها", "en": "Network control and monitoring", "fr": "Contrôle et surveillance du réseau"}},
-    {"ids": ["gt-markdawin.desktop"], "keyword": "markdawin", "rpm": "gt-markdawin", "icon": "gt-markdawin",
-     "name": {"ar": "GT-MARKDAWIN", "en": "GT-MARKDAWIN", "fr": "GT-MARKDAWIN"},
-     "desc": {"ar": "محرر Markdown يدعم العربية", "en": "Markdown editor with Arabic support", "fr": "Éditeur Markdown avec prise en charge de l'arabe"}},
-    {"ids": ["artcraft-launcher.desktop", "ArtCraft Launcher.desktop"], "keyword": "artcraft", "rpm": "artcraft-launcher", "icon": "artcraft-launcher",
-     "name": {"ar": "ArtCraft Launcher", "en": "ArtCraft Launcher", "fr": "ArtCraft Launcher"},
-     "desc": {"ar": "تثبيت برامج Craft وتحديثها", "en": "Install and update Craft apps", "fr": "Installer et mettre à jour les applications Craft"}},
-    {"ids": ["xdm-app.desktop", "xdman.desktop", "xdm.desktop"], "keyword": "xdm", "rpm": "xdm-app", "icon": "xdm-app",
-     "name": {"ar": "XDM", "en": "XDM", "fr": "XDM"},
-     "desc": {"ar": "مدير تنزيل سريع", "en": "Fast download manager", "fr": "Gestionnaire de téléchargement rapide"}},
-    {"ids": ["it.mijorus.gearlever.desktop"], "keyword": "gearlever", "icon": "it.mijorus.gearlever",
-     "name": {"ar": "Gear Lever", "en": "Gear Lever", "fr": "Gear Lever"},
-     "desc": {"ar": "إدارة ملفات AppImage ودمجها في القائمة", "en": "Manage and integrate AppImages", "fr": "Gérer et intégrer les AppImage"}}
+    {
+      "ids": [
+        "gt-stacer.desktop",
+        "GT-STACER.desktop"
+      ],
+      "keyword": "stacer",
+      "rpm": "gt-stacer",
+      "icon": "gt-stacer",
+      "name": {
+        "ar": "GT-STACER",
+        "en": "GT-STACER",
+        "fr": "GT-STACER"
+      },
+      "desc": {
+        "ar": "مراقبة النظام وتنظيفه وتحسين أدائه",
+        "en": "Monitor, clean and optimize your system",
+        "fr": "Surveiller, nettoyer et optimiser le système"
+      }
+    },
+    {
+      "ids": [
+        "gt-salat.desktop",
+        "GT-SALAT.desktop"
+      ],
+      "keyword": "salat",
+      "rpm": "gt-salat",
+      "icon": "gt-salat",
+      "name": {
+        "ar": "GT-SALAT",
+        "en": "GT-SALAT",
+        "fr": "GT-SALAT"
+      },
+      "desc": {
+        "ar": "مواقيت الصلاة والأذان والأذكار",
+        "en": "Prayer times, adhan and adhkar",
+        "fr": "Heures de prière, adhan et adhkar"
+      }
+    },
+    {
+      "ids": [
+        "gt-mishkatkids.desktop",
+        "GT-MISHKATKIDS.desktop"
+      ],
+      "keyword": "mishkat",
+      "rpm": "gt-mishkatkids",
+      "icon": "gt-mishkatkids",
+      "name": {
+        "ar": "مشكاة",
+        "en": "Mishkat Kids",
+        "fr": "Mishkat Kids"
+      },
+      "desc": {
+        "ar": "تعليم الأطفال بطريقة ممتعة",
+        "en": "Fun learning for children",
+        "fr": "Apprentissage ludique pour les enfants"
+      }
+    },
+    {
+      "ids": [
+        "gt-ipnet.desktop"
+      ],
+      "keyword": "ipnet",
+      "rpm": "gt-ipnet",
+      "icon": "gt-ipnet",
+      "name": {
+        "ar": "GT-IpNet",
+        "en": "GT-IpNet",
+        "fr": "GT-IpNet"
+      },
+      "desc": {
+        "ar": "التحكم في الشبكة ومراقبتها",
+        "en": "Network control and monitoring",
+        "fr": "Contrôle et surveillance du réseau"
+      }
+    },
+    {
+      "ids": [
+        "gt-markdawin.desktop"
+      ],
+      "keyword": "markdawin",
+      "rpm": "gt-markdawin",
+      "icon": "gt-markdawin",
+      "name": {
+        "ar": "GT-MARKDAWIN",
+        "en": "GT-MARKDAWIN",
+        "fr": "GT-MARKDAWIN"
+      },
+      "desc": {
+        "ar": "محرر Markdown يدعم العربية",
+        "en": "Markdown editor with Arabic support",
+        "fr": "Éditeur Markdown avec prise en charge de l'arabe"
+      }
+    },
+    {
+      "ids": [
+        "artcraft-launcher.desktop",
+        "ArtCraft Launcher.desktop"
+      ],
+      "keyword": "artcraft",
+      "rpm": "artcraft-launcher",
+      "icon": "artcraft-launcher",
+      "name": {
+        "ar": "ArtCraft Launcher",
+        "en": "ArtCraft Launcher",
+        "fr": "ArtCraft Launcher"
+      },
+      "desc": {
+        "ar": "تثبيت برامج Craft وتحديثها",
+        "en": "Install and update Craft apps",
+        "fr": "Installer et mettre à jour les applications Craft"
+      }
+    },
+    {
+      "ids": [
+        "xdm-app.desktop",
+        "xdman.desktop",
+        "xdm.desktop"
+      ],
+      "keyword": "xdm",
+      "rpm": "xdm-app",
+      "icon": "xdm-app",
+      "name": {
+        "ar": "XDM",
+        "en": "XDM",
+        "fr": "XDM"
+      },
+      "desc": {
+        "ar": "مدير تنزيل سريع",
+        "en": "Fast download manager",
+        "fr": "Gestionnaire de téléchargement rapide"
+      }
+    },
+    {
+      "ids": [
+        "it.mijorus.gearlever.desktop"
+      ],
+      "keyword": "gearlever",
+      "icon": "it.mijorus.gearlever",
+      "name": {
+        "ar": "Gear Lever",
+        "en": "Gear Lever",
+        "fr": "Gear Lever"
+      },
+      "desc": {
+        "ar": "إدارة ملفات AppImage ودمجها في القائمة",
+        "en": "Manage and integrate AppImages",
+        "fr": "Gérer et intégrer les AppImage"
+      }
+    }
   ],
   "games": [
-    {"ids": ["com.valvesoftware.Steam.desktop"], "icon": "com.valvesoftware.Steam",
-     "name": {"ar": "Steam", "en": "Steam", "fr": "Steam"},
-     "desc": {"ar": "متجر الألعاب، وألعاب ويندوز تعمل عبر Proton", "en": "Game store; Windows games run through Proton", "fr": "Boutique de jeux ; les jeux Windows passent par Proton"}},
-    {"ids": ["net.lutris.Lutris.desktop"], "icon": "net.lutris.Lutris",
-     "name": {"ar": "Lutris", "en": "Lutris", "fr": "Lutris"},
-     "desc": {"ar": "كل ألعابك من مصادر مختلفة في مكان واحد", "en": "All your games from every source in one place", "fr": "Tous vos jeux, toutes sources confondues"}},
-    {"ids": ["com.heroicgameslauncher.hgl.desktop"], "icon": "com.heroicgameslauncher.hgl",
-     "name": {"ar": "Heroic", "en": "Heroic", "fr": "Heroic"},
-     "desc": {"ar": "ألعاب Epic وGOG وAmazon", "en": "Epic, GOG and Amazon games", "fr": "Jeux Epic, GOG et Amazon"}},
-    {"ids": ["com.usebottles.bottles.desktop"], "icon": "com.usebottles.bottles",
-     "name": {"ar": "Bottles", "en": "Bottles", "fr": "Bottles"},
-     "desc": {"ar": "بيئات Wine معزولة لكل برنامج", "en": "Isolated Wine environments per program", "fr": "Environnements Wine isolés par programme"}},
-    {"ids": ["net.davidotek.pupgui2.desktop"], "icon": "net.davidotek.pupgui2",
-     "name": {"ar": "ProtonUp-Qt", "en": "ProtonUp-Qt", "fr": "ProtonUp-Qt"},
-     "desc": {"ar": "تثبيت Proton-GE وإصدارات Wine إضافية", "en": "Install Proton-GE and extra Wine builds", "fr": "Installer Proton-GE et d'autres versions de Wine"}},
-    {"ids": ["wine-winecfg.desktop", "winecfg.desktop"], "keyword": "winecfg", "icon": "wine-winecfg",
-     "name": {"ar": "إعدادات Wine", "en": "Wine settings", "fr": "Configuration de Wine"},
-     "desc": {"ar": "برامج ويندوز تفتح بـ Wine بنقرة مزدوجة", "en": "Windows programs open with Wine on double click", "fr": "Les programmes Windows s'ouvrent avec Wine par double clic"}}
+    {
+      "ids": [
+        "com.valvesoftware.Steam.desktop"
+      ],
+      "icon": "com.valvesoftware.Steam",
+      "name": {
+        "ar": "Steam",
+        "en": "Steam",
+        "fr": "Steam"
+      },
+      "desc": {
+        "ar": "متجر الألعاب، وألعاب ويندوز تعمل عبر Proton",
+        "en": "Game store; Windows games run through Proton",
+        "fr": "Boutique de jeux ; les jeux Windows passent par Proton"
+      },
+      "editions": [
+        "pro"
+      ]
+    },
+    {
+      "ids": [
+        "net.lutris.Lutris.desktop"
+      ],
+      "icon": "net.lutris.Lutris",
+      "name": {
+        "ar": "Lutris",
+        "en": "Lutris",
+        "fr": "Lutris"
+      },
+      "desc": {
+        "ar": "كل ألعابك من مصادر مختلفة في مكان واحد",
+        "en": "All your games from every source in one place",
+        "fr": "Tous vos jeux, toutes sources confondues"
+      },
+      "editions": [
+        "pro"
+      ]
+    },
+    {
+      "ids": [
+        "com.heroicgameslauncher.hgl.desktop"
+      ],
+      "icon": "com.heroicgameslauncher.hgl",
+      "name": {
+        "ar": "Heroic",
+        "en": "Heroic",
+        "fr": "Heroic"
+      },
+      "desc": {
+        "ar": "ألعاب Epic وGOG وAmazon",
+        "en": "Epic, GOG and Amazon games",
+        "fr": "Jeux Epic, GOG et Amazon"
+      },
+      "editions": [
+        "pro"
+      ]
+    },
+    {
+      "ids": [
+        "com.usebottles.bottles.desktop"
+      ],
+      "icon": "com.usebottles.bottles",
+      "name": {
+        "ar": "Bottles",
+        "en": "Bottles",
+        "fr": "Bottles"
+      },
+      "desc": {
+        "ar": "بيئات Wine معزولة لكل برنامج",
+        "en": "Isolated Wine environments per program",
+        "fr": "Environnements Wine isolés par programme"
+      }
+    },
+    {
+      "ids": [
+        "net.davidotek.pupgui2.desktop"
+      ],
+      "icon": "net.davidotek.pupgui2",
+      "name": {
+        "ar": "ProtonUp-Qt",
+        "en": "ProtonUp-Qt",
+        "fr": "ProtonUp-Qt"
+      },
+      "desc": {
+        "ar": "تثبيت Proton-GE وإصدارات Wine إضافية",
+        "en": "Install Proton-GE and extra Wine builds",
+        "fr": "Installer Proton-GE et d'autres versions de Wine"
+      },
+      "editions": [
+        "pro"
+      ]
+    },
+    {
+      "ids": [
+        "wine-winecfg.desktop",
+        "winecfg.desktop"
+      ],
+      "keyword": "winecfg",
+      "icon": "wine-winecfg",
+      "name": {
+        "ar": "إعدادات Wine",
+        "en": "Wine settings",
+        "fr": "Configuration de Wine"
+      },
+      "desc": {
+        "ar": "برامج ويندوز تفتح بـ Wine بنقرة مزدوجة",
+        "en": "Windows programs open with Wine on double click",
+        "fr": "Les programmes Windows s'ouvrent avec Wine par double clic"
+      },
+      "editions": [
+        "pro"
+      ]
+    }
   ],
   "system": [
-    {"ids": ["org.kde.discover.desktop"], "icon": "plasmadiscover",
-     "name": {"ar": "التحديثات والبرامج", "en": "Updates and apps", "fr": "Mises à jour et logiciels"},
-     "desc": {"ar": "النظام يتحدّث تلقائياً، ومن هنا تثبّت برامج Flathub", "en": "The system updates itself; install Flathub apps here", "fr": "Le système se met à jour seul ; installez ici les applications Flathub"}},
-    {"ids": ["systemsettings.desktop", "org.kde.systemsettings.desktop"], "icon": "preferences-system",
-     "name": {"ar": "إعدادات النظام", "en": "System Settings", "fr": "Paramètres du système"},
-     "desc": {"ar": "المظهر والشاشات والشبكة والمستخدمون", "en": "Appearance, displays, network and users", "fr": "Apparence, écrans, réseau et utilisateurs"}},
-    {"ids": ["org.kde.kinfocenter.desktop"], "icon": "hwinfo",
-     "name": {"ar": "معلومات النظام", "en": "System information", "fr": "Informations système"},
-     "desc": {"ar": "الإصدار والعتاد", "en": "Version and hardware", "fr": "Version et matériel"}},
-    {"ids": ["Waydroid.desktop", "waydroid.desktop"], "icon": "waydroid",
-     "name": {"ar": "تطبيقات أندرويد (Waydroid)", "en": "Android apps (Waydroid)", "fr": "Applications Android (Waydroid)"},
-     "desc": {"ar": "يُجهَّز تلقائياً عند أول إقلاع، مع متجر F-Droid", "en": "Set up automatically on first boot, with F-Droid", "fr": "Configuré automatiquement au premier démarrage, avec F-Droid"}}
+    {
+      "ids": [
+        "org.kde.discover.desktop"
+      ],
+      "icon": "plasmadiscover",
+      "name": {
+        "ar": "التحديثات والبرامج",
+        "en": "Updates and apps",
+        "fr": "Mises à jour et logiciels"
+      },
+      "desc": {
+        "ar": "النظام يتحدّث تلقائياً، ومن هنا تثبّت برامج Flathub",
+        "en": "The system updates itself; install Flathub apps here",
+        "fr": "Le système se met à jour seul ; installez ici les applications Flathub"
+      }
+    },
+    {
+      "ids": [
+        "systemsettings.desktop",
+        "org.kde.systemsettings.desktop"
+      ],
+      "icon": "preferences-system",
+      "name": {
+        "ar": "إعدادات النظام",
+        "en": "System Settings",
+        "fr": "Paramètres du système"
+      },
+      "desc": {
+        "ar": "المظهر والشاشات والشبكة والمستخدمون",
+        "en": "Appearance, displays, network and users",
+        "fr": "Apparence, écrans, réseau et utilisateurs"
+      }
+    },
+    {
+      "ids": [
+        "org.kde.kinfocenter.desktop"
+      ],
+      "icon": "hwinfo",
+      "name": {
+        "ar": "معلومات النظام",
+        "en": "System information",
+        "fr": "Informations système"
+      },
+      "desc": {
+        "ar": "الإصدار والعتاد",
+        "en": "Version and hardware",
+        "fr": "Version et matériel"
+      }
+    },
+    {
+      "ids": [
+        "Waydroid.desktop",
+        "waydroid.desktop"
+      ],
+      "icon": "waydroid",
+      "name": {
+        "ar": "تطبيقات أندرويد (Waydroid)",
+        "en": "Android apps (Waydroid)",
+        "fr": "Applications Android (Waydroid)"
+      },
+      "desc": {
+        "ar": "يُجهَّز تلقائياً عند أول إقلاع، مع متجر F-Droid",
+        "en": "Set up automatically on first boot, with F-Droid",
+        "fr": "Configuré automatiquement au premier démarrage, avec F-Droid"
+      }
+    }
   ],
   "links": [
-    {"url": "https://salehgnutux.github.io/gnutux/", "name": {"ar": "موقع GNUTUX", "en": "GNUTUX website", "fr": "Site de GNUTUX"}},
-    {"url": "https://github.com/SalehGNUTUX/GNUTUX-OS", "name": {"ar": "المشروع على GitHub", "en": "Project on GitHub", "fr": "Le projet sur GitHub"}},
-    {"url": "https://github.com/SalehGNUTUX/GNUTUX-OS/issues", "name": {"ar": "الإبلاغ عن مشكلة", "en": "Report a problem", "fr": "Signaler un problème"}}
+    {
+      "url": "https://salehgnutux.github.io/gnutux/",
+      "name": {
+        "ar": "موقع GNUTUX",
+        "en": "GNUTUX website",
+        "fr": "Site de GNUTUX"
+      }
+    },
+    {
+      "url": "https://github.com/SalehGNUTUX/GNUTUX-OS",
+      "name": {
+        "ar": "المشروع على GitHub",
+        "en": "Project on GitHub",
+        "fr": "Le projet sur GitHub"
+      }
+    },
+    {
+      "url": "https://github.com/SalehGNUTUX/GNUTUX-OS/issues",
+      "name": {
+        "ar": "الإبلاغ عن مشكلة",
+        "en": "Report a problem",
+        "fr": "Signaler un problème"
+      }
+    }
+  ],
+  "studio": [
+    {
+      "ids": [
+        "org.kde.kdenlive.desktop"
+      ],
+      "icon": "org.kde.kdenlive",
+      "name": {
+        "ar": "Kdenlive",
+        "en": "Kdenlive",
+        "fr": "Kdenlive"
+      },
+      "desc": {
+        "ar": "مونتاج الفيديو",
+        "en": "Video editing",
+        "fr": "Montage vidéo"
+      },
+      "editions": [
+        "pro"
+      ]
+    },
+    {
+      "ids": [
+        "com.obsproject.Studio.desktop"
+      ],
+      "icon": "com.obsproject.Studio",
+      "name": {
+        "ar": "OBS Studio",
+        "en": "OBS Studio",
+        "fr": "OBS Studio"
+      },
+      "desc": {
+        "ar": "تسجيل الشاشة والبث المباشر",
+        "en": "Screen recording and live streaming",
+        "fr": "Enregistrement d'écran et diffusion en direct"
+      },
+      "editions": [
+        "pro"
+      ]
+    },
+    {
+      "ids": [
+        "org.audacityteam.Audacity.desktop"
+      ],
+      "icon": "org.audacityteam.Audacity",
+      "name": {
+        "ar": "Audacity",
+        "en": "Audacity",
+        "fr": "Audacity"
+      },
+      "desc": {
+        "ar": "تسجيل الصوت وتحريره",
+        "en": "Audio recording and editing",
+        "fr": "Enregistrement et montage audio"
+      },
+      "editions": [
+        "pro"
+      ]
+    },
+    {
+      "ids": [
+        "com.github.wwmm.easyeffects.desktop"
+      ],
+      "icon": "com.github.wwmm.easyeffects",
+      "name": {
+        "ar": "EasyEffects",
+        "en": "EasyEffects",
+        "fr": "EasyEffects"
+      },
+      "desc": {
+        "ar": "مؤثرات الصوت ومعادله",
+        "en": "Audio effects and equalizer",
+        "fr": "Effets audio et égaliseur"
+      },
+      "editions": [
+        "pro"
+      ]
+    },
+    {
+      "ids": [
+        "org.gimp.GIMP.desktop"
+      ],
+      "icon": "org.gimp.GIMP",
+      "name": {
+        "ar": "GIMP",
+        "en": "GIMP",
+        "fr": "GIMP"
+      },
+      "desc": {
+        "ar": "تحرير الصور",
+        "en": "Image editing",
+        "fr": "Retouche d'images"
+      },
+      "editions": [
+        "pro"
+      ]
+    },
+    {
+      "ids": [
+        "org.inkscape.Inkscape.desktop"
+      ],
+      "icon": "org.inkscape.Inkscape",
+      "name": {
+        "ar": "Inkscape",
+        "en": "Inkscape",
+        "fr": "Inkscape"
+      },
+      "desc": {
+        "ar": "الرسم المتجهي والشعارات",
+        "en": "Vector drawing and logos",
+        "fr": "Dessin vectoriel et logos"
+      },
+      "editions": [
+        "pro"
+      ]
+    }
   ]
 }
