@@ -21,6 +21,14 @@ PANEL = (0.30, 0.36, 0.40, 0.32)   # glass panel: left, top, width, height (frac
 FONT_DIRS = ["/usr/share/fonts/truetype/noto", "/usr/share/fonts/google-noto"]
 
 
+def dither(img, sigma=3.0):
+    """Break up 8-bit banding in dark gold gradients with faint noise."""
+    from PIL import ImageChops
+    rgb = img.convert("RGB")
+    noise = Image.effect_noise(rgb.size, sigma).convert("RGB")
+    return ImageChops.add(rgb, noise, 1.0, -128)
+
+
 def rounded(size, radius, fill, outline=None, width=1):
     s = 4
     im = Image.new("RGBA", (size[0] * s, size[1] * s), (0, 0, 0, 0))
@@ -59,7 +67,7 @@ def background():
     sheen.putalpha(Image.composite(grad, Image.new("L", (pw, ph), 0), mask))
     body.alpha_composite(sheen)
     bg.alpha_composite(body, (l, t))
-    return bg.convert("RGB")
+    return dither(bg)
 
 
 def logo(size):

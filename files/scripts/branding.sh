@@ -43,7 +43,7 @@ put("kdeglobals][General", "ColorScheme", "GNUTUXGold")
 put("kdeglobals][Icons", "Theme", "breeze-dark")
 put("kdeglobals][KDE", "widgetStyle", "Breeze")
 put("plasmarc][Theme", "name", "default")
-put("Wallpaper", "Image", "GNUTUX")
+put("Wallpaper", "Image", "GNUTUX-3D")
 dpath.parent.mkdir(parents=True, exist_ok=True)
 with dpath.open("w") as f:
     cp.write(f, space_around_delimiters=False)

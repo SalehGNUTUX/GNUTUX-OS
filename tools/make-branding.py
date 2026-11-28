@@ -27,6 +27,14 @@ def out(rel):
     return p
 
 
+def dither(img, sigma=3.0):
+    """Break up 8-bit banding in dark gold gradients with faint noise."""
+    from PIL import ImageChops
+    rgb = img.convert("RGB")
+    noise = Image.effect_noise(rgb.size, sigma).convert("RGB")
+    return ImageChops.add(rgb, noise, 1.0, -128)
+
+
 def disc_icon(src):
     s = 4
     w, h = src.size
@@ -57,12 +65,13 @@ def wallpaper(logo, size):
     lw = logo.width * lh // logo.height
     l = logo.resize((lw, lh), Image.LANCZOS)
     bg.alpha_composite(l, ((W - lw) // 2, (H - lh) // 2))
-    return bg.convert("RGB")
+    return dither(bg)
 
 
-def login_background(icon, size):
-    """Login / lock screen: the greeter puts clock, avatar and password in the
-    centre, so the brand mark goes top-left and the centre stays a soft glass glow."""
+def login_background(icon, size, mark="corner"):
+    """Gold glass background. mark="corner": logo and name top-left (login and
+    lock screen: the greeter puts clock, avatar and password in the centre);
+    "center": the logo in the middle; "none": no logo, no name."""
     W, H = size
     bg = Image.new("RGBA", size, BLACK)
     glow = Image.new("L", size, 0)
@@ -77,13 +86,21 @@ def login_background(icon, size):
         sd.polygon([(x0, 0), (x0 + w, 0), (x0 + w - H * 0.6, H), (x0 - H * 0.6, H)], fill=a)
     streaks = streaks.filter(ImageFilter.GaussianBlur(max(8, H // 36)))
     bg = Image.composite(Image.new("RGBA", size, (255, 236, 170, 255)), bg, streaks)
-    # brand mark, top-left
-    s = max(48, H // 14)
-    m = max(24, H // 30)
-    bg.alpha_composite(icon.resize((s, s), Image.LANCZOS), (m, m))
-    font = ImageFont.truetype(FONT_BOLD, int(s * 0.42))
-    ImageDraw.Draw(bg).text((m + s + s // 4, m + s // 2), "GNUTUX OS", font=font, fill=GOLD_HI + (255,), anchor="lm")
-    return bg.convert("RGB")
+    if mark == "corner":
+        s = max(48, H // 14)
+        m = max(24, H // 30)
+        bg.alpha_composite(icon.resize((s, s), Image.LANCZOS), (m, m))
+        font = ImageFont.truetype(FONT_BOLD, int(s * 0.42))
+        ImageDraw.Draw(bg).text((m + s + s // 4, m + s // 2), "GNUTUX OS", font=font, fill=GOLD_HI + (255,), anchor="lm")
+    elif mark == "center":
+        s = min(W, H) * 30 // 100
+        x, y = (W - s) // 2, int(H * 0.52) - s // 2
+        halo = Image.new("L", size, 0)
+        ImageDraw.Draw(halo).ellipse((x - s // 6, y - s // 6, x + s + s // 6, y + s + s // 6), fill=120)
+        halo = halo.filter(ImageFilter.GaussianBlur(s // 5))
+        bg = Image.composite(Image.new("RGBA", size, GOLD + (255,)), bg, halo)
+        bg.alpha_composite(icon.resize((s, s), Image.LANCZOS), (x, y))
+    return dither(bg)
 
 
 def main():
@@ -101,7 +118,8 @@ def main():
     for size in ((3840, 2160), (2560, 1440), (1920, 1080), (1080, 1920)):
         wallpaper(logo, size).save(out(f"{wp}/contents/images/{size[0]}x{size[1]}.png"), optimize=True)
     wallpaper(logo, (800, 450)).save(out(f"{wp}/contents/screenshot.png"), optimize=True)
-    meta = {"KPlugin": {"Id": "GNUTUX", "Name": "GNUTUX OS", "License": "GPL-3.0",
+    meta = {"KPlugin": {"Id": "GNUTUX", "Name": "GNUTUX Gold", "Name[ar]": "GNUTUX الذهبي",
+                        "Name[fr]": "GNUTUX Or", "License": "GPL-3.0",
                         "Authors": [{"Name": "SalehGNUTUX"}]}}
     out(f"{wp}/metadata.json").write_text(json.dumps(meta, indent=2) + "\n")
 
@@ -110,8 +128,20 @@ def main():
     for size in ((3840, 2160), (2560, 1440), (1920, 1080), (1080, 1920)):
         login_background(icon, size).save(out(f"{lp}/contents/images/{size[0]}x{size[1]}.png"), optimize=True)
     login_background(icon, (800, 450)).save(out(f"{lp}/contents/screenshot.png"), optimize=True)
-    meta["KPlugin"].update(Id="GNUTUX-Login", Name="GNUTUX OS Login")
-    out(f"{lp}/metadata.json").write_text(json.dumps(meta, indent=2) + "\n")
+    meta["KPlugin"].update({"Id": "GNUTUX-Login", "Name": "GNUTUX Login", "Name[ar]": "GNUTUX الدخول",
+                            "Name[fr]": "GNUTUX Connexion"})
+    out(f"{lp}/metadata.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    # Same gold glass, as desktop wallpapers: logo in the centre, and plain
+    for pid, mark, names in (
+            ("GNUTUX-Glass-Logo", "center", ("GNUTUX Glass Logo", "GNUTUX زجاجي بالشعار", "GNUTUX Verre logo")),
+            ("GNUTUX-Glass", "none", ("GNUTUX Glass", "GNUTUX زجاجي", "GNUTUX Verre"))):
+        gp = f"usr/share/wallpapers/{pid}"
+        for size in ((3840, 2160), (2560, 1440), (1920, 1080), (1080, 1920)):
+            login_background(icon, size, mark).save(out(f"{gp}/contents/images/{size[0]}x{size[1]}.png"), optimize=True)
+        login_background(icon, (800, 450), mark).save(out(f"{gp}/contents/screenshot.png"), optimize=True)
+        meta["KPlugin"].update({"Id": pid, "Name": names[0], "Name[ar]": names[1], "Name[fr]": names[2]})
+        out(f"{gp}/metadata.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,9 @@
 {
   "KPlugin": {
     "Id": "GNUTUX-Login",
-    "Name": "GNUTUX OS Login",
+    "Name": "GNUTUX Login",
+    "Name[ar]": "GNUTUX الدخول",
+    "Name[fr]": "GNUTUX Connexion",
     "License": "GPL-3.0",
     "Authors": [
       {

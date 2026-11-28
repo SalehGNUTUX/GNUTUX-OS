@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Id": "GNUTUX-3D",
+    "Name": "GNUTUX 3D",
+    "License": "CC-BY-SA-4.0",
+    "Authors": [
+      {
+        "Name": "SalehGNUTUX"
+      }
+    ],
+    "Name[ar]": "GNUTUX ثلاثي الأبعاد",
+    "Name[fr]": "GNUTUX 3D"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Id": "GNUTUX-Waves",
+    "Name": "GNUTUX Waves",
+    "License": "CC-BY-SA-4.0",
+    "Authors": [
+      {
+        "Name": "SalehGNUTUX"
+      }
+    ],
+    "Name[ar]": "GNUTUX أمواج",
+    "Name[fr]": "GNUTUX Vagues"
+  }
+}

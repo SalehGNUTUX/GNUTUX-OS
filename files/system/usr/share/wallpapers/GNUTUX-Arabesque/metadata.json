@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Id": "GNUTUX-Arabesque",
+    "Name": "GNUTUX Arabesque",
+    "License": "CC-BY-SA-4.0",
+    "Authors": [
+      {
+        "Name": "SalehGNUTUX"
+      }
+    ],
+    "Name[ar]": "GNUTUX أرابيسك",
+    "Name[fr]": "GNUTUX Arabesque"
+  }
+}

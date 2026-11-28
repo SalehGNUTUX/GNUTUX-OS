@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Id": "GNUTUX-Glass",
+    "Name": "GNUTUX Glass",
+    "Name[ar]": "GNUTUX زجاجي",
+    "Name[fr]": "GNUTUX Verre",
+    "License": "GPL-3.0",
+    "Authors": [
+      {
+        "Name": "SalehGNUTUX"
+      }
+    ]
+  }
+}

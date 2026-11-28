@@ -1,7 +1,9 @@
 {
   "KPlugin": {
     "Id": "GNUTUX",
-    "Name": "GNUTUX OS",
+    "Name": "GNUTUX Gold",
+    "Name[ar]": "GNUTUX \u0627\u0644\u0630\u0647\u0628\u064a",
+    "Name[fr]": "GNUTUX Or",
     "License": "GPL-3.0",
     "Authors": [
       {
