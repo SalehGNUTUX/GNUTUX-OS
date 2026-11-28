@@ -37,6 +37,25 @@ done < "$LIST"
 # Snapshot /var/opt so only what these packages add is relocated.
 before="$(ls -1A /var/opt)"
 
+run_post() {  # run_post <rpm file>: the package's %post, without needing perl
+    # RPMs converted from .deb with "alien" wrap the original script uuencoded
+    # and unpack it with perl, which Kinoite does not ship. Unpack it with
+    # Python instead and run the original script as rpm would.
+    local f="$1" post="$WORK/post.sh"
+    rpm -qp --scripts "$f" 2>/dev/null | awk '/^postinstall scriptlet/{p=1; next} / scriptlet .*:$/{p=0} p' > "$post"
+    [ -s "$post" ] || return 0
+    if grep -q 'unpack("u"' "$post"; then
+        awk "/<< '__EOF__'/{f=1; next} /^__EOF__/{f=0} f" "$post" | python3 -I -c '
+import binascii, sys
+sys.stdout.buffer.write(b"".join(binascii.a2b_uu(l) for l in sys.stdin.buffer if l.strip()))' > "$post.decoded"
+        echo "==> $(basename "$f"): running its alien-packed %post"
+        bash "$post.decoded" configure
+    else
+        echo "==> $(basename "$f"): running its %post"
+        bash "$post" 1
+    fi
+}
+
 install_one() {  # install_one <rpm file>
     local f="$1"
     dnf5 -y install --setopt=install_weak_deps=False "$f" && return 0
@@ -49,7 +68,9 @@ install_one() {  # install_one <rpm file>
     [ "${#reqs[@]}" -eq 0 ] || dnf5 -y install --setopt=install_weak_deps=False --skip-unavailable "${reqs[@]}"
     # --nosignature: these RPMs are unsigned; each one was already checked
     # against its pinned SHA-256 above, which is stricter than a signature.
-    rpm -Uvh --replacefiles --nosignature "$f"
+    # --noscripts + run_post: scriptlets of alien-converted RPMs need perl.
+    rpm -Uvh --replacefiles --nosignature --noscripts "$f"
+    run_post "$f"
 }
 
 if ! dnf5 -y install --setopt=install_weak_deps=False "${rpms[@]}"; then
