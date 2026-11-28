@@ -1,0 +1,49 @@
+name: publish-iso-sourceforge
+# Upload an ISO already built by build-gnutux-os-iso to SourceForge, in one
+# piece (SourceForge has no 2 GB limit), into /<image>/<version>/ of the
+# project's Files. Needs the variables SF_USER, SF_PROJECT and the secret
+# SF_SSH_KEY (public half added in SourceForge > Account > SSH Settings).
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run ID of the build-gnutux-os-iso run that built the ISO"
+        required: true
+      artifact:
+        description: "Artifact name (gnutux-os-iso, gnutux-os-pro-iso, ...)"
+        required: true
+        default: gnutux-os-iso
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SF_SSH_KEY: ${{ secrets.SF_SSH_KEY }}
+      SF_USER: ${{ vars.SF_USER }}
+      SF_PROJECT: ${{ vars.SF_PROJECT }}
+    steps:
+      - name: Download the ISO from its build run
+        run: |
+          mkdir output
+          gh run download "${{ inputs.run_id }}" --repo "$GITHUB_REPOSITORY" \
+            --name "${{ inputs.artifact }}" --dir output
+          (cd output && sha256sum -c ./*.sha256)
+
+      - name: Upload to SourceForge
+        run: |
+          [ -n "$SF_SSH_KEY" ] && [ -n "$SF_USER" ] && [ -n "$SF_PROJECT" ] || { echo "::error::SourceForge is not configured"; exit 1; }
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SF_SSH_KEY" > ~/.ssh/sf && chmod 600 ~/.ssh/sf
+          ssh-keyscan -t ed25519,rsa frs.sourceforge.net >> ~/.ssh/known_hosts 2>/dev/null
+          iso="$(cd output && ls *.iso)"
+          version="$(echo "$iso" | sed -E 's/.*-([0-9]+\.[0-9]+\.[0-9]+)\.iso$/\1/')"
+          image="${iso%-${version}.iso}"
+          base="/home/frs/project/${SF_PROJECT}"
+          printf -- '-mkdir %s\n-mkdir %s\n' "${base}/${image}" "${base}/${image}/${version}" | \
+            sftp -i ~/.ssh/sf -b - "${SF_USER}@frs.sourceforge.net"
+          rsync -av --progress -e "ssh -i ~/.ssh/sf" output/ "${SF_USER}@frs.sourceforge.net:${base}/${image}/${version}/"
+          rm -f ~/.ssh/sf
+          echo "Uploaded: https://sourceforge.net/projects/${SF_PROJECT}/files/${image}/${version}/${iso}/download"
