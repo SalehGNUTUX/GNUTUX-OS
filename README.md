@@ -16,6 +16,10 @@
 
 > **حالة المشروع:** بُنيت الصور الست بنجاح (2026-11-28)، وبُني أول ملف ISO. وهي قيد الاختبار، فلا تُستعمل على جهاز أساسي قبل انتهائه. الموقع: [salehgnutux.github.io/GNUTUX-OS](https://salehgnutux.github.io/GNUTUX-OS/)، والتفاصيل في [PLAN-AR.md](PLAN-AR.md).
 
+### التنزيل
+
+‏**ملف ISO للإصدار القياسي** (نسخة اختبارية، 7.7 جيجابايت): [تنزيل مباشر من SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os/26.11.28/gnutux-os-26.11.28.iso/download)، أو [من GitHub مقسّماً](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.11.28). وملف الإصدار الشامل قريباً.
+
 ### الإصداران
 
 - ‏**GNUTUX OS القياسي:** للعمل والدراسة والاستعمال اليومي، مع أندرويد وبرامج ويندوز عبر Bottles، وحزم إضافية (الإنتاج والألعاب وWine) تُثبَّت بنقرة.
@@ -95,6 +99,10 @@ systemctl reboot
 **GNUTUX OS** is an **atomic** GNU/Linux distribution built on **Fedora Kinoite 45** and the **KDE Plasma** desktop, with an Arabic identity in black and gold, from the [GNUTUX projects](https://salehgnutux.github.io/gnutux/). It is built with [BlueBuild](https://blue-build.org/).
 
 > **Project status:** all six images were built successfully (2026-11-28), and the first ISO too. They are being tested, so do not use them on a main computer yet. Website: [salehgnutux.github.io/GNUTUX-OS](https://salehgnutux.github.io/GNUTUX-OS/en/); details (in Arabic) in [PLAN-AR.md](PLAN-AR.md).
+
+### Download
+
+**Standard edition ISO** (test release, 7.7 GB): [direct download from SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os/26.11.28/gnutux-os-26.11.28.iso/download), or [from GitHub in parts](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.11.28). The Pro ISO is coming soon.
 
 ### Two editions
 

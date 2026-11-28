@@ -12,7 +12,9 @@ import html
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 REPO = "https://github.com/SalehGNUTUX/GNUTUX-OS"
-ISO_STD = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.11.28"
+ISO_STD = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os/26.11.28/gnutux-os-26.11.28.iso/download"
+ISO_STD_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.11.28"
+SF_FILES = "https://sourceforge.net/projects/gnutux-os/files/"
 ISO_FILE = "gnutux-os-26.11.28.iso"
 GNUTUX = "https://salehgnutux.github.io/gnutux/"
 
@@ -68,7 +70,8 @@ T = {
   "install_title": "التثبيت",
   "install_status": "ملف ISO للإصدار القياسي متاح الآن للتجربة (نسخة اختبارية): أقلع منه وجرّب النظام دون تثبيت، ثم ثبّته إن شئت. وملف الإصدار الشامل قيد البناء.",
   "iso": "تنزيل ISO", "soon": "قريباً",
-  "iso_std": "تنزيل GNUTUX OS القياسي (7.7 جيجابايت)", "iso_pro": "GNUTUX OS الشامل · قريباً",
+  "iso_std": "تنزيل GNUTUX OS القياسي (7.7 جيجابايت)", "iso_gh": "من GitHub (أجزاء)", "sf_files": "كل الملفات على SourceForge",
+  "dl_note": "رابط مباشر من SourceForge لملف واحد كامل. تحقق منه بعد التنزيل بملف البصمة SHA-256 المرفق.", "other_ways": "طرق أخرى: أمر واحد، أو تجميع الأجزاء من GitHub", "iso_pro": "GNUTUX OS الشامل · قريباً",
   "iso_note": "نسخة اختبارية: الملف مقسّم إلى خمسة أجزاء لأن GitHub لا يقبل ملفاً أكبر من 2 جيجابايت. نزّل الأجزاء كلها وملف البصمة إلى مجلد واحد، ثم اجمعها وتحقق منها:",
   "one_title": "تنزيل وتجميع وتحقق بأمر واحد",
   "one_linux": "على لينكس: الصق هذا الأمر في الطرفية، فينزّل أحدث نسخة ويجمعها ويتحقق منها في المجلد الحالي:",
@@ -136,7 +139,8 @@ T = {
   "install_title": "Install",
   "install_status": "The Standard edition ISO is available to try now (test release): boot it and try the system without installing, then install it if you like. The Pro edition ISO is being built.",
   "iso": "Download ISO", "soon": "Soon",
-  "iso_std": "Download GNUTUX OS Standard (7.7 GB)", "iso_pro": "GNUTUX OS Pro · soon",
+  "iso_std": "Download GNUTUX OS Standard (7.7 GB)", "iso_gh": "From GitHub (parts)", "sf_files": "All files on SourceForge",
+  "dl_note": "A direct SourceForge link to one complete file. Verify it after downloading with the SHA-256 checksum file next to it.", "other_ways": "Other ways: one command, or joining the parts from GitHub", "iso_pro": "GNUTUX OS Pro · soon",
   "iso_note": "Test release: the file is split into five parts because GitHub accepts files up to 2 GB. Download every part and the checksum file into one folder, then join and verify them:",
   "one_title": "Download, join and verify in one command",
   "one_linux": "On Linux: paste this command in a terminal; it downloads the newest version, joins and verifies it in the current folder:",
@@ -349,8 +353,11 @@ def page(k):
   <h2>{e(t['install_title'])}</h2>
   <p class="sub">{e(t['install_status'])}</p>
   <a class="btn gold" href="{ISO_STD}">{e(t['iso_std'])}</a>
+  <a class="btn glass" href="{ISO_STD_GH}">{e(t['iso_gh'])}</a>
   <a class="btn glass off" href="#install">{e(t['iso_pro'])}</a>
-  <h3 style="margin-top:28px">{e(t['one_title'])}</h3>
+  <p class="note">{e(t['dl_note'])} · <a href="{SF_FILES}">{e(t['sf_files'])}</a></p>
+  <details class="manual"><summary>{e(t['other_ways'])}</summary>
+  <h3 style="margin-top:18px">{e(t['one_title'])}</h3>
   <p class="step">{e(t['one_linux'])}</p>
   {box("curl -fsSL https://salehgnutux.github.io/GNUTUX-OS/get-iso.sh | sh")}
   <p class="step">{e(t['one_win'])}</p>
@@ -358,6 +365,7 @@ def page(k):
   <details class="manual"><summary>{e(t['manual'])}</summary>
   <p class="note">{e(t['iso_note'])}</p>
   {join}
+  </details>
   </details>
   <p class="note">{e(t['usb_note'])}</p>
   <h3 style="margin-top:36px">{e(t['rebase_title'])}</h3>
