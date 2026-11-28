@@ -73,3 +73,30 @@ jobs:
           name: ${{ steps.meta.outputs.name }}-iso
           path: output/
           retention-days: 7
+
+      # Publish on SourceForge (files area) when configured:
+      #   repository variables SF_USER (SourceForge user) and SF_PROJECT (project
+      #   name), and the secret SF_SSH_KEY (private key whose public half is added
+      #   in SourceForge > Account Settings > SSH Settings).
+      # Files land in /<edition image>/<version>/ of the project's Files page.
+      - name: Publish on SourceForge
+        if: ${{ vars.SF_USER != '' && vars.SF_PROJECT != '' }}
+        env:
+          SF_SSH_KEY: ${{ secrets.SF_SSH_KEY }}
+          SF_USER: ${{ vars.SF_USER }}
+          SF_PROJECT: ${{ vars.SF_PROJECT }}
+          NAME: ${{ steps.meta.outputs.name }}
+        run: |
+          [ -n "$SF_SSH_KEY" ] || { echo "::warning::SF_SSH_KEY is not set; skipping SourceForge"; exit 0; }
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SF_SSH_KEY" > ~/.ssh/sf && chmod 600 ~/.ssh/sf
+          ssh-keyscan -t ed25519,rsa frs.sourceforge.net >> ~/.ssh/known_hosts 2>/dev/null
+          version="$(ls output/*.iso | sed -E 's/.*-([0-9]+\.[0-9]+\.[0-9]+)\.iso$/\1/')"
+          base="/home/frs/project/${SF_PROJECT}"
+          # SourceForge's file server allows sftp/rsync only: create the folders
+          # with sftp ("-" ignores "already exists"), then upload with rsync.
+          printf -- '-mkdir %s\n-mkdir %s\n' "${base}/${NAME}" "${base}/${NAME}/${version}" | \
+            sftp -i ~/.ssh/sf -b - "${SF_USER}@frs.sourceforge.net"
+          rsync -av --progress -e "ssh -i ~/.ssh/sf" output/ \
+            "${SF_USER}@frs.sourceforge.net:${base}/${NAME}/${version}/"
+          rm -f ~/.ssh/sf
