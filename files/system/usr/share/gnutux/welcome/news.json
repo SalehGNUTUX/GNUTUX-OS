@@ -2,7 +2,7 @@
   {
     "date": "2026-11-28",
     "title": {
-      "ar": "أول إصدار من GNUTUX OS بإصدارين: القياسي وPro",
+      "ar": "أول إصدار من GNUTUX OS بإصدارين: القياسي والشامل",
       "en": "The first GNUTUX OS release, in two editions: Standard and Pro",
       "fr": "La première version de GNUTUX OS, en deux éditions : Standard et Pro"
     },
@@ -11,7 +11,7 @@
         "نظام ذري مبني على Fedora Kinoite 45 وسطح مكتب KDE Plasma: يتحدّث تلقائياً، ويمكنك الرجوع إلى النسخة السابقة من قائمة الإقلاع.",
         "هوية GNUTUX بالأسود والذهبي: قائمة الإقلاع، وشاشة الإقلاع، وشاشة الدخول، وسطح المكتب.",
         "برامج GNUTUX جاهزة: GT-STACER وGT-SALAT ومشكاة وGT-IpNet وGT-MARKDAWIN.",
-        "ألعاب وبرامج ويندوز: Bottles في كل الإصدارات. ويضيف GNUTUX OS Pro: Wine 11 وProton وSteam وLutris وHeroic، وبرامج الإنتاج Kdenlive وOBS وAudacity وGIMP وInkscape.",
+        "ألعاب وبرامج ويندوز: Bottles في كل الإصدارات. ويضيف الإصدار الشامل: Wine 11 وProton وSteam وLutris وHeroic، وبرامج الإنتاج Kdenlive وOBS وAudacity وGIMP وInkscape.",
         "في الإصدار القياسي: أضف حزمة الإنتاج أو حزمة الألعاب أو حزمة Wine بنقرة واحدة من صفحة «حزم إضافية» في هذه الشاشة.",
         "تطبيقات أندرويد عبر Waydroid مع متجر F-Droid."
       ],

@@ -52,7 +52,6 @@ def edition():
 
 
 EDITION = edition()
-OS_NAME = "GNUTUX OS Pro" if EDITION == "pro" else "GNUTUX OS"
 
 UI = {
     "ar": {
@@ -86,7 +85,7 @@ UI = {
         "live_note": "أنت تجرّب {name} دون تثبيت، ولن يُحفظ شيء بعد إعادة التشغيل.",
         "games_std": "برامج ويندوز", "games_std_sub": "برامج ويندوز تعمل داخل Bottles في بيئات معزولة.",
         "studio": "الإنتاج: الفيديو والصوت والتصميم",
-        "pro_note": "تريد ألعاب Steam وWine الأصلي وبرامج الإنتاج؟ أضفها بنقرة من صفحة «حزم إضافية»، أو استعمل إصدار GNUTUX OS Pro الذي يأتي بها جاهزة.",
+        "pro_note": "تريد ألعاب Steam وWine الأصلي وبرامج الإنتاج؟ أضفها بنقرة من صفحة «حزم إضافية»، أو استعمل إصدار GNUTUX OS الشامل الذي يأتي بها جاهزة.",
     },
     "en": {
         "title": "Welcome to {name}",
@@ -213,6 +212,14 @@ def lang():
 
 
 L = lang()
+
+# Edition names: in Arabic "القياسي" (Standard) and "الشامل" (Pro).
+EDITION_NAMES = {
+    "ar": {"standard": "GNUTUX OS القياسي", "pro": "GNUTUX OS الشامل"},
+    "en": {"standard": "GNUTUX OS", "pro": "GNUTUX OS Pro"},
+    "fr": {"standard": "GNUTUX OS", "pro": "GNUTUX OS Pro"},
+}
+OS_NAME = EDITION_NAMES[L][EDITION]
 
 
 def tr(key, **kw):

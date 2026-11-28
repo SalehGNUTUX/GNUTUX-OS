@@ -7,8 +7,8 @@
 <p align="center"><img src="branding/gnutux-os.jpeg" width="240" alt="GNUTUX OS"></p>
 
 ## الإصداران
-- **GNUTUX OS:** الإصدار القياسي، للعمل والدراسة والاستعمال اليومي، مع أندرويد وبرامج ويندوز عبر Bottles.
-- **GNUTUX OS Pro:** القياسي مع Wine 11 أصلي وProton وSteam وLutris وHeroic، وبرامج الإنتاج Kdenlive وOBS وAudacity وGIMP وInkscape.
+- **GNUTUX OS القياسي:** للعمل والدراسة والاستعمال اليومي، مع أندرويد وبرامج ويندوز عبر Bottles.
+- **GNUTUX OS الشامل** (Pro): القياسي مع Wine 11 أصلي وProton وSteam وLutris وHeroic، وبرامج الإنتاج Kdenlive وOBS وAudacity وGIMP وInkscape.
 
 ## ما الذي تضيفه على Kinoite
 - **الهوية:** ثيم ذهبي وأسود لبلازما، وخلفية وشاشة إقلاع وأيقونات بشعار GNUTUX OS.
@@ -29,7 +29,7 @@
 </div>
 
 ```bash
-# GNUTUX OS (أو gnutux-os-pro لإصدار Pro)
+# GNUTUX OS القياسي (أو gnutux-os-pro للإصدار الشامل)
 rpm-ostree rebase ostree-unverified-registry:ghcr.io/salehgnutux/gnutux-os:latest
 systemctl reboot
 # بعد أول إقلاع، للانتقال إلى الصورة الموقّعة:
