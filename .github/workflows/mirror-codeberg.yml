@@ -1,5 +1,5 @@
 name: mirror-to-codeberg
-# Keep https://codeberg.org/gnutux/GNUTUX-OS identical to this repository.
+# Keep https://codeberg.org/gnutux/GNUTUXOS identical to this repository.
 # Needs the secret CODEBERG_TOKEN: a Codeberg access token of the "gnutux"
 # account with repository write permission (Codeberg > Settings > Applications).
 # Skipped while the secret is missing.
@@ -21,7 +21,7 @@ jobs:
     env:
       CODEBERG_TOKEN: ${{ secrets.CODEBERG_TOKEN }}
       OWNER: gnutux
-      REPO: GNUTUX-OS
+      REPO: GNUTUXOS
     steps:
       - name: Check the token
         id: check
@@ -44,7 +44,7 @@ jobs:
                  "$api/repos/$OWNER/$REPO")
           if [ "$code" = 404 ]; then
             curl -fsS -X POST -H "Authorization: token $CODEBERG_TOKEN" -H "Content-Type: application/json" \
-              -d '{"name":"GNUTUX-OS","private":false,"default_branch":"main","description":"GNUTUX OS — atomic KDE distribution on Fedora Kinoite, with an Arabic identity (mirror of github.com/SalehGNUTUX/GNUTUX-OS)","website":"https://salehgnutux.github.io/GNUTUX-OS/"}' \
+              -d '{"name":"GNUTUXOS","private":false,"default_branch":"main","description":"GNUTUX OS — atomic KDE distribution on Fedora Kinoite, with an Arabic identity (mirror of github.com/SalehGNUTUX/GNUTUX-OS)","website":"https://salehgnutux.github.io/GNUTUX-OS/"}' \
               "$api/user/repos" > /dev/null
             echo "created codeberg.org/$OWNER/$REPO"
           fi
