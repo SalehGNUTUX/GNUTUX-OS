@@ -62,10 +62,7 @@
   <a class="btn gold off" href="#install">Download ISO · Soon</a>
   <h3 style="margin-top:36px">From an installed Fedora Atomic system (Kinoite or Silverblue)</h3>
   <p class="note">Once the first release is published, you can switch to it directly. Replace gnutux-os with gnutux-os-pro for the Pro edition, and add -nvidia or -nvidia-580 for NVIDIA cards:</p>
-  <pre>rpm-ostree rebase ostree-unverified-registry:ghcr.io/salehgnutux/gnutux-os:latest
-systemctl reboot
-rpm-ostree rebase ostree-image-signed:docker://ghcr.io/salehgnutux/gnutux-os:latest
-systemctl reboot</pre>
+  <p class="step"><b>1.</b> Switch to the GNUTUX OS image (the first time without signature checking: the verification key arrives with the image itself):</p><div class="cmd"><pre>rpm-ostree rebase ostree-unverified-registry:ghcr.io/salehgnutux/gnutux-os:latest</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div><p class="step"><b>2.</b> Restart:</p><div class="cmd"><pre>systemctl reboot</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div><p class="step"><b>3.</b> After the first boot, switch to the signed image so every update is verified:</p><div class="cmd"><pre>rpm-ostree rebase ostree-image-signed:docker://ghcr.io/salehgnutux/gnutux-os:latest</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div><p class="step"><b>4.</b> Restart one last time:</p><div class="cmd"><pre>systemctl reboot</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div>
   <h3>Requirements</h3>
   <ul class="req"><li>64-bit processor and 8 GB of memory (4 GB minimum)</li><li>At least 64 GB of storage</li><li>UEFI boot (Secure Boot supported)</li></ul>
 </div></section>
@@ -74,5 +71,17 @@ systemctl reboot</pre>
   <span>Built on Fedora Kinoite and KDE Plasma with BlueBuild. The project plan was inspired by the Sadeem distribution.</span>
   <span>License: GPL-3.0 · <a href="https://github.com/SalehGNUTUX/GNUTUX-OS">GitHub</a> · <a href="https://salehgnutux.github.io/gnutux/">GNUTUX projects</a></span>
 </div></footer>
+<script>
+document.querySelectorAll(".cmd .copy").forEach(function (b) {
+  var label = b.textContent;
+  b.addEventListener("click", function () {
+    var text = b.parentElement.querySelector("pre").textContent;
+    navigator.clipboard.writeText(text).then(function () {
+      b.textContent = b.dataset.done;
+      setTimeout(function () { b.textContent = label; }, 1600);
+    });
+  });
+});
+</script>
 </body>
 </html>

@@ -65,9 +65,9 @@ T = {
   "install_status": "بُنيت صور الإصدارين ونسخ NVIDIA، وهي الآن قيد الاختبار. ستُنشر هنا ملفات ISO للتجربة قبل التثبيت ثم التثبيت، بعد نجاح الاختبار.",
   "iso": "تنزيل ISO", "soon": "قريباً",
   "rebase_title": "من نظام Fedora ذري مثبّت (Kinoite أو Silverblue)",
-  "rebase_note": "بعد نشر الإصدار الأول، يمكنك التحويل إليه مباشرة. استبدل gnutux-os بـ gnutux-os-pro للإصدار الشامل، وأضف ‎-nvidia أو ‎-nvidia-580 لبطاقات NVIDIA:",
+  "rebase_note": "بعد نشر الإصدار الأول، يمكنك التحويل إليه مباشرة بالأوامر الأربعة التالية. للإصدار الشامل ضع gnutux-os-pro مكان gnutux-os، ولبطاقات NVIDIA استعمل gnutux-os-nvidia أو gnutux-os-nvidia-580 (أو مثيليهما للشامل).",
   "req_title": "المتطلبات",
-  "req": ["معالج 64-bit وذاكرة 8 GB (4 GB كحد أدنى)", "مساحة 64 GB على الأقل", "إقلاع UEFI (Secure Boot مدعوم)"],
+  "req": ["معالج 64 بت، وذاكرة 8 جيجابايت (4 جيجابايت كحد أدنى)", "مساحة 64 جيجابايت على الأقل", "إقلاع UEFI، والإقلاع الآمن مدعوم"],
   "footer_credit": "مبني على Fedora Kinoite وKDE Plasma بأداة BlueBuild. خطة المشروع مستوحاة من توزيعة سديم.",
   "footer_license": "الرخصة: GPL-3.0",
   "gnutux_projects": "مشاريع GNUTUX",
@@ -131,10 +131,21 @@ T = {
 },
 }
 
-REBASE = """rpm-ostree rebase ostree-unverified-registry:ghcr.io/salehgnutux/gnutux-os:latest
-systemctl reboot
-rpm-ostree rebase ostree-image-signed:docker://ghcr.io/salehgnutux/gnutux-os:latest
-systemctl reboot"""
+CMDS = ["rpm-ostree rebase ostree-unverified-registry:ghcr.io/salehgnutux/gnutux-os:latest",
+        "systemctl reboot",
+        "rpm-ostree rebase ostree-image-signed:docker://ghcr.io/salehgnutux/gnutux-os:latest",
+        "systemctl reboot"]
+STEPS = {
+    "ar": ["التحويل إلى صورة GNUTUX OS (أول مرة دون التحقق من التوقيع، لأن مفتاح التحقق يصل مع الصورة نفسها):",
+           "إعادة التشغيل:",
+           "بعد الإقلاع الأول، الانتقال إلى الصورة الموقّعة لتتحقق التحديثات من توقيعها دائماً:",
+           "إعادة التشغيل مرة أخيرة:"],
+    "en": ["Switch to the GNUTUX OS image (the first time without signature checking: the verification key arrives with the image itself):",
+           "Restart:",
+           "After the first boot, switch to the signed image so every update is verified:",
+           "Restart one last time:"],
+}
+COPY = {"ar": ("نسخ", "نُسخ ✓"), "en": ("Copy", "Copied ✓")}
 
 CSS = """
 :root { --gold:#D9AA2A; --gold-hi:#EED229; --ink:#F1E9D2; --muted:#A39C8A; --bg:#07060A; --glass:rgba(30,28,22,.55);
@@ -194,6 +205,13 @@ figure img { display:block; width:100%; height:auto; }
 figcaption { padding:10px 14px; color:var(--muted); font-size:.95rem; }
 .thumbs { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
 .thumbs figcaption { padding:6px 10px; font-size:.85rem; }
+.step { margin:18px 0 6px; } .step b { color:var(--gold-hi); }
+.cmd { position:relative; direction:ltr; }
+.cmd pre { margin:0; padding-right:84px; }
+.copy { position:absolute; top:50%; right:10px; transform:translateY(-50%); background:rgba(217,170,42,.16);
+        border:1px solid rgba(217,170,42,.5); color:var(--ink); border-radius:8px; padding:4px 12px; cursor:pointer;
+        font:inherit; font-size:.85rem; }
+.copy:hover { background:rgba(217,170,42,.3); }
 pre { direction:ltr; text-align:left; background:#000; border:1px solid var(--line); border-radius:12px; padding:16px;
       overflow-x:auto; color:var(--gold-hi); font-size:.92rem; }
 ul.req { padding-inline-start:1.2em; color:var(--muted); }
@@ -228,6 +246,11 @@ def page(k):
     walls = "".join(f'<figure><img loading="lazy" src="{a}wallpapers/{i}.jpg" alt="{e(n)}"><figcaption>{e(n)}</figcaption></figure>'
                     for i, n in t["walls"])
     req = "".join(f"<li>{e(r)}</li>" for r in t["req"])
+    cp, done = COPY[k]
+    steps = "".join(
+        f'<p class="step"><b>{i}.</b> {e(st)}</p>'
+        f'<div class="cmd"><pre>{e(c)}</pre><button type="button" class="copy" data-done="{e(done)}">{e(cp)}</button></div>'
+        for i, (st, c) in enumerate(zip(STEPS[k], CMDS), 1))
     return f"""<!doctype html>
 <html lang="{t['lang']}" dir="{t['dir']}">
 <head>
@@ -292,7 +315,7 @@ def page(k):
   <a class="btn gold off" href="#install">{e(t['iso'])} · {e(t['soon'])}</a>
   <h3 style="margin-top:36px">{e(t['rebase_title'])}</h3>
   <p class="note">{e(t['rebase_note'])}</p>
-  <pre>{e(REBASE)}</pre>
+  {steps}
   <h3>{e(t['req_title'])}</h3>
   <ul class="req">{req}</ul>
 </div></section>
@@ -301,6 +324,18 @@ def page(k):
   <span>{e(t['footer_credit'])}</span>
   <span>{e(t['footer_license'])} · <a href="{REPO}">GitHub</a> · <a href="{GNUTUX}">{e(t['gnutux_projects'])}</a></span>
 </div></footer>
+<script>
+document.querySelectorAll(".cmd .copy").forEach(function (b) {{
+  var label = b.textContent;
+  b.addEventListener("click", function () {{
+    var text = b.parentElement.querySelector("pre").textContent;
+    navigator.clipboard.writeText(text).then(function () {{
+      b.textContent = b.dataset.done;
+      setTimeout(function () {{ b.textContent = label; }}, 1600);
+    }});
+  }});
+}});
+</script>
 </body>
 </html>
 """

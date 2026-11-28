@@ -61,18 +61,27 @@
   <p class="sub">بُنيت صور الإصدارين ونسخ NVIDIA، وهي الآن قيد الاختبار. ستُنشر هنا ملفات ISO للتجربة قبل التثبيت ثم التثبيت، بعد نجاح الاختبار.</p>
   <a class="btn gold off" href="#install">تنزيل ISO · قريباً</a>
   <h3 style="margin-top:36px">من نظام Fedora ذري مثبّت (Kinoite أو Silverblue)</h3>
-  <p class="note">بعد نشر الإصدار الأول، يمكنك التحويل إليه مباشرة. استبدل gnutux-os بـ gnutux-os-pro للإصدار الشامل، وأضف ‎-nvidia أو ‎-nvidia-580 لبطاقات NVIDIA:</p>
-  <pre>rpm-ostree rebase ostree-unverified-registry:ghcr.io/salehgnutux/gnutux-os:latest
-systemctl reboot
-rpm-ostree rebase ostree-image-signed:docker://ghcr.io/salehgnutux/gnutux-os:latest
-systemctl reboot</pre>
+  <p class="note">بعد نشر الإصدار الأول، يمكنك التحويل إليه مباشرة بالأوامر الأربعة التالية. للإصدار الشامل ضع gnutux-os-pro مكان gnutux-os، ولبطاقات NVIDIA استعمل gnutux-os-nvidia أو gnutux-os-nvidia-580 (أو مثيليهما للشامل).</p>
+  <p class="step"><b>1.</b> التحويل إلى صورة GNUTUX OS (أول مرة دون التحقق من التوقيع، لأن مفتاح التحقق يصل مع الصورة نفسها):</p><div class="cmd"><pre>rpm-ostree rebase ostree-unverified-registry:ghcr.io/salehgnutux/gnutux-os:latest</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div><p class="step"><b>2.</b> إعادة التشغيل:</p><div class="cmd"><pre>systemctl reboot</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div><p class="step"><b>3.</b> بعد الإقلاع الأول، الانتقال إلى الصورة الموقّعة لتتحقق التحديثات من توقيعها دائماً:</p><div class="cmd"><pre>rpm-ostree rebase ostree-image-signed:docker://ghcr.io/salehgnutux/gnutux-os:latest</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div><p class="step"><b>4.</b> إعادة التشغيل مرة أخيرة:</p><div class="cmd"><pre>systemctl reboot</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div>
   <h3>المتطلبات</h3>
-  <ul class="req"><li>معالج 64-bit وذاكرة 8 GB (4 GB كحد أدنى)</li><li>مساحة 64 GB على الأقل</li><li>إقلاع UEFI (Secure Boot مدعوم)</li></ul>
+  <ul class="req"><li>معالج 64 بت، وذاكرة 8 جيجابايت (4 جيجابايت كحد أدنى)</li><li>مساحة 64 جيجابايت على الأقل</li><li>إقلاع UEFI، والإقلاع الآمن مدعوم</li></ul>
 </div></section>
 
 <footer><div class="wrap">
   <span>مبني على Fedora Kinoite وKDE Plasma بأداة BlueBuild. خطة المشروع مستوحاة من توزيعة سديم.</span>
   <span>الرخصة: GPL-3.0 · <a href="https://github.com/SalehGNUTUX/GNUTUX-OS">GitHub</a> · <a href="https://salehgnutux.github.io/gnutux/">مشاريع GNUTUX</a></span>
 </div></footer>
+<script>
+document.querySelectorAll(".cmd .copy").forEach(function (b) {
+  var label = b.textContent;
+  b.addEventListener("click", function () {
+    var text = b.parentElement.querySelector("pre").textContent;
+    navigator.clipboard.writeText(text).then(function () {
+      b.textContent = b.dataset.done;
+      setTimeout(function () { b.textContent = label; }, 1600);
+    });
+  });
+});
+</script>
 </body>
 </html>

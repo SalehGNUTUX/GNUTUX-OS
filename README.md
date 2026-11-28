@@ -1,48 +1,145 @@
-# GNUTUX OS 26.12
+<div align="center">
 
-<div dir="rtl">
+<img src="branding/gnutux-os.jpeg" width="200" alt="GNUTUX OS">
 
-توزيعة غنو/لينكس **ذرية (Atomic)** مبنية على **Fedora Kinoite 45** (KDE Plasma) بإطار [BlueBuild](https://blue-build.org/)، من [مشاريع غنوتوكس](https://salehgnutux.github.io/gnutux/).
+# GNUTUX OS
 
-<p align="center"><img src="branding/gnutux-os.jpeg" width="240" alt="GNUTUX OS"></p>
+**[العربية](#العربية) · [English](#english)**
 
-## الإصداران
-- **GNUTUX OS القياسي:** للعمل والدراسة والاستعمال اليومي، مع أندرويد وبرامج ويندوز عبر Bottles.
-- **GNUTUX OS الشامل** (Pro): القياسي مع Wine 11 أصلي وProton وSteam وLutris وHeroic، وبرامج الإنتاج Kdenlive وOBS وAudacity وGIMP وInkscape.
-- **لبطاقات NVIDIA:** لكل إصدار صورة بتعريف NVIDIA المغلق: `gnutux-os-nvidia` و`gnutux-os-pro-nvidia` (RTX 20 وGTX 16 وأحدث)، و`-nvidia-580` لبطاقات GTX 900 وGTX 10. وأداة «العتاد والتعريفات» تكتشف بطاقتك وتثبّت التعريف المناسب بنقرة.
+</div>
 
-## ما الذي تضيفه على Kinoite
-- **الهوية:** ثيم ذهبي وأسود لبلازما، وخلفية وشاشة إقلاع وأيقونات بشعار GNUTUX OS.
-- **ترحيب GNUTUX:** شاشة ترحيب عند أول دخول، تعرض «ما الجديد» بعد كل تحديث للنظام.
-- **الترميزات:** ترميزات كاملة من RPM Fusion مع تسريع الفيديو بالعتاد.
-- **الخطوط واللغات:** خطوط عربية ومكتبية، ولغتان هما العربية والفرنسية.
-- **التطبيقات الخارجية:** دعم AppImage، وحاويات Distrobox، وFlathub كاملاً.
-- **برامج غنوتوكس:** GT-STACER، وGT-SALAT، ومِشكاة، وGT-IpNet، وGT-MARKDAWIN.
-- **برامج أخرى:** مُطلق ArtCraft (يثبّت برامج Craft ويحدّثها)، ومدير التنزيل XDM.
-- **الألعاب وبرامج ويندوز:** Wine 11 أصلي مع winetricks وDXVK (ملفات ‎.exe تفتح بنقرة)، وBottles، وProton عبر Steam وLutris وHeroic وProtonUp-Qt وprotontricks، مع ntsync وGameMode وMangoHud وGamescope وقواعد أذرع التحكم.
-- **تطبيقات أندرويد:** Waydroid (نسخة بلا خدمات Google)، يُهيَّأ تلقائياً في الخلفية عند أول إقلاع، ويُثبَّت فيه متجر F-Droid عند أول دخول.
-- **تطبيقات Flatpak:** LibreOffice، وVLC، وOkular، وGwenview، وKCalc، وKdenlive، وOBS Studio، وEasyEffects، وAudacity، وGIMP، وInkscape، وBottles، وGear Lever، وBoxBuddy.
+## العربية
 
-> **حالة المشروع:** بُنيت الصور الست بنجاح (2026-11-28): القياسي والشامل، ونسخ NVIDIA لكل منهما. وهي قيد الاختبار؛ لا تُستعمل على جهاز أساسي قبل انتهاء الاختبار. الموقع: https://salehgnutux.github.io/GNUTUX-OS/ — والتفاصيل في [PLAN-AR.md](PLAN-AR.md).
+<div dir="rtl" lang="ar">
 
-## التحويل من أي نسخة Fedora Atomic
+‏**GNUTUX OS** توزيعة غنو/لينكس **ذرية** مبنية على **Fedora Kinoite 45** وسطح مكتب **KDE Plasma**، بهوية عربية بالأسود والذهبي، من [مشاريع غنوتوكس](https://salehgnutux.github.io/gnutux/). تُبنى بأداة [BlueBuild](https://blue-build.org/).
+
+> **حالة المشروع:** بُنيت الصور الست بنجاح (2026-11-28)، وبُني أول ملف ISO. وهي قيد الاختبار، فلا تُستعمل على جهاز أساسي قبل انتهائه. الموقع: [salehgnutux.github.io/GNUTUX-OS](https://salehgnutux.github.io/GNUTUX-OS/)، والتفاصيل في [PLAN-AR.md](PLAN-AR.md).
+
+### الإصداران
+
+- ‏**GNUTUX OS القياسي:** للعمل والدراسة والاستعمال اليومي، مع أندرويد وبرامج ويندوز عبر Bottles، وحزم إضافية (الإنتاج والألعاب وWine) تُثبَّت بنقرة.
+- ‏**GNUTUX OS الشامل** (Pro)**:** القياسي مع Wine 11 أصلي وProton وSteam وLutris وHeroic، وبرامج الإنتاج Kdenlive وOBS وAudacity وGIMP وInkscape.
+- ‏**لبطاقات NVIDIA:** لكل إصدار صورة بتعريف NVIDIA المغلق: للبطاقات RTX 20 وGTX 16 وأحدث، وأخرى بالتعريف 580 لبطاقات GTX 900 وGTX 10. وأداة «العتاد والتعريفات» تكتشف بطاقتك وتثبّت التعريف المناسب بنقرة.
+
+### ما الذي تضيفه على Kinoite
+
+- **الهوية:** قائمة إقلاع وشاشة إقلاع وشاشة دخول وسطح مكتب بالأسود والذهبي، وستة أنماط جاهزة لسطح المكتب، ومجموعة خلفيات.
+- **ترحيب GNUTUX:** شاشة ترحيب بالعربية والإنجليزية والفرنسية، تعرض «ما الجديد» بعد كل تحديث، وتثبّت الحزم الإضافية بنقرة.
+- **التحديث:** يُجهَّز في الخلفية ويُطبَّق عند إعادة التشغيل التالية دون انتظار، مع الرجوع إلى النسخة السابقة من قائمة الإقلاع.
+- **العربية:** خطوط عربية ومكتبية، ولوحة المفاتيح العربية بجانب لوحتك (Alt+Shift)، واللغتان العربية والفرنسية.
+- **برامج غنوتوكس:** GT-STACER، وGT-SALAT، ومشكاة، وGT-IpNet، وGT-MARKDAWIN، ومعها ArtCraft وXDM وGear Lever.
+- **الألعاب وبرامج ويندوز:** Wine 11 مع DXVK، وSteam وProton وLutris وHeroic، وntsync وGameMode وMangoHud وGamescope.
+- **أندرويد:** Waydroid يُجهَّز تلقائياً عند أول إقلاع، ومعه متجر F-Droid.
+- **العتاد والتعريفات:** أداة تعرض كل قطعة في جهازك وتعريفها (حرّ أو مغلق)، وتثبّت تعريف NVIDIA بنقرة، ويُثبَّت DaVinci Resolve بشكل سليم.
+
+### التحويل من نسخة Fedora ذرية مثبّتة
+
+استبدل `gnutux-os` بـ `gnutux-os-pro` للإصدار الشامل، وأضف `-nvidia` أو `-nvidia-580` لبطاقات NVIDIA:
+
+</div>
+
+<div dir="rtl" lang="ar">
+
+‏**1.** التحويل إلى صورة GNUTUX OS (أول مرة دون التحقق من التوقيع، لأن مفتاح التحقق يصل مع الصورة نفسها):
 
 </div>
 
 ```bash
-# GNUTUX OS القياسي (أو gnutux-os-pro للإصدار الشامل)
 rpm-ostree rebase ostree-unverified-registry:ghcr.io/salehgnutux/gnutux-os:latest
-systemctl reboot
-# بعد أول إقلاع، للانتقال إلى الصورة الموقّعة:
-rpm-ostree rebase ostree-image-signed:docker://ghcr.io/salehgnutux/gnutux-os:latest
+```
+
+<div dir="rtl" lang="ar">
+
+‏**2.** إعادة التشغيل:
+
+</div>
+
+```bash
 systemctl reboot
 ```
 
-<div dir="rtl">
+<div dir="rtl" lang="ar">
 
-## شكر
-خطة المشروع وأدوات التثبيت مستوحاة من [سديم](https://github.com/saifdiv432/sadeem) (GPL-3.0).
-
-الرخصة: GPL-3.0.
+‏**3.** بعد الإقلاع الأول، الانتقال إلى الصورة الموقّعة لتتحقق التحديثات من توقيعها دائماً:
 
 </div>
+
+```bash
+rpm-ostree rebase ostree-image-signed:docker://ghcr.io/salehgnutux/gnutux-os:latest
+```
+
+<div dir="rtl" lang="ar">
+
+‏**4.** إعادة التشغيل مرة أخيرة:
+
+</div>
+
+```bash
+systemctl reboot
+```
+
+<div dir="rtl" lang="ar">
+
+### شكر
+
+‏خطة المشروع مستوحاة من توزيعة [سديم](https://github.com/saifdiv432/sadeem) (GPL-3.0). الرخصة: GPL-3.0.
+
+</div>
+
+---
+
+## English
+
+**GNUTUX OS** is an **atomic** GNU/Linux distribution built on **Fedora Kinoite 45** and the **KDE Plasma** desktop, with an Arabic identity in black and gold, from the [GNUTUX projects](https://salehgnutux.github.io/gnutux/). It is built with [BlueBuild](https://blue-build.org/).
+
+> **Project status:** all six images were built successfully (2026-11-28), and the first ISO too. They are being tested, so do not use them on a main computer yet. Website: [salehgnutux.github.io/GNUTUX-OS](https://salehgnutux.github.io/GNUTUX-OS/en/); details (in Arabic) in [PLAN-AR.md](PLAN-AR.md).
+
+### Two editions
+
+- **GNUTUX OS (Standard):** for work, study and everyday use, with Android apps, Windows programs through Bottles, and one-click extra bundles (production, gaming, Wine).
+- **GNUTUX OS Pro:** Standard plus native Wine 11, Proton, Steam, Lutris and Heroic, and the production apps Kdenlive, OBS, Audacity, GIMP and Inkscape.
+- **For NVIDIA cards:** each edition has an image with the NVIDIA proprietary driver for RTX 20, GTX 16 and newer, and one with driver 580 for GTX 900 and GTX 10. The "Hardware and drivers" tool detects your card and installs the right driver in one click.
+
+### What it adds to Kinoite
+
+- **Identity:** boot menu, boot splash, login screen and desktop in black and gold, six ready-made desktop layouts and a wallpaper collection.
+- **GNUTUX Welcome:** in Arabic, English and French; shows what's new after every update and installs extra bundles in one click.
+- **Updates:** prepared in the background and applied at the next restart with no waiting; the previous version stays in the boot menu.
+- **Arabic:** Arabic and office fonts, the Arabic keyboard next to yours (Alt+Shift), Arabic and French languages.
+- **GNUTUX apps:** GT-STACER, GT-SALAT, Mishkat, GT-IpNet, GT-MARKDAWIN, plus ArtCraft, XDM and Gear Lever.
+- **Games and Windows programs:** Wine 11 with DXVK, Steam, Proton, Lutris, Heroic, ntsync, GameMode, MangoHud, Gamescope.
+- **Android:** Waydroid sets itself up on first boot, with the F-Droid store.
+- **Hardware and drivers:** a tool showing every part of your computer and its driver (free or proprietary), one-click NVIDIA driver, and a proper DaVinci Resolve install.
+
+### Switch from an installed Fedora Atomic system
+
+Replace `gnutux-os` with `gnutux-os-pro` for the Pro edition, and add `-nvidia` or `-nvidia-580` for NVIDIA cards.
+
+**1.** Switch to the GNUTUX OS image (the first time without signature checking: the verification key arrives with the image itself):
+
+```bash
+rpm-ostree rebase ostree-unverified-registry:ghcr.io/salehgnutux/gnutux-os:latest
+```
+
+**2.** Restart:
+
+```bash
+systemctl reboot
+```
+
+**3.** After the first boot, switch to the signed image so every update is verified:
+
+```bash
+rpm-ostree rebase ostree-image-signed:docker://ghcr.io/salehgnutux/gnutux-os:latest
+```
+
+**4.** Restart one last time:
+
+```bash
+systemctl reboot
+```
+
+### Credits
+
+The project plan was inspired by the [Sadeem](https://github.com/saifdiv432/sadeem) distribution (GPL-3.0). License: GPL-3.0.
