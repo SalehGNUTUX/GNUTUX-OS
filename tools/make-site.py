@@ -70,6 +70,10 @@ T = {
   "iso": "تنزيل ISO", "soon": "قريباً",
   "iso_std": "تنزيل GNUTUX OS القياسي (7.7 جيجابايت)", "iso_pro": "GNUTUX OS الشامل · قريباً",
   "iso_note": "نسخة اختبارية: الملف مقسّم إلى خمسة أجزاء لأن GitHub لا يقبل ملفاً أكبر من 2 جيجابايت. نزّل الأجزاء كلها وملف البصمة إلى مجلد واحد، ثم اجمعها وتحقق منها:",
+  "one_title": "تنزيل وتجميع وتحقق بأمر واحد",
+  "one_linux": "على لينكس: الصق هذا الأمر في الطرفية، فينزّل أحدث نسخة ويجمعها ويتحقق منها في المجلد الحالي:",
+  "one_win": "على ويندوز: الصق هذا الأمر في PowerShell، فيُحفظ الملف في مجلد التنزيلات:",
+  "manual": "أو اجمع الأجزاء يدوياً",
   "join_linux": "على لينكس: جمع الأجزاء", "join_check": "التحقق من سلامة الملف (يجب أن تظهر كلمة OK):",
   "join_win": "على ويندوز (موجّه الأوامر cmd): جمع الأجزاء",
   "usb_note": "ثم اكتب الملف على ذاكرة USB بسعة 8 جيجابايت أو أكثر ببرنامج Fedora Media Writer أو Ventoy، وأقلع منها واختر «Try GNUTUX OS».",
@@ -134,6 +138,10 @@ T = {
   "iso": "Download ISO", "soon": "Soon",
   "iso_std": "Download GNUTUX OS Standard (7.7 GB)", "iso_pro": "GNUTUX OS Pro · soon",
   "iso_note": "Test release: the file is split into five parts because GitHub accepts files up to 2 GB. Download every part and the checksum file into one folder, then join and verify them:",
+  "one_title": "Download, join and verify in one command",
+  "one_linux": "On Linux: paste this command in a terminal; it downloads the newest version, joins and verifies it in the current folder:",
+  "one_win": "On Windows: paste this command in PowerShell; the file is saved in your Downloads folder:",
+  "manual": "Or join the parts by hand",
   "join_linux": "On Linux: join the parts", "join_check": "Verify the file (it must print OK):",
   "join_win": "On Windows (cmd): join the parts",
   "usb_note": "Then write it to a USB stick of 8 GB or more with Fedora Media Writer or Ventoy, boot from it and choose \"Try GNUTUX OS\".",
@@ -221,7 +229,9 @@ figure img { display:block; width:100%; height:auto; }
 figcaption { padding:10px 14px; color:var(--muted); font-size:.95rem; }
 .thumbs { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
 .thumbs figcaption { padding:6px 10px; font-size:.85rem; }
-.step { margin:18px 0 6px; } .step b { color:var(--gold-hi); }
+.step { margin:18px 0 6px; }
+details.manual { margin-top:22px; border:1px solid var(--line); border-radius:14px; padding:6px 16px 14px; background:rgba(30,28,22,.35); }
+details.manual summary { cursor:pointer; color:var(--gold-hi); font-weight:700; padding:8px 0; } .step b { color:var(--gold-hi); }
 .cmd { position:relative; direction:ltr; }
 .cmd pre { margin:0; padding-right:84px; white-space:pre-wrap; word-break:break-all; }
 .copy { position:absolute; top:50%; right:10px; transform:translateY(-50%); background:rgba(217,170,42,.16);
@@ -340,8 +350,15 @@ def page(k):
   <p class="sub">{e(t['install_status'])}</p>
   <a class="btn gold" href="{ISO_STD}">{e(t['iso_std'])}</a>
   <a class="btn glass off" href="#install">{e(t['iso_pro'])}</a>
+  <h3 style="margin-top:28px">{e(t['one_title'])}</h3>
+  <p class="step">{e(t['one_linux'])}</p>
+  {box("curl -fsSL https://salehgnutux.github.io/GNUTUX-OS/get-iso.sh | sh")}
+  <p class="step">{e(t['one_win'])}</p>
+  {box("irm https://salehgnutux.github.io/GNUTUX-OS/get-iso.ps1 | iex")}
+  <details class="manual"><summary>{e(t['manual'])}</summary>
   <p class="note">{e(t['iso_note'])}</p>
   {join}
+  </details>
   <p class="note">{e(t['usb_note'])}</p>
   <h3 style="margin-top:36px">{e(t['rebase_title'])}</h3>
   <p class="note">{e(t['rebase_note'])}</p>

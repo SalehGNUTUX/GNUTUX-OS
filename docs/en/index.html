@@ -63,8 +63,15 @@
   <p class="sub">The Standard edition ISO is available to try now (test release): boot it and try the system without installing, then install it if you like. The Pro edition ISO is being built.</p>
   <a class="btn gold" href="https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.11.28">Download GNUTUX OS Standard (7.7 GB)</a>
   <a class="btn glass off" href="#install">GNUTUX OS Pro · soon</a>
+  <h3 style="margin-top:28px">Download, join and verify in one command</h3>
+  <p class="step">On Linux: paste this command in a terminal; it downloads the newest version, joins and verifies it in the current folder:</p>
+  <div class="cmd"><pre>curl -fsSL https://salehgnutux.github.io/GNUTUX-OS/get-iso.sh | sh</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div>
+  <p class="step">On Windows: paste this command in PowerShell; the file is saved in your Downloads folder:</p>
+  <div class="cmd"><pre>irm https://salehgnutux.github.io/GNUTUX-OS/get-iso.ps1 | iex</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div>
+  <details class="manual"><summary>Or join the parts by hand</summary>
   <p class="note">Test release: the file is split into five parts because GitHub accepts files up to 2 GB. Download every part and the checksum file into one folder, then join and verify them:</p>
   <p class="step"><b>1.</b> On Linux: join the parts</p><div class="cmd"><pre>cat gnutux-os-26.11.28.iso.part* &gt; gnutux-os-26.11.28.iso</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div><p class="step"><b>2.</b> Verify the file (it must print OK):</p><div class="cmd"><pre>sha256sum -c gnutux-os-26.11.28.iso.sha256</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div><p class="step">On Windows (cmd): join the parts</p><div class="cmd"><pre>copy /b gnutux-os-26.11.28.iso.part00+gnutux-os-26.11.28.iso.part01+gnutux-os-26.11.28.iso.part02+gnutux-os-26.11.28.iso.part03+gnutux-os-26.11.28.iso.part04 gnutux-os-26.11.28.iso</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div>
+  </details>
   <p class="note">Then write it to a USB stick of 8 GB or more with Fedora Media Writer or Ventoy, boot from it and choose &quot;Try GNUTUX OS&quot;.</p>
   <h3 style="margin-top:36px">From an installed Fedora Atomic system (Kinoite or Silverblue)</h3>
   <p class="note">Once the first release is published, you can switch to it directly. Replace gnutux-os with gnutux-os-pro for the Pro edition, and add -nvidia or -nvidia-580 for NVIDIA cards:</p>

@@ -56,7 +56,9 @@ figure img { display:block; width:100%; height:auto; }
 figcaption { padding:10px 14px; color:var(--muted); font-size:.95rem; }
 .thumbs { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
 .thumbs figcaption { padding:6px 10px; font-size:.85rem; }
-.step { margin:18px 0 6px; } .step b { color:var(--gold-hi); }
+.step { margin:18px 0 6px; }
+details.manual { margin-top:22px; border:1px solid var(--line); border-radius:14px; padding:6px 16px 14px; background:rgba(30,28,22,.35); }
+details.manual summary { cursor:pointer; color:var(--gold-hi); font-weight:700; padding:8px 0; } .step b { color:var(--gold-hi); }
 .cmd { position:relative; direction:ltr; }
 .cmd pre { margin:0; padding-right:84px; white-space:pre-wrap; word-break:break-all; }
 .copy { position:absolute; top:50%; right:10px; transform:translateY(-50%); background:rgba(217,170,42,.16);

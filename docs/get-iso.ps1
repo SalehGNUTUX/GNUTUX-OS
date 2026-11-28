@@ -1,0 +1,46 @@
+# GNUTUX OS - download the newest ISO from the GitHub releases, join its parts
+# and verify it, in one PowerShell command:
+#   irm https://salehgnutux.github.io/GNUTUX-OS/get-iso.ps1 | iex                       # Standard
+#   & ([scriptblock]::Create((irm https://salehgnutux.github.io/GNUTUX-OS/get-iso.ps1))) pro   # Pro
+# The ISO is saved in the Downloads folder. Parts are deleted once joined.
+param([ValidateSet("standard", "pro")][string]$Edition = "standard")
+$ErrorActionPreference = "Stop"
+$ProgressPreference = "SilentlyContinue"   # much faster downloads in Windows PowerShell
+
+$repo = "SalehGNUTUX/GNUTUX-OS"
+$prefix = if ($Edition -eq "pro") { "gnutux-os-pro-" } else { "gnutux-os-" }
+Write-Host "==> GNUTUX OS: looking for the newest $Edition ISO..."
+$releases = Invoke-RestMethod "https://api.github.com/repos/$repo/releases?per_page=30"
+$release = $releases | Where-Object { $_.tag_name -match ("^" + [regex]::Escape($prefix) + "[0-9]") } | Select-Object -First 1
+if (-not $release) { throw "No $Edition ISO has been published yet." }
+
+$sum = $release.assets | Where-Object { $_.name -like "*.sha256" } | Select-Object -First 1
+$iso = $sum.name -replace '\.sha256$', ''
+$parts = $release.assets | Where-Object { $_.name -match '\.part[0-9]+$' } | Sort-Object name
+$dir = Join-Path $env:USERPROFILE "Downloads"
+Write-Host "==> $iso ($($parts.Count) parts) -> $dir"
+
+$i = 0
+foreach ($p in $parts) {
+    $i++
+    Write-Host "==> part $i/$($parts.Count)"
+    Invoke-WebRequest $p.browser_download_url -OutFile (Join-Path $dir $p.name)
+}
+Invoke-WebRequest $sum.browser_download_url -OutFile (Join-Path $dir $sum.name)
+
+Write-Host "==> joining the parts"
+$out = [IO.File]::Create((Join-Path $dir $iso))
+try {
+    foreach ($p in $parts) {
+        $in = [IO.File]::OpenRead((Join-Path $dir $p.name))
+        try { $in.CopyTo($out) } finally { $in.Close() }
+    }
+} finally { $out.Close() }
+
+Write-Host "==> verifying"
+$expected = ((Get-Content (Join-Path $dir $sum.name)) -split '\s+')[0].ToLower()
+$actual = (Get-FileHash (Join-Path $dir $iso) -Algorithm SHA256).Hash.ToLower()
+if ($expected -ne $actual) { throw "$iso : checksum FAILED" }
+foreach ($p in $parts) { Remove-Item (Join-Path $dir $p.name) }
+Write-Host "==> done: $(Join-Path $dir $iso) (checksum OK)"
+Write-Host "    Write it to a USB stick (8 GB or more) with Fedora Media Writer, Rufus or Ventoy."

@@ -50,8 +50,31 @@ jobs:
           parts="$(ls "$iso".part* | tr '\n' ' ')"
           winparts="$(ls "$iso".part* | paste -sd+)"
           sum="$(cut -d' ' -f1 "$iso.sha256")"
+          if [ "$image" = gnutux-os-pro ]; then
+            edition_arg=" -s pro"
+            ps_cmd='& ([scriptblock]::Create((irm https://salehgnutux.github.io/GNUTUX-OS/get-iso.ps1))) pro'
+          else
+            edition_arg=""
+            ps_cmd='irm https://salehgnutux.github.io/GNUTUX-OS/get-iso.ps1 | iex'
+          fi
           cat > notes.md <<EOF
           ## ${title}
+
+          ### بأمر واحد / In one command
+
+          ينزّل الأجزاء ويجمعها ويتحقق منها / Downloads, joins and verifies the parts:
+
+          Linux:
+          \`\`\`
+          curl -fsSL https://salehgnutux.github.io/GNUTUX-OS/get-iso.sh | sh${edition_arg}
+          \`\`\`
+
+          Windows (PowerShell):
+          \`\`\`
+          ${ps_cmd}
+          \`\`\`
+
+          ### يدوياً / By hand
 
           **ملف التثبيت مقسّم إلى أجزاء** لأن GitHub لا يقبل ملفاً أكبر من 2 GB. نزّل كل الأجزاء وملف البصمة إلى مجلد واحد، ثم اجمعها:
 

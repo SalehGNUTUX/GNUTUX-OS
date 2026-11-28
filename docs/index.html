@@ -63,8 +63,15 @@
   <p class="sub">ملف ISO للإصدار القياسي متاح الآن للتجربة (نسخة اختبارية): أقلع منه وجرّب النظام دون تثبيت، ثم ثبّته إن شئت. وملف الإصدار الشامل قيد البناء.</p>
   <a class="btn gold" href="https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.11.28">تنزيل GNUTUX OS القياسي (7.7 جيجابايت)</a>
   <a class="btn glass off" href="#install">GNUTUX OS الشامل · قريباً</a>
+  <h3 style="margin-top:28px">تنزيل وتجميع وتحقق بأمر واحد</h3>
+  <p class="step">على لينكس: الصق هذا الأمر في الطرفية، فينزّل أحدث نسخة ويجمعها ويتحقق منها في المجلد الحالي:</p>
+  <div class="cmd"><pre>curl -fsSL https://salehgnutux.github.io/GNUTUX-OS/get-iso.sh | sh</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div>
+  <p class="step">على ويندوز: الصق هذا الأمر في PowerShell، فيُحفظ الملف في مجلد التنزيلات:</p>
+  <div class="cmd"><pre>irm https://salehgnutux.github.io/GNUTUX-OS/get-iso.ps1 | iex</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div>
+  <details class="manual"><summary>أو اجمع الأجزاء يدوياً</summary>
   <p class="note">نسخة اختبارية: الملف مقسّم إلى خمسة أجزاء لأن GitHub لا يقبل ملفاً أكبر من 2 جيجابايت. نزّل الأجزاء كلها وملف البصمة إلى مجلد واحد، ثم اجمعها وتحقق منها:</p>
   <p class="step"><b>1.</b> على لينكس: جمع الأجزاء</p><div class="cmd"><pre>cat gnutux-os-26.11.28.iso.part* &gt; gnutux-os-26.11.28.iso</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div><p class="step"><b>2.</b> التحقق من سلامة الملف (يجب أن تظهر كلمة OK):</p><div class="cmd"><pre>sha256sum -c gnutux-os-26.11.28.iso.sha256</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div><p class="step">على ويندوز (موجّه الأوامر cmd): جمع الأجزاء</p><div class="cmd"><pre>copy /b gnutux-os-26.11.28.iso.part00+gnutux-os-26.11.28.iso.part01+gnutux-os-26.11.28.iso.part02+gnutux-os-26.11.28.iso.part03+gnutux-os-26.11.28.iso.part04 gnutux-os-26.11.28.iso</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div>
+  </details>
   <p class="note">ثم اكتب الملف على ذاكرة USB بسعة 8 جيجابايت أو أكثر ببرنامج Fedora Media Writer أو Ventoy، وأقلع منها واختر «Try GNUTUX OS».</p>
   <h3 style="margin-top:36px">من نظام Fedora ذري مثبّت (Kinoite أو Silverblue)</h3>
   <p class="note">بعد نشر الإصدار الأول، يمكنك التحويل إليه مباشرة بالأوامر الأربعة التالية. للإصدار الشامل ضع gnutux-os-pro مكان gnutux-os، ولبطاقات NVIDIA استعمل gnutux-os-nvidia أو gnutux-os-nvidia-580 (أو مثيليهما للشامل).</p>
