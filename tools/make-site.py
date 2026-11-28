@@ -15,6 +15,8 @@ REPO = "https://github.com/SalehGNUTUX/GNUTUX-OS"
 ISO_STD = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os/26.11.28/gnutux-os-26.11.28.iso/download"
 ISO_STD_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.11.28"
 SF_FILES = "https://sourceforge.net/projects/gnutux-os/files/"
+ISO_PRO = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/26.11.28/gnutux-os-pro-26.11.28.iso/download"
+ISO_PRO_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-26.11.28"
 ISO_FILE = "gnutux-os-26.11.28.iso"
 GNUTUX = "https://salehgnutux.github.io/gnutux/"
 
@@ -24,7 +26,7 @@ T = {
   "title": "GNUTUX OS — نظام ذري بهوية عربية",
   "desc": "GNUTUX OS توزيعة لينكس ذرية مبنية على Fedora Kinoite وKDE Plasma، بهوية عربية بالأسود والذهبي، للعمل والدراسة والألعاب.",
   "nav": [("#features", "المزايا"), ("#editions", "الإصداران"), ("#look", "المظهر"), ("#install", "التثبيت")],
-  "status": "الصور الست مبنية وقيد الاختبار",
+  "status": "نسخة اختبارية متاحة للتجربة",
   "hero_title": "GNUTUX OS",
   "hero_sub": "نظام ذري سريع وآمن بهوية عربية، بالأسود والذهبي. مبني على Fedora Kinoite وسطح مكتب KDE Plasma، جاهز للعمل والدراسة والألعاب منذ اللحظة الأولى.",
   "cta_install": "كيف أثبّته؟", "cta_github": "المشروع على GitHub",
@@ -68,10 +70,10 @@ T = {
   "walls": [("GNUTUX-3D", "ثلاثي الأبعاد"), ("GNUTUX", "الذهبي"), ("GNUTUX-Glass-Logo", "زجاجي بالشعار"),
             ("GNUTUX-Glass", "زجاجي"), ("GNUTUX-Arabesque", "أرابيسك"), ("GNUTUX-Waves", "أمواج"), ("GNUTUX-Minimal", "بسيط")],
   "install_title": "التثبيت",
-  "install_status": "ملف ISO للإصدار القياسي متاح الآن للتجربة (نسخة اختبارية): أقلع منه وجرّب النظام دون تثبيت، ثم ثبّته إن شئت. وملف الإصدار الشامل قيد البناء.",
+  "install_status": "ملفا ISO للإصدارين متاحان الآن للتجربة (نسخة اختبارية): أقلع من الملف وجرّب النظام دون تثبيت، ثم ثبّته إن شئت.",
   "iso": "تنزيل ISO", "soon": "قريباً",
-  "iso_std": "تنزيل GNUTUX OS القياسي (7.7 جيجابايت)", "iso_gh": "من GitHub (أجزاء)", "sf_files": "كل الملفات على SourceForge",
-  "dl_note": "رابط مباشر من SourceForge لملف واحد كامل. تحقق منه بعد التنزيل بملف البصمة SHA-256 المرفق.", "other_ways": "طرق أخرى: أمر واحد، أو تجميع الأجزاء من GitHub", "iso_pro": "GNUTUX OS الشامل · قريباً",
+  "iso_std": "تنزيل GNUTUX OS القياسي (7.9 جيجابايت)", "iso_gh": "من GitHub (أجزاء)", "sf_files": "كل الملفات على SourceForge",
+  "dl_note": "رابط مباشر من SourceForge لملف واحد كامل. تحقق منه بعد التنزيل بملف البصمة SHA-256 المرفق.", "other_ways": "طرق أخرى: أمر واحد، أو تجميع الأجزاء من GitHub", "iso_pro": "تنزيل GNUTUX OS الشامل (8.7 جيجابايت)", "iso_pro_gh": "الشامل من GitHub (أجزاء)", "pro_note": "الإصدار الشامل يثبّت بقية تطبيقاته (Steam وLutris وHeroic وKdenlive وOBS…) من الإنترنت عند أول إقلاع بعد التثبيت.",
   "iso_note": "نسخة اختبارية: الملف مقسّم إلى خمسة أجزاء لأن GitHub لا يقبل ملفاً أكبر من 2 جيجابايت. نزّل الأجزاء كلها وملف البصمة إلى مجلد واحد، ثم اجمعها وتحقق منها:",
   "one_title": "تنزيل وتجميع وتحقق بأمر واحد",
   "one_linux": "على لينكس: الصق هذا الأمر في الطرفية، فينزّل أحدث نسخة ويجمعها ويتحقق منها في المجلد الحالي:",
@@ -93,7 +95,7 @@ T = {
   "title": "GNUTUX OS — an atomic system with an Arabic identity",
   "desc": "GNUTUX OS is an atomic Linux distribution built on Fedora Kinoite and KDE Plasma, with an Arabic identity in black and gold, for work, study and games.",
   "nav": [("#features", "Features"), ("#editions", "Editions"), ("#look", "Look"), ("#install", "Install")],
-  "status": "All six images built, now in testing",
+  "status": "Test release available to try",
   "hero_title": "GNUTUX OS",
   "hero_sub": "A fast, safe atomic system with an Arabic identity, in black and gold. Built on Fedora Kinoite and KDE Plasma, ready for work, study and games from the very first boot.",
   "cta_install": "How to install", "cta_github": "Project on GitHub",
@@ -137,10 +139,10 @@ T = {
   "walls": [("GNUTUX-3D", "3D"), ("GNUTUX", "Gold"), ("GNUTUX-Glass-Logo", "Glass logo"),
             ("GNUTUX-Glass", "Glass"), ("GNUTUX-Arabesque", "Arabesque"), ("GNUTUX-Waves", "Waves"), ("GNUTUX-Minimal", "Minimal")],
   "install_title": "Install",
-  "install_status": "The Standard edition ISO is available to try now (test release): boot it and try the system without installing, then install it if you like. The Pro edition ISO is being built.",
+  "install_status": "The ISOs of both editions are available to try now (test release): boot one and try the system without installing, then install it if you like.",
   "iso": "Download ISO", "soon": "Soon",
-  "iso_std": "Download GNUTUX OS Standard (7.7 GB)", "iso_gh": "From GitHub (parts)", "sf_files": "All files on SourceForge",
-  "dl_note": "A direct SourceForge link to one complete file. Verify it after downloading with the SHA-256 checksum file next to it.", "other_ways": "Other ways: one command, or joining the parts from GitHub", "iso_pro": "GNUTUX OS Pro · soon",
+  "iso_std": "Download GNUTUX OS Standard (7.9 GB)", "iso_gh": "From GitHub (parts)", "sf_files": "All files on SourceForge",
+  "dl_note": "A direct SourceForge link to one complete file. Verify it after downloading with the SHA-256 checksum file next to it.", "other_ways": "Other ways: one command, or joining the parts from GitHub", "iso_pro": "Download GNUTUX OS Pro (8.7 GB)", "iso_pro_gh": "Pro from GitHub (parts)", "pro_note": "The Pro edition installs its other apps (Steam, Lutris, Heroic, Kdenlive, OBS...) from the internet at the first boot after installation.",
   "iso_note": "Test release: the file is split into five parts because GitHub accepts files up to 2 GB. Download every part and the checksum file into one folder, then join and verify them:",
   "one_title": "Download, join and verify in one command",
   "one_linux": "On Linux: paste this command in a terminal; it downloads the newest version, joins and verifies it in the current folder:",
@@ -354,7 +356,10 @@ def page(k):
   <p class="sub">{e(t['install_status'])}</p>
   <a class="btn gold" href="{ISO_STD}">{e(t['iso_std'])}</a>
   <a class="btn glass" href="{ISO_STD_GH}">{e(t['iso_gh'])}</a>
-  <a class="btn glass off" href="#install">{e(t['iso_pro'])}</a>
+  <br>
+  <a class="btn gold" href="{ISO_PRO}">{e(t['iso_pro'])}</a>
+  <a class="btn glass" href="{ISO_PRO_GH}">{e(t['iso_pro_gh'])}</a>
+  <p class="note">{e(t['pro_note'])}</p>
   <p class="note">{e(t['dl_note'])} · <a href="{SF_FILES}">{e(t['sf_files'])}</a></p>
   <details class="manual"><summary>{e(t['other_ways'])}</summary>
   <h3 style="margin-top:18px">{e(t['one_title'])}</h3>

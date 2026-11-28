@@ -18,7 +18,10 @@
 
 ### التنزيل
 
-‏**ملف ISO للإصدار القياسي** (نسخة اختبارية، 7.7 جيجابايت): [تنزيل مباشر من SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os/26.11.28/gnutux-os-26.11.28.iso/download)، أو [من GitHub مقسّماً](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.11.28). وملف الإصدار الشامل قريباً.
+‏**ملفات ISO** (نسخة اختبارية):
+
+- ‏**القياسي** (7.9 جيجابايت): [تنزيل مباشر من SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os/26.11.28/gnutux-os-26.11.28.iso/download)، أو [من GitHub مقسّماً](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.11.28).
+- ‏**الشامل** (8.7 جيجابايت): [تنزيل مباشر من SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/26.11.28/gnutux-os-pro-26.11.28.iso/download)، أو [من GitHub مقسّماً](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-26.11.28).
 
 ### الإصداران
 
@@ -102,7 +105,10 @@ systemctl reboot
 
 ### Download
 
-**Standard edition ISO** (test release, 7.7 GB): [direct download from SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os/26.11.28/gnutux-os-26.11.28.iso/download), or [from GitHub in parts](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.11.28). The Pro ISO is coming soon.
+**ISO images** (test release):
+
+- **Standard** (7.9 GB): [direct download from SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os/26.11.28/gnutux-os-26.11.28.iso/download), or [from GitHub in parts](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.11.28).
+- **Pro** (8.7 GB): [direct download from SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/26.11.28/gnutux-os-pro-26.11.28.iso/download), or [from GitHub in parts](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-26.11.28).
 
 ### Two editions
 
