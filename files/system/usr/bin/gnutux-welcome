@@ -6,7 +6,8 @@
 #   gnutux-welcome              open normally
 #   gnutux-welcome --autostart  open on first login, or on the "What's new"
 #                               page when an update brought news not seen yet
-#   gnutux-welcome --page news  open on a page (home, news, apps, games, system)
+#   gnutux-welcome --page news  open on a page (home, news, apps, games, bundles,
+#                               hardware, system)
 # State: ~/.config/gnutux/welcome.json
 # SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -24,6 +25,9 @@ from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 APP_ID = "org.gnutux.Welcome"
 DATA = os.environ.get("GNUTUX_WELCOME_DATA", "/usr/share/gnutux/welcome")
 STATE_FILE = os.path.join(GLib.get_user_config_dir(), "gnutux", "welcome.json")
+# Helper tools (overridable for testing). The root helper /usr/libexec/gnutux-bundle
+# stays a fixed path: its polkit action is bound to it.
+LIBEXEC = os.environ.get("GNUTUX_LIBEXEC", "/usr/libexec")
 
 
 def is_live():
@@ -74,6 +78,26 @@ UI = {
         "links": "روابط",
         "show_news": "اعرض «ما الجديد» بعد التحديثات",
         "start": "لنبدأ",
+        "hardware": "العتاد والتعريفات",
+        "hw_sub": "ما في جهازك، والتعريف الذي يعمل لكل قطعة: حرّ أو مغلق، وما يمكن إضافته.",
+        "hw_cpu": "المعالج", "hw_ram": "الذاكرة", "hw_kernel": "النواة", "hw_sb": "الإقلاع الآمن",
+        "sb_enabled": "مفعّل", "sb_disabled": "معطّل", "sb_unknown": "غير معروف",
+        "hw_devices": "القطع وتعريفاتها", "hw_driver": "التعريف: {d}", "hw_nodriver": "لا يعمل أي تعريف لهذه القطعة",
+        "lic_free": "حرّ", "lic_proprietary": "مغلق", "lic_none": "بلا تعريف", "lic_unknown": "غير معروف",
+        "cat_gpu": "الرسوميات", "cat_wifi": "الشبكة اللاسلكية", "cat_ethernet": "الشبكة السلكية", "cat_network": "الشبكة",
+        "cat_audio": "الصوت", "cat_storage": "التخزين", "cat_bluetooth": "بلوتوث",
+        "nv_open": "بطاقة NVIDIA حديثة: التعريف المغلق الأحدث يمنحها الأداء الكامل في الألعاب والإنتاج.",
+        "nv_580": "بطاقة NVIDIA من جيل GTX 900 أو GTX 10: يناسبها التعريف المغلق 580.",
+        "nv_free": "بطاقة NVIDIA قديمة لا يدعمها التعريف المغلق الحالي، والتعريف الحرّ nouveau هو الأنسب لها.",
+        "nv_active": "تعريف NVIDIA المغلق مثبّت ويعمل.",
+        "nv_go": "تعريف NVIDIA",
+        "all_free": "كل قطع جهازك تعمل بتعريفات حرّة، ولا تحتاج إلى أي تعريف إضافي.",
+        "fw_title": "تحديثات البرامج الثابتة (Firmware)", "fw_checking": "جارٍ الفحص…",
+        "fw_none": "لا توجد تحديثات للبرامج الثابتة.", "fw_some": "تحديثات متاحة لـ {n} من القطع.",
+        "fw_unavail": "تعذّر الفحص (خدمة fwupd غير متاحة).", "fw_open": "فتح في Discover",
+        "mok_note": "عند إعادة التشغيل تظهر شاشة زرقاء: اختر Enroll MOK ثم Continue ثم Yes، واكتب كلمة المرور gnutux ثم أعد التشغيل.",
+        "dv_pick": "اختيار ملف المثبّت…", "dv_download": "تنزيل من Blackmagic",
+        "dv_hint": "حمّل DaVinci Resolve من موقع Blackmagic (مجاناً بعد التسجيل)، ثم اختر الملف الذي نزّلته (zip أو run).",
         "bundles": "حزم إضافية",
         "bundles_sub": "أضف ما تحتاجه بنقرة واحدة. تُنزَّل من Flathub ومستودعات Fedora، فتحتاج إلى اتصال بالإنترنت.",
         "b_install": "تثبيت", "b_remove": "إزالة", "b_restart": "أعد التشغيل الآن",
@@ -107,6 +131,26 @@ UI = {
         "links": "Links",
         "show_news": "Show \"What's new\" after updates",
         "start": "Get started",
+        "hardware": "Hardware and drivers",
+        "hw_sub": "What is in your computer, the driver each part uses (free or proprietary), and what you can add.",
+        "hw_cpu": "Processor", "hw_ram": "Memory", "hw_kernel": "Kernel", "hw_sb": "Secure Boot",
+        "sb_enabled": "Enabled", "sb_disabled": "Disabled", "sb_unknown": "Unknown",
+        "hw_devices": "Parts and their drivers", "hw_driver": "Driver: {d}", "hw_nodriver": "No driver is running for this part",
+        "lic_free": "Free", "lic_proprietary": "Proprietary", "lic_none": "No driver", "lic_unknown": "Unknown",
+        "cat_gpu": "Graphics", "cat_wifi": "Wireless", "cat_ethernet": "Wired network", "cat_network": "Network",
+        "cat_audio": "Audio", "cat_storage": "Storage", "cat_bluetooth": "Bluetooth",
+        "nv_open": "Recent NVIDIA card: the latest proprietary driver gives it full performance in games and production.",
+        "nv_580": "NVIDIA GTX 900 / GTX 10 card: the proprietary driver 580 suits it.",
+        "nv_free": "Older NVIDIA card not supported by the current proprietary driver; the free nouveau driver is the right one.",
+        "nv_active": "The NVIDIA proprietary driver is installed and running.",
+        "nv_go": "NVIDIA driver",
+        "all_free": "Every part of your computer runs on free drivers; nothing else is needed.",
+        "fw_title": "Firmware updates", "fw_checking": "Checking…",
+        "fw_none": "No firmware updates.", "fw_some": "Updates available for {n} device(s).",
+        "fw_unavail": "Could not check (fwupd is not available).", "fw_open": "Open in Discover",
+        "mok_note": "At restart a blue screen appears: choose Enroll MOK, then Continue, then Yes, type the password gnutux, then reboot.",
+        "dv_pick": "Choose the installer…", "dv_download": "Download from Blackmagic",
+        "dv_hint": "Download DaVinci Resolve from Blackmagic's website (free after registering), then choose the downloaded file (zip or run).",
         "bundles": "Extra bundles",
         "bundles_sub": "Add what you need with one click. Bundles download from Flathub and Fedora, so you need an internet connection.",
         "b_install": "Install", "b_remove": "Remove", "b_restart": "Restart now",
@@ -140,6 +184,26 @@ UI = {
         "links": "Liens",
         "show_news": "Afficher « Nouveautés » après les mises à jour",
         "start": "Commencer",
+        "hardware": "Matériel et pilotes",
+        "hw_sub": "Le contenu de votre ordinateur, le pilote de chaque composant (libre ou propriétaire) et ce que vous pouvez ajouter.",
+        "hw_cpu": "Processeur", "hw_ram": "Mémoire", "hw_kernel": "Noyau", "hw_sb": "Secure Boot",
+        "sb_enabled": "Activé", "sb_disabled": "Désactivé", "sb_unknown": "Inconnu",
+        "hw_devices": "Composants et pilotes", "hw_driver": "Pilote : {d}", "hw_nodriver": "Aucun pilote actif pour ce composant",
+        "lic_free": "Libre", "lic_proprietary": "Propriétaire", "lic_none": "Sans pilote", "lic_unknown": "Inconnu",
+        "cat_gpu": "Graphisme", "cat_wifi": "Sans fil", "cat_ethernet": "Réseau filaire", "cat_network": "Réseau",
+        "cat_audio": "Audio", "cat_storage": "Stockage", "cat_bluetooth": "Bluetooth",
+        "nv_open": "Carte NVIDIA récente : le dernier pilote propriétaire lui donne toutes ses performances en jeu et en production.",
+        "nv_580": "Carte NVIDIA GTX 900 / GTX 10 : le pilote propriétaire 580 lui convient.",
+        "nv_free": "Carte NVIDIA ancienne non prise en charge par le pilote propriétaire actuel ; le pilote libre nouveau est le bon choix.",
+        "nv_active": "Le pilote propriétaire NVIDIA est installé et actif.",
+        "nv_go": "Pilote NVIDIA",
+        "all_free": "Tous vos composants fonctionnent avec des pilotes libres ; rien d'autre n'est nécessaire.",
+        "fw_title": "Mises à jour du micrologiciel", "fw_checking": "Vérification…",
+        "fw_none": "Aucune mise à jour du micrologiciel.", "fw_some": "Mises à jour disponibles pour {n} composant(s).",
+        "fw_unavail": "Vérification impossible (fwupd indisponible).", "fw_open": "Ouvrir dans Discover",
+        "mok_note": "Au redémarrage, un écran bleu apparaît : choisissez Enroll MOK, puis Continue, puis Yes, tapez le mot de passe gnutux, puis redémarrez.",
+        "dv_pick": "Choisir l'installateur…", "dv_download": "Télécharger chez Blackmagic",
+        "dv_hint": "Téléchargez DaVinci Resolve sur le site de Blackmagic (gratuit après inscription), puis choisissez le fichier (zip ou run).",
         "bundles": "Packs supplémentaires",
         "bundles_sub": "Ajoutez ce dont vous avez besoin en un clic. Les packs viennent de Flathub et de Fedora : une connexion Internet est nécessaire.",
         "b_install": "Installer", "b_remove": "Supprimer", "b_restart": "Redémarrer maintenant",
@@ -192,6 +256,11 @@ CSS = """
 .news-date { color: #D9AA2A; font-weight: 700; }
 .badge { background: #D9AA2A; color: #120E05; border-radius: 999px; padding: 1px 10px; font-weight: 700; font-size: 9pt; }
 .app-name { font-weight: 700; }
+.badge-free, .badge-proprietary, .badge-none, .badge-unknown { border-radius: 999px; padding: 1px 10px; font-weight: 700; font-size: 9pt; }
+.badge-free { background: rgba(39,174,96,0.85); color: #04140A; }
+.badge-proprietary { background: #D9AA2A; color: #120E05; }
+.badge-none { background: rgba(218,68,83,0.90); color: #FFFFFF; }
+.badge-unknown { background: rgba(163,156,138,0.6); color: #120E05; }
 .code { font-family: monospace; background: rgba(0,0,0,0.45); border: 1px solid rgba(217,170,42,0.30);
         border-radius: 8px; padding: 4px 10px; color: #EED229; }
 button.gold { background: linear-gradient(180deg, #EED229, #D9AA2A); color: #120E05; font-weight: 700; border-radius: 10px; }
@@ -301,8 +370,11 @@ def rpm_version(name):
         return ""
 
 
-def label(text, css=None, wrap=True, xalign=0.0):
-    if L == "ar" and text and "code" not in (css or "").split():
+def label(text, css=None, wrap=True, xalign=0.0, ltr=False):
+    if ltr and text:
+        # technical values (versions, sizes, model names) always read left-to-right
+        text = "\u200e" + text
+    elif L == "ar" and text and "code" not in (css or "").split():
         # A paragraph that starts with a Latin word ("Wine ...") would otherwise
         # be laid out left-to-right; the RIGHT-TO-LEFT MARK fixes its direction.
         text = "\u200f" + text
@@ -343,7 +415,7 @@ class Welcome(Adw.Application):
         autostart = "--autostart" in args
         start_page = "home"
         for i, a in enumerate(args):
-            if a == "--page" and i + 1 < len(args) and args[i + 1] in ("home", "news", "apps", "games", "bundles", "system"):
+            if a == "--page" and i + 1 < len(args) and args[i + 1] in ("home", "news", "apps", "games", "bundles", "hardware", "system"):
                 start_page = args[i + 1]
         if autostart:
             newest = newest_news_date(self.news)
@@ -390,7 +462,8 @@ class Welcome(Adw.Application):
             ("games", tr("games") if EDITION == "pro" else tr("games_std"), "input-gaming-symbolic", self.build_games),
             ("system", tr("system"), "emblem-system-symbolic", self.build_system),
         ]
-        if EDITION != "pro" and not LIVE:
+        pages.insert(4, ("hardware", tr("hardware"), "computer-symbolic", self.build_hardware))
+        if not LIVE:
             pages.insert(4, ("bundles", tr("bundles"), "list-add-symbolic", self.build_bundles))
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, hexpand=True, vexpand=True)
         for key, _title, _icon, build in pages:
@@ -639,9 +712,59 @@ class Welcome(Adw.Application):
         box.append(self.app_list(self.catalog.get("studio", [])))
         return outer
 
-    # ---- optional bundles (Standard edition) ----------------------------------
+    # ---- extra bundles, NVIDIA driver and DaVinci Resolve -------------------
+    def hw(self, refresh=False):
+        """Hardware report from /usr/libexec/gnutux-hwdetect (cached)."""
+        if refresh or not hasattr(self, "_hw"):
+            try:
+                out = subprocess.run([os.path.join(LIBEXEC, "gnutux-hwdetect")], capture_output=True,
+                                     text=True, timeout=30).stdout
+                self._hw = json.loads(out or "{}")
+            except (OSError, subprocess.SubprocessError, ValueError):
+                self._hw = {}
+        return self._hw
+
+    @staticmethod
+    def ostree_refs():
+        """(booted image reference, newer staged image reference or "")."""
+        try:
+            st = json.loads(subprocess.run(["rpm-ostree", "status", "--json"], capture_output=True,
+                                           text=True, timeout=20).stdout or "{}")
+        except (OSError, subprocess.SubprocessError, ValueError):
+            return "", ""
+        staged = ""
+        for d in st.get("deployments", []):
+            ref = d.get("container-image-reference", "")
+            if d.get("booted"):
+                return ref, staged
+            staged = staged or ref
+        return "", staged
+
+    def bundle_visible(self, b):
+        kind = b.get("type", "packages")
+        if kind == "nvidia":
+            hw = self.hw()
+            nv = hw.get("nvidia", {})
+            return bool(hw.get("nvidia_image") or (nv.get("present") and nv.get("recommend") in ("open", "580")))
+        if kind == "davinci":
+            return True
+        return EDITION in b.get("editions", ["standard", "pro"])
+
     def bundle_status(self, b):
-        """Return none, partial, installed or pending (installed, needs a restart)."""
+        """Return none, partial, installed or pending (takes effect after a restart)."""
+        kind = b.get("type", "packages")
+        if kind == "nvidia":
+            booted, staged = self.ostree_refs()
+            if staged and (("-nvidia" in staged) != ("-nvidia" in booted)):
+                return "pending"
+            return "installed" if (self.hw().get("nvidia_image") or "-nvidia" in booted) else "none"
+        if kind == "davinci":
+            try:
+                out = subprocess.run([os.path.join(LIBEXEC, "gnutux-davinci"), "status"], capture_output=True,
+                                     text=True, timeout=20).stdout.strip()
+            except (OSError, subprocess.SubprocessError):
+                out = ""
+            return "installed" if out == "installed" else "none"
         flatpaks, rpms = b.get("flatpaks", []), b.get("rpms", [])
         have = 0
         if flatpaks:
@@ -679,6 +802,8 @@ class Welcome(Adw.Application):
         outer, box = page_box(tr("bundles"), tr("bundles_sub"))
         self.bundle_ui = {}
         for key, b in load_json("bundles.json", {}).items():
+            if not self.bundle_visible(b):
+                continue
             card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
             card.add_css_class("glass")
             inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_top=16, margin_bottom=16,
@@ -698,9 +823,19 @@ class Welcome(Adw.Application):
             head.append(btn)
             inner.append(head)
             inner.append(label(loc(b.get("desc", {}))))
+            if b.get("type") == "nvidia":
+                rec = self.hw().get("nvidia", {}).get("recommend")
+                if rec in ("open", "580"):
+                    inner.append(label(tr("nv_" + rec), "muted"))
             inner.append(label(tr("b_includes", apps="، ".join(b["apps"]) if L == "ar" else ", ".join(b["apps"])),
                                "muted"))
             inner.append(label(tr("b_size", size=loc(b.get("size", {}))), "muted"))
+            if b.get("type") == "davinci":
+                inner.append(label(tr("dv_hint"), "muted"))
+                dl = Gtk.Button(label=tr("dv_download"), halign=Gtk.Align.START)
+                dl.add_css_class("glass-btn")
+                dl.connect("clicked", lambda _b, u=b["download"]: Gtk.UriLauncher.new(u).launch(self.win, None, None))
+                inner.append(dl)
             progress = label("", "muted")
             progress.set_visible(False)
             inner.append(progress)
@@ -731,21 +866,49 @@ class Welcome(Adw.Application):
             btn.add_css_class("glass-btn")
             ui["handler"] = btn.connect("clicked", lambda _b: self.run_bundle(key, "remove"))
         else:
-            btn.set_label(tr("b_install"))
+            is_dv = ui["bundle"].get("type") == "davinci"
+            btn.set_label(tr("dv_pick") if is_dv else tr("b_install"))
             btn.add_css_class("gold")
-            ui["handler"] = btn.connect("clicked", lambda _b: self.run_bundle(key, "install"))
+            ui["handler"] = btn.connect("clicked", lambda _b: self.pick_davinci(key) if is_dv
+                                        else self.run_bundle(key, "install"))
         btn.set_sensitive(not ui["busy"])
 
-    def run_bundle(self, key, action):
+    def pick_davinci(self, key):
+        dialog = Gtk.FileDialog(title=tr("dv_pick"))
+        flt = Gtk.FileFilter()
+        flt.set_name("DaVinci Resolve (zip, run)")
+        for pattern in ("*.zip", "*.ZIP", "*.run"):
+            flt.add_pattern(pattern)
+        store = Gio.ListStore.new(Gtk.FileFilter)
+        store.append(flt)
+        dialog.set_filters(store)
+        downloads = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOWNLOAD)
+        if downloads:
+            dialog.set_initial_folder(Gio.File.new_for_path(downloads))
+
+        def done(dlg, res):
+            try:
+                f = dlg.open_finish(res)
+            except GLib.Error:
+                return  # cancelled
+            if f and f.get_path():
+                self.run_bundle(key, "install", f.get_path())
+
+        dialog.open(self.win, None, done)
+
+    def run_bundle(self, key, action, path=None):
         ui = self.bundle_ui[key]
-        ui["busy"], ui["reboot"] = True, False
+        ui["busy"], ui["reboot"], ui["mok"] = True, False, False
         ui["btn"].set_sensitive(False)
         ui["spinner"].start()
         ui["progress"].set_label(tr("b_working"))
         ui["progress"].set_visible(True)
+        if ui["bundle"].get("type") == "davinci":  # user-level container, no root
+            argv = [os.path.join(LIBEXEC, "gnutux-davinci"), action] + ([path] if path else [])
+        else:
+            argv = ["pkexec", "/usr/libexec/gnutux-bundle", action, key]
         try:
-            proc = Gio.Subprocess.new(["pkexec", "/usr/libexec/gnutux-bundle", action, key],
-                                      Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_MERGE)
+            proc = Gio.Subprocess.new(argv, Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_MERGE)
         except GLib.Error as err:
             self.bundle_done(key, None, err.message)
             return
@@ -759,10 +922,13 @@ class Welcome(Adw.Application):
             if line is None:
                 proc.wait_async(None, lambda p, r: self.bundle_done(key, p, None))
                 return
+            line = line.strip()
             if line.startswith("STEP: "):
                 ui["progress"].set_label(tr("b_working") + "  " + line[6:])
-            elif line.strip() == "REBOOT":
+            elif line == "REBOOT":
                 ui["reboot"] = True
+            elif line == "MOK":
+                ui["mok"] = True
             src.read_line_async(GLib.PRIORITY_DEFAULT, None, on_line)
 
         stream.read_line_async(GLib.PRIORITY_DEFAULT, None, on_line)
@@ -773,13 +939,118 @@ class Welcome(Adw.Application):
         ui["spinner"].stop()
         code = proc.get_exit_status() if proc else -1
         if code == 0:
-            ui["progress"].set_visible(False)
-            self.update_bundle(key, "pending" if ui["reboot"] and ui["bundle"].get("rpms")
-                               and self.bundle_status(ui["bundle"]) != "installed" else None)
+            if ui["mok"]:
+                ui["progress"].set_label(tr("mok_note"))  # stays visible until the restart
+            else:
+                ui["progress"].set_visible(False)
+            self.update_bundle(key, "pending" if ui["reboot"] else None)
             self.rebuild_page("games")
         else:
             ui["progress"].set_label(tr("b_cancelled") if code in (126, 127) else (error or tr("b_failed")))
             self.update_bundle(key)
+
+    # ---- hardware and drivers --------------------------------------------------
+    CAT_ICONS = {"gpu": "video-display", "wifi": "network-wireless", "ethernet": "network-wired",
+                 "network": "network-workgroup", "audio": "audio-card", "storage": "drive-harddisk",
+                 "bluetooth": "bluetooth"}
+
+    def build_hardware(self):
+        outer, box = page_box(tr("hardware"), tr("hw_sub"))
+        hw = self.hw()
+        # summary
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        card.add_css_class("glass")
+        grid = Gtk.Grid(column_spacing=18, row_spacing=8, margin_top=16, margin_bottom=16,
+                        margin_start=18, margin_end=18)
+        rows = [("hw_cpu", hw.get("cpu") or "—"),
+                ("hw_ram", f"{hw['ram_gb']} GB" if hw.get("ram_gb") else "—"),
+                ("hw_kernel", hw.get("kernel") or "—"),
+                ("hw_sb", tr("sb_" + hw.get("secure_boot", "unknown")))]
+        for i, (k, v) in enumerate(rows):
+            grid.attach(label(tr(k), "muted", wrap=False), 0, i, 1, 1)
+            grid.attach(label(v, "app-name", ltr=k != "hw_sb"), 1, i, 1, 1)
+        card.append(grid)
+        box.append(card)
+        # NVIDIA advice
+        nv = hw.get("nvidia", {})
+        if nv.get("present") or hw.get("nvidia_image"):
+            msg = tr("nv_active") if hw.get("nvidia_image") else tr("nv_" + nv.get("recommend", "free"))
+            ncard = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+            ncard.add_css_class("glass")
+            ninner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10, margin_top=14, margin_bottom=14,
+                             margin_start=18, margin_end=18)
+            ninner.append(label("NVIDIA", "news-date"))
+            ninner.append(label(msg))
+            if not LIVE and nv.get("recommend") in ("open", "580") and not hw.get("nvidia_image"):
+                go = Gtk.Button(label=tr("nv_go"), halign=Gtk.Align.START)
+                go.add_css_class("gold")
+                go.connect("clicked", lambda _b: self.sidebar.select_row(
+                    self.sidebar.get_row_at_index(self.page_keys.index("bundles"))))
+                ninner.append(go)
+            ncard.append(ninner)
+            box.append(ncard)
+        # devices
+        box.append(label(tr("hw_devices"), "news-date"))
+        dcard = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        dcard.add_css_class("glass")
+        all_free = True
+        for d in hw.get("devices", []):
+            row = Gtk.Box(spacing=14)
+            row.add_css_class("glass-row")
+            icon = Gtk.Image.new_from_icon_name(self.CAT_ICONS.get(d["category"], "computer"))
+            icon.set_pixel_size(36)
+            row.append(icon)
+            text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True)
+            text.append(label(f"{d['vendor']} {d['name']}".strip(), "app-name", ltr=True))
+            cat = tr("cat_" + d["category"]) if ("cat_" + d["category"]) in UI["en"] else d["category"]
+            drv = tr("hw_driver", d=d["driver"]) if d["driver"] else tr("hw_nodriver")
+            text.append(label(f"{cat} · {drv}", "muted"))
+            row.append(text)
+            lic = d.get("license", "unknown")
+            badge = label(tr("lic_" + lic), "badge-" + lic, wrap=False)
+            badge.set_valign(Gtk.Align.CENTER)
+            row.append(badge)
+            dcard.append(row)
+            all_free = all_free and lic == "free"
+        box.append(dcard)
+        if all_free and not nv.get("present"):
+            box.append(self.tips_card([("all_free", None)]))
+        # firmware (fwupd), checked in the background
+        fcard = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        fcard.add_css_class("glass")
+        finner = Gtk.Box(spacing=12, margin_top=14, margin_bottom=14, margin_start=18, margin_end=18)
+        ftext = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, hexpand=True)
+        ftext.append(label(tr("fw_title"), "news-date"))
+        fstatus = label(tr("fw_checking"))
+        ftext.append(fstatus)
+        finner.append(ftext)
+        fbtn = Gtk.Button(label=tr("fw_open"), valign=Gtk.Align.CENTER)
+        fbtn.add_css_class("glass-btn")
+        fbtn.connect("clicked", lambda _b: subprocess.Popen(["plasma-discover", "--mode", "Update"]))
+        finner.append(fbtn)
+        fcard.append(finner)
+        box.append(fcard)
+        self.check_firmware(fstatus)
+        return outer
+
+    def check_firmware(self, status_label):
+        try:
+            proc = Gio.Subprocess.new(["fwupdmgr", "get-updates", "--json"],
+                                      Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_SILENCE)
+        except GLib.Error:
+            status_label.set_label(tr("fw_unavail"))
+            return
+
+        def done(p, res):
+            try:
+                _ok, out, _err = p.communicate_utf8_finish(res)
+                devices = json.loads(out or "{}").get("Devices", [])
+                n = sum(1 for d in devices if d.get("Releases"))
+                status_label.set_label(tr("fw_some", n=n) if n else tr("fw_none"))
+            except (GLib.Error, ValueError):
+                status_label.set_label(tr("fw_none") if p.get_exit_status() == 2 else tr("fw_unavail"))
+
+        proc.communicate_utf8_async(None, None, done)
 
     def rebuild_page(self, key):
         """Show newly installed apps without restarting the welcome screen."""

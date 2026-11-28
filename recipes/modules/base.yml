@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
-# GNUTUX OS — modules shared by every edition (base system, codecs, GNUTUX apps, Android).
+# GNUTUX OS — modules shared by every image (Fedora Kinoite and BlueBuild NVIDIA bases):
+# packages, GNUTUX apps, Android, system files and services.
 modules:
   # 1. RPM Fusion (free + nonfree)
   - type: rpm-ostree
@@ -13,11 +14,6 @@ modules:
   # 2. Packages missing from Kinoite
   - type: rpm-ostree
     install:
-      # Full codecs (Kinoite only has the *-free builds)
-      - libavcodec-freeworld
-      - gstreamer1-plugins-bad-freeworld
-      - gstreamer1-plugins-ugly
-      - libheif-freeworld
       # Archives (7zip is already there for Ark)
       - unrar
       # AppImage support (type-2 AppImages need libfuse.so.2) and containers
@@ -37,13 +33,6 @@ modules:
       # Android apps
       - waydroid
 
-  # Hardware video drivers from RPM Fusion: swap in place, never block the build
-  # on a temporary Mesa/Intel version skew.
-  - type: script
-    snippets:
-      - "dnf5 -y swap libva-intel-media-driver intel-media-driver || echo 'Skipping intel-media-driver swap'"
-      - "dnf5 -y install mesa-va-drivers-freeworld || echo 'Skipping mesa-va-drivers-freeworld (version skew)'"
-
   # 3. Default GNUTUX and third-party apps (pinned + SHA-256 verified):
   #    GT-STACER, GT-SALAT, GT-MISHKATKIDS, GT-IpNet, GT-MARKDAWIN, ArtCraft Launcher, XDM
   #    plus the Android APKs (F-Droid) installed into Waydroid on first login
@@ -51,7 +40,6 @@ modules:
     scripts:
       - install-external-apps.sh
       - install-android-apks.sh
-      - updates.sh
 
   # GNUTUX system files (files/system -> /): services, theme, welcome, defaults
   - type: files
@@ -65,6 +53,3 @@ modules:
         - waydroid-container.service
         - gnutux-waydroid-init.service
         - gnutux-boot-menu.service
-        # Automatic updates: system staged for the next restart, Flatpaks daily
-        - rpm-ostreed-automatic.timer
-        - gnutux-flatpak-update.timer

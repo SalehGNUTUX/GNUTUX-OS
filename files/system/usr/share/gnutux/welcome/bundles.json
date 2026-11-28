@@ -33,7 +33,10 @@
       "org.inkscape.Inkscape"
     ],
     "rpms": [],
-    "post": ""
+    "post": "",
+    "editions": [
+      "standard"
+    ]
   },
   "gaming": {
     "icon": "input-gaming",
@@ -69,7 +72,10 @@
       "com.github.Matoking.protontricks"
     ],
     "rpms": [],
-    "post": "gaming-setup"
+    "post": "gaming-setup",
+    "editions": [
+      "standard"
+    ]
   },
   "wine": {
     "icon": "wine",
@@ -99,6 +105,63 @@
       "winetricks",
       "wine-dxvk"
     ],
-    "post": "wine-defaults"
+    "post": "wine-defaults",
+    "editions": [
+      "standard"
+    ]
+  },
+  "nvidia": {
+    "type": "nvidia",
+    "icon": "video-display",
+    "name": {
+      "ar": "تعريف NVIDIA المغلق",
+      "en": "NVIDIA proprietary driver",
+      "fr": "Pilote propriétaire NVIDIA"
+    },
+    "desc": {
+      "ar": "الأداء الكامل لبطاقتك في الألعاب والإنتاج، مع CUDA. ينتقل النظام إلى نسخة GNUTUX المزوّدة بالتعريف نفسها، ويبقى كل شيء آخر كما هو. يلزم إعادة التشغيل.",
+      "en": "Full performance for your card in games and production, with CUDA. The system switches to the GNUTUX image that ships the driver; everything else stays the same. Needs a restart.",
+      "fr": "Toutes les performances de votre carte pour les jeux et la production, avec CUDA. Le système passe à l'image GNUTUX qui fournit le pilote ; le reste ne change pas. Redémarrage nécessaire."
+    },
+    "size": {
+      "ar": "قرابة 1 GB",
+      "en": "about 1 GB",
+      "fr": "environ 1 Go"
+    },
+    "apps": [
+      "NVIDIA",
+      "CUDA",
+      "NVENC"
+    ],
+    "flatpaks": [],
+    "rpms": [],
+    "post": ""
+  },
+  "davinci": {
+    "type": "davinci",
+    "icon": "applications-multimedia",
+    "name": {
+      "ar": "DaVinci Resolve",
+      "en": "DaVinci Resolve",
+      "fr": "DaVinci Resolve"
+    },
+    "desc": {
+      "ar": "برنامج المونتاج والتلوين الاحترافي، مثبّت داخل حاوية davincibox بكل ما يحتاجه، ويختار تلقائياً بين NVIDIA (CUDA) وIntel وAMD.",
+      "en": "Professional editing and color grading, installed in the davincibox container with everything it needs; picks NVIDIA (CUDA), Intel or AMD automatically.",
+      "fr": "Montage et étalonnage professionnels, installés dans le conteneur davincibox avec tout le nécessaire ; choisit automatiquement NVIDIA (CUDA), Intel ou AMD."
+    },
+    "size": {
+      "ar": "قرابة 4 GB",
+      "en": "about 4 GB",
+      "fr": "environ 4 Go"
+    },
+    "apps": [
+      "DaVinci Resolve",
+      "davincibox"
+    ],
+    "flatpaks": [],
+    "rpms": [],
+    "post": "",
+    "download": "https://www.blackmagicdesign.com/products/davinciresolve"
   }
 }

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Hardware and drivers
+Name[ar]=العتاد والتعريفات
+Name[fr]=Matériel et pilotes
+Comment=See every part of your computer, its driver (free or proprietary), and add missing drivers
+Comment[ar]=اعرف قطع جهازك وتعريف كل منها (حرّ أو مغلق)، وأضف التعريفات الناقصة
+Comment[fr]=Voir les composants, leur pilote (libre ou propriétaire) et ajouter les pilotes manquants
+Exec=/usr/bin/gnutux-welcome --page hardware
+Icon=computer
+Terminal=false
+Categories=System;Settings;HardwareSettings;
+Keywords=driver;drivers;nvidia;hardware;firmware;تعريف;تعريفات;عتاد;إنفيديا;

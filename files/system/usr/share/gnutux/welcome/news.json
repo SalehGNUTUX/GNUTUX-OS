@@ -14,7 +14,9 @@
         "برامج GNUTUX جاهزة: GT-STACER وGT-SALAT ومشكاة وGT-IpNet وGT-MARKDAWIN.",
         "ألعاب وبرامج ويندوز: Bottles في كل الإصدارات. ويضيف الإصدار الشامل: Wine 11 وProton وSteam وLutris وHeroic، وبرامج الإنتاج Kdenlive وOBS وAudacity وGIMP وInkscape.",
         "في الإصدار القياسي: أضف حزمة الإنتاج أو حزمة الألعاب أو حزمة Wine بنقرة واحدة من صفحة «حزم إضافية» في هذه الشاشة.",
-        "تطبيقات أندرويد عبر Waydroid مع متجر F-Droid."
+        "تطبيقات أندرويد عبر Waydroid مع متجر F-Droid.",
+        "أداة «العتاد والتعريفات»: تعرض قطع جهازك وتعريف كل منها (حرّ أو مغلق)، وتثبّت تعريف NVIDIA المغلق المناسب لبطاقتك بنقرة، وتنبّه إلى تحديثات البرامج الثابتة.",
+        "DaVinci Resolve يُثبَّت بشكل سليم من صفحة «حزم إضافية»: اختر الملف الذي نزّلته من Blackmagic، والباقي تلقائي."
       ],
       "en": [
         "An atomic system built on Fedora Kinoite 45 and KDE Plasma: updates are prepared in the background and apply at your next restart with no waiting, and you can go back to the previous version from the boot menu.",
@@ -23,7 +25,9 @@
         "GNUTUX apps ready to use: GT-STACER, GT-SALAT, Mishkat, GT-IpNet and GT-MARKDAWIN.",
         "Games and Windows programs: Bottles in every edition. GNUTUX OS Pro adds Wine 11, Proton, Steam, Lutris and Heroic, plus the production apps Kdenlive, OBS, Audacity, GIMP and Inkscape.",
         "In the Standard edition, add the production, gaming or Wine bundle with one click from the \"Extra bundles\" page of this screen.",
-        "Android apps through Waydroid, with the F-Droid store."
+        "Android apps through Waydroid, with the F-Droid store.",
+        "\"Hardware and drivers\": see each part of your computer and its driver (free or proprietary), install the right NVIDIA driver for your card with one click, and get firmware update alerts.",
+        "DaVinci Resolve installs properly from \"Extra bundles\": choose the file you downloaded from Blackmagic and the rest is automatic."
       ],
       "fr": [
         "Un système atomique basé sur Fedora Kinoite 45 et KDE Plasma : les mises à jour se préparent en arrière-plan et s'appliquent au prochain redémarrage sans attente, et vous pouvez revenir à la version précédente depuis le menu de démarrage.",
@@ -32,7 +36,9 @@
         "Les applications GNUTUX prêtes à l'emploi : GT-STACER, GT-SALAT, Mishkat, GT-IpNet et GT-MARKDAWIN.",
         "Jeux et programmes Windows : Bottles dans toutes les éditions. GNUTUX OS Pro ajoute Wine 11, Proton, Steam, Lutris et Heroic, ainsi que Kdenlive, OBS, Audacity, GIMP et Inkscape.",
         "Dans l'édition Standard, ajoutez le pack production, jeux ou Wine en un clic depuis la page « Packs supplémentaires » de cet écran.",
-        "Applications Android via Waydroid, avec la boutique F-Droid."
+        "Applications Android via Waydroid, avec la boutique F-Droid.",
+        "« Matériel et pilotes » : voyez chaque composant et son pilote (libre ou propriétaire), installez en un clic le bon pilote NVIDIA, et soyez averti des mises à jour du micrologiciel.",
+        "DaVinci Resolve s'installe proprement depuis « Packs supplémentaires » : choisissez le fichier téléchargé chez Blackmagic, le reste est automatique."
       ]
     }
   }

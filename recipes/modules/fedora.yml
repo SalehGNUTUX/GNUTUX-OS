@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
+# GNUTUX OS — only for images built on plain Fedora Kinoite (not the NVIDIA images,
+# whose BlueBuild base already ships full codecs from negativo17 and its own
+# update timers).
+modules:
+  # Full codecs (Kinoite only has the *-free builds); RPM Fusion is set up in base.yml
+  - type: rpm-ostree
+    install:
+      - libavcodec-freeworld
+      - gstreamer1-plugins-bad-freeworld
+      - gstreamer1-plugins-ugly
+      - libheif-freeworld
+
+  # Hardware video drivers from RPM Fusion: swap in place, never block the build
+  # on a temporary Mesa/Intel version skew.
+  - type: script
+    snippets:
+      - "dnf5 -y swap libva-intel-media-driver intel-media-driver || echo 'Skipping intel-media-driver swap'"
+      - "dnf5 -y install mesa-va-drivers-freeworld || echo 'Skipping mesa-va-drivers-freeworld (version skew)'"
+
+  # Automatic updates: system staged for the next restart, Flatpaks daily
+  - type: script
+    scripts:
+      - updates.sh
+  - type: systemd
+    system:
+      enabled:
+        - rpm-ostreed-automatic.timer
+        - gnutux-flatpak-update.timer

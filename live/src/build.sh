@@ -67,6 +67,20 @@ ostreecontainer --url=${IMAGE_REF}:${IMAGE_TAG} --transport=containers-storage -
 %include /usr/share/anaconda/post-scripts/gnutux-signed-origin.ks
 %include /usr/share/anaconda/post-scripts/gnutux-flatpaks.ks
 KS
+# NVIDIA images: queue the driver's Secure Boot key (BlueBuild) for enrollment.
+# At the first boot: "Enroll MOK" -> Continue -> Yes -> password "gnutux".
+if [ -e /usr/share/gnutux/nvidia ]; then
+    cat >/usr/share/anaconda/post-scripts/gnutux-secureboot.ks <<'KS'
+%post --nochroot --log=/tmp/gnutux-secureboot.log
+CERT=/usr/share/gnutux/secureboot/akmods-blue-build.der
+if [ -d /sys/firmware/efi ] && mokutil --sb-state 2>/dev/null | grep -qi enabled; then
+    mokutil --test-key "$CERT" 2>&1 | grep -qi "already enrolled" || \
+        printf 'gnutux\ngnutux\n' | mokutil --import "$CERT" || :
+fi
+%end
+KS
+    echo "%include /usr/share/anaconda/post-scripts/gnutux-secureboot.ks" >>/usr/share/anaconda/interactive-defaults.ks
+fi
 # After install, follow the signed image on the registry for updates.
 cat >/usr/share/anaconda/post-scripts/gnutux-signed-origin.ks <<KS
 %post --erroronfail --log=/tmp/gnutux-signed-origin.log
@@ -142,6 +156,7 @@ sed -i '/<entry name="launchers" type="StringList">/,/<\/entry>/ s/<default>[^<]
 # 8. ISO configuration for Titanoboa / image-builder
 mkdir -p /usr/lib/bootc-image-builder
 EDITION_NAME="$(. /usr/lib/os-release && echo "$NAME")"   # GNUTUX OS or GNUTUX OS Pro
+[ -e /usr/share/gnutux/nvidia ] && EDITION_NAME="${EDITION_NAME} (NVIDIA)"
 sed "s/name: \"\(Try\|Install\) GNUTUX OS/name: \"\1 ${EDITION_NAME}/" "$SRC/iso.yaml" \
     > /usr/lib/bootc-image-builder/iso.yaml
 cat /usr/lib/bootc-image-builder/iso.yaml

@@ -1,0 +1,22 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
+# GNUTUX OS (Standard) for NVIDIA GTX 900 / GTX 10 (driver 580)
+# Shared parts live in recipes/modules/.
+name: gnutux-os-nvidia-580
+description: GNUTUX OS (Standard) for NVIDIA GTX 900 / GTX 10 (driver 580)
+base-image: ghcr.io/blue-build/base-images/fedora-kinoite-nvidia
+image-version: 45
+
+modules:
+  - from-file: modules/base.yml
+  - from-file: modules/nvidia.yml
+
+  - type: script
+    snippets:
+      - "mkdir -p /usr/share/gnutux && echo standard > /usr/share/gnutux/edition && echo ${IMAGE_NAME} > /usr/share/gnutux/image"
+
+  - from-file: modules/flatpaks-standard.yml
+  - from-file: modules/identity.yml
+
+  # Signing policy (needs the SIGNING_SECRET repository secret + cosign.pub)
+  - type: signing

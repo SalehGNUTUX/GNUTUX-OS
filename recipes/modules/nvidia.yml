@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
+# GNUTUX OS — only for the NVIDIA images (BlueBuild base-images/fedora-kinoite-nvidia*).
+# The base already has the signed NVIDIA driver, nvidia-container-toolkit (CDI),
+# full codecs, and update timers that stage updates without rebooting
+# (bootc-fetch-apply-updates.timer, flatpak-system-updates.timer).
+modules:
+  - type: script
+    snippets:
+      - "touch /usr/share/gnutux/nvidia"
+      # Kernel modules are signed with BlueBuild's key (enrolled with mokutil;
+      # same certificate as /usr/share/gnutux/secureboot/akmods-blue-build.der)
+      - "ls -l /etc/pki/akmods/certs/akmods-blue-build.der"
+      - "rpm -qa 'nvidia*' 'kmod-nvidia*' | sort"

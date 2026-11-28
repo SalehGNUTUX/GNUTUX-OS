@@ -1,0 +1,75 @@
+#!/usr/bin/bash
+# GNUTUX OS — install DaVinci Resolve in davincibox (github.com/zelikos/davincibox),
+# the container with all of Resolve's dependencies, made for Fedora Atomic.
+#   gnutux-davinci install /path/to/DaVinci_Resolve_*_Linux.zip|.run
+#   gnutux-davinci remove
+#   gnutux-davinci status        -> installed | none
+# Runs as the user (no root). Blackmagic does not allow redistributing Resolve,
+# so the user downloads the installer from blackmagicdesign.com first.
+# Output lines "STEP: ..." are shown as progress by GNUTUX Welcome.
+set -euo pipefail
+BOX=davincibox
+
+has_box() { podman container exists "$BOX" 2>/dev/null; }
+
+case "${1:-}" in
+status)
+    has_box && echo installed || echo none
+    exit 0
+    ;;
+remove)
+    echo "STEP: remove"
+    if has_box; then
+        distrobox enter "$BOX" -- add-davinci-launcher remove 2>/dev/null || true
+        distrobox rm -f "$BOX"
+    fi
+    echo "DONE"
+    exit 0
+    ;;
+install) ;;
+*) echo "usage: $0 install <installer.zip|.run> | remove | status" >&2; exit 2 ;;
+esac
+
+src="${2:-}"
+[ -f "$src" ] || { echo "installer not found: $src" >&2; exit 3; }
+cache="${XDG_CACHE_HOME:-$HOME/.cache}"
+mkdir -p "$cache"
+work="$(mktemp -d "$cache/gnutux-davinci-XXXXXX")"
+trap 'rm -rf -- "$work"' EXIT
+
+case "$src" in
+*.zip|*.ZIP)
+    echo "STEP: unzip"
+    python3 -I -m zipfile -e "$src" "$work/zip"
+    run="$(find "$work/zip" -maxdepth 3 -type f -name 'DaVinci_Resolve*_Linux.run' | head -n1)"
+    ;;
+*.run)
+    run="$work/$(basename "$src")"
+    cp -- "$src" "$run"
+    ;;
+*) echo "not a DaVinci Resolve installer (.zip or .run): $src" >&2; exit 3 ;;
+esac
+[ -n "${run:-}" ] && [ -f "$run" ] || { echo "no DaVinci_Resolve_*_Linux.run in $src" >&2; exit 3; }
+chmod +x "$run"
+
+echo "STEP: extract"
+(cd "$work" && "$run" --appimage-extract >/dev/null)
+[ -x "$work/squashfs-root/AppRun" ] || { echo "could not extract $run" >&2; exit 3; }
+
+# NVIDIA (proprietary driver loaded) uses the CUDA build with the GPU passed
+# through CDI; Intel and AMD use the OpenCL/ROCm build.
+if [ -e /proc/driver/nvidia/version ]; then
+    flavor=davincibox; extra=(--additional-flags "--device nvidia.com/gpu=all")
+else
+    flavor=davincibox-opencl; extra=()
+fi
+echo "STEP: $flavor"
+podman image pull "ghcr.io/zelikos/${flavor}:latest"
+if has_box; then distrobox rm -f "$BOX"; fi
+distrobox create --yes -n "$BOX" -i "ghcr.io/zelikos/${flavor}:latest" "${extra[@]}"
+
+echo "STEP: DaVinci Resolve"
+(cd "$work" && distrobox enter "$BOX" -- setup-davinci squashfs-root/AppRun distrobox)
+echo "STEP: update"
+distrobox enter "$BOX" -- sudo dnf -y update
+echo "DONE"

@@ -1,0 +1,150 @@
+#!/usr/bin/python3
+# GNUTUX OS — hardware and driver detection (no root needed). Prints JSON.
+#
+# For each PCI device worth showing (graphics, network, audio, storage...):
+# the kernel driver in use and whether it is free or proprietary, read from the
+# module's own license (modinfo), not from a hard-coded list.
+# For NVIDIA graphics it also recommends a driver by GPU generation:
+#   "open"  RTX 20 / GTX 16 and newer (Turing+): NVIDIA open kernel driver
+#   "580"   GTX 900 / GTX 10 / Volta (Maxwell, Pascal): legacy driver 580
+#   "free"  older (Kepler and before): the free nouveau driver is the right choice
+# Used by GNUTUX Welcome (hardware page) and /usr/libexec/gnutux-bundle.
+# SPDX-License-Identifier: GPL-3.0-or-later
+import json
+import os
+import re
+import subprocess
+import sys
+
+CATEGORIES = [  # (PCI class prefix, category)
+    ("03", "gpu"), ("0280", "wifi"), ("0200", "ethernet"), ("02", "network"),
+    ("0403", "audio"), ("0401", "audio"), ("0108", "storage"), ("0106", "storage"),
+    ("0d11", "bluetooth"), ("0c0330", "usb"),
+]
+SHOWN = {"gpu", "wifi", "ethernet", "network", "audio", "storage", "bluetooth"}
+FREE_LICENSES = ("GPL", "Dual MIT/GPL", "Dual BSD/GPL", "GPL v2", "GPL and additional rights")
+
+
+def run(cmd, timeout=10):
+    try:
+        out = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        return out.stdout if out.returncode == 0 else ""
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def split_id(text):
+    """'NVIDIA Corporation [10de]' -> ('NVIDIA Corporation', '10de')"""
+    m = re.match(r"^(.*?)\s*\[([0-9a-fA-F]{4,6})\]$", text.strip())
+    return (m.group(1), m.group(2).lower()) if m else (text.strip(), "")
+
+
+def category(class_id):
+    for prefix, cat in CATEGORIES:
+        if class_id.startswith(prefix):
+            return cat
+    return "other"
+
+
+def license_of(module):
+    if not module:
+        return "none", ""
+    lic = run(["modinfo", "-F", "license", module]).strip().splitlines()
+    lic = lic[0] if lic else ""
+    if not lic:
+        return "unknown", ""
+    if any(lic == f or lic.startswith(f) for f in FREE_LICENSES):
+        return "free", lic
+    return "proprietary", lic
+
+
+def nvidia_generation(device_id):
+    try:
+        dev = int(device_id, 16)
+    except ValueError:
+        return "free"
+    if dev >= 0x1E00:
+        return "open"
+    if dev >= 0x1340:
+        return "580"
+    return "free"
+
+
+def pci_devices():
+    devices = []
+    for block in run(["lspci", "-vmm", "-nn", "-k"]).strip().split("\n\n"):
+        f = {}
+        for line in block.splitlines():
+            if ":\t" in line:
+                k, v = line.split(":\t", 1)
+                f.setdefault(k, v)
+        if "Class" not in f:
+            continue
+        cls_name, cls_id = split_id(f["Class"])
+        cat = category(cls_id + f.get("ProgIf", ""))
+        if cat not in SHOWN:
+            continue
+        vendor, vendor_id = split_id(f.get("Vendor", ""))
+        name, device_id = split_id(f.get("Device", ""))
+        driver = f.get("Driver", "")
+        module = driver or (re.split(r"[ ,]+", f.get("Module", "").strip())[0] if f.get("Module") else "")
+        lic, lic_text = license_of(module)
+        dev = {"slot": f.get("Slot", ""), "category": cat, "class": cls_name,
+               "vendor": vendor, "vendor_id": vendor_id, "name": name, "device_id": device_id,
+               "driver": driver, "modules": f.get("Module", ""), "license": lic if driver else "none",
+               "license_text": lic_text}
+        if vendor_id == "10de" and cat == "gpu":
+            dev["nvidia_recommend"] = nvidia_generation(device_id)
+        devices.append(dev)
+    return devices
+
+
+def read_first(path, pattern):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                m = re.match(pattern, line)
+                if m:
+                    return m.group(1).strip()
+    except OSError:
+        pass
+    return ""
+
+
+def gnutux_file(name):
+    try:
+        with open(f"/usr/share/gnutux/{name}", encoding="utf-8") as fh:
+            return fh.read().strip()
+    except OSError:
+        return ""
+
+
+def main():
+    devices = pci_devices()
+    gpus = [d for d in devices if d["category"] == "gpu" and d["vendor_id"] == "10de"]
+    recs = [d["nvidia_recommend"] for d in gpus]
+    # The newest card decides; "open" beats "580" beats "free"
+    recommend = next((r for r in ("open", "580", "free") if r in recs), "none")
+    sb = run(["mokutil", "--sb-state"]).lower()
+    mem_kb = read_first("/proc/meminfo", r"MemTotal:\s+(\d+)")
+    info = {
+        "cpu": read_first("/proc/cpuinfo", r"model name\s*:\s*(.*)"),
+        "ram_gb": round(int(mem_kb) / 1048576, 1) if mem_kb else None,
+        "kernel": os.uname().release,
+        "secure_boot": "enabled" if "enabled" in sb else ("disabled" if "disabled" in sb else "unknown"),
+        "image": gnutux_file("image"),
+        "edition": gnutux_file("edition") or "standard",
+        "nvidia_image": os.path.exists("/usr/share/gnutux/nvidia"),
+        "nvidia": {
+            "present": bool(gpus),
+            "recommend": recommend,
+            "driver_in_use": next((d["driver"] for d in gpus if d["driver"]), ""),
+        },
+        "devices": devices,
+    }
+    json.dump(info, sys.stdout, ensure_ascii=False, indent=2)
+    print()
+
+
+if __name__ == "__main__":
+    main()

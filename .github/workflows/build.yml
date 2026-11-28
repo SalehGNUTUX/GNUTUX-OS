@@ -29,8 +29,12 @@ jobs:
       fail-fast: false
       matrix:
         recipe:
-          - recipe.yml      # GNUTUX OS (Standard)
-          - recipe-pro.yml  # GNUTUX OS Pro
+          - recipe.yml                 # GNUTUX OS (Standard)
+          - recipe-pro.yml             # GNUTUX OS Pro
+          - recipe-nvidia.yml          # Standard, NVIDIA RTX 20 / GTX 16 and newer
+          - recipe-pro-nvidia.yml      # Pro, NVIDIA RTX 20 / GTX 16 and newer
+          - recipe-nvidia-580.yml      # Standard, NVIDIA GTX 900 / GTX 10 (driver 580)
+          - recipe-pro-nvidia-580.yml  # Pro, NVIDIA GTX 900 / GTX 10 (driver 580)
     steps:
       - name: Build and push with BlueBuild
         uses: blue-build/github-action@v1.14

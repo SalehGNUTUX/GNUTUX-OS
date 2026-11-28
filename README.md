@@ -9,6 +9,7 @@
 ## الإصداران
 - **GNUTUX OS القياسي:** للعمل والدراسة والاستعمال اليومي، مع أندرويد وبرامج ويندوز عبر Bottles.
 - **GNUTUX OS الشامل** (Pro): القياسي مع Wine 11 أصلي وProton وSteam وLutris وHeroic، وبرامج الإنتاج Kdenlive وOBS وAudacity وGIMP وInkscape.
+- **لبطاقات NVIDIA:** لكل إصدار صورة بتعريف NVIDIA المغلق: `gnutux-os-nvidia` و`gnutux-os-pro-nvidia` (RTX 20 وGTX 16 وأحدث)، و`-nvidia-580` لبطاقات GTX 900 وGTX 10. وأداة «العتاد والتعريفات» تكتشف بطاقتك وتثبّت التعريف المناسب بنقرة.
 
 ## ما الذي تضيفه على Kinoite
 - **الهوية:** ثيم ذهبي وأسود لبلازما، وخلفية وشاشة إقلاع وأيقونات بشعار GNUTUX OS.

@@ -1,0 +1,23 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
+# GNUTUX OS Pro for NVIDIA RTX 20 / GTX 16 and newer (open kernel driver)
+# Shared parts live in recipes/modules/.
+name: gnutux-os-pro-nvidia
+description: GNUTUX OS Pro for NVIDIA RTX 20 / GTX 16 and newer (open kernel driver)
+base-image: ghcr.io/blue-build/base-images/fedora-kinoite-nvidia-open
+image-version: 45
+
+modules:
+  - from-file: modules/base.yml
+  - from-file: modules/nvidia.yml
+  - from-file: modules/pro.yml
+
+  - type: script
+    snippets:
+      - "mkdir -p /usr/share/gnutux && echo pro > /usr/share/gnutux/edition && echo ${IMAGE_NAME} > /usr/share/gnutux/image"
+
+  - from-file: modules/flatpaks-pro.yml
+  - from-file: modules/identity.yml
+
+  # Signing policy (needs the SIGNING_SECRET repository secret + cosign.pub)
+  - type: signing

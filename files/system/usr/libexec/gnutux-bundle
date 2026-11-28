@@ -1,11 +1,12 @@
 #!/usr/bin/bash
 # GNUTUX OS — install or remove an optional bundle (Standard edition).
-#   pkexec /usr/libexec/gnutux-bundle install|remove production|gaming|wine
+#   pkexec /usr/libexec/gnutux-bundle install|remove production|gaming|wine|nvidia
 # Runs as root through polkit (org.gnutux.bundle). It only accepts bundle names
 # defined in the root-owned /usr/share/gnutux/welcome/bundles.json and reads the
 # package lists from there, never from the caller.
 # Output lines "STEP: ..." are shown as progress by GNUTUX Welcome;
-# "REBOOT" means the change applies after a restart.
+# "REBOOT" means the change applies after a restart; "MOK" means a Secure Boot
+# key was queued: at the next boot choose "Enroll MOK" and type the password gnutux.
 set -euo pipefail
 BUNDLES=/usr/share/gnutux/welcome/bundles.json
 FLATHUB=https://dl.flathub.org/repo/flathub.flatpakrepo
@@ -27,6 +28,47 @@ for v in ([val] if isinstance(val, str) else val):
         print(v)
 PY
 }
+# ---- NVIDIA driver: switch to the matching GNUTUX NVIDIA image ----------------
+# Everything is decided here, not by the caller: the card generation comes from
+# gnutux-hwdetect, the current image from rpm-ostree, and only GNUTUX images on
+# ghcr.io/salehgnutux are accepted.
+if [ "$name" = nvidia ]; then
+    REGISTRY=ghcr.io/salehgnutux
+    CERT=/usr/share/gnutux/secureboot/akmods-blue-build.der
+    MOK_PASSWORD=gnutux
+    ref="$(rpm-ostree status --json | python3 -I -c 'import json,sys
+d=[x for x in json.load(sys.stdin)["deployments"] if x.get("booted")]
+print(d[0].get("container-image-reference","") if d else "")')"
+    image="${ref##*docker://}"; image="${image##*registry:}"   # ghcr.io/salehgnutux/gnutux-os-pro:latest
+    repo="${image%:*}"; tag="${image##*:}"; [ "$repo" != "$image" ] || tag=latest
+    base="${repo##*/}"; base="${base%-nvidia-580}"; base="${base%-nvidia}"
+    case "$repo" in "$REGISTRY"/gnutux-os|"$REGISTRY"/gnutux-os-*) ;; *) echo "not a GNUTUX image: $ref" >&2; exit 4 ;; esac
+    case "$base" in gnutux-os|gnutux-os-pro) ;; *) echo "unknown GNUTUX image: $base" >&2; exit 4 ;; esac
+    if [ "$action" = install ]; then
+        rec="$(/usr/libexec/gnutux-hwdetect | python3 -I -c 'import json,sys; print(json.load(sys.stdin)["nvidia"]["recommend"])')"
+        case "$rec" in
+            open) target="${base}-nvidia" ;;
+            580)  target="${base}-nvidia-580" ;;
+            *) echo "no NVIDIA card supported by the proprietary driver (recommendation: $rec)" >&2; exit 5 ;;
+        esac
+        if mokutil --sb-state 2>/dev/null | grep -qi enabled; then
+            if ! mokutil --test-key "$CERT" 2>&1 | grep -qi "already enrolled"; then
+                echo "STEP: Secure Boot key"
+                if [ "$DRY" = 1 ]; then echo "DRY: mokutil --import $CERT"; else
+                    printf '%s\n%s\n' "$MOK_PASSWORD" "$MOK_PASSWORD" | mokutil --import "$CERT"; fi
+                echo "MOK"
+            fi
+        fi
+    else
+        target="$base"
+    fi
+    echo "STEP: $target"
+    run rpm-ostree rebase "ostree-image-signed:docker://${REGISTRY}/${target}:${tag}"
+    echo "REBOOT"
+    echo "DONE"
+    exit 0
+fi
+
 field name >/dev/null 2>&1 || { echo "unknown bundle: $name" >&2; exit 2; }
 mapfile -t flatpaks < <(field flatpaks)
 mapfile -t rpms < <(field rpms)

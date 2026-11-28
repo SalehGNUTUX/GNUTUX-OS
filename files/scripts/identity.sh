@@ -8,6 +8,8 @@ case "$EDITION" in
     pro) NAME="GNUTUX OS Pro"; VARIANT="Pro" ;;
     *)   NAME="GNUTUX OS";     VARIANT="Standard" ;;
 esac
+# NVIDIA images (marker written by recipes/modules/nvidia.yml)
+[ -e /usr/share/gnutux/nvidia ] && VARIANT="${VARIANT} (NVIDIA)"
 GNUTUX_VERSION="$(date -u +%y.%m.%d)"
 echo "${NAME} ${GNUTUX_VERSION} (${EDITION})"
 set_key() {  # set_key FILE KEY VALUE

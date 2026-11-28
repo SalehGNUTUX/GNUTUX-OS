@@ -1,19 +1,19 @@
 ---
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
-# GNUTUX OS (Standard) - Fedora Kinoite atomic desktop with KDE Plasma, GNUTUX apps, office, Android
-# Shared parts live in recipes/modules/ (base, identity, flatpaks-*, pro).
-# Every package was checked against Kinoite 45 (docs/kinoite-45-packages.txt).
+# GNUTUX OS (Standard) - Fedora Kinoite with KDE Plasma, GNUTUX apps, office, Android
+# Shared parts live in recipes/modules/.
 name: gnutux-os
-description: GNUTUX OS (Standard) - Fedora Kinoite atomic desktop with KDE Plasma, GNUTUX apps, office, Android
+description: GNUTUX OS (Standard) - Fedora Kinoite with KDE Plasma, GNUTUX apps, office, Android
 base-image: quay.io/fedora-ostree-desktops/kinoite
 image-version: 45
 
 modules:
   - from-file: modules/base.yml
+  - from-file: modules/fedora.yml
 
   - type: script
     snippets:
-      - "mkdir -p /usr/share/gnutux && echo standard > /usr/share/gnutux/edition"
+      - "mkdir -p /usr/share/gnutux && echo standard > /usr/share/gnutux/edition && echo ${IMAGE_NAME} > /usr/share/gnutux/image"
 
   - from-file: modules/flatpaks-standard.yml
   - from-file: modules/identity.yml
