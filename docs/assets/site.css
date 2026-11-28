@@ -56,6 +56,13 @@ figure img { display:block; width:100%; height:auto; }
 figcaption { padding:10px 14px; color:var(--muted); font-size:.95rem; }
 .thumbs { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
 .thumbs figcaption { padding:6px 10px; font-size:.85rem; }
+.step { margin:18px 0 6px; } .step b { color:var(--gold-hi); }
+.cmd { position:relative; direction:ltr; }
+.cmd pre { margin:0; padding-right:84px; white-space:pre-wrap; word-break:break-all; }
+.copy { position:absolute; top:50%; right:10px; transform:translateY(-50%); background:rgba(217,170,42,.16);
+        border:1px solid rgba(217,170,42,.5); color:var(--ink); border-radius:8px; padding:4px 12px; cursor:pointer;
+        font:inherit; font-size:.85rem; }
+.copy:hover { background:rgba(217,170,42,.3); }
 pre { direction:ltr; text-align:left; background:#000; border:1px solid var(--line); border-radius:12px; padding:16px;
       overflow-x:auto; color:var(--gold-hi); font-size:.92rem; }
 ul.req { padding-inline-start:1.2em; color:var(--muted); }
