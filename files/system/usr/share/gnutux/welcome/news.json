@@ -1,0 +1,29 @@
+[
+  {
+    "date": "2026-11-28",
+    "title": {"ar": "أول إصدار من GNUTUX OS", "en": "The first GNUTUX OS release", "fr": "La première version de GNUTUX OS"},
+    "items": {
+      "ar": [
+        "نظام ذري مبني على Fedora Kinoite 45 وسطح مكتب KDE Plasma: يتحدّث تلقائياً، ويمكنك الرجوع إلى النسخة السابقة من قائمة الإقلاع.",
+        "هوية GNUTUX بالأسود والذهبي: قائمة الإقلاع، وشاشة الإقلاع، وشاشة الدخول، وسطح المكتب.",
+        "برامج GNUTUX جاهزة: GT-STACER وGT-SALAT ومشكاة وGT-IpNet وGT-MARKDAWIN.",
+        "ألعاب وبرامج ويندوز: Wine 11 وProton وSteam وLutris وHeroic وBottles.",
+        "تطبيقات أندرويد عبر Waydroid مع متجر F-Droid."
+      ],
+      "en": [
+        "An atomic system built on Fedora Kinoite 45 and KDE Plasma: it updates itself, and you can go back to the previous version from the boot menu.",
+        "The GNUTUX black and gold identity: boot menu, boot splash, login screen and desktop.",
+        "GNUTUX apps ready to use: GT-STACER, GT-SALAT, Mishkat, GT-IpNet and GT-MARKDAWIN.",
+        "Games and Windows programs: Wine 11, Proton, Steam, Lutris, Heroic and Bottles.",
+        "Android apps through Waydroid, with the F-Droid store."
+      ],
+      "fr": [
+        "Un système atomique basé sur Fedora Kinoite 45 et KDE Plasma : il se met à jour tout seul, et vous pouvez revenir à la version précédente depuis le menu de démarrage.",
+        "L'identité noir et or de GNUTUX : menu de démarrage, écran de démarrage, écran de connexion et bureau.",
+        "Les applications GNUTUX prêtes à l'emploi : GT-STACER, GT-SALAT, Mishkat, GT-IpNet et GT-MARKDAWIN.",
+        "Jeux et programmes Windows : Wine 11, Proton, Steam, Lutris, Heroic et Bottles.",
+        "Applications Android via Waydroid, avec la boutique F-Droid."
+      ]
+    }
+  }
+]

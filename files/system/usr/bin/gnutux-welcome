@@ -1,0 +1,533 @@
+#!/usr/bin/python3
+# GNUTUX OS — Welcome (first login, and "what's new" after updates).
+#
+# Content comes from /usr/share/gnutux/welcome (catalog.json, news.json), which
+# ships in the OS image: every image update brings new content automatically.
+#   gnutux-welcome              open normally
+#   gnutux-welcome --autostart  open on first login, or on the "What's new"
+#                               page when an update brought news not seen yet
+#   gnutux-welcome --page news  open on a page (home, news, apps, games, system)
+# State: ~/.config/gnutux/welcome.json
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+import json
+import os
+import subprocess
+import sys
+
+import gi
+
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
+
+APP_ID = "org.gnutux.Welcome"
+DATA = os.environ.get("GNUTUX_WELCOME_DATA", "/usr/share/gnutux/welcome")
+STATE_FILE = os.path.join(GLib.get_user_config_dir(), "gnutux", "welcome.json")
+
+UI = {
+    "ar": {
+        "title": "مرحباً بك في GNUTUX OS",
+        "version": "الإصدار {v}",
+        "intro": "نظام ذري سريع وآمن، بهوية عربية، جاهز للعمل والدراسة والألعاب منذ اللحظة الأولى.",
+        "home": "البداية", "news": "ما الجديد", "apps": "برامج GNUTUX",
+        "games": "الألعاب وويندوز", "system": "النظام والمساعدة",
+        "news_sub": "آخر التغييرات في GNUTUX OS. تُحدَّث هذه الصفحة مع كل تحديث للنظام.",
+        "new_badge": "جديد",
+        "apps_sub": "برامج GNUTUX المثبّتة مسبقاً.",
+        "games_sub": "ألعاب Steam وبرامج ويندوز تعمل مباشرة، بإعدادات جاهزة.",
+        "system_sub": "التحديثات والإعدادات والمساعدة.",
+        "open": "فتح", "installing": "قيد التثبيت…", "unavailable": "غير متاح", "refresh": "تحديث القائمة",
+        "tips": "نصائح",
+        "tip_games": "ضع ألعابك في هذا المجلد أو على قرص آخر، فكل مشغّلات الألعاب تصل إليها:",
+        "tip_mango": "لعرض معدل الإطارات في لعبة Steam، اكتب في خيارات التشغيل:",
+        "tip_gamemode": "ولأداء أعلى، اكتب:",
+        "tip_rollback": "إذا واجهت مشكلة بعد تحديث، اختر النسخة السابقة (previous) من قائمة الإقلاع.",
+        "links": "روابط",
+        "show_news": "اعرض «ما الجديد» بعد التحديثات",
+        "start": "لنبدأ",
+    },
+    "en": {
+        "title": "Welcome to GNUTUX OS",
+        "version": "Version {v}",
+        "intro": "A fast, safe atomic system, ready for work, study and games from the very first boot.",
+        "home": "Start", "news": "What's new", "apps": "GNUTUX apps",
+        "games": "Games and Windows", "system": "System and help",
+        "news_sub": "The latest changes in GNUTUX OS. This page updates with every system update.",
+        "new_badge": "New",
+        "apps_sub": "GNUTUX apps installed out of the box.",
+        "games_sub": "Steam games and Windows programs work straight away, already configured.",
+        "system_sub": "Updates, settings and help.",
+        "open": "Open", "installing": "Installing…", "unavailable": "Unavailable", "refresh": "Refresh",
+        "tips": "Tips",
+        "tip_games": "Keep games in this folder or on another drive; every game launcher can reach them:",
+        "tip_mango": "To show the frame rate in a Steam game, set its launch options to:",
+        "tip_gamemode": "For more performance, use:",
+        "tip_rollback": "If something breaks after an update, pick the previous version in the boot menu.",
+        "links": "Links",
+        "show_news": "Show \"What's new\" after updates",
+        "start": "Get started",
+    },
+    "fr": {
+        "title": "Bienvenue dans GNUTUX OS",
+        "version": "Version {v}",
+        "intro": "Un système atomique rapide et sûr, prêt pour le travail, les études et les jeux dès le premier démarrage.",
+        "home": "Accueil", "news": "Nouveautés", "apps": "Applications GNUTUX",
+        "games": "Jeux et Windows", "system": "Système et aide",
+        "news_sub": "Les derniers changements de GNUTUX OS. Cette page se met à jour à chaque mise à jour du système.",
+        "new_badge": "Nouveau",
+        "apps_sub": "Les applications GNUTUX installées d'origine.",
+        "games_sub": "Les jeux Steam et les programmes Windows fonctionnent directement, déjà configurés.",
+        "system_sub": "Mises à jour, paramètres et aide.",
+        "open": "Ouvrir", "installing": "Installation…", "unavailable": "Indisponible", "refresh": "Actualiser",
+        "tips": "Astuces",
+        "tip_games": "Placez vos jeux dans ce dossier ou sur un autre disque ; tous les lanceurs y ont accès :",
+        "tip_mango": "Pour afficher les images par seconde dans un jeu Steam, options de lancement :",
+        "tip_gamemode": "Pour plus de performances :",
+        "tip_rollback": "En cas de problème après une mise à jour, choisissez la version précédente dans le menu de démarrage.",
+        "links": "Liens",
+        "show_news": "Afficher « Nouveautés » après les mises à jour",
+        "start": "Commencer",
+    },
+}
+
+CSS = """
+:root {
+  --accent-bg-color: #D9AA2A; --accent-fg-color: #120E05; --accent-color: #EED229;
+  --window-bg-color: #0B0A07; --view-bg-color: #0E0D0A; --sidebar-bg-color: rgba(14,13,10,0.92);
+  --headerbar-bg-color: transparent; --card-bg-color: rgba(30,28,22,0.55);
+}
+@define-color accent_bg_color #D9AA2A;
+@define-color accent_fg_color #120E05;
+@define-color accent_color #EED229;
+@define-color window_bg_color #0B0A07;
+@define-color view_bg_color #0E0D0A;
+@define-color card_bg_color rgba(30,28,22,0.55);
+.gnutux-bg {
+  background-image:
+    radial-gradient(circle at 75% 15%, rgba(217,170,42,0.20), transparent 50%),
+    radial-gradient(circle at 15% 95%, rgba(217,170,42,0.10), transparent 45%),
+    linear-gradient(160deg, #0D0B07, #000000 55%, #120E05);
+}
+.gnutux-sidebar { background: rgba(10,9,7,0.85); }
+.gnutux-sidebar:dir(ltr) { border-right: 1px solid rgba(217,170,42,0.25); }
+.gnutux-sidebar:dir(rtl) { border-left: 1px solid rgba(217,170,42,0.25); }
+.gnutux-sidebar row { border-radius: 10px; margin: 2px 8px; padding: 10px 12px; }
+.gnutux-sidebar row:selected { background: rgba(217,170,42,0.22); color: #FFF4D0; box-shadow: inset 0 0 0 1px rgba(238,210,41,0.55); }
+.glass {
+  background-color: rgba(30,28,22,0.55);
+  border: 1px solid rgba(217,170,42,0.32);
+  border-radius: 16px;
+  box-shadow: inset 0 1px rgba(255,240,200,0.07), 0 10px 28px rgba(0,0,0,0.45);
+}
+.glass-row { padding: 12px 16px; }
+.glass-row + .glass-row { border-top: 1px solid rgba(217,170,42,0.14); }
+.gold-title { color: #EED229; font-weight: 800; font-size: 26pt; }
+.page-title { color: #EED229; font-weight: 800; font-size: 18pt; }
+.muted { color: #A39C8A; }
+.news-date { color: #D9AA2A; font-weight: 700; }
+.badge { background: #D9AA2A; color: #120E05; border-radius: 999px; padding: 1px 10px; font-weight: 700; font-size: 9pt; }
+.app-name { font-weight: 700; }
+.code { font-family: monospace; background: rgba(0,0,0,0.45); border: 1px solid rgba(217,170,42,0.30);
+        border-radius: 8px; padding: 4px 10px; color: #EED229; }
+button.gold { background: linear-gradient(180deg, #EED229, #D9AA2A); color: #120E05; font-weight: 700; border-radius: 10px; }
+button.gold:hover { background: linear-gradient(180deg, #F6E05A, #E0B437); }
+button.glass-btn { background: rgba(217,170,42,0.10); border: 1px solid rgba(217,170,42,0.45); color: #F1E9D2; border-radius: 10px; }
+button.glass-btn:hover { background: rgba(217,170,42,0.22); }
+"""
+
+
+def lang():
+    for var in ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
+        val = os.environ.get(var, "")
+        for part in val.split(":"):
+            code = part[:2].lower()
+            if code in UI:
+                return code
+    return "en"
+
+
+L = lang()
+
+
+def tr(key, **kw):
+    s = UI[L].get(key) or UI["en"][key]
+    return s.format(**kw) if kw else s
+
+
+def loc(d):
+    return d.get(L) or d.get("en") or ""
+
+
+def load_json(name, default):
+    try:
+        with open(os.path.join(DATA, name), encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def os_version():
+    for path in ("/etc/os-release", "/usr/lib/os-release"):
+        try:
+            with open(path, encoding="utf-8") as f:
+                for line in f:
+                    if line.startswith("VERSION="):
+                        return line.split("=", 1)[1].strip().strip('"')
+        except OSError:
+            pass
+    return ""
+
+
+def load_state():
+    try:
+        with open(STATE_FILE, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def save_state(state):
+    os.makedirs(os.path.dirname(STATE_FILE), exist_ok=True)
+    tmp = STATE_FILE + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(state, f, indent=2)
+    os.replace(tmp, STATE_FILE)
+
+
+def newest_news_date(news):
+    return max((n.get("date", "") for n in news), default="")
+
+
+def find_app(entry):
+    for app_id in entry.get("ids", []):
+        try:
+            info = Gio.DesktopAppInfo.new(app_id)
+        except TypeError:
+            info = None
+        if info:
+            return info
+    kw = entry.get("keyword")
+    if kw:
+        for info in Gio.AppInfo.get_all():
+            ident = (info.get_id() or "").lower()
+            exe = (info.get_executable() or "").lower()
+            if kw in ident or kw in exe:
+                return info
+    return None
+
+
+def rpm_version(name):
+    if not name:
+        return ""
+    try:
+        out = subprocess.run(["rpm", "-q", "--qf", "%{VERSION}", name],
+                             capture_output=True, text=True, timeout=5)
+        return out.stdout.strip() if out.returncode == 0 else ""
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def label(text, css=None, wrap=True, xalign=0.0):
+    lbl = Gtk.Label(label=text, wrap=wrap, xalign=xalign)
+    lbl.set_wrap_mode(2)  # Pango.WrapMode.WORD_CHAR
+    if css:
+        for c in css.split():
+            lbl.add_css_class(c)
+    return lbl
+
+
+def page_box(title, subtitle):
+    outer = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
+    clamp = Adw.Clamp(maximum_size=760, tightening_threshold=600)
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14,
+                  margin_top=28, margin_bottom=28, margin_start=24, margin_end=24)
+    box.append(label(title, "page-title"))
+    if subtitle:
+        box.append(label(subtitle, "muted"))
+    clamp.set_child(box)
+    outer.set_child(clamp)
+    return outer, box
+
+
+class Welcome(Adw.Application):
+    def __init__(self):
+        super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
+        self.catalog = load_json("catalog.json", {})
+        self.news = sorted(load_json("news.json", []), key=lambda n: n.get("date", ""), reverse=True)
+        self.state = load_state()
+        self.version = os_version()
+        self.win = None
+        self.app_rows = []
+
+    # ---- start-up decision -------------------------------------------------
+    def do_command_line(self, cmdline):
+        args = cmdline.get_arguments()
+        autostart = "--autostart" in args
+        start_page = "home"
+        for i, a in enumerate(args):
+            if a == "--page" and i + 1 < len(args) and args[i + 1] in ("home", "news", "apps", "games", "system"):
+                start_page = args[i + 1]
+        if autostart:
+            newest = newest_news_date(self.news)
+            if not self.state.get("seen"):
+                start_page = "home"
+            elif self.state.get("show_news", True) and newest > self.state.get("last_news", ""):
+                start_page = "news"
+            else:
+                self.remember()
+                return 0
+        self.present(start_page)
+        return 0
+
+    def remember(self):
+        self.state.update(seen=True, last_version=self.version,
+                          last_news=newest_news_date(self.news))
+        self.state.setdefault("show_news", True)
+        save_state(self.state)
+
+    # ---- window --------------------------------------------------------------
+    def present(self, start_page):
+        if self.win:
+            self.win.present()
+            return
+        Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.FORCE_DARK)
+        provider = Gtk.CssProvider()
+        provider.load_from_string(CSS) if hasattr(provider, "load_from_string") else provider.load_from_data(CSS.encode())
+        Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), provider,
+                                                  Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 1)
+
+        self.win = Adw.ApplicationWindow(application=self, title=tr("title"),
+                                         default_width=1000, default_height=680)
+        self.win.add_css_class("gnutux-bg")
+        self.win.connect("close-request", self.on_close)
+
+        self.last_seen_news = self.state.get("last_news", "")
+        pages = [
+            ("home", tr("home"), "go-home-symbolic", self.build_home),
+            ("news", tr("news"), "starred-symbolic", self.build_news),
+            ("apps", tr("apps"), "view-app-grid-symbolic", lambda: self.build_apps("apps", tr("apps"), tr("apps_sub"))),
+            ("games", tr("games"), "input-gaming-symbolic", self.build_games),
+            ("system", tr("system"), "emblem-system-symbolic", self.build_system),
+        ]
+        self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, hexpand=True, vexpand=True)
+        for key, _title, _icon, build in pages:
+            self.stack.add_named(build(), key)
+
+        sidebar = Gtk.ListBox(selection_mode=Gtk.SelectionMode.SINGLE)
+        sidebar.add_css_class("navigation-sidebar")
+        self.page_keys = []
+        for key, title, icon, _b in pages:
+            row = Gtk.Box(spacing=12)
+            row.append(Gtk.Image.new_from_icon_name(icon))
+            row.append(label(title, wrap=False))
+            sidebar.append(row)
+            self.page_keys.append(key)
+        sidebar.connect("row-selected", lambda lb, r: r and self.stack.set_visible_child_name(self.page_keys[r.get_index()]))
+
+        side = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, width_request=240)
+        side.add_css_class("gnutux-sidebar")
+        logo = Gtk.Image.new_from_icon_name("gnutux-os")
+        logo.set_pixel_size(72)
+        logo.set_margin_top(24)
+        side.append(logo)
+        side.append(label("GNUTUX OS", "page-title", xalign=0.5))
+        if self.version:
+            side.append(label(tr("version", v=self.version), "muted", xalign=0.5))
+        side.append(Gtk.Box(height_request=12))
+        side.append(sidebar)
+        spacer = Gtk.Box(vexpand=True)
+        side.append(spacer)
+        sw = Adw.SwitchRow(title=tr("show_news"), active=self.state.get("show_news", True))
+        sw.connect("notify::active", lambda s, _p: self.state.update(show_news=s.get_active()))
+        swl = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE, margin_start=8, margin_end=8, margin_bottom=12)
+        swl.add_css_class("boxed-list")
+        swl.append(sw)
+        side.append(swl)
+
+        content = Adw.ToolbarView()
+        header = Adw.HeaderBar(show_title=False)
+        content.add_top_bar(header)
+        content.set_content(self.stack)
+
+        root = Gtk.Box()
+        root.append(side)
+        root.append(content)
+        self.win.set_content(root)
+
+        sidebar.select_row(sidebar.get_row_at_index(self.page_keys.index(start_page)))
+        self.win.present()
+        self.remember()  # also covers logging out with the window still open
+        GLib.timeout_add_seconds(20, self.refresh_rows)
+
+    def on_close(self, *_a):
+        self.remember()
+        return False
+
+    def go(self, key):
+        self.stack.set_visible_child_name(key)
+
+    # ---- pages ---------------------------------------------------------------
+    def build_home(self):
+        outer = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16, valign=Gtk.Align.CENTER,
+                      halign=Gtk.Align.CENTER, margin_top=24, margin_bottom=24, margin_start=32, margin_end=32)
+        logo = Gtk.Image.new_from_icon_name("gnutux-os")
+        logo.set_pixel_size(168)
+        box.append(logo)
+        box.append(label(tr("title"), "gold-title", xalign=0.5))
+        if self.version:
+            box.append(label(tr("version", v=self.version), "muted", xalign=0.5))
+        intro = label(tr("intro"), xalign=0.5)
+        intro.set_justify(Gtk.Justification.CENTER)
+        intro.set_max_width_chars(60)
+        box.append(intro)
+        grid = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, max_children_per_line=3,
+                           min_children_per_line=1, column_spacing=12, row_spacing=12, homogeneous=True)
+        for key, icon in (("news", "starred-symbolic"), ("apps", "view-app-grid-symbolic"),
+                          ("games", "input-gaming-symbolic")):
+            btn = Gtk.Button()
+            btn.add_css_class("glass-btn")
+            inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_top=14, margin_bottom=14,
+                            margin_start=18, margin_end=18)
+            img = Gtk.Image.new_from_icon_name(icon)
+            img.set_pixel_size(32)
+            inner.append(img)
+            inner.append(label(tr(key), "app-name", wrap=False, xalign=0.5))
+            btn.set_child(inner)
+            btn.connect("clicked", lambda _b, k=key: self.select(k))
+            grid.append(btn)
+        box.append(grid)
+        start = Gtk.Button(label=tr("start"), halign=Gtk.Align.CENTER)
+        start.add_css_class("gold")
+        start.add_css_class("pill")
+        start.connect("clicked", lambda _b: self.select("apps"))
+        box.append(start)
+        outer.set_child(box)
+        return outer
+
+    def select(self, key):
+        self.go(key)
+
+    def build_news(self):
+        outer, box = page_box(tr("news"), tr("news_sub"))
+        for n in self.news:
+            card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+            card.add_css_class("glass")
+            inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_top=16, margin_bottom=16,
+                            margin_start=18, margin_end=18)
+            head = Gtk.Box(spacing=10)
+            head.append(label(n.get("date", ""), "news-date", wrap=False))
+            if n.get("date", "") > self.last_seen_news:
+                head.append(label(tr("new_badge"), "badge", wrap=False))
+            inner.append(head)
+            inner.append(label(loc(n.get("title", {})), "app-name"))
+            for item in n.get("items", {}).get(L) or n.get("items", {}).get("en", []):
+                inner.append(label("•  " + item))
+            card.append(inner)
+            box.append(card)
+        return outer
+
+    def app_list(self, entries):
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        card.add_css_class("glass")
+        for e in entries:
+            row = Gtk.Box(spacing=14)
+            row.add_css_class("glass-row")
+            icon = Gtk.Image.new_from_icon_name(e.get("icon") or "application-x-executable")
+            icon.set_pixel_size(40)
+            row.append(icon)
+            text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True)
+            name = loc(e.get("name", {}))
+            ver = rpm_version(e.get("rpm"))
+            text.append(label(f"{name}  {ver}".strip(), "app-name"))
+            text.append(label(loc(e.get("desc", {})), "muted"))
+            row.append(text)
+            btn = Gtk.Button(valign=Gtk.Align.CENTER)
+            row.append(btn)
+            self.app_rows.append((e, btn, icon))
+            self.update_row(e, btn, icon)
+            card.append(row)
+        return card
+
+    def update_row(self, entry, btn, icon):
+        info = find_app(entry)
+        for c in ("gold", "glass-btn"):
+            btn.remove_css_class(c)
+        if info:
+            if info.get_icon():
+                icon.set_from_gicon(info.get_icon())
+            btn.set_label(tr("open"))
+            btn.set_sensitive(True)
+            btn.add_css_class("gold")
+            old = getattr(btn, "_gnutux_handler", None)
+            if old:
+                btn.disconnect(old)
+            btn._gnutux_handler = btn.connect("clicked", self.launch, info)
+        else:
+            # Flatpaks and Waydroid appear in the background after first boot;
+            # a missing built-in (RPM) app is simply unavailable.
+            btn.set_label(tr("unavailable") if entry.get("rpm") else tr("installing"))
+            btn.set_sensitive(False)
+            btn.add_css_class("glass-btn")
+
+    def refresh_rows(self):
+        for e, btn, icon in self.app_rows:
+            self.update_row(e, btn, icon)
+        return True  # keep polling: Flatpaks finish installing in the background
+
+    def launch(self, _btn, info):
+        try:
+            info.launch([], self.win.get_display().get_app_launch_context())
+        except GLib.Error as err:
+            print(err, file=sys.stderr)
+
+    def build_apps(self, key, title, sub):
+        outer, box = page_box(title, sub)
+        box.append(self.app_list(self.catalog.get(key, [])))
+        return outer
+
+    def tips_card(self, tips):
+        """tips: list of (text key, command or path shown verbatim, or None)."""
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        card.add_css_class("glass")
+        inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_top=14, margin_bottom=14,
+                        margin_start=18, margin_end=18)
+        inner.append(label(tr("tips"), "news-date"))
+        for key, code in tips:
+            inner.append(label("•  " + tr(key)))
+            if code:
+                c = label(code, "code", wrap=False)
+                c.set_selectable(True)
+                c.set_direction(Gtk.TextDirection.LTR)  # commands always read left to right
+                rtl = Gtk.Widget.get_default_direction() == Gtk.TextDirection.RTL
+                c.set_halign(Gtk.Align.END if rtl else Gtk.Align.START)  # under its text
+                inner.append(c)
+        card.append(inner)
+        return card
+
+    def build_games(self):
+        outer, box = page_box(tr("games"), tr("games_sub"))
+        box.append(self.app_list(self.catalog.get("games", [])))
+        box.append(self.tips_card([("tip_games", "~/Games"), ("tip_mango", "MANGOHUD=1 %command%"),
+                                   ("tip_gamemode", "gamemoderun %command%")]))
+        return outer
+
+    def build_system(self):
+        outer, box = page_box(tr("system"), tr("system_sub"))
+        box.append(self.app_list(self.catalog.get("system", [])))
+        box.append(self.tips_card([("tip_rollback", None)]))
+        links = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, max_children_per_line=3, column_spacing=10,
+                            row_spacing=10)
+        for link in self.catalog.get("links", []):
+            b = Gtk.Button(label=loc(link.get("name", {})))
+            b.add_css_class("glass-btn")
+            b.connect("clicked", lambda _b, u=link["url"]: Gtk.UriLauncher.new(u).launch(self.win, None, None))
+            links.append(b)
+        box.append(label(tr("links"), "news-date"))
+        box.append(links)
+        return outer
+
+
+if __name__ == "__main__":
+    sys.exit(Welcome().run(sys.argv))

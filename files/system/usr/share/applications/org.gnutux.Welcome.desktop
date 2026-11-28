@@ -1,0 +1,22 @@
+[Desktop Entry]
+Type=Application
+Name=GNUTUX Welcome
+Name[ar]=ترحيب GNUTUX
+Name[fr]=Bienvenue GNUTUX
+Comment=Discover GNUTUX OS, its apps and what's new
+Comment[ar]=تعرّف على GNUTUX OS وبرامجه وما الجديد فيه
+Comment[fr]=Découvrez GNUTUX OS, ses applications et ses nouveautés
+Exec=/usr/bin/gnutux-welcome
+Icon=gnutux-os
+Terminal=false
+StartupNotify=true
+StartupWMClass=org.gnutux.Welcome
+Categories=System;Documentation;GTK;
+Keywords=welcome;tour;news;gnutux;ترحيب;جديد;
+Actions=news;
+
+[Desktop Action news]
+Name=What's new
+Name[ar]=ما الجديد
+Name[fr]=Nouveautés
+Exec=/usr/bin/gnutux-welcome --page news

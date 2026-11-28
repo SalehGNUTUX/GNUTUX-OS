@@ -143,6 +143,7 @@ modules:
   - type: script
     scripts:
       - branding.sh
+      - welcome.sh
 
   # 7. Signing policy (needs the SIGNING_SECRET repository secret + cosign.pub)
   - type: signing
