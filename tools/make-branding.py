@@ -68,11 +68,6 @@ def main():
     icon.resize((256, 256), Image.LANCZOS).save(out("usr/share/pixmaps/gnutux-os.png"), optimize=True)
     logo.resize((logo.width // 2, logo.height // 2), Image.LANCZOS).save(out("usr/share/pixmaps/gnutux-os-logo.png"), optimize=True)
 
-    # Plymouth watermark (boot splash), ~320 px tall
-    h = 320
-    logo.resize((logo.width * h // logo.height, h), Image.LANCZOS).save(
-        out("usr/share/gnutux/plymouth/watermark.png"), optimize=True)
-
     # Plasma wallpaper package
     wp = "usr/share/wallpapers/GNUTUX"
     for size in ((3840, 2160), (2560, 1440), (1920, 1080), (1080, 1920)):
