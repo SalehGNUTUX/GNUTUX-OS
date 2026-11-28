@@ -1,0 +1,38 @@
+name: mirror-site-sourceforge
+# Keep https://gnutux-os.sourceforge.io/ identical to the GitHub Pages site
+# (docs/). Uses the same SourceForge key as publish-iso-sourceforge:
+# the secret SF_SSH_KEY and the variables SF_USER, SF_PROJECT.
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: mirror-site-sourceforge
+  cancel-in-progress: true
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      SF_SSH_KEY: ${{ secrets.SF_SSH_KEY }}
+      SF_USER: ${{ vars.SF_USER }}
+      SF_PROJECT: ${{ vars.SF_PROJECT }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Upload docs/ to the project web space
+        run: |
+          if [ -z "$SF_SSH_KEY" ] || [ -z "$SF_USER" ] || [ -z "$SF_PROJECT" ]; then
+            echo "::notice::SourceForge is not configured; skipping"; exit 0
+          fi
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SF_SSH_KEY" > ~/.ssh/sf && chmod 600 ~/.ssh/sf
+          ssh-keyscan -t ed25519,rsa web.sourceforge.net >> ~/.ssh/known_hosts 2>/dev/null
+          rsync -rtv --delete --exclude .nojekyll -e "ssh -i ~/.ssh/sf" \
+            docs/ "${SF_USER}@web.sourceforge.net:/home/project-web/${SF_PROJECT}/htdocs/"
+          rm -f ~/.ssh/sf
+          echo "Site: https://${SF_PROJECT}.sourceforge.io/"
