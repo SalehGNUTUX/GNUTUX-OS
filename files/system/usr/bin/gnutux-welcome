@@ -25,6 +25,20 @@ APP_ID = "org.gnutux.Welcome"
 DATA = os.environ.get("GNUTUX_WELCOME_DATA", "/usr/share/gnutux/welcome")
 STATE_FILE = os.path.join(GLib.get_user_config_dir(), "gnutux", "welcome.json")
 
+
+def is_live():
+    """Running from the GNUTUX OS live ISO ("Try GNUTUX OS")."""
+    if os.environ.get("GNUTUX_WELCOME_LIVE") == "1":
+        return True
+    try:
+        with open("/proc/cmdline", encoding="utf-8") as f:
+            return "rd.live.image" in f.read().split()
+    except OSError:
+        return False
+
+
+LIVE = is_live()
+
 UI = {
     "ar": {
         "title": "مرحباً بك في GNUTUX OS",
@@ -46,6 +60,8 @@ UI = {
         "links": "روابط",
         "show_news": "اعرض «ما الجديد» بعد التحديثات",
         "start": "لنبدأ",
+        "install": "ثبّت GNUTUX OS",
+        "live_note": "أنت تجرّب GNUTUX OS دون تثبيت، ولن يُحفظ شيء بعد إعادة التشغيل.",
     },
     "en": {
         "title": "Welcome to GNUTUX OS",
@@ -67,6 +83,8 @@ UI = {
         "links": "Links",
         "show_news": "Show \"What's new\" after updates",
         "start": "Get started",
+        "install": "Install GNUTUX OS",
+        "live_note": "You are trying GNUTUX OS without installing it; nothing is kept after a restart.",
     },
     "fr": {
         "title": "Bienvenue dans GNUTUX OS",
@@ -88,6 +106,8 @@ UI = {
         "links": "Liens",
         "show_news": "Afficher « Nouveautés » après les mises à jour",
         "start": "Commencer",
+        "install": "Installer GNUTUX OS",
+        "live_note": "Vous essayez GNUTUX OS sans l'installer ; rien n'est conservé après un redémarrage.",
     },
 }
 
@@ -339,12 +359,17 @@ class Welcome(Adw.Application):
         side.append(sidebar)
         spacer = Gtk.Box(vexpand=True)
         side.append(spacer)
-        sw = Adw.SwitchRow(title=tr("show_news"), active=self.state.get("show_news", True))
-        sw.connect("notify::active", lambda s, _p: self.state.update(show_news=s.get_active()))
-        swl = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE, margin_start=8, margin_end=8, margin_bottom=12)
-        swl.add_css_class("boxed-list")
-        swl.append(sw)
-        side.append(swl)
+        if LIVE:  # live ISO: installing replaces the "what's new" preference
+            ib = self.install_button()
+            ib.set_margin_bottom(16)
+            side.append(ib)
+        else:
+            sw = Adw.SwitchRow(title=tr("show_news"), active=self.state.get("show_news", True))
+            sw.connect("notify::active", lambda s, _p: self.state.update(show_news=s.get_active()))
+            swl = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE, margin_start=8, margin_end=8, margin_bottom=12)
+            swl.add_css_class("boxed-list")
+            swl.append(sw)
+            side.append(swl)
 
         content = Adw.ToolbarView()
         header = Adw.HeaderBar(show_title=False)
@@ -399,16 +424,33 @@ class Welcome(Adw.Application):
             btn.connect("clicked", lambda _b, k=key: self.select(k))
             grid.append(btn)
         box.append(grid)
-        start = Gtk.Button(label=tr("start"), halign=Gtk.Align.CENTER)
-        start.add_css_class("gold")
-        start.add_css_class("pill")
-        start.connect("clicked", lambda _b: self.select("apps"))
-        box.append(start)
+        if LIVE:
+            note = label(tr("live_note"), "muted", xalign=0.5)
+            note.set_justify(Gtk.Justification.CENTER)
+            box.append(note)
+            box.append(self.install_button())
+        else:
+            start = Gtk.Button(label=tr("start"), halign=Gtk.Align.CENTER)
+            start.add_css_class("gold")
+            start.add_css_class("pill")
+            start.connect("clicked", lambda _b: self.select("apps"))
+            box.append(start)
         outer.set_child(box)
         return outer
 
     def select(self, key):
         self.go(key)
+
+    def install_button(self):
+        btn = Gtk.Button(halign=Gtk.Align.CENTER)
+        inner = Gtk.Box(spacing=10, margin_start=10, margin_end=10, margin_top=4, margin_bottom=4)
+        inner.append(Gtk.Image.new_from_icon_name("system-software-install-symbolic"))
+        inner.append(label(tr("install"), wrap=False))
+        btn.set_child(inner)
+        btn.add_css_class("gold")
+        btn.add_css_class("pill")
+        btn.connect("clicked", lambda _b: subprocess.Popen(["liveinst"]))
+        return btn
 
     def build_news(self):
         outer, box = page_box(tr("news"), tr("news_sub"))

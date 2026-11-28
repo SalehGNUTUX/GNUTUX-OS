@@ -1,0 +1,8 @@
+#!/usr/bin/bash
+# GNUTUX OS live session: when booted with "Install GNUTUX OS" (gnutux.install=1),
+# open the installer as soon as the desktop is up. "Try GNUTUX OS" opens the
+# welcome screen instead, which has an "Install GNUTUX OS" button.
+if grep -qw 'gnutux.install=1' /proc/cmdline; then
+    exec liveinst
+fi
+exec /usr/bin/gnutux-welcome

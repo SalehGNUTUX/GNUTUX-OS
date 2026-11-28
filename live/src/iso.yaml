@@ -1,0 +1,15 @@
+# Boot menu of the GNUTUX OS ISO (Titanoboa / bootc-image-builder ISO contract v0.1.0).
+label: "GNUTUX-OS-Live"
+grub2:
+  default: 0
+  timeout: 10
+  entries:
+    - name: "Try GNUTUX OS"
+      linux: "/images/pxeboot/vmlinuz quiet rhgb root=live:CDLABEL=GNUTUX-OS-Live enforcing=0 rd.live.image"
+      initrd: "/images/pxeboot/initrd.img"
+    - name: "Install GNUTUX OS"
+      linux: "/images/pxeboot/vmlinuz quiet rhgb root=live:CDLABEL=GNUTUX-OS-Live enforcing=0 rd.live.image gnutux.install=1"
+      initrd: "/images/pxeboot/initrd.img"
+    - name: "Try GNUTUX OS (basic graphics)"
+      linux: "/images/pxeboot/vmlinuz quiet rhgb root=live:CDLABEL=GNUTUX-OS-Live enforcing=0 rd.live.image nomodeset"
+      initrd: "/images/pxeboot/initrd.img"
