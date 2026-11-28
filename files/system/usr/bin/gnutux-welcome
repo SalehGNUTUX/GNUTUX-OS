@@ -327,6 +327,8 @@ def load_json(name, default):
 
 
 def os_version():
+    if os.environ.get("GNUTUX_VERSION"):  # for screenshots and tests
+        return os.environ["GNUTUX_VERSION"]
     for path in ("/etc/os-release", "/usr/lib/os-release"):
         try:
             with open(path, encoding="utf-8") as f:

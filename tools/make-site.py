@@ -1,0 +1,321 @@
+#!/usr/bin/env python3
+"""GNUTUX OS — website (GitHub Pages, served from docs/).
+
+Run from the repository root:  python3 tools/make-site.py
+Writes docs/index.html (Arabic, right-to-left) and docs/en/index.html (English)
+from the same content below, plus docs/assets/site.css. Images live in
+docs/assets (copied from the system files; see PLAN-AR.md).
+"""
+from pathlib import Path
+import html
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+REPO = "https://github.com/SalehGNUTUX/GNUTUX-OS"
+GNUTUX = "https://salehgnutux.github.io/gnutux/"
+
+T = {
+"ar": {
+  "dir": "rtl", "lang": "ar", "other": ("English", "en/"), "root": "",
+  "title": "GNUTUX OS — نظام ذري بهوية عربية",
+  "desc": "GNUTUX OS توزيعة لينكس ذرية مبنية على Fedora Kinoite وKDE Plasma، بهوية عربية بالأسود والذهبي، للعمل والدراسة والألعاب.",
+  "nav": [("#features", "المزايا"), ("#editions", "الإصداران"), ("#look", "المظهر"), ("#install", "التثبيت")],
+  "status": "الإصدار الأول قيد البناء والاختبار",
+  "hero_title": "GNUTUX OS",
+  "hero_sub": "نظام ذري سريع وآمن بهوية عربية، بالأسود والذهبي. مبني على Fedora Kinoite وسطح مكتب KDE Plasma، جاهز للعمل والدراسة والألعاب منذ اللحظة الأولى.",
+  "cta_install": "كيف أثبّته؟", "cta_github": "المشروع على GitHub",
+  "features_title": "لماذا GNUTUX OS؟",
+  "features": [
+    ("🛡️", "ذري لا ينكسر", "النظام صورة واحدة كاملة لا تُعدَّل أجزاؤها. وإذا ظهرت مشكلة بعد تحديث، تختار النسخة السابقة من قائمة الإقلاع."),
+    ("⚡", "تحديث بلا انتظار", "يُجهَّز التحديث في الخلفية، ويُطبَّق عند إعادة التشغيل التالية العادية، دون شاشة تثبيت ولا انتظار."),
+    ("🌙", "هوية عربية كاملة", "قائمة إقلاع وشاشة إقلاع وشاشة دخول وسطح مكتب بالأسود والذهبي، ولوحة المفاتيح العربية جاهزة بجانب لوحتك (Alt+Shift)."),
+    ("✨", "ترحيب يتجدد", "شاشة ترحيب بالعربية والإنجليزية والفرنسية، تعرض «ما الجديد» بعد كل تحديث، وتثبّت الحزم الإضافية بنقرة."),
+    ("🎮", "ألعاب وبرامج ويندوز", "Steam وProton وLutris وHeroic وWine 11 مع DXVK وMangoHud وGamescope، بإعدادات جاهزة."),
+    ("🤖", "تطبيقات أندرويد", "Waydroid يُجهَّز تلقائياً عند أول إقلاع، ومعه متجر F-Droid."),
+    ("🧩", "العتاد والتعريفات", "أداة تعرض كل قطعة في جهازك وتعريفها (حرّ أو مغلق)، وتثبّت تعريف NVIDIA المناسب لبطاقتك بنقرة."),
+    ("🎨", "تخصيص KDE جاهز", "ستة أنماط لسطح المكتب بألوان GNUTUX، منها شريط القوائم الشاملة في الأعلى، ومجموعة خلفيات خاصة."),
+  ],
+  "apps_title": "برامج GNUTUX مدمجة",
+  "apps_sub": "من مشاريع GNUTUX، جاهزة في النظام:",
+  "apps": [("GT-STACER", "مراقبة النظام وتنظيفه"), ("GT-SALAT", "مواقيت الصلاة والأذكار"), ("مشكاة", "تعليم الأطفال"),
+           ("GT-IpNet", "التحكم في الشبكة"), ("GT-MARKDAWIN", "محرر Markdown"), ("XDM", "مدير التنزيل")],
+  "editions_title": "إصداران، ولكل منهما نسخة NVIDIA",
+  "ed_std": "GNUTUX OS القياسي", "ed_std_sub": "للعمل والدراسة والاستعمال اليومي",
+  "ed_pro": "GNUTUX OS الشامل", "ed_pro_sub": "القياسي مع الألعاب والإنتاج جاهزة",
+  "rows": [
+    ("الأساس والهوية والترحيب وبرامج GNUTUX", True, True),
+    ("LibreOffice وVLC وأندرويد مع F-Droid", True, True),
+    ("برامج ويندوز عبر Bottles", True, True),
+    ("Wine 11 أصلي مع DXVK", "حزمة بنقرة", True),
+    ("Steam وLutris وHeroic وProton", "حزمة بنقرة", True),
+    ("Kdenlive وOBS وAudacity وGIMP وInkscape", "حزمة بنقرة", True),
+    ("DaVinci Resolve", "بنقرة", "بنقرة"),
+  ],
+  "nvidia_note": "لبطاقات NVIDIA: نسخة لكل إصدار بالتعريف المغلق، لبطاقات RTX 20 وGTX 16 وأحدث، ونسخة بالتعريف 580 لبطاقات GTX 900 وGTX 10. وأداة «العتاد والتعريفات» تختار المناسب لبطاقتك.",
+  "look_title": "المظهر", "look_sub": "أسود وذهبي من قائمة الإقلاع حتى سطح المكتب.",
+  "shots": [("grub.jpg", "قائمة الإقلاع"), ("boot.jpg", "شاشة الإقلاع"), ("welcome-ar.jpg", "شاشة الترحيب"),
+            ("games-ar.jpg", "الألعاب والإنتاج (الشامل)"), ("bundles-ar.jpg", "حزم إضافية (القياسي)")],
+  "layouts_title": "ستة أنماط لسطح المكتب",
+  "layouts": [("classic", "كلاسيكي"), ("modern", "حديث"), ("dock", "الرصيف"), ("centered", "في الوسط"),
+              ("unity", "يونيتي"), ("topbar", "علوي بسيط")],
+  "walls_title": "خلفيات GNUTUX",
+  "walls": [("GNUTUX-3D", "ثلاثي الأبعاد"), ("GNUTUX", "الذهبي"), ("GNUTUX-Glass-Logo", "زجاجي بالشعار"),
+            ("GNUTUX-Glass", "زجاجي"), ("GNUTUX-Arabesque", "أرابيسك"), ("GNUTUX-Waves", "أمواج"), ("GNUTUX-Minimal", "بسيط")],
+  "install_title": "التثبيت",
+  "install_status": "الإصدار الأول قيد البناء والاختبار الآن. ستُنشر هنا ملفات ISO للتجربة قبل التثبيت ثم التثبيت، بعد نجاح الاختبار.",
+  "iso": "تنزيل ISO", "soon": "قريباً",
+  "rebase_title": "من نظام Fedora ذري مثبّت (Kinoite أو Silverblue)",
+  "rebase_note": "بعد نشر الإصدار الأول، يمكنك التحويل إليه مباشرة. استبدل gnutux-os بـ gnutux-os-pro للإصدار الشامل، وأضف ‎-nvidia أو ‎-nvidia-580 لبطاقات NVIDIA:",
+  "req_title": "المتطلبات",
+  "req": ["معالج 64-bit وذاكرة 8 GB (4 GB كحد أدنى)", "مساحة 64 GB على الأقل", "إقلاع UEFI (Secure Boot مدعوم)"],
+  "footer_credit": "مبني على Fedora Kinoite وKDE Plasma بأداة BlueBuild. خطة المشروع مستوحاة من توزيعة سديم.",
+  "footer_license": "الرخصة: GPL-3.0",
+  "gnutux_projects": "مشاريع GNUTUX",
+},
+"en": {
+  "dir": "ltr", "lang": "en", "other": ("العربية", "../"), "root": "../",
+  "title": "GNUTUX OS — an atomic system with an Arabic identity",
+  "desc": "GNUTUX OS is an atomic Linux distribution built on Fedora Kinoite and KDE Plasma, with an Arabic identity in black and gold, for work, study and games.",
+  "nav": [("#features", "Features"), ("#editions", "Editions"), ("#look", "Look"), ("#install", "Install")],
+  "status": "First release being built and tested",
+  "hero_title": "GNUTUX OS",
+  "hero_sub": "A fast, safe atomic system with an Arabic identity, in black and gold. Built on Fedora Kinoite and KDE Plasma, ready for work, study and games from the very first boot.",
+  "cta_install": "How to install", "cta_github": "Project on GitHub",
+  "features_title": "Why GNUTUX OS?",
+  "features": [
+    ("🛡️", "Atomic and unbreakable", "The system is one complete image that is never changed piece by piece. If an update causes trouble, pick the previous version in the boot menu."),
+    ("⚡", "Updates with no waiting", "Updates are prepared in the background and apply at your next normal restart: no install screen, no waiting."),
+    ("🌙", "A full Arabic identity", "Boot menu, boot splash, login screen and desktop in black and gold, with the Arabic keyboard ready next to yours (Alt+Shift)."),
+    ("✨", "A welcome that stays current", "A welcome screen in Arabic, English and French that shows what's new after every update and installs extra bundles in one click."),
+    ("🎮", "Games and Windows programs", "Steam, Proton, Lutris, Heroic and Wine 11 with DXVK, MangoHud and Gamescope, already configured."),
+    ("🤖", "Android apps", "Waydroid sets itself up on first boot, with the F-Droid store."),
+    ("🧩", "Hardware and drivers", "A tool that shows every part of your computer and its driver (free or proprietary), and installs the right NVIDIA driver in one click."),
+    ("🎨", "KDE, customized", "Six desktop layouts in the GNUTUX colors, including a global menu bar on top, and a wallpaper collection."),
+  ],
+  "apps_title": "GNUTUX apps built in",
+  "apps_sub": "From the GNUTUX projects, ready in the system:",
+  "apps": [("GT-STACER", "System monitor and cleaner"), ("GT-SALAT", "Prayer times and adhkar"), ("Mishkat", "Learning for children"),
+           ("GT-IpNet", "Network control"), ("GT-MARKDAWIN", "Markdown editor"), ("XDM", "Download manager")],
+  "editions_title": "Two editions, each with an NVIDIA version",
+  "ed_std": "GNUTUX OS", "ed_std_sub": "For work, study and everyday use",
+  "ed_pro": "GNUTUX OS Pro", "ed_pro_sub": "Standard plus gaming and production, ready",
+  "rows": [
+    ("Base, identity, welcome and GNUTUX apps", True, True),
+    ("LibreOffice, VLC, Android with F-Droid", True, True),
+    ("Windows programs through Bottles", True, True),
+    ("Native Wine 11 with DXVK", "One-click bundle", True),
+    ("Steam, Lutris, Heroic, Proton", "One-click bundle", True),
+    ("Kdenlive, OBS, Audacity, GIMP, Inkscape", "One-click bundle", True),
+    ("DaVinci Resolve", "One click", "One click"),
+  ],
+  "nvidia_note": "For NVIDIA cards: a version of each edition with the proprietary driver for RTX 20, GTX 16 and newer, and one with driver 580 for GTX 900 and GTX 10. The \"Hardware and drivers\" tool picks the right one for your card.",
+  "look_title": "The look", "look_sub": "Black and gold from the boot menu to the desktop.",
+  "shots": [("grub.jpg", "Boot menu"), ("boot.jpg", "Boot splash"), ("welcome-en.jpg", "Welcome screen"),
+            ("games-en.jpg", "Games and production (Pro)"), ("bundles-en.jpg", "Extra bundles (Standard)")],
+  "layouts_title": "Six desktop layouts",
+  "layouts": [("classic", "Classic"), ("modern", "Modern"), ("dock", "Dock"), ("centered", "Centered"),
+              ("unity", "Unity"), ("topbar", "Top minimal")],
+  "walls_title": "GNUTUX wallpapers",
+  "walls": [("GNUTUX-3D", "3D"), ("GNUTUX", "Gold"), ("GNUTUX-Glass-Logo", "Glass logo"),
+            ("GNUTUX-Glass", "Glass"), ("GNUTUX-Arabesque", "Arabesque"), ("GNUTUX-Waves", "Waves"), ("GNUTUX-Minimal", "Minimal")],
+  "install_title": "Install",
+  "install_status": "The first release is being built and tested right now. ISO images to try and then install will be published here once testing passes.",
+  "iso": "Download ISO", "soon": "Soon",
+  "rebase_title": "From an installed Fedora Atomic system (Kinoite or Silverblue)",
+  "rebase_note": "Once the first release is published, you can switch to it directly. Replace gnutux-os with gnutux-os-pro for the Pro edition, and add -nvidia or -nvidia-580 for NVIDIA cards:",
+  "req_title": "Requirements",
+  "req": ["64-bit processor and 8 GB of memory (4 GB minimum)", "At least 64 GB of storage", "UEFI boot (Secure Boot supported)"],
+  "footer_credit": "Built on Fedora Kinoite and KDE Plasma with BlueBuild. The project plan was inspired by the Sadeem distribution.",
+  "footer_license": "License: GPL-3.0",
+  "gnutux_projects": "GNUTUX projects",
+},
+}
+
+REBASE = """rpm-ostree rebase ostree-unverified-registry:ghcr.io/salehgnutux/gnutux-os:latest
+systemctl reboot
+rpm-ostree rebase ostree-image-signed:docker://ghcr.io/salehgnutux/gnutux-os:latest
+systemctl reboot"""
+
+CSS = """
+:root { --gold:#D9AA2A; --gold-hi:#EED229; --ink:#F1E9D2; --muted:#A39C8A; --bg:#07060A; --glass:rgba(30,28,22,.55);
+        --line:rgba(217,170,42,.32); }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--ink); line-height:1.7;
+       font-family:"Noto Kufi Arabic","Noto Sans Arabic","Noto Sans","Segoe UI",system-ui,sans-serif; }
+a { color:var(--gold-hi); }
+.wrap { max-width:1140px; margin:0 auto; padding:0 22px; }
+header.top { position:sticky; top:0; z-index:10; backdrop-filter:blur(14px); background:rgba(7,6,10,.72);
+             border-bottom:1px solid var(--line); }
+header.top .wrap { display:flex; align-items:center; gap:18px; height:64px; }
+.brand { display:flex; align-items:center; gap:10px; font-weight:800; color:var(--gold-hi); text-decoration:none; font-size:1.15rem; }
+.brand img { width:36px; height:36px; }
+nav { display:flex; gap:18px; margin-inline-start:auto; flex-wrap:wrap; }
+nav a { color:var(--ink); text-decoration:none; opacity:.85; }
+nav a:hover { color:var(--gold-hi); opacity:1; }
+.lang { border:1px solid var(--line); border-radius:999px; padding:2px 12px; text-decoration:none; }
+.hero { position:relative; min-height:min(86vh,860px); display:flex; align-items:center; overflow:hidden; }
+.hero::before { content:""; position:absolute; inset:0; background:url(%ROOT%assets/hero.jpg) center/cover no-repeat; }
+.hero::after { content:""; position:absolute; inset:0;
+               background:linear-gradient(180deg,rgba(7,6,10,.35),rgba(7,6,10,.55) 55%,var(--bg)); }
+.hero .wrap { position:relative; z-index:1; text-align:center; padding-top:min(26vh,240px); padding-bottom:40px; }
+.badge { display:inline-block; background:rgba(217,170,42,.16); border:1px solid var(--line); color:var(--gold-hi);
+         border-radius:999px; padding:4px 16px; font-size:.9rem; }
+.hero h1 { font-size:clamp(2.6rem,7vw,5rem); margin:.3em 0 .1em; color:var(--gold-hi); letter-spacing:.02em;
+           text-shadow:0 4px 30px rgba(0,0,0,.8); }
+.hero p { max-width:720px; margin:0 auto 1.6em; font-size:1.15rem; text-shadow:0 2px 14px rgba(0,0,0,.9); }
+.btn { display:inline-block; padding:.7em 1.6em; border-radius:12px; font-weight:700; text-decoration:none; margin:.3em; }
+.btn.gold { background:linear-gradient(180deg,var(--gold-hi),var(--gold)); color:#120E05; }
+.btn.glass { background:rgba(217,170,42,.10); border:1px solid rgba(217,170,42,.5); color:var(--ink); }
+.btn.off { opacity:.55; pointer-events:none; }
+section { padding:72px 0; }
+h2 { color:var(--gold-hi); font-size:clamp(1.6rem,3.5vw,2.3rem); margin:0 0 .3em; }
+.sub { color:var(--muted); margin:0 0 1.8em; }
+.grid { display:grid; gap:18px; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); }
+.card { background:var(--glass); border:1px solid var(--line); border-radius:18px; padding:22px;
+        box-shadow:inset 0 1px rgba(255,240,200,.07),0 12px 30px rgba(0,0,0,.45); }
+.card h3 { margin:.2em 0 .3em; color:var(--ink); font-size:1.1rem; }
+.card p { margin:0; color:var(--muted); }
+.icon { font-size:1.7rem; }
+.apps { display:flex; flex-wrap:wrap; gap:10px; }
+.apps span { background:var(--glass); border:1px solid var(--line); border-radius:999px; padding:6px 16px; }
+.apps b { color:var(--gold-hi); }
+table { width:100%; border-collapse:separate; border-spacing:0; background:var(--glass); border:1px solid var(--line);
+        border-radius:18px; overflow:hidden; }
+th, td { padding:14px 16px; text-align:start; border-bottom:1px solid rgba(217,170,42,.14); }
+th { background:rgba(217,170,42,.12); color:var(--gold-hi); }
+th small { display:block; color:var(--muted); font-weight:400; }
+tr:last-child td { border-bottom:0; }
+td.c { text-align:center; } .yes { color:var(--gold-hi); font-weight:800; } .opt { color:var(--muted); }
+.note { margin-top:16px; color:var(--muted); }
+.shots { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); }
+figure { margin:0; background:var(--glass); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+figure img { display:block; width:100%; height:auto; }
+figcaption { padding:10px 14px; color:var(--muted); font-size:.95rem; }
+.thumbs { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
+.thumbs figcaption { padding:6px 10px; font-size:.85rem; }
+pre { direction:ltr; text-align:left; background:#000; border:1px solid var(--line); border-radius:12px; padding:16px;
+      overflow-x:auto; color:var(--gold-hi); font-size:.92rem; }
+ul.req { padding-inline-start:1.2em; color:var(--muted); }
+footer { border-top:1px solid var(--line); padding:32px 0; color:var(--muted); font-size:.92rem; }
+footer .wrap { display:flex; flex-wrap:wrap; gap:12px 28px; justify-content:space-between; }
+@media (max-width:640px) { nav { display:none; } .hero .wrap { padding-top:min(18vh,140px); } }
+"""
+
+
+def e(s):
+    return html.escape(s, quote=True)
+
+
+def page(k):
+    t = T[k]
+    root = t["root"]
+    a = root + "assets/"
+    nav = "".join(f'<a href="{h}">{e(n)}</a>' for h, n in t["nav"])
+    feats = "".join(f'<div class="card"><div class="icon">{i}</div><h3>{e(h)}</h3><p>{e(p)}</p></div>'
+                    for i, h, p in t["features"])
+    apps = "".join(f"<span><b>{e(n)}</b> · {e(d)}</span>" for n, d in t["apps"])
+
+    def cell(v):
+        if v is True:
+            return '<td class="c yes">✓</td>'
+        return f'<td class="c opt">{e(v)}</td>'
+    rows = "".join(f"<tr><td>{e(r)}</td>{cell(s)}{cell(p)}</tr>" for r, s, p in t["rows"])
+    shots = "".join(f'<figure><img loading="lazy" src="{a}shots/{f}" alt="{e(c)}"><figcaption>{e(c)}</figcaption></figure>'
+                    for f, c in t["shots"])
+    lays = "".join(f'<figure><img loading="lazy" src="{a}layouts/{i}.jpg" alt="{e(n)}"><figcaption>{e(n)}</figcaption></figure>'
+                   for i, n in t["layouts"])
+    walls = "".join(f'<figure><img loading="lazy" src="{a}wallpapers/{i}.jpg" alt="{e(n)}"><figcaption>{e(n)}</figcaption></figure>'
+                    for i, n in t["walls"])
+    req = "".join(f"<li>{e(r)}</li>" for r in t["req"])
+    return f"""<!doctype html>
+<html lang="{t['lang']}" dir="{t['dir']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(t['title'])}</title>
+<meta name="description" content="{e(t['desc'])}">
+<meta property="og:title" content="{e(t['title'])}">
+<meta property="og:description" content="{e(t['desc'])}">
+<meta property="og:image" content="https://salehgnutux.github.io/GNUTUX-OS/assets/hero.jpg">
+<link rel="icon" href="{a}favicon.png">
+<link rel="alternate" hreflang="ar" href="https://salehgnutux.github.io/GNUTUX-OS/">
+<link rel="alternate" hreflang="en" href="https://salehgnutux.github.io/GNUTUX-OS/en/">
+<link rel="stylesheet" href="{a}site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="{root or './'}"><img src="{a}logo.png" alt="">GNUTUX OS</a>
+  <nav>{nav}</nav>
+  <a class="lang" href="{t['other'][1]}">{e(t['other'][0])}</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="badge">{e(t['status'])}</span>
+  <h1>{e(t['hero_title'])}</h1>
+  <p>{e(t['hero_sub'])}</p>
+  <a class="btn gold" href="#install">{e(t['cta_install'])}</a>
+  <a class="btn glass" href="{REPO}">{e(t['cta_github'])}</a>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <h2>{e(t['features_title'])}</h2>
+  <div class="grid">{feats}</div>
+  <h2 style="margin-top:56px">{e(t['apps_title'])}</h2>
+  <p class="sub">{e(t['apps_sub'])}</p>
+  <div class="apps">{apps}</div>
+</div></section>
+
+<section id="editions"><div class="wrap">
+  <h2>{e(t['editions_title'])}</h2>
+  <table>
+    <tr><th></th><th>{e(t['ed_std'])}<small>{e(t['ed_std_sub'])}</small></th>
+        <th>{e(t['ed_pro'])}<small>{e(t['ed_pro_sub'])}</small></th></tr>
+    {rows}
+  </table>
+  <p class="note">{e(t['nvidia_note'])}</p>
+</div></section>
+
+<section id="look"><div class="wrap">
+  <h2>{e(t['look_title'])}</h2>
+  <p class="sub">{e(t['look_sub'])}</p>
+  <div class="shots">{shots}</div>
+  <h2 style="margin-top:56px">{e(t['layouts_title'])}</h2>
+  <div class="shots">{lays}</div>
+  <h2 style="margin-top:56px">{e(t['walls_title'])}</h2>
+  <div class="thumbs">{walls}</div>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <h2>{e(t['install_title'])}</h2>
+  <p class="sub">{e(t['install_status'])}</p>
+  <a class="btn gold off" href="#install">{e(t['iso'])} · {e(t['soon'])}</a>
+  <h3 style="margin-top:36px">{e(t['rebase_title'])}</h3>
+  <p class="note">{e(t['rebase_note'])}</p>
+  <pre>{e(REBASE)}</pre>
+  <h3>{e(t['req_title'])}</h3>
+  <ul class="req">{req}</ul>
+</div></section>
+
+<footer><div class="wrap">
+  <span>{e(t['footer_credit'])}</span>
+  <span>{e(t['footer_license'])} · <a href="{REPO}">GitHub</a> · <a href="{GNUTUX}">{e(t['gnutux_projects'])}</a></span>
+</div></footer>
+</body>
+</html>
+"""
+
+
+def main():
+    (DOCS / "assets").mkdir(parents=True, exist_ok=True)
+    (DOCS / "en").mkdir(parents=True, exist_ok=True)
+    # one stylesheet for both pages; the hero image path is relative to the stylesheet
+    (DOCS / "assets" / "site.css").write_text(CSS.replace("%ROOT%assets/", ""), encoding="utf-8")
+    (DOCS / "index.html").write_text(page("ar"), encoding="utf-8")
+    (DOCS / "en" / "index.html").write_text(page("en"), encoding="utf-8")
+    (DOCS / ".nojekyll").write_text("", encoding="utf-8")
+    print("site written to docs/")
+
+
+if __name__ == "__main__":
+    main()
