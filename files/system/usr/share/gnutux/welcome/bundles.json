@@ -1,0 +1,104 @@
+{
+  "production": {
+    "icon": "applications-multimedia",
+    "name": {
+      "ar": "حزمة الإنتاج",
+      "en": "Production bundle",
+      "fr": "Pack production"
+    },
+    "desc": {
+      "ar": "مونتاج الفيديو، وتسجيل الشاشة والبث، والصوت، وتحرير الصور، والرسم المتجهي.",
+      "en": "Video editing, screen recording and streaming, audio, photo editing and vector drawing.",
+      "fr": "Montage vidéo, enregistrement d'écran et diffusion, audio, retouche photo et dessin vectoriel."
+    },
+    "size": {
+      "ar": "قرابة 1.5 GB",
+      "en": "about 1.5 GB",
+      "fr": "environ 1,5 Go"
+    },
+    "apps": [
+      "Kdenlive",
+      "OBS Studio",
+      "Audacity",
+      "EasyEffects",
+      "GIMP",
+      "Inkscape"
+    ],
+    "flatpaks": [
+      "org.kde.kdenlive",
+      "com.obsproject.Studio",
+      "org.audacityteam.Audacity",
+      "com.github.wwmm.easyeffects",
+      "org.gimp.GIMP",
+      "org.inkscape.Inkscape"
+    ],
+    "rpms": [],
+    "post": ""
+  },
+  "gaming": {
+    "icon": "input-gaming",
+    "name": {
+      "ar": "حزمة الألعاب",
+      "en": "Gaming bundle",
+      "fr": "Pack jeux"
+    },
+    "desc": {
+      "ar": "متاجر الألعاب ومشغّلاتها مع Proton، وMangoHud وGamescope، بإعدادات جاهزة.",
+      "en": "Game stores and launchers with Proton, plus MangoHud and Gamescope, ready to play.",
+      "fr": "Boutiques et lanceurs de jeux avec Proton, MangoHud et Gamescope, prêts à jouer."
+    },
+    "size": {
+      "ar": "قرابة 2 GB",
+      "en": "about 2 GB",
+      "fr": "environ 2 Go"
+    },
+    "apps": [
+      "Steam",
+      "Lutris",
+      "Heroic",
+      "ProtonUp-Qt",
+      "protontricks",
+      "MangoHud",
+      "Gamescope"
+    ],
+    "flatpaks": [
+      "com.valvesoftware.Steam",
+      "net.lutris.Lutris",
+      "com.heroicgameslauncher.hgl",
+      "net.davidotek.pupgui2",
+      "com.github.Matoking.protontricks"
+    ],
+    "rpms": [],
+    "post": "gaming-setup"
+  },
+  "wine": {
+    "icon": "wine",
+    "name": {
+      "ar": "حزمة Wine",
+      "en": "Wine bundle",
+      "fr": "Pack Wine"
+    },
+    "desc": {
+      "ar": "Wine 11 الأصلي مع مكتباته، ومعه winetricks وDXVK. برامج ويندوز تفتح بنقرة مزدوجة. يلزم إعادة التشغيل بعد التثبيت.",
+      "en": "Native Wine 11 with its 32-bit libraries, winetricks and DXVK. .exe files open on double click. Needs a restart.",
+      "fr": "Wine 11 natif avec ses bibliothèques 32 bits, winetricks et DXVK. Les .exe s'ouvrent par double clic. Redémarrage nécessaire."
+    },
+    "size": {
+      "ar": "قرابة 1 GB",
+      "en": "about 1 GB",
+      "fr": "environ 1 Go"
+    },
+    "apps": [
+      "Wine 11",
+      "winetricks",
+      "DXVK"
+    ],
+    "flatpaks": [],
+    "rpms": [
+      "wine",
+      "winetricks",
+      "wine-dxvk"
+    ],
+    "post": "wine-defaults"
+  }
+}

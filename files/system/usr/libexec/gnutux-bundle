@@ -1,0 +1,65 @@
+#!/usr/bin/bash
+# GNUTUX OS — install or remove an optional bundle (Standard edition).
+#   pkexec /usr/libexec/gnutux-bundle install|remove production|gaming|wine
+# Runs as root through polkit (org.gnutux.bundle). It only accepts bundle names
+# defined in the root-owned /usr/share/gnutux/welcome/bundles.json and reads the
+# package lists from there, never from the caller.
+# Output lines "STEP: ..." are shown as progress by GNUTUX Welcome;
+# "REBOOT" means the change applies after a restart.
+set -euo pipefail
+BUNDLES=/usr/share/gnutux/welcome/bundles.json
+FLATHUB=https://dl.flathub.org/repo/flathub.flatpakrepo
+action="${1:-}"; name="${2:-}"
+case "$action" in install|remove) ;; *) echo "usage: $0 install|remove <bundle>" >&2; exit 2 ;; esac
+[[ "$name" =~ ^[a-z]+$ ]] || { echo "invalid bundle name" >&2; exit 2; }
+DRY="${GNUTUX_BUNDLE_DRYRUN:-0}"
+run() { if [ "$DRY" = 1 ]; then echo "DRY: $*"; else "$@"; fi; }
+
+field() {  # field <key> -> one value per line
+    python3 -I - "$BUNDLES" "$name" "$1" <<'PY'
+import json, sys
+data = json.load(open(sys.argv[1], encoding="utf-8"))
+if sys.argv[2] not in data:
+    sys.exit(3)
+val = data[sys.argv[2]].get(sys.argv[3], [])
+for v in ([val] if isinstance(val, str) else val):
+    if v:
+        print(v)
+PY
+}
+field name >/dev/null 2>&1 || { echo "unknown bundle: $name" >&2; exit 2; }
+mapfile -t flatpaks < <(field flatpaks)
+mapfile -t rpms < <(field rpms)
+post="$(field post)"
+
+if [ "$action" = install ]; then
+    if [ "${#flatpaks[@]}" -gt 0 ]; then
+        echo "STEP: flathub"
+        run flatpak remote-add --system --if-not-exists flathub "$FLATHUB"
+        for app in "${flatpaks[@]}"; do
+            echo "STEP: $app"
+            run flatpak install --system -y --noninteractive flathub "$app"
+        done
+    fi
+    if [ "${#rpms[@]}" -gt 0 ]; then
+        echo "STEP: ${rpms[*]}"
+        run rpm-ostree install --idempotent --allow-inactive "${rpms[@]}"
+        echo "REBOOT"
+    fi
+    case "$post" in
+        gaming-setup) echo "STEP: MangoHud + Gamescope"; run /usr/libexec/gnutux-gaming-setup ;;
+        wine-defaults) echo "STEP: .exe -> Wine"; run /usr/libexec/gnutux-wine-defaults /etc/xdg/mimeapps.list ;;
+    esac
+else
+    if [ "${#flatpaks[@]}" -gt 0 ]; then
+        echo "STEP: remove"
+        run flatpak uninstall --system -y --noninteractive "${flatpaks[@]}" || true
+        run flatpak uninstall --system -y --noninteractive --unused || true
+    fi
+    if [ "${#rpms[@]}" -gt 0 ]; then
+        echo "STEP: ${rpms[*]}"
+        run rpm-ostree uninstall --allow-inactive "${rpms[@]}"
+        echo "REBOOT"
+    fi
+fi
+echo "DONE"

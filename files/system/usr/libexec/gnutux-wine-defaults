@@ -1,0 +1,25 @@
+#!/usr/bin/python3
+# GNUTUX OS — make Windows programs (.exe/.msi/.lnk) open with Wine on double
+# click, with Bottles under "Open with". Merges into /etc/xdg/mimeapps.list and
+# keeps every other default already there.
+import configparser
+import pathlib
+import sys
+
+path = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/etc/xdg/mimeapps.list")
+cp = configparser.RawConfigParser(strict=False, delimiters=("=",))
+cp.optionxform = str
+if path.exists():
+    cp.read(path)
+for sec in ("Default Applications", "Added Associations"):
+    if not cp.has_section(sec):
+        cp.add_section(sec)
+for mime in ("application/x-ms-dos-executable", "application/x-msdownload",
+             "application/vnd.microsoft.portable-executable", "application/x-msi",
+             "application/x-ms-shortcut", "application/x-wine-extension-msp"):
+    cp.set("Default Applications", mime, "wine.desktop")
+    cp.set("Added Associations", mime, "wine.desktop;com.usebottles.bottles.desktop;")
+path.parent.mkdir(parents=True, exist_ok=True)
+with path.open("w") as f:
+    cp.write(f, space_around_delimiters=False)
+print(f"Wine defaults written to {path}")

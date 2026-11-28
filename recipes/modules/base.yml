@@ -31,6 +31,9 @@ modules:
       - langpacks-ar
       - langpacks-fr
       - fastfetch
+      # Game controller udev rules (tiny): needed by Steam in both editions,
+      # including the Standard edition's optional gaming bundle
+      - steam-devices
       # Android apps
       - waydroid
 

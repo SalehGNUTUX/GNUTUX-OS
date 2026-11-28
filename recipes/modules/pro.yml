@@ -3,10 +3,9 @@
 modules:
   - type: rpm-ostree
     install:
-      # Gaming (gamemode is already in Kinoite): overlay, compositor, controller udev rules
+      # Gaming (gamemode is already in Kinoite; steam-devices is in the base): overlay, compositor
       - mangohud
       - gamescope
-      - steam-devices
       # Windows apps and games: native Wine 11 (pulls its 32-bit libraries, ~0.7-1 GB),
       # winetricks, and DXVK (Direct3D 9/10/11 over Vulkan) as Wine's default
       - wine

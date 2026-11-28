@@ -75,11 +75,18 @@ UI = {
         "links": "روابط",
         "show_news": "اعرض «ما الجديد» بعد التحديثات",
         "start": "لنبدأ",
+        "bundles": "حزم إضافية",
+        "bundles_sub": "أضف ما تحتاجه بنقرة واحدة. تُنزَّل من Flathub ومستودعات Fedora، فتحتاج إلى اتصال بالإنترنت.",
+        "b_install": "تثبيت", "b_remove": "إزالة", "b_restart": "أعد التشغيل الآن",
+        "b_installed": "مثبّتة", "b_partial": "مثبّتة جزئياً", "b_none": "غير مثبّتة",
+        "b_pending": "جاهزة، وتعمل بعد إعادة التشغيل", "b_working": "جارٍ العمل…",
+        "b_failed": "تعذّر الإكمال. تحقّق من الاتصال وحاول مرة أخرى.", "b_cancelled": "أُلغيت العملية.",
+        "b_includes": "تتضمن: {apps}", "b_size": "الحجم: {size}",
         "install": "ثبّت {name}",
         "live_note": "أنت تجرّب {name} دون تثبيت، ولن يُحفظ شيء بعد إعادة التشغيل.",
         "games_std": "برامج ويندوز", "games_std_sub": "برامج ويندوز تعمل داخل Bottles في بيئات معزولة.",
         "studio": "الإنتاج: الفيديو والصوت والتصميم",
-        "pro_note": "تريد ألعاب Steam وProton وWine الأصلي وبرامج الإنتاج؟ كلها جاهزة في إصدار GNUTUX OS Pro.",
+        "pro_note": "تريد ألعاب Steam وWine الأصلي وبرامج الإنتاج؟ أضفها بنقرة من صفحة «حزم إضافية»، أو استعمل إصدار GNUTUX OS Pro الذي يأتي بها جاهزة.",
     },
     "en": {
         "title": "Welcome to {name}",
@@ -101,11 +108,18 @@ UI = {
         "links": "Links",
         "show_news": "Show \"What's new\" after updates",
         "start": "Get started",
+        "bundles": "Extra bundles",
+        "bundles_sub": "Add what you need with one click. Bundles download from Flathub and Fedora, so you need an internet connection.",
+        "b_install": "Install", "b_remove": "Remove", "b_restart": "Restart now",
+        "b_installed": "Installed", "b_partial": "Partly installed", "b_none": "Not installed",
+        "b_pending": "Ready; active after a restart", "b_working": "Working…",
+        "b_failed": "Could not finish. Check your connection and try again.", "b_cancelled": "Cancelled.",
+        "b_includes": "Includes: {apps}", "b_size": "Size: {size}",
         "install": "Install {name}",
         "live_note": "You are trying {name} without installing it; nothing is kept after a restart.",
         "games_std": "Windows programs", "games_std_sub": "Windows programs run inside Bottles, in isolated environments.",
         "studio": "Production: video, audio and design",
-        "pro_note": "Want Steam games, Proton, native Wine and production apps? They all come ready in GNUTUX OS Pro.",
+        "pro_note": "Want Steam games, native Wine and production apps? Add them with one click from \"Extra bundles\", or use GNUTUX OS Pro, which ships them ready.",
     },
     "fr": {
         "title": "Bienvenue dans {name}",
@@ -127,11 +141,18 @@ UI = {
         "links": "Liens",
         "show_news": "Afficher « Nouveautés » après les mises à jour",
         "start": "Commencer",
+        "bundles": "Packs supplémentaires",
+        "bundles_sub": "Ajoutez ce dont vous avez besoin en un clic. Les packs viennent de Flathub et de Fedora : une connexion Internet est nécessaire.",
+        "b_install": "Installer", "b_remove": "Supprimer", "b_restart": "Redémarrer maintenant",
+        "b_installed": "Installé", "b_partial": "Installé en partie", "b_none": "Non installé",
+        "b_pending": "Prêt ; actif après un redémarrage", "b_working": "En cours…",
+        "b_failed": "Impossible de terminer. Vérifiez la connexion et réessayez.", "b_cancelled": "Annulé.",
+        "b_includes": "Comprend : {apps}", "b_size": "Taille : {size}",
         "install": "Installer {name}",
         "live_note": "Vous essayez {name} sans l'installer ; rien n'est conservé après un redémarrage.",
         "games_std": "Programmes Windows", "games_std_sub": "Les programmes Windows s'exécutent dans Bottles, dans des environnements isolés.",
         "studio": "Production : vidéo, audio et graphisme",
-        "pro_note": "Envie de jeux Steam, de Proton, de Wine natif et d'applications de production ? Tout est prêt dans GNUTUX OS Pro.",
+        "pro_note": "Envie de jeux Steam, de Wine natif et d'applications de production ? Ajoutez-les en un clic depuis « Packs supplémentaires », ou utilisez GNUTUX OS Pro qui les fournit prêts.",
     },
 }
 
@@ -274,6 +295,10 @@ def rpm_version(name):
 
 
 def label(text, css=None, wrap=True, xalign=0.0):
+    if L == "ar" and text and "code" not in (css or "").split():
+        # A paragraph that starts with a Latin word ("Wine ...") would otherwise
+        # be laid out left-to-right; the RIGHT-TO-LEFT MARK fixes its direction.
+        text = "\u200f" + text
     lbl = Gtk.Label(label=text, wrap=wrap, xalign=xalign)
     lbl.set_wrap_mode(2)  # Pango.WrapMode.WORD_CHAR
     if css:
@@ -311,7 +336,7 @@ class Welcome(Adw.Application):
         autostart = "--autostart" in args
         start_page = "home"
         for i, a in enumerate(args):
-            if a == "--page" and i + 1 < len(args) and args[i + 1] in ("home", "news", "apps", "games", "system"):
+            if a == "--page" and i + 1 < len(args) and args[i + 1] in ("home", "news", "apps", "games", "bundles", "system"):
                 start_page = args[i + 1]
         if autostart:
             newest = newest_news_date(self.news)
@@ -334,6 +359,8 @@ class Welcome(Adw.Application):
     # ---- window --------------------------------------------------------------
     def present(self, start_page):
         if self.win:  # already open (e.g. "What's new" from the menu): switch page
+            if start_page not in self.page_keys:
+                start_page = "home"
             self.sidebar.select_row(self.sidebar.get_row_at_index(self.page_keys.index(start_page)))
             self.win.present()
             return
@@ -356,6 +383,8 @@ class Welcome(Adw.Application):
             ("games", tr("games") if EDITION == "pro" else tr("games_std"), "input-gaming-symbolic", self.build_games),
             ("system", tr("system"), "emblem-system-symbolic", self.build_system),
         ]
+        if EDITION != "pro" and not LIVE:
+            pages.insert(4, ("bundles", tr("bundles"), "list-add-symbolic", self.build_bundles))
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, hexpand=True, vexpand=True)
         for key, _title, _icon, build in pages:
             self.stack.add_named(build(), key)
@@ -406,6 +435,8 @@ class Welcome(Adw.Application):
         root.append(content)
         self.win.set_content(root)
 
+        if start_page not in self.page_keys:
+            start_page = "home"
         sidebar.select_row(sidebar.get_row_at_index(self.page_keys.index(start_page)))
         self.win.present()
         self.remember()  # also covers logging out with the window still open
@@ -498,7 +529,8 @@ class Welcome(Adw.Application):
         return outer
 
     def app_list(self, entries):
-        entries = [e for e in entries if EDITION in e.get("editions", ["standard", "pro"])]
+        entries = [e for e in entries
+                   if EDITION in e.get("editions", ["standard", "pro"]) or find_app(e)]
         card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         card.add_css_class("glass")
         for e in entries:
@@ -580,7 +612,17 @@ class Welcome(Adw.Application):
         if EDITION != "pro":
             outer, box = page_box(tr("games_std"), tr("games_std_sub"))
             box.append(self.app_list(self.catalog.get("games", [])))
+            studio = [e for e in self.catalog.get("studio", []) if find_app(e)]
+            if studio:
+                box.append(label(tr("studio"), "news-date"))
+                box.append(self.app_list(studio))
             box.append(self.tips_card([("pro_note", None)]))
+            if not LIVE:
+                b = Gtk.Button(label=tr("bundles"), halign=Gtk.Align.START)
+                b.add_css_class("glass-btn")
+                b.connect("clicked", lambda _b: self.sidebar.select_row(
+                    self.sidebar.get_row_at_index(self.page_keys.index("bundles"))))
+                box.append(b)
             return outer
         outer, box = page_box(tr("games"), tr("games_sub"))
         box.append(self.app_list(self.catalog.get("games", [])))
@@ -589,6 +631,159 @@ class Welcome(Adw.Application):
         box.append(label(tr("studio"), "news-date"))
         box.append(self.app_list(self.catalog.get("studio", [])))
         return outer
+
+    # ---- optional bundles (Standard edition) ----------------------------------
+    def bundle_status(self, b):
+        """Return none, partial, installed or pending (installed, needs a restart)."""
+        flatpaks, rpms = b.get("flatpaks", []), b.get("rpms", [])
+        have = 0
+        if flatpaks:
+            try:
+                out = subprocess.run(["flatpak", "list", "--system", "--app", "--columns=application"],
+                                     capture_output=True, text=True, timeout=15).stdout.split()
+            except (OSError, subprocess.SubprocessError):
+                out = []
+            have += sum(1 for f in flatpaks if f in out)
+        if rpms:
+            installed = [r for r in rpms if rpm_version(r)]
+            have += len(installed)
+            if len(installed) < len(rpms) and self.rpms_staged(rpms):
+                return "pending"
+        total = len(flatpaks) + len(rpms)
+        if have == 0:
+            return "none"
+        return "installed" if have == total else "partial"
+
+    @staticmethod
+    def rpms_staged(rpms):
+        try:
+            st = json.loads(subprocess.run(["rpm-ostree", "status", "--json"], capture_output=True,
+                                           text=True, timeout=20).stdout or "{}")
+        except (OSError, subprocess.SubprocessError, ValueError):
+            return False
+        for d in st.get("deployments", []):
+            if d.get("booted"):
+                return False  # reached the booted deployment: nothing newer is staged
+            if set(rpms) <= set(d.get("requested-packages", [])):
+                return True
+        return False
+
+    def build_bundles(self):
+        outer, box = page_box(tr("bundles"), tr("bundles_sub"))
+        self.bundle_ui = {}
+        for key, b in load_json("bundles.json", {}).items():
+            card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+            card.add_css_class("glass")
+            inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_top=16, margin_bottom=16,
+                            margin_start=18, margin_end=18)
+            head = Gtk.Box(spacing=14)
+            icon = Gtk.Image.new_from_icon_name(b.get("icon", "package-x-generic"))
+            icon.set_pixel_size(44)
+            head.append(icon)
+            text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True)
+            text.append(label(loc(b.get("name", {})), "app-name"))
+            status = label("", "news-date")
+            text.append(status)
+            head.append(text)
+            spinner = Gtk.Spinner(valign=Gtk.Align.CENTER)
+            head.append(spinner)
+            btn = Gtk.Button(valign=Gtk.Align.CENTER)
+            head.append(btn)
+            inner.append(head)
+            inner.append(label(loc(b.get("desc", {}))))
+            inner.append(label(tr("b_includes", apps="، ".join(b["apps"]) if L == "ar" else ", ".join(b["apps"])),
+                               "muted"))
+            inner.append(label(tr("b_size", size=loc(b.get("size", {}))), "muted"))
+            progress = label("", "muted")
+            progress.set_visible(False)
+            inner.append(progress)
+            card.append(inner)
+            box.append(card)
+            ui = dict(bundle=b, status=status, btn=btn, spinner=spinner, progress=progress, busy=False, handler=None)
+            self.bundle_ui[key] = ui
+            self.update_bundle(key)
+        return outer
+
+    def update_bundle(self, key, state=None):
+        ui = self.bundle_ui[key]
+        state = state or self.bundle_status(ui["bundle"])
+        ui["state"] = state
+        ui["status"].set_label(tr({"none": "b_none", "partial": "b_partial", "installed": "b_installed",
+                                   "pending": "b_pending"}[state]))
+        btn = ui["btn"]
+        for c in ("gold", "glass-btn"):
+            btn.remove_css_class(c)
+        if ui["handler"]:
+            btn.disconnect(ui["handler"])
+        if state == "pending":
+            btn.set_label(tr("b_restart"))
+            btn.add_css_class("gold")
+            ui["handler"] = btn.connect("clicked", lambda _b: subprocess.Popen(["systemctl", "reboot"]))
+        elif state == "installed":
+            btn.set_label(tr("b_remove"))
+            btn.add_css_class("glass-btn")
+            ui["handler"] = btn.connect("clicked", lambda _b: self.run_bundle(key, "remove"))
+        else:
+            btn.set_label(tr("b_install"))
+            btn.add_css_class("gold")
+            ui["handler"] = btn.connect("clicked", lambda _b: self.run_bundle(key, "install"))
+        btn.set_sensitive(not ui["busy"])
+
+    def run_bundle(self, key, action):
+        ui = self.bundle_ui[key]
+        ui["busy"], ui["reboot"] = True, False
+        ui["btn"].set_sensitive(False)
+        ui["spinner"].start()
+        ui["progress"].set_label(tr("b_working"))
+        ui["progress"].set_visible(True)
+        try:
+            proc = Gio.Subprocess.new(["pkexec", "/usr/libexec/gnutux-bundle", action, key],
+                                      Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_MERGE)
+        except GLib.Error as err:
+            self.bundle_done(key, None, err.message)
+            return
+        stream = Gio.DataInputStream.new(proc.get_stdout_pipe())
+
+        def on_line(src, res):
+            try:
+                line, _len = src.read_line_finish_utf8(res)
+            except GLib.Error:
+                line = None
+            if line is None:
+                proc.wait_async(None, lambda p, r: self.bundle_done(key, p, None))
+                return
+            if line.startswith("STEP: "):
+                ui["progress"].set_label(tr("b_working") + "  " + line[6:])
+            elif line.strip() == "REBOOT":
+                ui["reboot"] = True
+            src.read_line_async(GLib.PRIORITY_DEFAULT, None, on_line)
+
+        stream.read_line_async(GLib.PRIORITY_DEFAULT, None, on_line)
+
+    def bundle_done(self, key, proc, error):
+        ui = self.bundle_ui[key]
+        ui["busy"] = False
+        ui["spinner"].stop()
+        code = proc.get_exit_status() if proc else -1
+        if code == 0:
+            ui["progress"].set_visible(False)
+            self.update_bundle(key, "pending" if ui["reboot"] and ui["bundle"].get("rpms")
+                               and self.bundle_status(ui["bundle"]) != "installed" else None)
+            self.rebuild_page("games")
+        else:
+            ui["progress"].set_label(tr("b_cancelled") if code in (126, 127) else (error or tr("b_failed")))
+            self.update_bundle(key)
+
+    def rebuild_page(self, key):
+        """Show newly installed apps without restarting the welcome screen."""
+        old = self.stack.get_child_by_name(key)
+        if old is None:
+            return
+        visible = self.stack.get_visible_child_name()
+        self.stack.remove(old)
+        self.stack.add_named(self.build_games(), key)
+        if visible:
+            self.stack.set_visible_child_name(visible)
 
     def build_system(self):
         outer, box = page_box(tr("system"), tr("system_sub"))
