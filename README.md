@@ -23,7 +23,7 @@
 - **تطبيقات أندرويد:** Waydroid (نسخة بلا خدمات Google)، يُهيَّأ تلقائياً في الخلفية عند أول إقلاع، ويُثبَّت فيه متجر F-Droid عند أول دخول.
 - **تطبيقات Flatpak:** LibreOffice، وVLC، وOkular، وGwenview، وKCalc، وKdenlive، وOBS Studio، وEasyEffects، وAudacity، وGIMP، وInkscape، وBottles، وGear Lever، وBoxBuddy.
 
-> **حالة المشروع:** بُنيت أول صورة للإصدار القياسي بنجاح (2026-11-28) وهي قيد الاختبار؛ لا تُستعمل على جهاز أساسي قبل انتهاء الاختبار. الموقع: https://salehgnutux.github.io/GNUTUX-OS/ — والتفاصيل في [PLAN-AR.md](PLAN-AR.md).
+> **حالة المشروع:** بُنيت الصور الست بنجاح (2026-11-28): القياسي والشامل، ونسخ NVIDIA لكل منهما. وهي قيد الاختبار؛ لا تُستعمل على جهاز أساسي قبل انتهاء الاختبار. الموقع: https://salehgnutux.github.io/GNUTUX-OS/ — والتفاصيل في [PLAN-AR.md](PLAN-AR.md).
 
 ## التحويل من أي نسخة Fedora Atomic
 
