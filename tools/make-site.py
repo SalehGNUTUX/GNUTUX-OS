@@ -12,6 +12,8 @@ import html
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 REPO = "https://github.com/SalehGNUTUX/GNUTUX-OS"
+ISO_STD = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.11.28"
+ISO_FILE = "gnutux-os-26.11.28.iso"
 GNUTUX = "https://salehgnutux.github.io/gnutux/"
 
 T = {
@@ -38,7 +40,9 @@ T = {
   "apps_title": "برامج GNUTUX مدمجة",
   "apps_sub": "من مشاريع GNUTUX، جاهزة في النظام:",
   "apps": [("GT-STACER", "مراقبة النظام وتنظيفه"), ("GT-SALAT", "مواقيت الصلاة والأذكار"), ("مشكاة", "تعليم الأطفال"),
-           ("GT-IpNet", "التحكم في الشبكة"), ("GT-MARKDAWIN", "محرر Markdown"), ("XDM", "مدير التنزيل")],
+           ("GT-IpNet", "التحكم في الشبكة"), ("GT-MARKDAWIN", "محرر Markdown")],
+  "extras_title": "ومعها برامج مستقلة مختارة:",
+  "extras": [("ArtCraft Launcher", "تثبيت برامج Craft"), ("XDM", "مدير التنزيل"), ("Gear Lever", "إدارة AppImage")],
   "editions_title": "إصداران، ولكل منهما نسخة NVIDIA",
   "ed_std": "GNUTUX OS القياسي", "ed_std_sub": "للعمل والدراسة والاستعمال اليومي",
   "ed_pro": "GNUTUX OS الشامل", "ed_pro_sub": "القياسي مع الألعاب والإنتاج جاهزة",
@@ -62,8 +66,13 @@ T = {
   "walls": [("GNUTUX-3D", "ثلاثي الأبعاد"), ("GNUTUX", "الذهبي"), ("GNUTUX-Glass-Logo", "زجاجي بالشعار"),
             ("GNUTUX-Glass", "زجاجي"), ("GNUTUX-Arabesque", "أرابيسك"), ("GNUTUX-Waves", "أمواج"), ("GNUTUX-Minimal", "بسيط")],
   "install_title": "التثبيت",
-  "install_status": "بُنيت صور الإصدارين ونسخ NVIDIA، وهي الآن قيد الاختبار. ستُنشر هنا ملفات ISO للتجربة قبل التثبيت ثم التثبيت، بعد نجاح الاختبار.",
+  "install_status": "ملف ISO للإصدار القياسي متاح الآن للتجربة (نسخة اختبارية): أقلع منه وجرّب النظام دون تثبيت، ثم ثبّته إن شئت. وملف الإصدار الشامل قيد البناء.",
   "iso": "تنزيل ISO", "soon": "قريباً",
+  "iso_std": "تنزيل GNUTUX OS القياسي (7.7 جيجابايت)", "iso_pro": "GNUTUX OS الشامل · قريباً",
+  "iso_note": "نسخة اختبارية: الملف مقسّم إلى خمسة أجزاء لأن GitHub لا يقبل ملفاً أكبر من 2 جيجابايت. نزّل الأجزاء كلها وملف البصمة إلى مجلد واحد، ثم اجمعها وتحقق منها:",
+  "join_linux": "على لينكس: جمع الأجزاء", "join_check": "التحقق من سلامة الملف (يجب أن تظهر كلمة OK):",
+  "join_win": "على ويندوز (موجّه الأوامر cmd): جمع الأجزاء",
+  "usb_note": "ثم اكتب الملف على ذاكرة USB بسعة 8 جيجابايت أو أكثر ببرنامج Fedora Media Writer أو Ventoy، وأقلع منها واختر «Try GNUTUX OS».",
   "rebase_title": "من نظام Fedora ذري مثبّت (Kinoite أو Silverblue)",
   "rebase_note": "بعد نشر الإصدار الأول، يمكنك التحويل إليه مباشرة بالأوامر الأربعة التالية. للإصدار الشامل ضع gnutux-os-pro مكان gnutux-os، ولبطاقات NVIDIA استعمل gnutux-os-nvidia أو gnutux-os-nvidia-580 (أو مثيليهما للشامل).",
   "req_title": "المتطلبات",
@@ -95,7 +104,9 @@ T = {
   "apps_title": "GNUTUX apps built in",
   "apps_sub": "From the GNUTUX projects, ready in the system:",
   "apps": [("GT-STACER", "System monitor and cleaner"), ("GT-SALAT", "Prayer times and adhkar"), ("Mishkat", "Learning for children"),
-           ("GT-IpNet", "Network control"), ("GT-MARKDAWIN", "Markdown editor"), ("XDM", "Download manager")],
+           ("GT-IpNet", "Network control"), ("GT-MARKDAWIN", "Markdown editor")],
+  "extras_title": "Plus selected independent apps:",
+  "extras": [("ArtCraft Launcher", "Craft apps installer"), ("XDM", "Download manager"), ("Gear Lever", "AppImage manager")],
   "editions_title": "Two editions, each with an NVIDIA version",
   "ed_std": "GNUTUX OS", "ed_std_sub": "For work, study and everyday use",
   "ed_pro": "GNUTUX OS Pro", "ed_pro_sub": "Standard plus gaming and production, ready",
@@ -119,8 +130,13 @@ T = {
   "walls": [("GNUTUX-3D", "3D"), ("GNUTUX", "Gold"), ("GNUTUX-Glass-Logo", "Glass logo"),
             ("GNUTUX-Glass", "Glass"), ("GNUTUX-Arabesque", "Arabesque"), ("GNUTUX-Waves", "Waves"), ("GNUTUX-Minimal", "Minimal")],
   "install_title": "Install",
-  "install_status": "The images of both editions and their NVIDIA versions are built and now being tested. ISO images to try and then install will be published here once testing passes.",
+  "install_status": "The Standard edition ISO is available to try now (test release): boot it and try the system without installing, then install it if you like. The Pro edition ISO is being built.",
   "iso": "Download ISO", "soon": "Soon",
+  "iso_std": "Download GNUTUX OS Standard (7.7 GB)", "iso_pro": "GNUTUX OS Pro · soon",
+  "iso_note": "Test release: the file is split into five parts because GitHub accepts files up to 2 GB. Download every part and the checksum file into one folder, then join and verify them:",
+  "join_linux": "On Linux: join the parts", "join_check": "Verify the file (it must print OK):",
+  "join_win": "On Windows (cmd): join the parts",
+  "usb_note": "Then write it to a USB stick of 8 GB or more with Fedora Media Writer or Ventoy, boot from it and choose \"Try GNUTUX OS\".",
   "rebase_title": "From an installed Fedora Atomic system (Kinoite or Silverblue)",
   "rebase_note": "Once the first release is published, you can switch to it directly. Replace gnutux-os with gnutux-os-pro for the Pro edition, and add -nvidia or -nvidia-580 for NVIDIA cards:",
   "req_title": "Requirements",
@@ -207,7 +223,7 @@ figcaption { padding:10px 14px; color:var(--muted); font-size:.95rem; }
 .thumbs figcaption { padding:6px 10px; font-size:.85rem; }
 .step { margin:18px 0 6px; } .step b { color:var(--gold-hi); }
 .cmd { position:relative; direction:ltr; }
-.cmd pre { margin:0; padding-right:84px; }
+.cmd pre { margin:0; padding-right:84px; white-space:pre-wrap; word-break:break-all; }
 .copy { position:absolute; top:50%; right:10px; transform:translateY(-50%); background:rgba(217,170,42,.16);
         border:1px solid rgba(217,170,42,.5); color:var(--ink); border-radius:8px; padding:4px 12px; cursor:pointer;
         font:inherit; font-size:.85rem; }
@@ -233,6 +249,7 @@ def page(k):
     feats = "".join(f'<div class="card"><div class="icon">{i}</div><h3>{e(h)}</h3><p>{e(p)}</p></div>'
                     for i, h, p in t["features"])
     apps = "".join(f"<span><b>{e(n)}</b> · {e(d)}</span>" for n, d in t["apps"])
+    extras = "".join(f"<span><b>{e(n)}</b> · {e(d)}</span>" for n, d in t["extras"])
 
     def cell(v):
         if v is True:
@@ -247,6 +264,13 @@ def page(k):
                     for i, n in t["walls"])
     req = "".join(f"<li>{e(r)}</li>" for r in t["req"])
     cp, done = COPY[k]
+    def box(cmd):
+        return (f'<div class="cmd"><pre>{e(cmd)}</pre><button type="button" class="copy" '
+                f'data-done="{e(done)}">{e(cp)}</button></div>')
+    parts = "+".join(f"{ISO_FILE}.part0{i}" for i in range(5))
+    join = (f'<p class="step"><b>1.</b> {e(t["join_linux"])}</p>' + box(f"cat {ISO_FILE}.part* > {ISO_FILE}")
+            + f'<p class="step"><b>2.</b> {e(t["join_check"])}</p>' + box(f"sha256sum -c {ISO_FILE}.sha256")
+            + f'<p class="step">{e(t["join_win"])}</p>' + box(f"copy /b {parts} {ISO_FILE}"))
     steps = "".join(
         f'<p class="step"><b>{i}.</b> {e(st)}</p>'
         f'<div class="cmd"><pre>{e(c)}</pre><button type="button" class="copy" data-done="{e(done)}">{e(cp)}</button></div>'
@@ -287,6 +311,8 @@ def page(k):
   <h2 style="margin-top:56px">{e(t['apps_title'])}</h2>
   <p class="sub">{e(t['apps_sub'])}</p>
   <div class="apps">{apps}</div>
+  <p class="sub" style="margin-top:22px">{e(t['extras_title'])}</p>
+  <div class="apps">{extras}</div>
 </div></section>
 
 <section id="editions"><div class="wrap">
@@ -312,7 +338,11 @@ def page(k):
 <section id="install"><div class="wrap">
   <h2>{e(t['install_title'])}</h2>
   <p class="sub">{e(t['install_status'])}</p>
-  <a class="btn gold off" href="#install">{e(t['iso'])} · {e(t['soon'])}</a>
+  <a class="btn gold" href="{ISO_STD}">{e(t['iso_std'])}</a>
+  <a class="btn glass off" href="#install">{e(t['iso_pro'])}</a>
+  <p class="note">{e(t['iso_note'])}</p>
+  {join}
+  <p class="note">{e(t['usb_note'])}</p>
   <h3 style="margin-top:36px">{e(t['rebase_title'])}</h3>
   <p class="note">{e(t['rebase_note'])}</p>
   {steps}

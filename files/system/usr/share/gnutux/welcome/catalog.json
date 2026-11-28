@@ -93,62 +93,6 @@
         "en": "Markdown editor with Arabic support",
         "fr": "Éditeur Markdown avec prise en charge de l'arabe"
       }
-    },
-    {
-      "ids": [
-        "artcraft-launcher.desktop",
-        "ArtCraft Launcher.desktop"
-      ],
-      "keyword": "artcraft",
-      "rpm": "artcraft-launcher",
-      "icon": "artcraft-launcher",
-      "name": {
-        "ar": "ArtCraft Launcher",
-        "en": "ArtCraft Launcher",
-        "fr": "ArtCraft Launcher"
-      },
-      "desc": {
-        "ar": "تثبيت برامج Craft وتحديثها",
-        "en": "Install and update Craft apps",
-        "fr": "Installer et mettre à jour les applications Craft"
-      }
-    },
-    {
-      "ids": [
-        "xdm-app.desktop",
-        "xdman.desktop",
-        "xdm.desktop"
-      ],
-      "keyword": "xdm",
-      "rpm": "xdm-app",
-      "icon": "xdm-app",
-      "name": {
-        "ar": "XDM",
-        "en": "XDM",
-        "fr": "XDM"
-      },
-      "desc": {
-        "ar": "مدير تنزيل سريع",
-        "en": "Fast download manager",
-        "fr": "Gestionnaire de téléchargement rapide"
-      }
-    },
-    {
-      "ids": [
-        "it.mijorus.gearlever.desktop"
-      ],
-      "keyword": "gearlever",
-      "icon": "it.mijorus.gearlever",
-      "name": {
-        "ar": "Gear Lever",
-        "en": "Gear Lever",
-        "fr": "Gear Lever"
-      },
-      "desc": {
-        "ar": "إدارة ملفات AppImage ودمجها في القائمة",
-        "en": "Manage and integrate AppImages",
-        "fr": "Gérer et intégrer les AppImage"
-      }
     }
   ],
   "games": [
@@ -474,6 +418,64 @@
       "editions": [
         "pro"
       ]
+    }
+  ],
+  "extras": [
+    {
+      "ids": [
+        "artcraft-launcher.desktop",
+        "ArtCraft Launcher.desktop"
+      ],
+      "keyword": "artcraft",
+      "rpm": "artcraft-launcher",
+      "icon": "artcraft-launcher",
+      "name": {
+        "ar": "ArtCraft Launcher",
+        "en": "ArtCraft Launcher",
+        "fr": "ArtCraft Launcher"
+      },
+      "desc": {
+        "ar": "تثبيت برامج Craft وتحديثها",
+        "en": "Install and update Craft apps",
+        "fr": "Installer et mettre à jour les applications Craft"
+      }
+    },
+    {
+      "ids": [
+        "xdm-app.desktop",
+        "xdman.desktop",
+        "xdm.desktop"
+      ],
+      "keyword": "xdm",
+      "rpm": "xdm-app",
+      "icon": "xdm-app",
+      "name": {
+        "ar": "XDM",
+        "en": "XDM",
+        "fr": "XDM"
+      },
+      "desc": {
+        "ar": "مدير تنزيل سريع",
+        "en": "Fast download manager",
+        "fr": "Gestionnaire de téléchargement rapide"
+      }
+    },
+    {
+      "ids": [
+        "it.mijorus.gearlever.desktop"
+      ],
+      "keyword": "gearlever",
+      "icon": "it.mijorus.gearlever",
+      "name": {
+        "ar": "Gear Lever",
+        "en": "Gear Lever",
+        "fr": "Gear Lever"
+      },
+      "desc": {
+        "ar": "إدارة ملفات AppImage ودمجها في القائمة",
+        "en": "Manage and integrate AppImages",
+        "fr": "Gérer et intégrer les AppImage"
+      }
     }
   ]
 }

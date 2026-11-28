@@ -68,7 +68,7 @@ UI = {
         "games": "الألعاب والإنتاج", "system": "النظام والمساعدة",
         "news_sub": "آخر التغييرات في GNUTUX OS. تُحدَّث هذه الصفحة مع كل تحديث للنظام.",
         "new_badge": "جديد",
-        "apps_sub": "برامج GNUTUX المثبّتة مسبقاً.",
+        "apps_sub": "برامج GNUTUX المثبّتة مسبقاً.", "extras": "برامج أخرى مدمجة (مشاريع مستقلة)",
         "games_sub": "ألعاب Steam وبرامج ويندوز وبرامج الإنتاج، تعمل مباشرة بإعدادات جاهزة.",
         "system_sub": "التحديثات والإعدادات والمساعدة.",
         "open": "فتح", "installing": "قيد التثبيت…", "unavailable": "غير متاح", "refresh": "تحديث القائمة",
@@ -126,7 +126,7 @@ UI = {
         "games": "Games and production", "system": "System and help",
         "news_sub": "The latest changes in GNUTUX OS. This page updates with every system update.",
         "new_badge": "New",
-        "apps_sub": "GNUTUX apps installed out of the box.",
+        "apps_sub": "GNUTUX apps installed out of the box.", "extras": "Other built-in apps (independent projects)",
         "games_sub": "Steam games, Windows programs and production apps work straight away, already configured.",
         "system_sub": "Updates, settings and help.",
         "open": "Open", "installing": "Installing…", "unavailable": "Unavailable", "refresh": "Refresh",
@@ -184,7 +184,7 @@ UI = {
         "games": "Jeux et production", "system": "Système et aide",
         "news_sub": "Les derniers changements de GNUTUX OS. Cette page se met à jour à chaque mise à jour du système.",
         "new_badge": "Nouveau",
-        "apps_sub": "Les applications GNUTUX installées d'origine.",
+        "apps_sub": "Les applications GNUTUX installées d'origine.", "extras": "Autres applications intégrées (projets indépendants)",
         "games_sub": "Jeux Steam, programmes Windows et applications de production fonctionnent directement, déjà configurés.",
         "system_sub": "Mises à jour, paramètres et aide.",
         "open": "Ouvrir", "installing": "Installation…", "unavailable": "Indisponible", "refresh": "Actualiser",
@@ -689,6 +689,9 @@ class Welcome(Adw.Application):
     def build_apps(self, key, title, sub):
         outer, box = page_box(title, sub)
         box.append(self.app_list(self.catalog.get(key, [])))
+        if key == "apps" and self.catalog.get("extras"):
+            box.append(label(tr("extras"), "news-date"))
+            box.append(self.app_list(self.catalog["extras"]))
         return outer
 
     def tips_card(self, tips):
