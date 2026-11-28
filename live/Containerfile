@@ -6,6 +6,9 @@ ARG BASE_IMAGE=ghcr.io/salehgnutux/gnutux-os:latest
 FROM ${BASE_IMAGE}
 ARG BASE_IMAGE
 ENV GNUTUX_IMAGE=${BASE_IMAGE}
-COPY ./src /src
-RUN --mount=type=cache,target=/var/tmp/libdnf5,id=libdnf5 /src/build.sh
-RUN rm -rf /src
+# The build files are bind-mounted, not copied: no extra layer, and no second
+# full copy of the big layer for a "rm -rf /src" step (the Pro ISO ran out of
+# disk space on the GitHub runner because of those copies).
+RUN --mount=type=bind,source=src,target=/src \
+    --mount=type=cache,target=/var/tmp/libdnf5,id=libdnf5 \
+    /src/build.sh

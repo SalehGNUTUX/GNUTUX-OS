@@ -160,3 +160,9 @@ EDITION_NAME="$(. /usr/lib/os-release && echo "$NAME")"   # GNUTUX OS or GNUTUX 
 sed "s/name: \"\(Try\|Install\) GNUTUX OS/name: \"\1 ${EDITION_NAME}/" "$SRC/iso.yaml" \
     > /usr/lib/bootc-image-builder/iso.yaml
 cat /usr/lib/bootc-image-builder/iso.yaml
+
+# 9. Keep the layer small: unused Flatpak runtimes and package caches
+flatpak uninstall --system -y --noninteractive --unused || :
+dnf5 clean all || :
+rm -rf /var/cache/dnf /var/cache/libdnf5/* /var/log/dnf5.log* /tmp/* 2>/dev/null || :
+du -sh /var/lib/flatpak /var/lib/containers 2>/dev/null || :
