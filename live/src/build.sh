@@ -111,7 +111,7 @@ UNIT
 systemctl enable var-tmp.mount
 # No background downloads or updates in the live session
 set +e
-for s in gnutux-waydroid-init.service gnutux-gaming-setup.service rpm-ostreed-automatic.timer \
+for s in gnutux-waydroid-init.service gnutux-gaming-setup.service rpm-ostreed-automatic.timer gnutux-flatpak-update.timer \
          rpm-ostree-countme.service bootloader-update.service; do
     systemctl disable "$s"
 done
