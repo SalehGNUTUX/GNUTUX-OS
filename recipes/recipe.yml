@@ -106,23 +106,27 @@ modules:
           - com.heroicgameslauncher.hgl
           - net.davidotek.pupgui2
 
-  # 5. Identity: GNUTUX OS 26.12
+  # 5. Identity: GNUTUX OS, version = build date YY.MM.DD (e.g. 26.12.05).
+  #    VERSION_ID stays Fedora's (45) so Fedora/RPM Fusion repos keep working.
   - type: script
     snippets:
       - |
+        GNUTUX_VERSION="$(date -u +%y.%m.%d)"
+        echo "GNUTUX OS version ${GNUTUX_VERSION}"
+        set_key() {  # set_key FILE KEY VALUE
+          if grep -q "^$2=" "$1"; then sed -i "s|^$2=.*|$2=\"$3\"|" "$1"; else echo "$2=\"$3\"" >> "$1"; fi
+        }
         for OS_REL in /usr/lib/os-release /etc/os-release; do
           if [ -f "$OS_REL" ] && [ ! -L "$OS_REL" ]; then
-            sed -i 's|^NAME=.*|NAME="GNUTUX OS"|' "$OS_REL"
-            sed -i 's|^PRETTY_NAME=.*|PRETTY_NAME="GNUTUX OS 26.12"|' "$OS_REL"
-            sed -i 's|^DEFAULT_HOSTNAME=.*|DEFAULT_HOSTNAME="gnutux"|' "$OS_REL"
-            grep -q '^IMAGE_VERSION=' "$OS_REL" \
-              && sed -i 's|^IMAGE_VERSION=.*|IMAGE_VERSION="26.12"|' "$OS_REL" \
-              || echo 'IMAGE_VERSION="26.12"' >> "$OS_REL"
-            grep -q '^HOME_URL=' "$OS_REL" \
-              && sed -i 's|^HOME_URL=.*|HOME_URL="https://salehgnutux.github.io/gnutux/"|' "$OS_REL" \
-              || echo 'HOME_URL="https://salehgnutux.github.io/gnutux/"' >> "$OS_REL"
+            set_key "$OS_REL" NAME "GNUTUX OS"
+            set_key "$OS_REL" PRETTY_NAME "GNUTUX OS ${GNUTUX_VERSION}"
+            set_key "$OS_REL" VERSION "${GNUTUX_VERSION}"
+            set_key "$OS_REL" IMAGE_VERSION "${GNUTUX_VERSION}"
+            set_key "$OS_REL" DEFAULT_HOSTNAME "gnutux"
+            set_key "$OS_REL" HOME_URL "https://salehgnutux.github.io/gnutux/"
           fi
         done
+        grep -E '^(NAME|PRETTY_NAME|VERSION|VERSION_ID|IMAGE_VERSION)=' /usr/lib/os-release
         # Drop Fedora's filtered Flatpak remotes; Flathub is configured above.
         rm -f /etc/flatpak/remotes.d/fedora*.flatpakrepo 2>/dev/null || true
 
