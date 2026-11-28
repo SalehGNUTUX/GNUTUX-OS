@@ -1,0 +1,82 @@
+name: publish-iso-release
+# Publish an ISO already built by build-gnutux-os-iso as a GitHub release.
+# GitHub release files are limited to 2 GB, so the ISO is split into parts of
+# 1900 MB; the release notes explain how to join them (Linux and Windows).
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run ID of the build-gnutux-os-iso run that built the ISO"
+        required: true
+      artifact:
+        description: "Artifact name (gnutux-os-iso, gnutux-os-pro-iso, ...)"
+        required: true
+        default: gnutux-os-iso
+      prerelease:
+        description: "Mark as pre-release (not tested yet)"
+        type: boolean
+        default: true
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Download the ISO from its build run
+        run: |
+          mkdir iso
+          gh run download "${{ inputs.run_id }}" --repo "$GITHUB_REPOSITORY" \
+            --name "${{ inputs.artifact }}" --dir iso
+          ls -la iso
+          (cd iso && sha256sum -c ./*.sha256)
+
+      - name: Split and publish
+        run: |
+          cd iso
+          iso="$(ls *.iso)"
+          version="$(echo "$iso" | sed -E 's/.*-([0-9]+\.[0-9]+\.[0-9]+)\.iso$/\1/')"
+          image="${iso%-${version}.iso}"                 # gnutux-os, gnutux-os-pro, ...
+          case "$image" in
+            gnutux-os) title="GNUTUX OS $version" ;;
+            gnutux-os-pro) title="GNUTUX OS Pro $version" ;;
+            *) title="$image $version" ;;
+          esac
+          split -b 1900M -d -a 2 "$iso" "$iso.part"
+          rm "$iso"
+          parts="$(ls "$iso".part* | tr '\n' ' ')"
+          winparts="$(ls "$iso".part* | paste -sd+)"
+          sum="$(cut -d' ' -f1 "$iso.sha256")"
+          cat > notes.md <<EOF
+          ## ${title}
+
+          **ملف التثبيت مقسّم إلى أجزاء** لأن GitHub لا يقبل ملفاً أكبر من 2 GB. نزّل كل الأجزاء وملف البصمة إلى مجلد واحد، ثم اجمعها:
+
+          **The ISO is split into parts** (GitHub accepts files up to 2 GB). Download every part and the checksum file into one folder, then join them:
+
+          Linux / macOS:
+          \`\`\`
+          cat ${iso}.part* > ${iso}
+          \`\`\`
+          \`\`\`
+          sha256sum -c ${iso}.sha256
+          \`\`\`
+
+          Windows (cmd):
+          \`\`\`
+          copy /b ${winparts} ${iso}
+          \`\`\`
+
+          SHA-256: \`${sum}\`
+
+          الموقع / Website: https://salehgnutux.github.io/GNUTUX-OS/
+          EOF
+          sed -i 's/^          //' notes.md
+          tag="${image}-${version}"
+          flag=""; [ "${{ inputs.prerelease }}" = true ] && flag="--prerelease"
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --title "$title" \
+            --notes-file notes.md $flag $parts "$iso.sha256"
+          echo "Released: https://github.com/$GITHUB_REPOSITORY/releases/tag/$tag"
