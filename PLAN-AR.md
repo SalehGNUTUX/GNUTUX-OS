@@ -42,13 +42,20 @@
 - BoxBuddy
 
 - **الوسائط والرسوميات (أُضيفت في 2026-11-27):** Kdenlive، OBS Studio، EasyEffects، Audacity، GIMP، Inkscape، Okular، Gwenview، KCalc
-- **الألعاب (أُضيفت في 2026-11-27):** Steam، Lutris، Heroic، ProtonUp-Qt
+- **الألعاب (أُضيفت في 2026-11-27):** Steam، Lutris، Heroic، ProtonUp-Qt، protontricks
 
 **حذفنا من قائمة سديم:** Extension Manager وRefine (خاصّان بجنوم)، وFlatseal (إعدادات KDE فيها صفحة لأذونات Flatpak)، وGNOME Text Editor (نعتمد KWrite).
 
 ### ب-2) الألعاب وتطبيقات أندرويد (أُضيفت في 2026-11-27)
 - **حزم الألعاب في الصورة:** gamemode (موجود في Kinoite)، mangohud، gamescope، steam-devices (قواعد udev لأذرع التحكم). تعريفات Vulkan وMesa موجودة في Kinoite.
 - **Steam بصيغة Flatpak** لأنه يحمل مكتبات 32-bit معه، فلا نضيف حزم i686 إلى الصورة الذرية.
+- **Wine وProton (قرار 2026-11-28: Wine أصلي مع Bottles):**
+  - **في الصورة:** `wine` 11 (يجلب مكتباته 32-bit، فيزيد حجم الصورة قرابة 700MB إلى 1GB)، و`winetricks`، و`wine-dxvk` (DXVK افتراضياً لـ Direct3D 9/10/11 عبر Vulkan).
+  - **فتح البرامج:** ملفات ‎.exe و‎.msi و‎.lnk تفتح بـ Wine بنقرة مزدوجة، ويبقى Bottles في «فتح بواسطة» للبيئات المعزولة (`/etc/xdg/mimeapps.list`، يُدمج أثناء البناء دون حذف ما فيه).
+  - **ntsync:** يُحمَّل التعريف عند الإقلاع ويُتاح `/dev/ntsync` للمستخدم، فيستعمله Wine 11 وProton 10 تلقائياً لأداء أفضل.
+  - **Proton:** عبر Steam وLutris وHeroic، مع ProtonUp-Qt لتثبيت Proton-GE، وprotontricks (Flatpak) لإعداد ألعاب Steam.
+  - **صلاحيات جاهزة:** Steam وLutris وHeroic وBottles وprotontricks وProtonUp-Qt تصل إلى `~/Games` والأقراص الأخرى (`/run/media` و`/mnt`) لمكتبات الألعاب. تُنسخ إلى `/var/lib/flatpak/overrides` عند الإقلاع إن لم توجد، فتبقى تعديلات المستخدم.
+  - **MangoHud وGamescope لألعاب Flatpak:** خدمة `gnutux-gaming-setup` تنتظر تثبيت المشغّلات عند أول إقلاع، ثم تثبّت إضافتي Vulkan المطابقتين لإصدار بيئة كل مشغّل، وتعيد المحاولة في الإقلاع التالي إن فشلت.
 - **Waydroid لتطبيقات أندرويد:** حزمة `waydroid` من Fedora 45، وخدمة `waydroid-container` مفعّلة. وخدمة `gnutux-waydroid-init` تعمل مرة واحدة عند أول إقلاع، فتنزّل نظام أندرويد (قرابة 1GB) وتهيّئه في الخلفية، وتعيد المحاولة إن لم يتوفر الاتصال. وواجهة `waydroid0` مضافة إلى منطقة trusted في الجدار الناري ليصل أندرويد إلى الشبكة.
 - **نوع النظام (قرار 2026-11-27):** VANILLA بلا خدمات Google، ويُضبط في `/etc/gnutux/waydroid.conf`.
 - **F-Droid:** ملف APK مثبّت الإصدار (2.0.3) ومفحوص البصمة، يوضع في `/usr/share/gnutux/android/`. عند أول دخول لكل مستخدم يشغّل `gnutux-waydroid-apps` (من autostart) جلسة Waydroid، ويثبّت كل ملفات APK في ذلك المجلد، ثم يوقف الجلسة ويعرض إشعاراً. إذا لم يكن أندرويد جاهزاً بعد، ينتظر حتى 3 ساعات، وإلا يعيد المحاولة في الدخول التالي.

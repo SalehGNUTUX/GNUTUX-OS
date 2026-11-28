@@ -44,6 +44,11 @@ modules:
       - mangohud
       - gamescope
       - steam-devices
+      # Windows apps and games: native Wine 11 (pulls its 32-bit libraries),
+      # winetricks, and DXVK (Direct3D 9/10/11 over Vulkan) as Wine's default
+      - wine
+      - winetricks
+      - wine-dxvk
       # Android apps
       - waydroid
 
@@ -61,6 +66,7 @@ modules:
     scripts:
       - install-external-apps.sh
       - install-android-apks.sh
+      - gaming.sh
 
   # GNUTUX system files (files/system -> /): Waydroid first-boot setup, firewall zone
   - type: files
@@ -74,6 +80,7 @@ modules:
         - waydroid-container.service
         - gnutux-waydroid-init.service
         - gnutux-boot-menu.service
+        - gnutux-gaming-setup.service
 
   # 4. Flathub (full, unfiltered) and default Flatpaks
   - type: default-flatpaks
@@ -105,6 +112,7 @@ modules:
           - net.lutris.Lutris
           - com.heroicgameslauncher.hgl
           - net.davidotek.pupgui2
+          - com.github.Matoking.protontricks
 
   # 5. Identity: GNUTUX OS, version = build date YY.MM.DD (e.g. 26.12.05).
   #    VERSION_ID stays Fedora's (45) so Fedora/RPM Fusion repos keep working.

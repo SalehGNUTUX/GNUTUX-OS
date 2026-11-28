@@ -1,0 +1,2 @@
+# GNUTUX OS: let games (Wine/Proton, including Flatpak Steam) open /dev/ntsync.
+KERNEL=="ntsync", MODE="0666"

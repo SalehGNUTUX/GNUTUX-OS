@@ -1,0 +1,34 @@
+#!/usr/bin/bash
+# GNUTUX OS — finish gaming setup once the default Flatpaks are installed:
+# add the MangoHud Vulkan layer and the Gamescope tool for the runtime branch
+# each game launcher uses (Flatpak extensions must match that branch).
+# Retries on the next boot until it succeeds.
+set -uo pipefail
+MARK=/var/lib/gnutux/gaming-setup-done
+[ -f "$MARK" ] && exit 0
+APPS=(com.valvesoftware.Steam net.lutris.Lutris com.heroicgameslauncher.hgl)
+
+# Wait up to 2 hours for the launchers to appear (first boot installs them).
+for _ in $(seq 120); do
+    flatpak info --system com.valvesoftware.Steam >/dev/null 2>&1 && break
+    sleep 60
+done
+flatpak info --system com.valvesoftware.Steam >/dev/null 2>&1 || exit 0
+
+ok=1
+branches=()
+for app in "${APPS[@]}"; do
+    rt="$(flatpak info --system --show-runtime "$app" 2>/dev/null)" || continue
+    br="${rt##*/}"                                 # org.freedesktop.Platform/x86_64/25.08 -> 25.08
+    case " ${branches[*]} " in *" $br "*) ;; *) branches+=("$br") ;; esac
+done
+for br in "${branches[@]}"; do
+    flatpak install --system -y --noninteractive flathub \
+        "runtime/org.freedesktop.Platform.VulkanLayer.MangoHud/x86_64/$br" || ok=0
+    flatpak install --system -y --noninteractive flathub \
+        "runtime/org.freedesktop.Platform.VulkanLayer.gamescope/x86_64/$br" || ok=0
+done
+if [ "$ok" = 1 ]; then
+    mkdir -p "$(dirname "$MARK")" && touch "$MARK"
+    echo "gaming setup done (runtime branches: ${branches[*]})"
+fi

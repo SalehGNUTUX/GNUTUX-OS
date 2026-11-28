@@ -1,0 +1,15 @@
+[Unit]
+Description=GNUTUX OS: MangoHud and Gamescope for Flatpak game launchers
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=!/var/lib/gnutux/gaming-setup-done
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/gnutux-gaming-setup
+TimeoutStartSec=infinity
+Nice=10
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=multi-user.target
