@@ -5,12 +5,12 @@
   <vendor>GNUTUX OS</vendor>
   <vendor_url>https://salehgnutux.github.io/gnutux/</vendor_url>
   <action id="org.gnutux.bundle">
-    <description>Install or remove a GNUTUX OS bundle</description>
-    <description xml:lang="ar">تثبيت حزمة من حزم GNUTUX OS أو إزالتها</description>
-    <description xml:lang="fr">Installer ou supprimer un pack GNUTUX OS</description>
-    <message>Authentication is required to install or remove a GNUTUX OS bundle</message>
-    <message xml:lang="ar">يلزم إدخال كلمة المرور لتثبيت حزمة أو إزالتها</message>
-    <message xml:lang="fr">Une authentification est nécessaire pour installer ou supprimer un pack GNUTUX OS</message>
+    <description>Install or remove a GNUTUX OS bundle, or switch edition</description>
+    <description xml:lang="ar">تثبيت حزمة من حزم GNUTUX OS أو إزالتها، أو تغيير الإصدار</description>
+    <description xml:lang="fr">Installer ou supprimer un pack GNUTUX OS, ou changer d'édition</description>
+    <message>Authentication is required to install or remove a GNUTUX OS bundle, or to switch edition</message>
+    <message xml:lang="ar">يلزم إدخال كلمة المرور لتثبيت حزمة أو إزالتها، أو لتغيير الإصدار</message>
+    <message xml:lang="fr">Une authentification est nécessaire pour installer ou supprimer un pack GNUTUX OS, ou pour changer d'édition</message>
     <icon_name>gnutux-os</icon_name>
     <defaults>
       <allow_any>auth_admin</allow_any>

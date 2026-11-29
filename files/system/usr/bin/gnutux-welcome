@@ -424,6 +424,12 @@ def label(text, css=None, wrap=True, xalign=0.0, ltr=False):
     return lbl
 
 
+def app_names(apps):
+    """Comma-separated app names; names with a hyphen (F-Droid) never break across lines."""
+    names = [a.replace("-", "-\u2060") for a in apps]
+    return ("، " if L == "ar" else ", ").join(names)
+
+
 def page_box(title, subtitle):
     outer = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
     clamp = Adw.Clamp(maximum_size=760, tightening_threshold=600)
@@ -988,7 +994,7 @@ class Welcome(Adw.Application):
             card, inner, status, spinner, btn, progress = self.bundle_card(b)
             if b["image"] == self.image_base(booted):
                 card.add_css_class("current")
-            inner.append(label(tr("b_includes", apps="، ".join(b["apps"]) if L == "ar" else ", ".join(b["apps"])),
+            inner.append(label(tr("b_includes", apps=app_names(b["apps"])),
                                "muted"))
             blocked = bool(nv) and b["image"] == "gnutux-os-lite"
             if blocked:
@@ -1044,7 +1050,7 @@ class Welcome(Adw.Application):
                 rec = self.hw().get("nvidia", {}).get("recommend")
                 if rec in ("open", "580"):
                     inner.append(label(tr("nv_" + rec), "muted"))
-            inner.append(label(tr("b_includes", apps="، ".join(b["apps"]) if L == "ar" else ", ".join(b["apps"])),
+            inner.append(label(tr("b_includes", apps=app_names(b["apps"])),
                                "muted"))
             inner.append(label(tr("b_size", size=loc(b.get("size", {}))), "muted"))
             if b.get("type") == "davinci":

@@ -17,6 +17,9 @@ ISO_STD_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26
 SF_FILES = "https://sourceforge.net/projects/gnutux-os/files/"
 ISO_PRO = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/26.11.28/gnutux-os-pro-26.11.28.iso/download"
 ISO_PRO_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-26.11.28"
+ISO_LITE = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/26.11.29/gnutux-os-lite-26.11.29.iso/download"
+ISO_LITE_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-26.11.29"
+LITE_GB = {"ar": "LITE_SIZE", "en": "LITE_SIZE"}  # filled in once the ISO is built
 ISO_FILE = "gnutux-os-26.11.28.iso"
 GNUTUX = "https://salehgnutux.github.io/gnutux/"
 
@@ -25,7 +28,7 @@ T = {
   "dir": "rtl", "lang": "ar", "other": ("English", "en/"), "root": "",
   "title": "GNUTUX OS — نظام ذري بهوية عربية",
   "desc": "GNUTUX OS توزيعة لينكس ذرية مبنية على Fedora Kinoite وKDE Plasma، بهوية عربية بالأسود والذهبي، للعمل والدراسة والألعاب.",
-  "nav": [("#features", "المزايا"), ("#editions", "الإصداران"), ("#look", "المظهر"), ("#install", "التثبيت")],
+  "nav": [("#features", "المزايا"), ("#editions", "الإصدارات"), ("#look", "المظهر"), ("#install", "التثبيت")],
   "status": "نسخة اختبارية متاحة للتجربة",
   "hero_title": "GNUTUX OS",
   "hero_sub": "نظام ذري سريع وآمن بهوية عربية، بالأسود والذهبي. مبني على Fedora Kinoite وسطح مكتب KDE Plasma، جاهز للعمل والدراسة والألعاب منذ اللحظة الأولى.",
@@ -40,29 +43,34 @@ T = {
     ("🤖", "تطبيقات أندرويد", "Waydroid يُجهَّز تلقائياً عند أول إقلاع، ومعه متجر F-Droid."),
     ("🧩", "العتاد والتعريفات", "أداة تعرض كل قطعة في جهازك وتعريفها (حرّ أو مغلق)، وتثبّت تعريف NVIDIA المناسب لبطاقتك بنقرة."),
     ("🎨", "تخصيص KDE جاهز", "ستة أنماط لسطح المكتب بألوان GNUTUX، منها شريط القوائم الشاملة في الأعلى، ومجموعة خلفيات خاصة."),
+    ("🔀", "ثلاثة إصدارات تنتقل بينها بنقرة", "الخفيف والقياسي والشامل: ابدأ بما يناسب جهازك، ثم انتقل إلى غيره من شاشة الترحيب دون إعادة تثبيت، وتبقى ملفاتك كما هي."),
   ],
   "apps_title": "برامج GNUTUX مدمجة",
-  "apps_sub": "من مشاريع GNUTUX، جاهزة في النظام:",
+  "apps_sub": "من مشاريع GNUTUX، جاهزة في الإصدارين القياسي والشامل (ويأتي الخفيف بـ GT-STACER وحده):",
   "apps": [("GT-STACER", "مراقبة النظام وتنظيفه"), ("GT-SALAT", "مواقيت الصلاة والأذكار"), ("مشكاة", "تعليم الأطفال"),
            ("GT-IpNet", "التحكم في الشبكة"), ("GT-MARKDAWIN", "محرر Markdown")],
   "extras_title": "ومعها برامج مستقلة مختارة:",
   "extras": [("ArtCraft Launcher", "تثبيت برامج Craft"), ("XDM", "مدير التنزيل"), ("Gear Lever", "إدارة AppImage")],
-  "editions_title": "إصداران، ولكل منهما نسخة NVIDIA",
+  "editions_title": "ثلاثة إصدارات، وللقياسي والشامل نسخ NVIDIA",
+  "ed_lite": "GNUTUX OS الخفيف", "ed_lite_sub": "الأصغر حجماً، والباقي بنقرة",
   "ed_std": "GNUTUX OS القياسي", "ed_std_sub": "للعمل والدراسة والاستعمال اليومي",
   "ed_pro": "GNUTUX OS الشامل", "ed_pro_sub": "القياسي مع الألعاب والإنتاج جاهزة",
   "rows": [
-    ("الأساس والهوية والترحيب وبرامج GNUTUX", True, True),
-    ("LibreOffice وVLC وأندرويد مع F-Droid", True, True),
-    ("برامج ويندوز عبر Bottles", True, True),
-    ("Wine 11 أصلي مع DXVK", "حزمة بنقرة", True),
-    ("Steam وLutris وHeroic وProton", "حزمة بنقرة", True),
-    ("Kdenlive وOBS وAudacity وGIMP وInkscape", "حزمة بنقرة", True),
-    ("DaVinci Resolve", "بنقرة", "بنقرة"),
+    ("الأساس والهوية والترحيب وكل صيغ الوسائط", True, True, True),
+    ("الانتقال بين الإصدارات بنقرة", True, True, True),
+    ("برامج GNUTUX", "GT-STACER", True, True),
+    ("LibreOffice وVLC وOkular وبرامج ويندوز عبر Bottles", "حزمة بنقرة", True, True),
+    ("تطبيقات أندرويد مع F-Droid", "بالانتقال إلى القياسي", True, True),
+    ("Wine 11 أصلي مع DXVK", "حزمة بنقرة", "حزمة بنقرة", True),
+    ("Steam وLutris وHeroic وProton", "حزمة بنقرة", "حزمة بنقرة", True),
+    ("Kdenlive وOBS وAudacity وGIMP وInkscape", "حزمة بنقرة", "حزمة بنقرة", True),
+    ("DaVinci Resolve", "بنقرة", "بنقرة", "بنقرة"),
   ],
-  "nvidia_note": "لبطاقات NVIDIA: نسخة لكل إصدار بالتعريف المغلق، لبطاقات RTX 20 وGTX 16 وأحدث، ونسخة بالتعريف 580 لبطاقات GTX 900 وGTX 10. وأداة «العتاد والتعريفات» تختار المناسب لبطاقتك.",
+  "nvidia_note": "لبطاقات NVIDIA: نسخة لكل إصدار بالتعريف المغلق، لبطاقات RTX 20 وGTX 16 وأحدث، ونسخة بالتعريف 580 لبطاقات GTX 900 وGTX 10. وأداة «العتاد والتعريفات» تختار المناسب لبطاقتك. ومن يحتاج تعريف NVIDIA في الخفيف ينتقل به إلى نسخة NVIDIA من القياسي.",
   "look_title": "المظهر", "look_sub": "أسود وذهبي من قائمة الإقلاع حتى سطح المكتب.",
   "shots": [("grub.jpg", "قائمة الإقلاع"), ("boot.jpg", "شاشة الإقلاع"), ("welcome-ar.jpg", "شاشة الترحيب"),
-            ("games-ar.jpg", "الألعاب والإنتاج (الشامل)"), ("bundles-ar.jpg", "حزم إضافية (القياسي)")],
+            ("games-ar.jpg", "الألعاب والإنتاج (الشامل)"), ("bundles-ar.jpg", "حزم إضافية (القياسي)"),
+            ("editions-ar.jpg", "الإصدارات والانتقال بينها")],
   "layouts_title": "ستة أنماط لسطح المكتب",
   "layouts": [("classic", "كلاسيكي"), ("modern", "حديث"), ("dock", "الرصيف"), ("centered", "في الوسط"),
               ("unity", "يونيتي"), ("topbar", "علوي بسيط")],
@@ -70,7 +78,8 @@ T = {
   "walls": [("GNUTUX-3D", "ثلاثي الأبعاد"), ("GNUTUX", "الذهبي"), ("GNUTUX-Glass-Logo", "زجاجي بالشعار"),
             ("GNUTUX-Glass", "زجاجي"), ("GNUTUX-Arabesque", "أرابيسك"), ("GNUTUX-Waves", "أمواج"), ("GNUTUX-Minimal", "بسيط")],
   "install_title": "التثبيت",
-  "install_status": "ملفا ISO للإصدارين متاحان الآن للتجربة (نسخة اختبارية): أقلع من الملف وجرّب النظام دون تثبيت، ثم ثبّته إن شئت.",
+  "install_status": "ملفات ISO للإصدارات الثلاثة متاحة الآن للتجربة (نسخة اختبارية): أقلع من الملف وجرّب النظام دون تثبيت، ثم ثبّته إن شئت.",
+  "iso_lite": "تنزيل GNUTUX OS الخفيف ({size} جيجابايت)", "iso_lite_gh": "الخفيف من GitHub (أجزاء)",
   "iso": "تنزيل ISO", "soon": "قريباً",
   "iso_std": "تنزيل GNUTUX OS القياسي (7.9 جيجابايت)", "iso_gh": "من GitHub (أجزاء)", "sf_files": "كل الملفات على SourceForge",
   "dl_note": "رابط مباشر من SourceForge لملف واحد كامل. تحقق منه بعد التنزيل بملف البصمة SHA-256 المرفق.", "other_ways": "طرق أخرى: أمر واحد، أو تجميع الأجزاء من GitHub", "iso_pro": "تنزيل GNUTUX OS الشامل (8.7 جيجابايت)", "iso_pro_gh": "الشامل من GitHub (أجزاء)", "pro_note": "الإصدار الشامل يثبّت بقية تطبيقاته (Steam وLutris وHeroic وKdenlive وOBS…) من الإنترنت عند أول إقلاع بعد التثبيت.",
@@ -83,7 +92,7 @@ T = {
   "join_win": "على ويندوز (موجّه الأوامر cmd): جمع الأجزاء",
   "usb_note": "ثم اكتب الملف على ذاكرة USB بسعة 8 جيجابايت أو أكثر ببرنامج Fedora Media Writer أو Ventoy، وأقلع منها واختر «Try GNUTUX OS».",
   "rebase_title": "من نظام Fedora ذري مثبّت (Kinoite أو Silverblue)",
-  "rebase_note": "بعد نشر الإصدار الأول، يمكنك التحويل إليه مباشرة بالأوامر الأربعة التالية. للإصدار الشامل ضع gnutux-os-pro مكان gnutux-os، ولبطاقات NVIDIA استعمل gnutux-os-nvidia أو gnutux-os-nvidia-580 (أو مثيليهما للشامل).",
+  "rebase_note": "يمكنك التحويل إليه مباشرة بالأوامر الأربعة التالية. للإصدار الشامل ضع gnutux-os-pro مكان gnutux-os، وللخفيف gnutux-os-lite، ولبطاقات NVIDIA استعمل gnutux-os-nvidia أو gnutux-os-nvidia-580 (أو مثيليهما للشامل).",
   "req_title": "المتطلبات",
   "req": ["معالج 64 بت، وذاكرة 8 جيجابايت (4 جيجابايت كحد أدنى)", "مساحة 64 جيجابايت على الأقل", "إقلاع UEFI، والإقلاع الآمن مدعوم"],
   "footer_credit": "مبني على Fedora Kinoite وKDE Plasma بأداة BlueBuild. خطة المشروع مستوحاة من توزيعة سديم.",
@@ -109,29 +118,34 @@ T = {
     ("🤖", "Android apps", "Waydroid sets itself up on first boot, with the F-Droid store."),
     ("🧩", "Hardware and drivers", "A tool that shows every part of your computer and its driver (free or proprietary), and installs the right NVIDIA driver in one click."),
     ("🎨", "KDE, customized", "Six desktop layouts in the GNUTUX colors, including a global menu bar on top, and a wallpaper collection."),
+    ("🔀", "Three editions, one click apart", "Lite, Standard and Pro: start with what suits your computer, then switch from the welcome screen without reinstalling; your files stay."),
   ],
   "apps_title": "GNUTUX apps built in",
-  "apps_sub": "From the GNUTUX projects, ready in the system:",
+  "apps_sub": "From the GNUTUX projects, ready in the Standard and Pro editions (Lite ships GT-STACER only):",
   "apps": [("GT-STACER", "System monitor and cleaner"), ("GT-SALAT", "Prayer times and adhkar"), ("Mishkat", "Learning for children"),
            ("GT-IpNet", "Network control"), ("GT-MARKDAWIN", "Markdown editor")],
   "extras_title": "Plus selected independent apps:",
   "extras": [("ArtCraft Launcher", "Craft apps installer"), ("XDM", "Download manager"), ("Gear Lever", "AppImage manager")],
-  "editions_title": "Two editions, each with an NVIDIA version",
+  "editions_title": "Three editions; Standard and Pro have NVIDIA versions",
+  "ed_lite": "GNUTUX OS Lite", "ed_lite_sub": "The smallest; the rest is one click away",
   "ed_std": "GNUTUX OS", "ed_std_sub": "For work, study and everyday use",
   "ed_pro": "GNUTUX OS Pro", "ed_pro_sub": "Standard plus gaming and production, ready",
   "rows": [
-    ("Base, identity, welcome and GNUTUX apps", True, True),
-    ("LibreOffice, VLC, Android with F-Droid", True, True),
-    ("Windows programs through Bottles", True, True),
-    ("Native Wine 11 with DXVK", "One-click bundle", True),
-    ("Steam, Lutris, Heroic, Proton", "One-click bundle", True),
-    ("Kdenlive, OBS, Audacity, GIMP, Inkscape", "One-click bundle", True),
-    ("DaVinci Resolve", "One click", "One click"),
+    ("Base, identity, welcome, every media format", True, True, True),
+    ("Switch editions in one click", True, True, True),
+    ("GNUTUX apps", "GT-STACER", True, True),
+    ("LibreOffice, VLC, Okular, Windows programs through Bottles", "One-click bundle", True, True),
+    ("Android apps with F-Droid", "By switching to Standard", True, True),
+    ("Native Wine 11 with DXVK", "One-click bundle", "One-click bundle", True),
+    ("Steam, Lutris, Heroic, Proton", "One-click bundle", "One-click bundle", True),
+    ("Kdenlive, OBS, Audacity, GIMP, Inkscape", "One-click bundle", "One-click bundle", True),
+    ("DaVinci Resolve", "One click", "One click", "One click"),
   ],
-  "nvidia_note": "For NVIDIA cards: a version of each edition with the proprietary driver for RTX 20, GTX 16 and newer, and one with driver 580 for GTX 900 and GTX 10. The \"Hardware and drivers\" tool picks the right one for your card.",
+  "nvidia_note": "For NVIDIA cards: a version of each edition with the proprietary driver for RTX 20, GTX 16 and newer, and one with driver 580 for GTX 900 and GTX 10. The \"Hardware and drivers\" tool picks the right one for your card. On Lite, installing the NVIDIA driver moves you to the Standard NVIDIA version.",
   "look_title": "The look", "look_sub": "Black and gold from the boot menu to the desktop.",
   "shots": [("grub.jpg", "Boot menu"), ("boot.jpg", "Boot splash"), ("welcome-en.jpg", "Welcome screen"),
-            ("games-en.jpg", "Games and production (Pro)"), ("bundles-en.jpg", "Extra bundles (Standard)")],
+            ("games-en.jpg", "Games and production (Pro)"), ("bundles-en.jpg", "Extra bundles (Standard)"),
+            ("editions-en.jpg", "Editions, and switching between them")],
   "layouts_title": "Six desktop layouts",
   "layouts": [("classic", "Classic"), ("modern", "Modern"), ("dock", "Dock"), ("centered", "Centered"),
               ("unity", "Unity"), ("topbar", "Top minimal")],
@@ -139,7 +153,8 @@ T = {
   "walls": [("GNUTUX-3D", "3D"), ("GNUTUX", "Gold"), ("GNUTUX-Glass-Logo", "Glass logo"),
             ("GNUTUX-Glass", "Glass"), ("GNUTUX-Arabesque", "Arabesque"), ("GNUTUX-Waves", "Waves"), ("GNUTUX-Minimal", "Minimal")],
   "install_title": "Install",
-  "install_status": "The ISOs of both editions are available to try now (test release): boot one and try the system without installing, then install it if you like.",
+  "install_status": "The ISOs of all three editions are available to try now (test release): boot one and try the system without installing, then install it if you like.",
+  "iso_lite": "Download GNUTUX OS Lite ({size} GB)", "iso_lite_gh": "Lite from GitHub (parts)",
   "iso": "Download ISO", "soon": "Soon",
   "iso_std": "Download GNUTUX OS Standard (7.9 GB)", "iso_gh": "From GitHub (parts)", "sf_files": "All files on SourceForge",
   "dl_note": "A direct SourceForge link to one complete file. Verify it after downloading with the SHA-256 checksum file next to it.", "other_ways": "Other ways: one command, or joining the parts from GitHub", "iso_pro": "Download GNUTUX OS Pro (8.7 GB)", "iso_pro_gh": "Pro from GitHub (parts)", "pro_note": "The Pro edition installs its other apps (Steam, Lutris, Heroic, Kdenlive, OBS...) from the internet at the first boot after installation.",
@@ -152,7 +167,7 @@ T = {
   "join_win": "On Windows (cmd): join the parts",
   "usb_note": "Then write it to a USB stick of 8 GB or more with Fedora Media Writer or Ventoy, boot from it and choose \"Try GNUTUX OS\".",
   "rebase_title": "From an installed Fedora Atomic system (Kinoite or Silverblue)",
-  "rebase_note": "Once the first release is published, you can switch to it directly. Replace gnutux-os with gnutux-os-pro for the Pro edition, and add -nvidia or -nvidia-580 for NVIDIA cards:",
+  "rebase_note": "You can switch to it directly. Replace gnutux-os with gnutux-os-pro for the Pro edition or gnutux-os-lite for Lite, and add -nvidia or -nvidia-580 for NVIDIA cards:",
   "req_title": "Requirements",
   "req": ["64-bit processor and 8 GB of memory (4 GB minimum)", "At least 64 GB of storage", "UEFI boot (Secure Boot supported)"],
   "footer_credit": "Built on Fedora Kinoite and KDE Plasma with BlueBuild. The project plan was inspired by the Sadeem distribution.",
@@ -271,7 +286,7 @@ def page(k):
         if v is True:
             return '<td class="c yes">✓</td>'
         return f'<td class="c opt">{e(v)}</td>'
-    rows = "".join(f"<tr><td>{e(r)}</td>{cell(s)}{cell(p)}</tr>" for r, s, p in t["rows"])
+    rows = "".join(f"<tr><td>{e(r)}</td>{cell(li)}{cell(s)}{cell(p)}</tr>" for r, li, s, p in t["rows"])
     shots = "".join(f'<figure><img loading="lazy" src="{a}shots/{f}" alt="{e(c)}"><figcaption>{e(c)}</figcaption></figure>'
                     for f, c in t["shots"])
     lays = "".join(f'<figure><img loading="lazy" src="{a}layouts/{i}.jpg" alt="{e(n)}"><figcaption>{e(n)}</figcaption></figure>'
@@ -334,7 +349,8 @@ def page(k):
 <section id="editions"><div class="wrap">
   <h2>{e(t['editions_title'])}</h2>
   <table>
-    <tr><th></th><th>{e(t['ed_std'])}<small>{e(t['ed_std_sub'])}</small></th>
+    <tr><th></th><th>{e(t['ed_lite'])}<small>{e(t['ed_lite_sub'])}</small></th>
+        <th>{e(t['ed_std'])}<small>{e(t['ed_std_sub'])}</small></th>
         <th>{e(t['ed_pro'])}<small>{e(t['ed_pro_sub'])}</small></th></tr>
     {rows}
   </table>
@@ -354,6 +370,9 @@ def page(k):
 <section id="install"><div class="wrap">
   <h2>{e(t['install_title'])}</h2>
   <p class="sub">{e(t['install_status'])}</p>
+  <a class="btn gold" href="{ISO_LITE}">{e(t['iso_lite'].format(size=LITE_GB[k]))}</a>
+  <a class="btn glass" href="{ISO_LITE_GH}">{e(t['iso_lite_gh'])}</a>
+  <br>
   <a class="btn gold" href="{ISO_STD}">{e(t['iso_std'])}</a>
   <a class="btn glass" href="{ISO_STD_GH}">{e(t['iso_gh'])}</a>
   <br>
@@ -364,9 +383,19 @@ def page(k):
   <details class="manual"><summary>{e(t['other_ways'])}</summary>
   <h3 style="margin-top:18px">{e(t['one_title'])}</h3>
   <p class="step">{e(t['one_linux'])}</p>
+  <p class="step"><b>{e(t['ed_lite'])}</b></p>
+  {box("curl -fsSL https://salehgnutux.github.io/GNUTUX-OS/get-iso.sh | sh -s lite")}
+  <p class="step"><b>{e(t['ed_std'])}</b></p>
   {box("curl -fsSL https://salehgnutux.github.io/GNUTUX-OS/get-iso.sh | sh")}
+  <p class="step"><b>{e(t['ed_pro'])}</b></p>
+  {box("curl -fsSL https://salehgnutux.github.io/GNUTUX-OS/get-iso.sh | sh -s pro")}
   <p class="step">{e(t['one_win'])}</p>
+  <p class="step"><b>{e(t['ed_lite'])}</b></p>
+  {box("& ([scriptblock]::Create((irm https://salehgnutux.github.io/GNUTUX-OS/get-iso.ps1))) lite")}
+  <p class="step"><b>{e(t['ed_std'])}</b></p>
   {box("irm https://salehgnutux.github.io/GNUTUX-OS/get-iso.ps1 | iex")}
+  <p class="step"><b>{e(t['ed_pro'])}</b></p>
+  {box("& ([scriptblock]::Create((irm https://salehgnutux.github.io/GNUTUX-OS/get-iso.ps1))) pro")}
   <details class="manual"><summary>{e(t['manual'])}</summary>
   <p class="note">{e(t['iso_note'])}</p>
   {join}
