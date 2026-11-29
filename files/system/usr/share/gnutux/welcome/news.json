@@ -1,5 +1,33 @@
 [
   {
+    "date": "2026-11-30",
+    "title": {
+      "ar": "اللغة والخطوط، وقائمة إقلاع جديدة",
+      "en": "Language and fonts, and a new boot menu",
+      "fr": "Langue et polices, et un nouveau menu de démarrage"
+    },
+    "items": {
+      "ar": [
+        "صفحة «اللغة والخطوط» الجديدة: غيّر لغة شاشة الترحيب فوراً، ولغة النظام كله، حتى في جلسة التجربة قبل التثبيت.",
+        "استعرض الخطوط العربية واللاتينية بنص تجريبي، واختر ما يريحك مع حجمه، أو ارجع إلى الافتراضي بنقرة.",
+        "خطوط جديدة: Noto Kufi وIBM Plex Sans Arabic وScheherazade New ولطيف وخطوط KACST وInter.",
+        "قائمة الإقلاع بتصميم GNUTUX تتّسع لكل الشاشات، وتظهر أيضاً عند الإقلاع من الأسطوانة الحية، التي صارت تعمل مع BIOS القديم أيضاً."
+      ],
+      "en": [
+        "New \"Language and fonts\" page: change the welcome screen's language at once, and the whole system's, even in the live session before installing.",
+        "Browse Arabic and Latin fonts with sample text, pick the ones and the size you like, or go back to the defaults with one click.",
+        "New fonts: Noto Kufi, IBM Plex Sans Arabic, Scheherazade New, Lateef, the KACST fonts and Inter.",
+        "The GNUTUX boot menu now fits every screen, and shows on the live ISO too, which now also boots on older BIOS computers."
+      ],
+      "fr": [
+        "Nouvelle page « Langue et polices » : changez aussitôt la langue de l'écran d'accueil, et celle de tout le système, même en session d'essai avant l'installation.",
+        "Parcourez les polices arabes et latines avec un texte d'exemple, choisissez celles et la taille qui vous conviennent, ou revenez aux valeurs par défaut en un clic.",
+        "Nouvelles polices : Noto Kufi, IBM Plex Sans Arabic, Scheherazade New, Lateef, les polices KACST et Inter.",
+        "Le menu de démarrage GNUTUX s'adapte à tous les écrans et s'affiche aussi sur l'ISO live, qui démarre désormais aussi sur les anciens ordinateurs BIOS."
+      ]
+    }
+  },
+  {
     "date": "2026-11-29",
     "title": {
       "ar": "الإصدار الخفيف، وصفحة «الإصدارات» للانتقال بينها",

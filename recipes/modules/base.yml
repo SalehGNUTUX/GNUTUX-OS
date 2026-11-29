@@ -19,6 +19,16 @@ modules:
         - amiri-fonts
         - google-carlito-fonts
         - google-crosextra-caladea-fonts
+        # More Arabic and Latin fonts to choose from in the welcome screen's
+        # "Language and fonts" page (a few MB in all)
+        - google-noto-kufi-arabic-vf-fonts
+        - ibm-plex-sans-arabic-fonts
+        - sil-scheherazade-new-fonts
+        - sil-lateef-fonts
+        - kacst-book-fonts
+        - kacst-office-fonts
+        - rsms-inter-vf-fonts
+        - ibm-plex-sans-fonts
         # Languages: Arabic and French (English is in the base)
         - langpacks-ar
         - langpacks-fr

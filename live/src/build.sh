@@ -31,6 +31,18 @@ DRACUT_NO_XATTR=1 dracut -v --force --zstd --reproducible --no-hostonly \
 dnf5 install -y livesys-scripts
 sed -i "s/^livesys_session=.*/livesys_session=kde/" /etc/sysconfig/livesys
 systemctl enable livesys.service livesys-late.service
+# livesys-kde runs at boot and sets up liveuser. Two GNUTUX additions at its end:
+#  - log back in automatically after "Log out", so a language chosen in the
+#    welcome screen takes effect in the live session;
+#  - no KDE Wallet prompts (livesys rewrites ~/.config/kwalletrc, so /etc/skel's
+#    copy is lost).
+cat >>/usr/libexec/livesys/sessions.d/livesys-kde <<'LIVESYS'
+
+# --- GNUTUX OS ---
+sed -i '/^#\?Relogin=/d' "${LOGIN_MANAGER_CONFIG}"
+sed -i '/^\[Autologin\]/a Relogin=true' "${LOGIN_MANAGER_CONFIG}"
+printf '\n[Wallet]\nEnabled=false\n' >> /home/liveuser/.config/kwalletrc
+LIVESYS
 
 # 5. Installer: Anaconda (installs the embedded GNUTUX image)
 dnf5 install -y --allowerasing anaconda-live libblockdev-{btrfs,lvm,dm} firefox

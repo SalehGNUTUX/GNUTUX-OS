@@ -6,7 +6,7 @@
 #   gnutux-welcome              open normally
 #   gnutux-welcome --autostart  open on first login, or on the "What's new"
 #                               page when an update brought news not seen yet
-#   gnutux-welcome --page news  open on a page (home, news, apps, customize, games,
+#   gnutux-welcome --page news  open on a page (home, news, apps, customize, language, games,
 #                               bundles, hardware, system)
 # State: ~/.config/gnutux/welcome.json
 # SPDX-License-Identifier: GPL-3.0-or-later
@@ -123,6 +123,22 @@ UI = {
         "ed_nv_lite": "الإصدار الخفيف لا يتضمّن تعريف NVIDIA: أزل التعريف أولاً من «حزم إضافية».",
         "lite_note": "يأتي الإصدار الخفيف بـ GT-STACER فقط. بقية برامج GNUTUX وبرامج أندرويد في الإصدار القياسي، وتنتقل إليه بنقرة من صفحة «الإصدارات».",
         "pro_note": "تريد ألعاب Steam وWine الأصلي وبرامج الإنتاج؟ أضفها بنقرة من صفحة «حزم إضافية»، أو استعمل إصدار GNUTUX OS الشامل الذي يأتي بها جاهزة.",
+        "language": "اللغة والخطوط",
+        "language_sub": "غيّر لغة هذا البرنامج ولغة النظام، واستعرض الخطوط العربية واللاتينية وجرّبها حتى تستقر على ما يريحك.",
+        "ui_lang": "لغة برنامج الترحيب",
+        "sys_lang": "لغة النظام",
+        "sys_lang_note": "تشمل القوائم والبرامج والرسائل. تُطبَّق بعد تسجيل الخروج والدخول من جديد، ولا تمسّ ملفاتك.",
+        "sys_lang_live": "في جلسة التجربة يُعاد الدخول تلقائياً باللغة الجديدة. ويختار المثبّت لغة النظام المثبَّت في أول خطوة.",
+        "sys_lang_done": "اختيرت اللغة. سجّل الخروج لتطبيقها.",
+        "logout": "سجّل الخروج الآن", "relogin": "أعد الدخول الآن",
+        "region": "المنطقة والتنسيقات (التاريخ والأرقام والعملة)",
+        "fonts": "خطوط النظام",
+        "fonts_note": "الخط اللاتيني لواجهة النظام كلها، والخط العربي يُستعمل تلقائياً للحروف العربية. يُطبَّق فوراً على البرامج التي تفتحها بعد ذلك، وعلى كل شيء بعد إعادة الدخول.",
+        "font_ar": "الخط العربي", "font_lat": "الخط اللاتيني", "font_size": "الحجم",
+        "font_apply": "طبّق الخطوط", "font_reset": "الخطوط الافتراضية", "font_applied": "طُبّقت الخطوط ✓",
+        "font_default": "الافتراضي",
+        "sample_ar": "مرحباً بك في GNUTUX OS — أبجد هوز حطي كلمن سعفص قرشت ١٢٣ 123",
+        "sample_lat": "Welcome to GNUTUX OS — The quick brown fox jumps over the lazy dog 123",
     },
     "en": {
         "title": "Welcome to {name}",
@@ -187,6 +203,22 @@ UI = {
         "ed_nv_lite": "The Lite edition has no NVIDIA driver: remove the driver first from \"Extra bundles\".",
         "lite_note": "GNUTUX OS Lite ships only GT-STACER. The other GNUTUX apps and Android apps come with the Standard edition: switch to it with one click from \"Editions\".",
         "pro_note": "Want Steam games, native Wine and production apps? Add them with one click from \"Extra bundles\", or use GNUTUX OS Pro, which ships them ready.",
+        "language": "Language and fonts",
+        "language_sub": "Change the language of this app and of the system, and browse and try Arabic and Latin fonts until you settle on the ones you like.",
+        "ui_lang": "Welcome screen language",
+        "sys_lang": "System language",
+        "sys_lang_note": "Covers menus, apps and messages. It applies after you log out and back in, and does not touch your files.",
+        "sys_lang_live": "In the live session you are logged back in automatically in the new language. The installer asks for the installed system's language in its first step.",
+        "sys_lang_done": "Language chosen. Log out to apply it.",
+        "logout": "Log out now", "relogin": "Log back in now",
+        "region": "Region and formats (dates, numbers, currency)",
+        "fonts": "System fonts",
+        "fonts_note": "The Latin font is used for the whole interface; the Arabic font is used automatically for Arabic letters. It applies at once to apps opened afterwards, and to everything after you log back in.",
+        "font_ar": "Arabic font", "font_lat": "Latin font", "font_size": "Size",
+        "font_apply": "Apply fonts", "font_reset": "Default fonts", "font_applied": "Fonts applied ✓",
+        "font_default": "Default",
+        "sample_ar": "مرحباً بك في GNUTUX OS — أبجد هوز حطي كلمن سعفص قرشت ١٢٣ 123",
+        "sample_lat": "Welcome to GNUTUX OS — The quick brown fox jumps over the lazy dog 123",
     },
     "fr": {
         "title": "Bienvenue dans {name}",
@@ -251,6 +283,22 @@ UI = {
         "ed_nv_lite": "L'édition Lite n'a pas de pilote NVIDIA : retirez d'abord le pilote depuis « Packs supplémentaires ».",
         "lite_note": "GNUTUX OS Lite ne contient que GT-STACER. Les autres applications GNUTUX et Android viennent avec l'édition Standard : passez-y en un clic depuis « Éditions ».",
         "pro_note": "Envie de jeux Steam, de Wine natif et d'applications de production ? Ajoutez-les en un clic depuis « Packs supplémentaires », ou utilisez GNUTUX OS Pro qui les fournit prêts.",
+        "language": "Langue et polices",
+        "language_sub": "Changez la langue de cette application et du système, et parcourez et essayez les polices arabes et latines jusqu'à trouver celles qui vous conviennent.",
+        "ui_lang": "Langue de l'écran d'accueil",
+        "sys_lang": "Langue du système",
+        "sys_lang_note": "Elle couvre les menus, les applications et les messages. Elle s'applique après une déconnexion puis reconnexion, sans toucher à vos fichiers.",
+        "sys_lang_live": "En session d'essai, vous êtes reconnecté automatiquement dans la nouvelle langue. L'installateur demande la langue du système installé dès sa première étape.",
+        "sys_lang_done": "Langue choisie. Déconnectez-vous pour l'appliquer.",
+        "logout": "Se déconnecter maintenant", "relogin": "Se reconnecter maintenant",
+        "region": "Région et formats (dates, nombres, monnaie)",
+        "fonts": "Polices du système",
+        "fonts_note": "La police latine sert à toute l'interface ; la police arabe est utilisée automatiquement pour les lettres arabes. Elle s'applique aussitôt aux applications ouvertes ensuite, et à tout après reconnexion.",
+        "font_ar": "Police arabe", "font_lat": "Police latine", "font_size": "Taille",
+        "font_apply": "Appliquer les polices", "font_reset": "Polices par défaut", "font_applied": "Polices appliquées ✓",
+        "font_default": "Par défaut",
+        "sample_ar": "مرحباً بك في GNUTUX OS — أبجد هوز حطي كلمن سعفص قرشت ١٢٣ 123",
+        "sample_lat": "Bienvenue dans GNUTUX OS — Portez ce vieux whisky au juge blond qui fume 123",
     },
 }
 
@@ -303,10 +351,22 @@ button.gold { background: linear-gradient(180deg, #EED229, #D9AA2A); color: #120
 button.gold:hover { background: linear-gradient(180deg, #F6E05A, #E0B437); }
 button.glass-btn { background: rgba(217,170,42,0.10); border: 1px solid rgba(217,170,42,0.45); color: #F1E9D2; border-radius: 10px; }
 button.glass-btn:hover { background: rgba(217,170,42,0.22); }
+button.glass-btn:checked { background: rgba(217,170,42,0.38); border-color: #EED229; color: #FFF4D0; }
+.section { margin-top: 14px; }
 """
 
 
+UI_LANGS = (("ar", "العربية"), ("en", "English"), ("fr", "Français"))
+
+
 def lang():
+    try:  # the language picked in the "Language and fonts" page wins
+        with open(STATE_FILE, encoding="utf-8") as f:
+            saved = json.load(f).get("ui_lang")
+        if saved in UI:
+            return saved
+    except (OSError, ValueError, AttributeError):
+        pass
     for var in ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
         val = os.environ.get(var, "")
         for part in val.split(":"):
@@ -443,6 +503,125 @@ def page_box(title, subtitle):
     return outer, box
 
 
+# ---- system language and fonts ---------------------------------------------
+# System language: per user, in ~/.config/plasma-localerc (what Plasma's own
+# "Region & Language" page writes). Plasma exports it as LANGUAGE at login.
+SYS_LANGS = (("ar", "العربية", "ar:en_US"), ("en", "English", "en_US"), ("fr", "Français", "fr:en_US"))
+# Fonts offered first when installed; any other installed Arabic font follows.
+FONTS_AR = ("Noto Sans Arabic", "Noto Naskh Arabic", "Noto Kufi Arabic", "IBM Plex Sans Arabic", "Vazirmatn",
+            "Amiri", "Scheherazade New", "Lateef", "KacstBook", "KacstOffice", "PakType Naskh Basic")
+FONTS_LAT = ("Noto Sans", "Noto Serif", "Inter", "IBM Plex Sans", "Cantarell", "Adwaita Sans", "Liberation Sans",
+             "Liberation Serif", "Carlito", "Caladea", "DejaVu Sans")
+FONT_DEFAULT = ("Noto Sans", 10)
+FC_FILE = os.path.join(GLib.get_user_config_dir(), "fontconfig", "conf.d", "60-gnutux-arabic.conf")
+
+
+def run_out(argv):
+    try:
+        return subprocess.run(argv, capture_output=True, text=True, timeout=10).stdout
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def installed_families(lang_filter=None):
+    out = run_out(["fc-list", f":lang={lang_filter}" if lang_filter else ":", "family"])
+    fams = set()
+    for line in out.splitlines():
+        for fam in line.split(","):
+            if fam.strip():
+                fams.add(fam.strip().replace("\\-", "-"))
+    return fams
+
+
+def font_choices():
+    all_f = installed_families()
+    ar_f = installed_families("ar")
+    arabic = [f for f in FONTS_AR if f in all_f]
+    skip = ("Emoji", "Symbol", "Math", "Mono", "Color", "Condensed")
+    arabic += sorted(f for f in ar_f if f not in arabic and not any(k in f for k in skip))
+    latin = [f for f in FONTS_LAT if f in all_f]
+    return arabic, latin
+
+
+def current_sys_lang():
+    val = run_out(["kreadconfig6", "--file", "plasma-localerc", "--group", "Translations", "--key", "LANGUAGE"]).strip()
+    val = val or os.environ.get("LANGUAGE", "") or os.environ.get("LANG", "")
+    code = val.split(":")[0][:2].lower()
+    return code if code in ("ar", "en", "fr") else "en"
+
+
+def current_fonts():
+    raw = run_out(["kreadconfig6", "--file", "kdeglobals", "--group", "General", "--key", "font"]).strip()
+    fam, size = FONT_DEFAULT
+    if raw:
+        parts = raw.split(",")
+        fam = parts[0] or fam
+        try:
+            size = int(float(parts[1]))
+        except (IndexError, ValueError):
+            pass
+    arabic = None
+    try:
+        with open(FC_FILE, encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("<!-- arabic: "):
+                    arabic = line[len("<!-- arabic: "):].split(" -->")[0]
+    except OSError:
+        pass
+    return fam, size, arabic
+
+
+def qfont(fam, size):
+    return f"{fam},{size},-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+
+
+def apply_fonts(latin, size, arabic):
+    """Latin font: Plasma's fonts (kdeglobals). Arabic font: a fontconfig rule
+    that puts it right after the Latin font (and the generic families), so it
+    is used for Arabic letters everywhere, in KDE, GTK and Flatpak apps."""
+    for key, sz in (("font", size), ("menuFont", size), ("toolBarFont", max(size - 1, 8)),
+                    ("smallestReadableFont", max(size - 2, 8))):
+        subprocess.run(["kwriteconfig6", "--file", "kdeglobals", "--group", "General", "--key", key,
+                        qfont(latin, sz)], check=False)
+    subprocess.run(["kwriteconfig6", "--file", "kdeglobals", "--group", "WM", "--key", "activeFont",
+                    qfont(latin, size)], check=False)
+    if arabic:
+        os.makedirs(os.path.dirname(FC_FILE), exist_ok=True)
+        rules = "".join(
+            f'  <match target="pattern"><test name="family"><string>{GLib.markup_escape_text(f)}</string></test>'
+            f'<edit name="family" mode="append" binding="strong"><string>{GLib.markup_escape_text(arabic)}</string>'
+            f"</edit></match>\n"
+            for f in dict.fromkeys((latin, "Noto Sans", "sans-serif", "serif", "system-ui")))
+        with open(FC_FILE, "w", encoding="utf-8") as f:
+            f.write('<?xml version="1.0"?>\n<!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">\n'
+                    "<!-- GNUTUX OS welcome: Arabic letters in the chosen Arabic font -->\n"
+                    f"<!-- arabic: {arabic} -->\n<fontconfig>\n{rules}</fontconfig>\n")
+    elif os.path.exists(FC_FILE):
+        os.remove(FC_FILE)
+    # tell running KDE apps that the fonts changed (KGlobalSettings::FontChanged)
+    subprocess.run(["dbus-send", "--session", "--type=signal", "/KGlobalSettings",
+                    "org.kde.KGlobalSettings.notifyChange", "int32:1", "int32:0"], check=False)
+
+
+def reset_fonts():
+    for key in ("font", "menuFont", "toolBarFont", "smallestReadableFont"):
+        subprocess.run(["kwriteconfig6", "--file", "kdeglobals", "--group", "General", "--key", key, "--delete"],
+                       check=False)
+    subprocess.run(["kwriteconfig6", "--file", "kdeglobals", "--group", "WM", "--key", "activeFont", "--delete"],
+                   check=False)
+    if os.path.exists(FC_FILE):
+        os.remove(FC_FILE)
+    subprocess.run(["dbus-send", "--session", "--type=signal", "/KGlobalSettings",
+                    "org.kde.KGlobalSettings.notifyChange", "int32:1", "int32:0"], check=False)
+
+
+def font_preview(text, family, size=12):
+    lbl = Gtk.Label(wrap=True, xalign=0.0)
+    lbl.set_markup(f'<span font_family="{GLib.markup_escape_text(family)}" size="{size * 1024}">'
+                   f"{GLib.markup_escape_text(text)}</span>")
+    return lbl
+
+
 class Welcome(Adw.Application):
     def __init__(self):
         super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
@@ -459,7 +638,7 @@ class Welcome(Adw.Application):
         autostart = "--autostart" in args
         start_page = "home"
         for i, a in enumerate(args):
-            if a == "--page" and i + 1 < len(args) and args[i + 1] in ("home", "news", "apps", "customize", "games", "bundles", "editions",
+            if a == "--page" and i + 1 < len(args) and args[i + 1] in ("home", "news", "apps", "customize", "language", "games", "bundles", "editions",
                                                    "hardware", "system"):
                 start_page = args[i + 1]
         if autostart:
@@ -489,6 +668,8 @@ class Welcome(Adw.Application):
             self.win.present()
             return
         Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.FORCE_DARK)
+        # the chosen language may differ from the session's: set the layout direction
+        Gtk.Widget.set_default_direction(Gtk.TextDirection.RTL if L == "ar" else Gtk.TextDirection.LTR)
         provider = Gtk.CssProvider()
         provider.load_from_string(CSS) if hasattr(provider, "load_from_string") else provider.load_from_data(CSS.encode())
         Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), provider,
@@ -515,6 +696,8 @@ class Welcome(Adw.Application):
         if not LIVE:
             pages.insert(4, ("bundles", tr("bundles"), "list-add-symbolic", self.build_bundles))
             pages.insert(5, ("editions", tr("editions"), "view-paged-symbolic", self.build_editions))
+        pages.insert([k for k, *_ in pages].index("customize") + 1,
+                     ("language", tr("language"), "preferences-desktop-locale-symbolic", self.build_language))
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, hexpand=True, vexpand=True)
         for key, _title, _icon, build in pages:
             self.stack.add_named(build(), key)
@@ -570,7 +753,9 @@ class Welcome(Adw.Application):
         sidebar.select_row(sidebar.get_row_at_index(self.page_keys.index(start_page)))
         self.win.present()
         self.remember()  # also covers logging out with the window still open
-        GLib.timeout_add_seconds(20, self.refresh_rows)
+        if not getattr(self, "_polling", False):  # once, even when the window is rebuilt
+            self._polling = True
+            GLib.timeout_add_seconds(20, self.refresh_rows)
 
     def on_close(self, *_a):
         self.remember()
@@ -838,6 +1023,121 @@ class Welcome(Adw.Application):
             btn.connect("clicked", self.apply_wallpaper, path)
             wgrid.append(btn)
         box.append(wgrid)
+        return outer
+
+    # ---- language and fonts --------------------------------------------------
+    def set_ui_lang(self, code):
+        global L, OS_NAME
+        if code == L:
+            return
+        L = code
+        OS_NAME = EDITION_NAMES[L][EDITION]
+        self.state["ui_lang"] = code
+        save_state(self.state)
+        old = self.win
+        self.win, self.app_rows = None, []
+        self.present("language")  # rebuild every page in the new language
+        old.destroy()
+
+    def choice_row(self, options, current, on_pick):
+        """A row of toggle buttons; the current choice is pressed."""
+        row = Gtk.Box(spacing=8)
+        first = None
+        for code, name in options:
+            b = Gtk.ToggleButton(label=name, active=(code == current))
+            b.add_css_class("glass-btn")
+            if first:
+                b.set_group(first)
+            else:
+                first = b
+            b.connect("toggled", lambda btn, c=code: btn.get_active() and on_pick(c))
+            row.append(b)
+        return row
+
+    def build_language(self):
+        outer, box = page_box(tr("language"), tr("language_sub"))
+
+        box.append(label(tr("ui_lang"), "news-date section"))
+        box.append(self.choice_row(UI_LANGS, L, lambda c: GLib.idle_add(self.set_ui_lang, c)))
+
+        box.append(label(tr("sys_lang"), "news-date section"))
+        box.append(label(tr("sys_lang_live") if LIVE else tr("sys_lang_note"), "muted"))
+        status = label("", "muted")
+        out_btn = Gtk.Button(label=tr("relogin") if LIVE else tr("logout"), halign=Gtk.Align.START, visible=False)
+        out_btn.add_css_class("gold")
+        out_btn.connect("clicked", lambda _b: subprocess.Popen(
+            ["dbus-send", "--session", "--type=method_call", "--dest=org.kde.Shutdown", "/Shutdown",
+             "org.kde.Shutdown.logout"]))
+
+        def pick_sys(code):
+            value = dict((c, v) for c, _n, v in SYS_LANGS)[code]
+            subprocess.run(["kwriteconfig6", "--file", "plasma-localerc", "--group", "Translations",
+                            "--key", "LANGUAGE", value], check=False)
+            status.set_label(tr("sys_lang_done"))
+            out_btn.set_visible(True)
+        box.append(self.choice_row([(c, n) for c, n, _v in SYS_LANGS], current_sys_lang(), pick_sys))
+        box.append(status)
+        box.append(out_btn)
+        region = Gtk.Button(label=tr("region"), halign=Gtk.Align.START)
+        region.add_css_class("glass-btn")
+        region.connect("clicked", lambda _b: subprocess.Popen(["systemsettings", "kcm_regionandlang"]))
+        box.append(region)
+
+        # fonts
+        box.append(label(tr("fonts"), "news-date section"))
+        box.append(label(tr("fonts_note"), "muted"))
+        arabic, latin = font_choices()
+        cur_lat, cur_size, cur_ar = current_fonts()
+        chosen = {"lat": cur_lat if cur_lat in latin else (latin[0] if latin else FONT_DEFAULT[0]),
+                  "ar": cur_ar if cur_ar in arabic else None, "size": cur_size}
+
+        def font_list(title, fams, key, sample):
+            frame = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+            frame.add_css_class("glass")
+            frame.append(label(title, "app-name"))
+            frame.get_first_child().set_margin_start(16)
+            frame.get_first_child().set_margin_top(12)
+            first = None
+            opts = ([(None, tr("font_default"))] if key == "ar" else []) + [(f, f) for f in fams]
+            for fam, name in opts:
+                r = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+                r.add_css_class("glass-row")
+                check = Gtk.CheckButton(label=name, active=(fam == chosen[key]))
+                if first:
+                    check.set_group(first)
+                else:
+                    first = check
+                check.connect("toggled", lambda c, f=fam: c.get_active() and chosen.update({key: f}))
+                r.append(check)
+                if fam:
+                    pv = font_preview(sample, fam)
+                    pv.set_margin_start(28)
+                    r.append(pv)
+                frame.append(r)
+            return frame
+
+        box.append(font_list(tr("font_ar"), arabic, "ar", tr("sample_ar")))
+        box.append(font_list(tr("font_lat"), latin, "lat", tr("sample_lat")))
+
+        bar = Gtk.Box(spacing=10)
+        bar.append(label(tr("font_size"), wrap=False))
+        spin = Gtk.SpinButton.new_with_range(8, 16, 1)
+        spin.set_value(chosen["size"])
+        spin.connect("value-changed", lambda sp: chosen.update(size=int(sp.get_value())))
+        bar.append(spin)
+        bar.append(Gtk.Box(hexpand=True))
+        fstatus = label("", "news-date", wrap=False)
+        bar.append(fstatus)
+        reset = Gtk.Button(label=tr("font_reset"))
+        reset.add_css_class("glass-btn")
+        reset.connect("clicked", lambda _b: (reset_fonts(), fstatus.set_label(tr("font_applied"))))
+        bar.append(reset)
+        apply = Gtk.Button(label=tr("font_apply"))
+        apply.add_css_class("gold")
+        apply.connect("clicked", lambda _b: (apply_fonts(chosen["lat"], chosen["size"], chosen["ar"]),
+                                             fstatus.set_label(tr("font_applied"))))
+        bar.append(apply)
+        box.append(bar)
         return outer
 
     @staticmethod
