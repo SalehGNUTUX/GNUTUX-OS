@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing GNUTUX OS in a virtual machine · GNUTUX OS</title>
+<link rel="icon" href="../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../en/"><img src="../../assets/logo.png" alt="">GNUTUX OS</a>
+  <nav><a href="index.html">Wiki</a></nav>
+  <a class="lang" href="../../wiki/Testing-in-a-VM.html">العربية</a>
+</div></header>
+<main class="wiki"><div class="wrap">
+<p class="crumbs"><a href="../../en/">Website</a> › <a href="index.html">Wiki</a></p>
+<h1>Testing GNUTUX OS in a virtual machine</h1>
+<h2>Which program?</h2>
+<p>Use <b>GNOME Boxes</b> or <b>virt-manager</b>. Both run on KVM, which is built into the Linux kernel. They run close to native speed and need no external kernel modules.</p>
+<p>VirtualBox is not recommended on Linux. It is not in Debian's official repositories, and its kernel modules are built with DKMS, so they often break after kernel updates or under Secure Boot.</p>
+<h2>First: does the CPU support virtualization?</h2>
+<div class="cmd"><pre>grep -Ec &#x27;(vmx|svm)&#x27; /proc/cpuinfo</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div>
+<p>It must print a number above zero. If it prints zero, enable VT-x (Intel) or AMD-V/SVM (AMD) in the firmware settings.</p>
+<h2>Installing</h2>
+<h3>Easiest: Boxes from Flatpak (any distribution)</h3>
+<p>The Flatpak bundles a complete QEMU, so you need no other package:</p>
+<div class="cmd"><pre>flatpak install flathub org.gnome.Boxes</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div>
+<h3>Debian 13 and Ubuntu: Boxes from the repository</h3>
+<p>Debian splits QEMU into many packages, and <code>gnome-boxes</code> does <b>not</b> pull in everything it needs. Install the missing pieces with it:</p>
+<div class="cmd"><pre>sudo apt install gnome-boxes qemu-utils qemu-system-modules-spice qemu-system-modules-opengl qemu-system-gui ovmf</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div>
+<p>Then restart the libvirt service:</p>
+<div class="cmd"><pre>sudo systemctl restart libvirtd</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div>
+<table><tr><th>Package</th><th>Provides</th><th>Error without it</th></tr><tr><td><code>qemu-utils</code></td><td><code>qemu-img</code>, which creates the virtual disk</td><td><code>creation of non-raw file images is not supported without qemu-img</code></td></tr><tr><td><code>qemu-system-modules-spice</code></td><td>the SPICE display</td><td><code>spice graphics are not supported with this QEMU</code></td></tr><tr><td><code>qemu-system-modules-opengl</code></td><td>graphics acceleration (a smoother KDE)</td><td>a slow desktop, and 3D acceleration does not work</td></tr><tr><td><code>qemu-system-gui</code></td><td>QEMU display front-ends</td><td>the VM window may fail to open</td></tr><tr><td><code>ovmf</code></td><td>UEFI boot</td><td>no UEFI option; the VM boots in legacy BIOS mode</td></tr></table>
+<h3>virt-manager (full control)</h3>
+<div class="cmd"><pre>sudo apt install virt-manager ovmf qemu-utils qemu-system-modules-spice qemu-system-modules-opengl</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div>
+<p>On Fedora:</p>
+<div class="cmd"><pre>sudo dnf install virt-manager</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div>
+<p>To add your user to the libvirt group, so you are not asked for a password each time:</p>
+<div class="cmd"><pre>sudo usermod -aG libvirt &quot;$USER&quot;</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div>
+<p>Then log out and back in.</p>
+<h2>Virtual machine settings</h2>
+<table><tr><th>Setting</th><th>Lite</th><th>Standard and Pro</th></tr><tr><td>Memory</td><td>4 GB (6 GB is better)</td><td>6 GB (8 GB is better)</td></tr><tr><td>Disk</td><td>40 GB</td><td>64 GB</td></tr><tr><td>CPUs</td><td>2 or more</td><td>4 or more</td></tr><tr><td>Firmware</td><td>UEFI (recommended)</td><td>UEFI (recommended)</td></tr></table>
+<p><b>UEFI or BIOS?</b> The first ISOs (26.11.28 and 26.11.29) boot with UEFI only; with BIOS you get <code>Boot failed: Could not read from CDROM (code 0009)</code>. Later ISOs boot with both, and UEFI stays the better choice because it supports Secure Boot.</p>
+<ul><li><b>Boxes:</b> open the machine's properties after creating it and make sure the firmware is UEFI, if the option is shown.</li><li><b>virt-manager:</b> tick "Customize configuration before install" in the last step. Then, under "Overview", set Firmware to UEFI (on Debian: <code>/usr/share/OVMF/OVMF_CODE_4M.fd</code>). To try Secure Boot, choose the file ending in <code>.secboot.fd</code>.</li></ul>
+<p><b>Graphics:</b> enable "3D acceleration" in Boxes, or "Virtio" with OpenGL in virt-manager, for a smooth KDE desktop.</p>
+<h2>Verify the file before booting</h2>
+<div class="cmd"><pre>sha256sum gnutux-os-lite-26.11.29.iso</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div>
+<p>Compare the result with the <code>.sha256</code> file published with the release. The <code>get-iso.sh</code> download script does this check for you.</p>
+<h2>Checklist</h2>
+<ol><li><b>Boot:</b> the GRUB menu with GNUTUX branding appears, then the Plymouth screen, then the live desktop.</li><li><b>Live session:</b> the welcome screen opens, the logo and wallpaper show, and Arabic text runs in the right direction.</li><li><b>Installation:</b> the Anaconda installer finishes; then you reboot and log in.</li><li><p><b>After installation:</b></p><ul><li>The "Editions" page of the welcome screen shows the current edition correctly.</li><li>Switching to another edition works: you are asked for your password, the process finishes, then you reboot.</li></ul></li><li><p><b>Check the edition after the switch:</b></p><div class="cmd"><pre>cat /usr/share/gnutux/edition</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div>
+<div class="cmd"><pre>rpm-ostree status</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div>
+<p>The new edition must show, and the image must start with <code>ostree-image-signed</code>.</p></li><li><p><b>Roll back if needed:</b></p><div class="cmd"><pre>rpm-ostree rollback</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div>
+<p>Then reboot to return to the previous edition.</p></li></ol>
+<p>Report any error, with a screenshot, on the issues page: <a dir="ltr" href="https://github.com/SalehGNUTUX/GNUTUX-OS/issues">https://github.com/SalehGNUTUX/GNUTUX-OS/issues</a></p>
+<p class="edit"><a href="https://github.com/SalehGNUTUX/GNUTUX-OS/blob/main/wiki/en/Testing-in-a-VM.md">Edit this page on GitHub</a></p>
+</div></main>
+<script>
+document.querySelectorAll(".cmd .copy").forEach(function (b) {
+  var label = b.textContent;
+  b.addEventListener("click", function () {
+    var text = b.parentElement.querySelector("pre").textContent;
+    navigator.clipboard.writeText(text).then(function () {
+      b.textContent = b.dataset.done;
+      setTimeout(function () { b.textContent = label; }, 1600);
+    });
+  });
+});
+</script>
+</body>
+</html>

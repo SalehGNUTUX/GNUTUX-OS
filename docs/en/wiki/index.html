@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GNUTUX OS Wiki</title>
+<link rel="icon" href="../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../en/"><img src="../../assets/logo.png" alt="">GNUTUX OS</a>
+  <nav><a href="index.html">Wiki</a></nav>
+  <a class="lang" href="../../wiki/index.html">العربية</a>
+</div></header>
+<main class="wiki"><div class="wrap">
+<p class="crumbs"><a href="../../en/">Website</a> › <a href="index.html">Wiki</a></p>
+<h1>GNUTUX OS Wiki</h1>
+<p>GNUTUX OS is an atomic KDE Plasma distribution built on Fedora Kinoite, with an Arabic identity.</p>
+<h2>Pages</h2>
+<ul><li><a href="Testing-in-a-VM.html">Testing in a virtual machine</a>: what you need on Debian, Ubuntu and Fedora, common errors and their fixes, and a test checklist.</li></ul>
+<h2>Links</h2>
+<ul><li>Website: <a dir="ltr" href="https://salehgnutux.github.io/GNUTUX-OS/">https://salehgnutux.github.io/GNUTUX-OS/</a>, mirrored at <a dir="ltr" href="https://gnutux-os.sourceforge.io/">https://gnutux-os.sourceforge.io/</a></li><li>Downloads: <a dir="ltr" href="https://sourceforge.net/projects/gnutux-os/files/">https://sourceforge.net/projects/gnutux-os/files/</a></li><li>Source: <a dir="ltr" href="https://github.com/SalehGNUTUX/GNUTUX-OS">https://github.com/SalehGNUTUX/GNUTUX-OS</a>, mirrored at <a dir="ltr" href="https://codeberg.org/gnutux/GNUTUXOS">https://codeberg.org/gnutux/GNUTUXOS</a></li></ul>
+<p class="edit"><a href="https://github.com/SalehGNUTUX/GNUTUX-OS/blob/main/wiki/en/Home.md">Edit this page on GitHub</a></p>
+</div></main>
+<script>
+document.querySelectorAll(".cmd .copy").forEach(function (b) {
+  var label = b.textContent;
+  b.addEventListener("click", function () {
+    var text = b.parentElement.querySelector("pre").textContent;
+    navigator.clipboard.writeText(text).then(function () {
+      b.textContent = b.dataset.done;
+      setTimeout(function () { b.textContent = label; }, 1600);
+    });
+  });
+});
+</script>
+</body>
+</html>

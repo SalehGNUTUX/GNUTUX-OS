@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ويكي GNUTUX OS</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><img src="../assets/logo.png" alt="">GNUTUX OS</a>
+  <nav><a href="index.html">الويكي</a></nav>
+  <a class="lang" href="../en/wiki/index.html">English</a>
+</div></header>
+<main class="wiki"><div class="wrap">
+<p class="crumbs"><a href="../">الموقع</a> › <a href="index.html">الويكي</a></p>
+<h1>ويكي GNUTUX OS</h1>
+<p>GNUTUX OS توزيعة ذرية بواجهة KDE Plasma، مبنية على Fedora Kinoite وبهوية عربية.</p>
+<h2>الصفحات</h2>
+<ul><li><a href="Testing-in-a-VM.html">اختبار التوزيعة في جهاز افتراضي</a>: ما تحتاجه على Debian وUbuntu وFedora، والأخطاء الشائعة وحلولها، وقائمة الفحص.</li></ul>
+<h2>روابط</h2>
+<ul><li>الموقع: <a dir="ltr" href="https://salehgnutux.github.io/GNUTUX-OS/">https://salehgnutux.github.io/GNUTUX-OS/</a> ونسخته على <a dir="ltr" href="https://gnutux-os.sourceforge.io/">https://gnutux-os.sourceforge.io/</a></li><li>التنزيل: <a dir="ltr" href="https://sourceforge.net/projects/gnutux-os/files/">https://sourceforge.net/projects/gnutux-os/files/</a></li><li>الكود: <a dir="ltr" href="https://github.com/SalehGNUTUX/GNUTUX-OS">https://github.com/SalehGNUTUX/GNUTUX-OS</a> ونسخته على <a dir="ltr" href="https://codeberg.org/gnutux/GNUTUXOS">https://codeberg.org/gnutux/GNUTUXOS</a></li></ul>
+<p class="edit"><a href="https://github.com/SalehGNUTUX/GNUTUX-OS/blob/main/wiki/ar/Home.md">عدّل هذه الصفحة على GitHub</a></p>
+</div></main>
+<script>
+document.querySelectorAll(".cmd .copy").forEach(function (b) {
+  var label = b.textContent;
+  b.addEventListener("click", function () {
+    var text = b.parentElement.querySelector("pre").textContent;
+    navigator.clipboard.writeText(text).then(function () {
+      b.textContent = b.dataset.done;
+      setTimeout(function () { b.textContent = label; }, 1600);
+    });
+  });
+});
+</script>
+</body>
+</html>

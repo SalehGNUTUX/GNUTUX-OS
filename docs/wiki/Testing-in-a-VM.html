@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار GNUTUX OS في جهاز افتراضي · GNUTUX OS</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><img src="../assets/logo.png" alt="">GNUTUX OS</a>
+  <nav><a href="index.html">الويكي</a></nav>
+  <a class="lang" href="../en/wiki/Testing-in-a-VM.html">English</a>
+</div></header>
+<main class="wiki"><div class="wrap">
+<p class="crumbs"><a href="../">الموقع</a> › <a href="index.html">الويكي</a></p>
+<h1>اختبار GNUTUX OS في جهاز افتراضي</h1>
+<h2>أي برنامج؟</h2>
+<p>ننصح بـ <b>GNOME Boxes</b> أو <b>virt-manager</b>، وكلاهما يعمل فوق KVM المدمج في نواة Linux. الأداء قريب من الحاسوب الحقيقي، ولا يحتاج وحدات نواة خارجية.</p>
+<p>لا ننصح بـ VirtualBox على Linux. فهو غير موجود في مستودعات Debian الرسمية، ووحداته تُبنى عبر DKMS، فتتعطل غالباً مع تحديثات النواة أو مع الإقلاع الآمن.</p>
+<h2>قبل البدء: هل يدعم المعالج المحاكاة؟</h2>
+<div class="cmd"><pre>grep -Ec &#x27;(vmx|svm)&#x27; /proc/cpuinfo</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div>
+<p>يجب أن يطبع رقماً أكبر من صفر. إن طبع صفراً ففعّل خيار VT-x (Intel) أو AMD-V/SVM (AMD) من إعدادات BIOS.</p>
+<h2>التثبيت</h2>
+<h3>الطريقة الأسهل: Boxes من Flatpak (كل التوزيعات)</h3>
+<p>نسخة Flatpak تحمل QEMU كاملاً بداخلها، فلا تحتاج أي حزمة إضافية:</p>
+<div class="cmd"><pre>flatpak install flathub org.gnome.Boxes</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div>
+<h3>‏Boxes من مستودعات Debian 13 وUbuntu</h3>
+<p>يقسّم Debian برنامج QEMU إلى حزم كثيرة، وحزمة <code>gnome-boxes</code> <b>لا تسحب</b> كل ما تحتاجه. ثبّت الحزم الناقصة معها:</p>
+<div class="cmd"><pre>sudo apt install gnome-boxes qemu-utils qemu-system-modules-spice qemu-system-modules-opengl qemu-system-gui ovmf</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div>
+<p>ثم أعد تشغيل خدمة libvirt:</p>
+<div class="cmd"><pre>sudo systemctl restart libvirtd</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div>
+<table><tr><th>الحزمة</th><th>ما توفره</th><th>الخطأ الذي يظهر بدونها</th></tr><tr><td><code>qemu-utils</code></td><td>أداة <code>qemu-img</code> لإنشاء القرص الافتراضي</td><td><code>creation of non-raw file images is not supported without qemu-img</code></td></tr><tr><td><code>qemu-system-modules-spice</code></td><td>شاشة SPICE</td><td><code>spice graphics are not supported with this QEMU</code></td></tr><tr><td><code>qemu-system-modules-opengl</code></td><td>تسريع الرسوميات (واجهة KDE أسلس)</td><td>بطء الواجهة، ولا يعمل خيار التسريع ثلاثي الأبعاد</td></tr><tr><td><code>qemu-system-gui</code></td><td>واجهات العرض في QEMU</td><td>تعذّر فتح نافذة الجهاز في بعض الحالات</td></tr><tr><td><code>ovmf</code></td><td>إقلاع UEFI</td><td>لا يظهر خيار UEFI، ويُقلع الجهاز بنظام BIOS القديم</td></tr></table>
+<h3>virt-manager (تحكم كامل)</h3>
+<div class="cmd"><pre>sudo apt install virt-manager ovmf qemu-utils qemu-system-modules-spice qemu-system-modules-opengl</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div>
+<p>على Fedora:</p>
+<div class="cmd"><pre>sudo dnf install virt-manager</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div>
+<p>لإضافة مستخدمك إلى مجموعة libvirt حتى لا تُطلب كلمة المرور في كل مرة:</p>
+<div class="cmd"><pre>sudo usermod -aG libvirt &quot;$USER&quot;</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div>
+<p>ثم سجّل الخروج وادخل من جديد.</p>
+<h2>إعدادات الجهاز الافتراضي</h2>
+<table><tr><th>الإعداد</th><th>الخفيف</th><th>القياسي والشامل</th></tr><tr><td>الذاكرة</td><td>4 غيغابايت، ويُستحسن 6 غيغابايت</td><td>6 غيغابايت، ويُستحسن 8 غيغابايت</td></tr><tr><td>القرص</td><td>40 غيغابايت</td><td>64 غيغابايت</td></tr><tr><td>المعالجات</td><td>2 أو أكثر</td><td>4 أو أكثر</td></tr><tr><td>نوع الإقلاع</td><td>UEFI (مستحسن)</td><td>UEFI (مستحسن)</td></tr></table>
+<p><b>UEFI أم BIOS؟</b> ملفات ISO الأولى (26.11.28 و26.11.29) تُقلع بنظام UEFI فقط؛ وإن اخترت BIOS ظهرت الرسالة <code>Boot failed: Could not read from CDROM (code 0009)</code>. الملفات التالية تُقلع بالنظامين، ويبقى UEFI هو الأفضل لأنه يدعم الإقلاع الآمن.</p>
+<ul><li><b>Boxes:</b> افتح خصائص الجهاز بعد إنشائه، وتأكد أن نوع الإقلاع UEFI إن ظهر الخيار.</li><li><b>virt-manager:</b> فعّل «Customize configuration before install» في الخطوة الأخيرة. ثم اختر في «Overview» ‏Firmware: ‏UEFI (على Debian: ‏<code>/usr/share/OVMF/OVMF_CODE_4M.fd</code>). لتجربة الإقلاع الآمن اختر الملف الذي ينتهي بـ <code>.secboot.fd</code>.</li></ul>
+<p><b>الرسوميات:</b> فعّل «3D acceleration» في Boxes، أو «Virtio» مع OpenGL في virt-manager، لتكون واجهة KDE سلسة.</p>
+<h2>تحقق من الملف قبل الإقلاع</h2>
+<div class="cmd"><pre>sha256sum gnutux-os-lite-26.11.29.iso</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div>
+<p>قارن الناتج بملف <code>.sha256</code> المنشور مع الإصدار. سكربت التنزيل <code>get-iso.sh</code> يجري هذا التحقق تلقائياً.</p>
+<h2>قائمة الفحص</h2>
+<ol><li><b>الإقلاع:</b> تظهر قائمة GRUB بهوية GNUTUX، ثم شاشة Plymouth، ثم سطح المكتب في الجلسة الحية.</li><li><b>الجلسة الحية:</b> تفتح شاشة الترحيب، ويظهر الشعار والخلفية، ويظهر النص العربي في الاتجاه الصحيح.</li><li><b>التثبيت:</b> يكتمل مثبّت Anaconda، ثم تعيد التشغيل وتسجّل الدخول.</li><li><p><b>بعد التثبيت:</b></p><ul><li>تعرض صفحة «الإصدارات» في شاشة الترحيب الإصدار الحالي بشكل صحيح.</li><li>يعمل الانتقال إلى إصدار آخر: يُطلب منك كلمة المرور، ثم تنتهي العملية، ثم تعيد التشغيل.</li></ul></li><li><p><b>التحقق من الإصدار بعد الانتقال:</b></p><div class="cmd"><pre>cat /usr/share/gnutux/edition</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div>
+<div class="cmd"><pre>rpm-ostree status</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div>
+<p>يجب أن يظهر الإصدار الجديد، وأن تبدأ الصورة بـ <code>ostree-image-signed</code>.</p></li><li><p><b>التراجع إن لزم:</b></p><div class="cmd"><pre>rpm-ostree rollback</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div>
+<p>ثم أعد التشغيل، فتعود إلى الإصدار السابق.</p></li></ol>
+<p>أرسل أي خطأ مع لقطة شاشة إلى صفحة المشكلات: <a dir="ltr" href="https://github.com/SalehGNUTUX/GNUTUX-OS/issues">https://github.com/SalehGNUTUX/GNUTUX-OS/issues</a></p>
+<p class="edit"><a href="https://github.com/SalehGNUTUX/GNUTUX-OS/blob/main/wiki/ar/Testing-in-a-VM.md">عدّل هذه الصفحة على GitHub</a></p>
+</div></main>
+<script>
+document.querySelectorAll(".cmd .copy").forEach(function (b) {
+  var label = b.textContent;
+  b.addEventListener("click", function () {
+    var text = b.parentElement.querySelector("pre").textContent;
+    navigator.clipboard.writeText(text).then(function () {
+      b.textContent = b.dataset.done;
+      setTimeout(function () { b.textContent = label; }, 1600);
+    });
+  });
+});
+</script>
+</body>
+</html>
