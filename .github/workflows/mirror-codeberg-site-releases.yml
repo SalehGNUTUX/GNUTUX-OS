@@ -21,6 +21,10 @@ concurrency:
   group: mirror-codeberg-site-releases
   cancel-in-progress: false
 
+defaults:
+  run:
+    shell: bash   # -eo pipefail: a failed curl before "| head" still fails the step
+
 env:
   CODEBERG_TOKEN: ${{ secrets.CODEBERG_TOKEN }}
   API: https://codeberg.org/api/v1
@@ -41,7 +45,7 @@ jobs:
           auth=(-H "Authorization: token $CODEBERG_TOKEN" -H "Content-Type: application/json")
           code=$(curl -s -o /dev/null -w '%{http_code}' "${auth[@]}" "$API/repos/$OWNER/pages")
           if [ "$code" = 404 ]; then
-            curl -sS --fail-with-body -X POST "${auth[@]}" "$API/user/repos" -d '{"name":"pages","private":false,"default_branch":"pages","description":"GNUTUX OS website, published at https://gnutux.codeberg.page/ (generated from github.com/SalehGNUTUX/GNUTUX-OS/docs)","website":"https://gnutux.codeberg.page/"}' > /dev/null
+            curl -sS --fail-with-body -X POST "${auth[@]}" "$API/user/repos" -d '{"name":"pages","private":false,"default_branch":"pages","description":"GNUTUX OS website, published at https://gnutux.codeberg.page/ (generated from github.com/SalehGNUTUX/GNUTUX-OS/docs)","website":"https://gnutux.codeberg.page/"}' | head -c 400; echo
             echo "created codeberg.org/$OWNER/pages"
           fi
           site=$(mktemp -d)
@@ -69,7 +73,7 @@ jobs:
           auth=(-H "Authorization: token $CODEBERG_TOKEN")
           # Releases are off on the mirror by default; turn them on and point at the sites.
           curl -sS --fail-with-body -X PATCH "${auth[@]}" -H "Content-Type: application/json" "$API/repos/$OWNER/$REPO" \
-            -d '{"has_releases":true,"website":"https://gnutux.codeberg.page/"}' > /dev/null
+            -d '{"has_releases":true,"website":"https://gnutux.codeberg.page/"}' | head -c 400; echo
           work=$(mktemp -d); cd "$work"
           gh release list -R "$GITHUB_REPOSITORY" --limit 50 --json tagName,name,isPrerelease \
             --jq '.[] | [.tagName, .name, .isPrerelease] | @tsv' |
@@ -102,6 +106,6 @@ jobs:
                  curl -sS --fail-with-body -X POST "${auth[@]}" -H "Content-Type: application/json" \
                    "$API/repos/$OWNER/$REPO/releases" -d @- | jq -r .id)
             curl -sS --fail-with-body -X POST "${auth[@]}" -F "attachment=@$iso.sha256" \
-              "$API/repos/$OWNER/$REPO/releases/$id/assets?name=$iso.sha256" > /dev/null
+              "$API/repos/$OWNER/$REPO/releases/$id/assets?name=$iso.sha256" | head -c 400; echo
             echo "$tag: created on Codeberg (release $id)"
           done
