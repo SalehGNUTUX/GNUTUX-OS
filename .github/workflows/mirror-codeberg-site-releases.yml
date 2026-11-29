@@ -1,12 +1,13 @@
 name: mirror-codeberg-site-releases
 # 1) The website (docs/) on Codeberg Pages: https://gnutux.codeberg.page/
 #    It is the "pages" branch of the repository codeberg.org/gnutux/pages,
-#    which this workflow creates. Codeberg publishes it through a "git-pages"
-#    webhook that is added once by hand (the API does not offer that type).
+#    One-time setup by hand on Codeberg: create that public repository and add
+#    a "git-pages" webhook to it (the API offers neither with a push token).
 # 2) Release pages on codeberg.org/gnutux/GNUTUXOS mirroring the GitHub
 #    releases. The ISOs themselves stay on SourceForge and GitHub: Codeberg
 #    takes at most 512 MB per file and is not a file host, so each release
-#    carries the download links and the .sha256 file only.
+#    carries the download links and the .sha256 file only. Releases must be
+#    switched on once in the GNUTUXOS repository settings.
 # Uses the secret CODEBERG_TOKEN (see mirror-codeberg.yml). Skipped without it.
 on:
   push:
@@ -44,9 +45,10 @@ jobs:
           if [ -z "$CODEBERG_TOKEN" ]; then echo "::notice::CODEBERG_TOKEN is not set; skipping"; exit 0; fi
           auth=(-H "Authorization: token $CODEBERG_TOKEN" -H "Content-Type: application/json")
           code=$(curl -s -o /dev/null -w '%{http_code}' "${auth[@]}" "$API/repos/$OWNER/pages")
-          if [ "$code" = 404 ]; then
-            curl -sS --fail-with-body -X POST "${auth[@]}" "$API/user/repos" -d '{"name":"pages","private":false,"default_branch":"pages","description":"GNUTUX OS website, published at https://gnutux.codeberg.page/ (generated from github.com/SalehGNUTUX/GNUTUX-OS/docs)","website":"https://gnutux.codeberg.page/"}' | head -c 400; echo
-            echo "created codeberg.org/$OWNER/pages"
+          if [ "$code" != 200 ]; then
+            # The token may only push; creating a repository needs the write:user scope.
+            echo "::warning::Create the public repository codeberg.org/$OWNER/pages once (Codeberg > New repository), then re-run"
+            exit 0
           fi
           site=$(mktemp -d)
           cp -a docs/. "$site/"
@@ -71,9 +73,12 @@ jobs:
         run: |
           if [ -z "$CODEBERG_TOKEN" ]; then echo "::notice::CODEBERG_TOKEN is not set; skipping"; exit 0; fi
           auth=(-H "Authorization: token $CODEBERG_TOKEN")
-          # Releases are off on the mirror by default; turn them on and point at the sites.
-          curl -sS --fail-with-body -X PATCH "${auth[@]}" -H "Content-Type: application/json" "$API/repos/$OWNER/$REPO" \
-            -d '{"has_releases":true,"website":"https://gnutux.codeberg.page/"}' | head -c 400; echo
+          # Turning releases on is a repository setting (owner/admin only), done once by hand.
+          on=$(curl -sS "${auth[@]}" "$API/repos/$OWNER/$REPO" | jq -r .has_releases)
+          if [ "$on" != true ]; then
+            echo "::warning::Enable Releases on codeberg.org/$OWNER/$REPO (Settings > Units / Overview > Releases), then re-run"
+            exit 0
+          fi
           work=$(mktemp -d); cd "$work"
           gh release list -R "$GITHUB_REPOSITORY" --limit 50 --json tagName,name,isPrerelease \
             --jq '.[] | [.tagName, .name, .isPrerelease] | @tsv' |
