@@ -14,20 +14,23 @@
 
 ‏**GNUTUX OS** توزيعة غنو/لينكس **ذرية** مبنية على **Fedora Kinoite 45** وسطح مكتب **KDE Plasma**، بهوية عربية بالأسود والذهبي، من [مشاريع غنوتوكس](https://salehgnutux.github.io/gnutux/). تُبنى بأداة [BlueBuild](https://blue-build.org/).
 
-> **حالة المشروع:** بُنيت الصور الست بنجاح (2026-11-28)، وبُني أول ملف ISO. وهي قيد الاختبار، فلا تُستعمل على جهاز أساسي قبل انتهائه. الموقع: [salehgnutux.github.io/GNUTUX-OS](https://salehgnutux.github.io/GNUTUX-OS/)، والتفاصيل في [PLAN-AR.md](PLAN-AR.md).
+> **حالة المشروع:** بُنيت الصور السبع بنجاح (2026-11-29)، ومعها ملفات ISO للإصدارات الثلاثة. وهي قيد الاختبار، فلا تُستعمل على جهاز أساسي قبل انتهائه. الموقع: [salehgnutux.github.io/GNUTUX-OS](https://salehgnutux.github.io/GNUTUX-OS/)، والتفاصيل في [PLAN-AR.md](PLAN-AR.md).
 
 ### التنزيل
 
 ‏**ملفات ISO** (نسخة اختبارية):
 
+- ‏**الخفيف** (4.4 جيجابايت): [تنزيل مباشر من SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/26.11.29/gnutux-os-lite-26.11.29.iso/download)، أو [من GitHub مقسّماً](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-26.11.29).
 - ‏**القياسي** (7.9 جيجابايت): [تنزيل مباشر من SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os/26.11.28/gnutux-os-26.11.28.iso/download)، أو [من GitHub مقسّماً](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.11.28).
 - ‏**الشامل** (8.7 جيجابايت): [تنزيل مباشر من SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/26.11.28/gnutux-os-pro-26.11.28.iso/download)، أو [من GitHub مقسّماً](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-26.11.28).
 
-### الإصداران
+### الإصدارات الثلاثة
 
+- ‏**GNUTUX OS الخفيف** (Lite)**:** أصغر إصدار: سطح المكتب بهوية GNUTUX، والعربية، وكل صيغ الوسائط، والتحديث التلقائي، وGT-STACER. وكل ما سواه بنقرة من شاشة الترحيب: حزمة البرامج الأساسية (LibreOffice وVLC وOkular وBottles…)، وحزم الإنتاج والألعاب وWine.
 - ‏**GNUTUX OS القياسي:** للعمل والدراسة والاستعمال اليومي، مع أندرويد وبرامج ويندوز عبر Bottles، وحزم إضافية (الإنتاج والألعاب وWine) تُثبَّت بنقرة.
 - ‏**GNUTUX OS الشامل** (Pro)**:** القياسي مع Wine 11 أصلي وProton وSteam وLutris وHeroic، وبرامج الإنتاج Kdenlive وOBS وAudacity وGIMP وInkscape.
-- ‏**لبطاقات NVIDIA:** لكل إصدار صورة بتعريف NVIDIA المغلق: للبطاقات RTX 20 وGTX 16 وأحدث، وأخرى بالتعريف 580 لبطاقات GTX 900 وGTX 10. وأداة «العتاد والتعريفات» تكتشف بطاقتك وتثبّت التعريف المناسب بنقرة.
+- ‏**لبطاقات NVIDIA:** للقياسي والشامل صورة بتعريف NVIDIA المغلق للبطاقات RTX 20 وGTX 16 وأحدث، وأخرى بالتعريف 580 لبطاقات GTX 900 وGTX 10. وأداة «العتاد والتعريفات» تكتشف بطاقتك وتثبّت التعريف المناسب بنقرة (وفي الخفيف تنقلك إلى نسخة NVIDIA من القياسي).
+- ‏**الانتقال بين الإصدارات:** صفحة «الإصدارات» في شاشة الترحيب تنقلك بنقرة بين الخفيف والقياسي والشامل دون إعادة تثبيت، وتبقى ملفاتك وإعداداتك كما هي.
 
 ### ما الذي تضيفه على Kinoite
 
@@ -35,7 +38,7 @@
 - **ترحيب GNUTUX:** شاشة ترحيب بالعربية والإنجليزية والفرنسية، تعرض «ما الجديد» بعد كل تحديث، وتثبّت الحزم الإضافية بنقرة.
 - **التحديث:** يُجهَّز في الخلفية ويُطبَّق عند إعادة التشغيل التالية دون انتظار، مع الرجوع إلى النسخة السابقة من قائمة الإقلاع.
 - **العربية:** خطوط عربية ومكتبية، ولوحة المفاتيح العربية بجانب لوحتك (Alt+Shift)، واللغتان العربية والفرنسية.
-- **برامج غنوتوكس:** GT-STACER، وGT-SALAT، ومشكاة، وGT-IpNet، وGT-MARKDAWIN.
+- **برامج غنوتوكس:** GT-STACER، وGT-SALAT، ومشكاة، وGT-IpNet، وGT-MARKDAWIN (في الخفيف GT-STACER وحده).
 - **برامج مستقلة مختارة:** ArtCraft Launcher، وXDM (مدير التنزيل)، وGear Lever.
 - **الألعاب وبرامج ويندوز:** Wine 11 مع DXVK، وSteam وProton وLutris وHeroic، وntsync وGameMode وMangoHud وGamescope.
 - **أندرويد:** Waydroid يُجهَّز تلقائياً عند أول إقلاع، ومعه متجر F-Droid.
@@ -43,7 +46,7 @@
 
 ### التحويل من نسخة Fedora ذرية مثبّتة
 
-استبدل `gnutux-os` بـ `gnutux-os-pro` للإصدار الشامل، وأضف `-nvidia` أو `-nvidia-580` لبطاقات NVIDIA:
+استبدل `gnutux-os` بـ `gnutux-os-pro` للإصدار الشامل أو بـ `gnutux-os-lite` للخفيف، وأضف `-nvidia` أو `-nvidia-580` لبطاقات NVIDIA:
 
 </div>
 
@@ -89,6 +92,40 @@ systemctl reboot
 
 <div dir="rtl" lang="ar">
 
+### الانتقال بين إصدارات GNUTUX OS من الطرفية
+
+‏الأسهل من صفحة «الإصدارات» في شاشة الترحيب. ومن الطرفية، اختر أمر الإصدار الذي تريده ثم أعد التشغيل (لبطاقات NVIDIA أضف `-nvidia` أو `-nvidia-580` بعد اسم الإصدار القياسي أو الشامل):
+
+‏**الخفيف:**
+
+</div>
+
+```bash
+rpm-ostree rebase ostree-image-signed:docker://ghcr.io/salehgnutux/gnutux-os-lite:latest
+```
+
+<div dir="rtl" lang="ar">
+
+‏**القياسي:**
+
+</div>
+
+```bash
+rpm-ostree rebase ostree-image-signed:docker://ghcr.io/salehgnutux/gnutux-os:latest
+```
+
+<div dir="rtl" lang="ar">
+
+‏**الشامل:**
+
+</div>
+
+```bash
+rpm-ostree rebase ostree-image-signed:docker://ghcr.io/salehgnutux/gnutux-os-pro:latest
+```
+
+<div dir="rtl" lang="ar">
+
 ### شكر
 
 ‏خطة المشروع مستوحاة من توزيعة [سديم](https://github.com/saifdiv432/sadeem) (GPL-3.0). الرخصة: GPL-3.0.
@@ -101,20 +138,23 @@ systemctl reboot
 
 **GNUTUX OS** is an **atomic** GNU/Linux distribution built on **Fedora Kinoite 45** and the **KDE Plasma** desktop, with an Arabic identity in black and gold, from the [GNUTUX projects](https://salehgnutux.github.io/gnutux/). It is built with [BlueBuild](https://blue-build.org/).
 
-> **Project status:** all six images were built successfully (2026-11-28), and the first ISO too. They are being tested, so do not use them on a main computer yet. Website: [salehgnutux.github.io/GNUTUX-OS](https://salehgnutux.github.io/GNUTUX-OS/en/); details (in Arabic) in [PLAN-AR.md](PLAN-AR.md).
+> **Project status:** all seven images were built successfully (2026-11-29), with ISOs for the three editions. They are being tested, so do not use them on a main computer yet. Website: [salehgnutux.github.io/GNUTUX-OS](https://salehgnutux.github.io/GNUTUX-OS/en/); details (in Arabic) in [PLAN-AR.md](PLAN-AR.md).
 
 ### Download
 
 **ISO images** (test release):
 
+- **Lite** (4.4 GB): [direct download from SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/26.11.29/gnutux-os-lite-26.11.29.iso/download), or [from GitHub in parts](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-26.11.29).
 - **Standard** (7.9 GB): [direct download from SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os/26.11.28/gnutux-os-26.11.28.iso/download), or [from GitHub in parts](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.11.28).
 - **Pro** (8.7 GB): [direct download from SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/26.11.28/gnutux-os-pro-26.11.28.iso/download), or [from GitHub in parts](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-26.11.28).
 
-### Two editions
+### Three editions
 
+- **GNUTUX OS Lite:** the smallest edition: the GNUTUX desktop, Arabic, every media format, automatic updates and GT-STACER. Everything else is one click away in the welcome screen: the Essentials bundle (LibreOffice, VLC, Okular, Bottles...) and the production, gaming and Wine bundles.
 - **GNUTUX OS (Standard):** for work, study and everyday use, with Android apps, Windows programs through Bottles, and one-click extra bundles (production, gaming, Wine).
 - **GNUTUX OS Pro:** Standard plus native Wine 11, Proton, Steam, Lutris and Heroic, and the production apps Kdenlive, OBS, Audacity, GIMP and Inkscape.
-- **For NVIDIA cards:** each edition has an image with the NVIDIA proprietary driver for RTX 20, GTX 16 and newer, and one with driver 580 for GTX 900 and GTX 10. The "Hardware and drivers" tool detects your card and installs the right driver in one click.
+- **For NVIDIA cards:** Standard and Pro each have an image with the NVIDIA proprietary driver for RTX 20, GTX 16 and newer, and one with driver 580 for GTX 900 and GTX 10. The "Hardware and drivers" tool detects your card and installs the right driver in one click (on Lite it moves you to the Standard NVIDIA image).
+- **Switching editions:** the "Editions" page of the welcome screen switches between Lite, Standard and Pro in one click, without reinstalling; your files and settings stay.
 
 ### What it adds to Kinoite
 
@@ -122,7 +162,7 @@ systemctl reboot
 - **GNUTUX Welcome:** in Arabic, English and French; shows what's new after every update and installs extra bundles in one click.
 - **Updates:** prepared in the background and applied at the next restart with no waiting; the previous version stays in the boot menu.
 - **Arabic:** Arabic and office fonts, the Arabic keyboard next to yours (Alt+Shift), Arabic and French languages.
-- **GNUTUX apps:** GT-STACER, GT-SALAT, Mishkat, GT-IpNet, GT-MARKDAWIN.
+- **GNUTUX apps:** GT-STACER, GT-SALAT, Mishkat, GT-IpNet, GT-MARKDAWIN (Lite: GT-STACER only).
 - **Selected independent apps:** ArtCraft Launcher, XDM (download manager), Gear Lever.
 - **Games and Windows programs:** Wine 11 with DXVK, Steam, Proton, Lutris, Heroic, ntsync, GameMode, MangoHud, Gamescope.
 - **Android:** Waydroid sets itself up on first boot, with the F-Droid store.
@@ -130,7 +170,7 @@ systemctl reboot
 
 ### Switch from an installed Fedora Atomic system
 
-Replace `gnutux-os` with `gnutux-os-pro` for the Pro edition, and add `-nvidia` or `-nvidia-580` for NVIDIA cards.
+Replace `gnutux-os` with `gnutux-os-pro` for the Pro edition or `gnutux-os-lite` for Lite, and add `-nvidia` or `-nvidia-580` for NVIDIA cards.
 
 **1.** Switch to the GNUTUX OS image (the first time without signature checking: the verification key arrives with the image itself):
 
@@ -154,6 +194,28 @@ rpm-ostree rebase ostree-image-signed:docker://ghcr.io/salehgnutux/gnutux-os:lat
 
 ```bash
 systemctl reboot
+```
+
+### Switch between GNUTUX OS editions from a terminal
+
+The easiest way is the "Editions" page of the welcome screen. From a terminal, run the command of the edition you want, then restart (for NVIDIA cards add `-nvidia` or `-nvidia-580` after the Standard or Pro image name):
+
+**Lite:**
+
+```bash
+rpm-ostree rebase ostree-image-signed:docker://ghcr.io/salehgnutux/gnutux-os-lite:latest
+```
+
+**Standard:**
+
+```bash
+rpm-ostree rebase ostree-image-signed:docker://ghcr.io/salehgnutux/gnutux-os:latest
+```
+
+**Pro:**
+
+```bash
+rpm-ostree rebase ostree-image-signed:docker://ghcr.io/salehgnutux/gnutux-os-pro:latest
 ```
 
 ### Credits

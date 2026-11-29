@@ -19,7 +19,7 @@ ISO_PRO = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/26.11.
 ISO_PRO_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-26.11.28"
 ISO_LITE = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/26.11.29/gnutux-os-lite-26.11.29.iso/download"
 ISO_LITE_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-26.11.29"
-LITE_GB = {"ar": "LITE_SIZE", "en": "LITE_SIZE"}  # filled in once the ISO is built
+LITE_GB = {"ar": "4.4", "en": "4.4"}
 ISO_FILE = "gnutux-os-26.11.28.iso"
 GNUTUX = "https://salehgnutux.github.io/gnutux/"
 
@@ -38,12 +38,11 @@ T = {
     ("🛡️", "ذري لا ينكسر", "النظام صورة واحدة كاملة لا تُعدَّل أجزاؤها. وإذا ظهرت مشكلة بعد تحديث، تختار النسخة السابقة من قائمة الإقلاع."),
     ("⚡", "تحديث بلا انتظار", "يُجهَّز التحديث في الخلفية، ويُطبَّق عند إعادة التشغيل التالية العادية، دون شاشة تثبيت ولا انتظار."),
     ("🌙", "هوية عربية كاملة", "قائمة إقلاع وشاشة إقلاع وشاشة دخول وسطح مكتب بالأسود والذهبي، ولوحة المفاتيح العربية جاهزة بجانب لوحتك (Alt+Shift)."),
-    ("✨", "ترحيب يتجدد", "شاشة ترحيب بالعربية والإنجليزية والفرنسية، تعرض «ما الجديد» بعد كل تحديث، وتثبّت الحزم الإضافية بنقرة."),
+    ("✨", "ترحيب يتجدد", "شاشة ترحيب بالعربية والإنجليزية والفرنسية، تعرض «ما الجديد» بعد كل تحديث، وتثبّت الحزم الإضافية بنقرة، وتنقلك بين الخفيف والقياسي والشامل دون إعادة تثبيت."),
     ("🎮", "ألعاب وبرامج ويندوز", "Steam وProton وLutris وHeroic وWine 11 مع DXVK وMangoHud وGamescope، بإعدادات جاهزة."),
     ("🤖", "تطبيقات أندرويد", "Waydroid يُجهَّز تلقائياً عند أول إقلاع، ومعه متجر F-Droid."),
     ("🧩", "العتاد والتعريفات", "أداة تعرض كل قطعة في جهازك وتعريفها (حرّ أو مغلق)، وتثبّت تعريف NVIDIA المناسب لبطاقتك بنقرة."),
     ("🎨", "تخصيص KDE جاهز", "ستة أنماط لسطح المكتب بألوان GNUTUX، منها شريط القوائم الشاملة في الأعلى، ومجموعة خلفيات خاصة."),
-    ("🔀", "ثلاثة إصدارات تنتقل بينها بنقرة", "الخفيف والقياسي والشامل: ابدأ بما يناسب جهازك، ثم انتقل إلى غيره من شاشة الترحيب دون إعادة تثبيت، وتبقى ملفاتك كما هي."),
   ],
   "apps_title": "برامج GNUTUX مدمجة",
   "apps_sub": "من مشاريع GNUTUX، جاهزة في الإصدارين القياسي والشامل (ويأتي الخفيف بـ GT-STACER وحده):",
@@ -66,7 +65,7 @@ T = {
     ("Kdenlive وOBS وAudacity وGIMP وInkscape", "حزمة بنقرة", "حزمة بنقرة", True),
     ("DaVinci Resolve", "بنقرة", "بنقرة", "بنقرة"),
   ],
-  "nvidia_note": "لبطاقات NVIDIA: نسخة لكل إصدار بالتعريف المغلق، لبطاقات RTX 20 وGTX 16 وأحدث، ونسخة بالتعريف 580 لبطاقات GTX 900 وGTX 10. وأداة «العتاد والتعريفات» تختار المناسب لبطاقتك. ومن يحتاج تعريف NVIDIA في الخفيف ينتقل به إلى نسخة NVIDIA من القياسي.",
+  "nvidia_note": "لبطاقات NVIDIA: للقياسي والشامل نسخة بالتعريف المغلق، لبطاقات RTX 20 وGTX 16 وأحدث، ونسخة بالتعريف 580 لبطاقات GTX 900 وGTX 10. وأداة «العتاد والتعريفات» تختار المناسب لبطاقتك. ومن يحتاج تعريف NVIDIA في الخفيف ينتقل به إلى نسخة NVIDIA من القياسي.",
   "look_title": "المظهر", "look_sub": "أسود وذهبي من قائمة الإقلاع حتى سطح المكتب.",
   "shots": [("grub.jpg", "قائمة الإقلاع"), ("boot.jpg", "شاشة الإقلاع"), ("welcome-ar.jpg", "شاشة الترحيب"),
             ("games-ar.jpg", "الألعاب والإنتاج (الشامل)"), ("bundles-ar.jpg", "حزم إضافية (القياسي)"),
@@ -81,7 +80,7 @@ T = {
   "install_status": "ملفات ISO للإصدارات الثلاثة متاحة الآن للتجربة (نسخة اختبارية): أقلع من الملف وجرّب النظام دون تثبيت، ثم ثبّته إن شئت.",
   "iso_lite": "تنزيل GNUTUX OS الخفيف ({size} جيجابايت)", "iso_lite_gh": "الخفيف من GitHub (أجزاء)",
   "iso": "تنزيل ISO", "soon": "قريباً",
-  "iso_std": "تنزيل GNUTUX OS القياسي (7.9 جيجابايت)", "iso_gh": "من GitHub (أجزاء)", "sf_files": "كل الملفات على SourceForge",
+  "iso_std": "تنزيل GNUTUX OS القياسي (7.9 جيجابايت)", "iso_gh": "القياسي من GitHub (أجزاء)", "sf_files": "كل الملفات على SourceForge",
   "dl_note": "رابط مباشر من SourceForge لملف واحد كامل. تحقق منه بعد التنزيل بملف البصمة SHA-256 المرفق.", "other_ways": "طرق أخرى: أمر واحد، أو تجميع الأجزاء من GitHub", "iso_pro": "تنزيل GNUTUX OS الشامل (8.7 جيجابايت)", "iso_pro_gh": "الشامل من GitHub (أجزاء)", "pro_note": "الإصدار الشامل يثبّت بقية تطبيقاته (Steam وLutris وHeroic وKdenlive وOBS…) من الإنترنت عند أول إقلاع بعد التثبيت.",
   "iso_note": "نسخة اختبارية: الملف مقسّم إلى خمسة أجزاء لأن GitHub لا يقبل ملفاً أكبر من 2 جيجابايت. نزّل الأجزاء كلها وملف البصمة إلى مجلد واحد، ثم اجمعها وتحقق منها:",
   "one_title": "تنزيل وتجميع وتحقق بأمر واحد",
@@ -113,12 +112,11 @@ T = {
     ("🛡️", "Atomic and unbreakable", "The system is one complete image that is never changed piece by piece. If an update causes trouble, pick the previous version in the boot menu."),
     ("⚡", "Updates with no waiting", "Updates are prepared in the background and apply at your next normal restart: no install screen, no waiting."),
     ("🌙", "A full Arabic identity", "Boot menu, boot splash, login screen and desktop in black and gold, with the Arabic keyboard ready next to yours (Alt+Shift)."),
-    ("✨", "A welcome that stays current", "A welcome screen in Arabic, English and French that shows what's new after every update and installs extra bundles in one click."),
+    ("✨", "A welcome that stays current", "A welcome screen in Arabic, English and French that shows what's new after every update, installs extra bundles in one click and switches between Lite, Standard and Pro without reinstalling."),
     ("🎮", "Games and Windows programs", "Steam, Proton, Lutris, Heroic and Wine 11 with DXVK, MangoHud and Gamescope, already configured."),
     ("🤖", "Android apps", "Waydroid sets itself up on first boot, with the F-Droid store."),
     ("🧩", "Hardware and drivers", "A tool that shows every part of your computer and its driver (free or proprietary), and installs the right NVIDIA driver in one click."),
     ("🎨", "KDE, customized", "Six desktop layouts in the GNUTUX colors, including a global menu bar on top, and a wallpaper collection."),
-    ("🔀", "Three editions, one click apart", "Lite, Standard and Pro: start with what suits your computer, then switch from the welcome screen without reinstalling; your files stay."),
   ],
   "apps_title": "GNUTUX apps built in",
   "apps_sub": "From the GNUTUX projects, ready in the Standard and Pro editions (Lite ships GT-STACER only):",
@@ -141,7 +139,7 @@ T = {
     ("Kdenlive, OBS, Audacity, GIMP, Inkscape", "One-click bundle", "One-click bundle", True),
     ("DaVinci Resolve", "One click", "One click", "One click"),
   ],
-  "nvidia_note": "For NVIDIA cards: a version of each edition with the proprietary driver for RTX 20, GTX 16 and newer, and one with driver 580 for GTX 900 and GTX 10. The \"Hardware and drivers\" tool picks the right one for your card. On Lite, installing the NVIDIA driver moves you to the Standard NVIDIA version.",
+  "nvidia_note": "For NVIDIA cards: a version of Standard and of Pro with the proprietary driver for RTX 20, GTX 16 and newer, and one with driver 580 for GTX 900 and GTX 10. The \"Hardware and drivers\" tool picks the right one for your card. On Lite, installing the NVIDIA driver moves you to the Standard NVIDIA version.",
   "look_title": "The look", "look_sub": "Black and gold from the boot menu to the desktop.",
   "shots": [("grub.jpg", "Boot menu"), ("boot.jpg", "Boot splash"), ("welcome-en.jpg", "Welcome screen"),
             ("games-en.jpg", "Games and production (Pro)"), ("bundles-en.jpg", "Extra bundles (Standard)"),
@@ -156,7 +154,7 @@ T = {
   "install_status": "The ISOs of all three editions are available to try now (test release): boot one and try the system without installing, then install it if you like.",
   "iso_lite": "Download GNUTUX OS Lite ({size} GB)", "iso_lite_gh": "Lite from GitHub (parts)",
   "iso": "Download ISO", "soon": "Soon",
-  "iso_std": "Download GNUTUX OS Standard (7.9 GB)", "iso_gh": "From GitHub (parts)", "sf_files": "All files on SourceForge",
+  "iso_std": "Download GNUTUX OS Standard (7.9 GB)", "iso_gh": "Standard from GitHub (parts)", "sf_files": "All files on SourceForge",
   "dl_note": "A direct SourceForge link to one complete file. Verify it after downloading with the SHA-256 checksum file next to it.", "other_ways": "Other ways: one command, or joining the parts from GitHub", "iso_pro": "Download GNUTUX OS Pro (8.7 GB)", "iso_pro_gh": "Pro from GitHub (parts)", "pro_note": "The Pro edition installs its other apps (Steam, Lutris, Heroic, Kdenlive, OBS...) from the internet at the first boot after installation.",
   "iso_note": "Test release: the file is split into five parts because GitHub accepts files up to 2 GB. Download every part and the checksum file into one folder, then join and verify them:",
   "one_title": "Download, join and verify in one command",
