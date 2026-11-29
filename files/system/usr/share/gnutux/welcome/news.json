@@ -1,5 +1,33 @@
 [
   {
+    "date": "2026-11-29",
+    "title": {
+      "ar": "الإصدار الخفيف، وصفحة «الإصدارات» للانتقال بينها",
+      "en": "GNUTUX OS Lite, and an \"Editions\" page to switch between editions",
+      "fr": "GNUTUX OS Lite, et une page « Éditions » pour passer de l'une à l'autre"
+    },
+    "items": {
+      "ar": [
+        "إصدار ثالث: GNUTUX OS الخفيف، أصغر إصدار من النظام. فيه سطح المكتب بهوية GNUTUX، والعربية، وكل صيغ الوسائط، والتحديث التلقائي، وGT-STACER.",
+        "صفحة «الإصدارات» الجديدة: تنتقل بنقرة بين الخفيف والقياسي والشامل دون إعادة تثبيت، وتبقى ملفاتك وإعداداتك كما هي. وتعرض الصفحة أيضاً أمر الطرفية المقابل لكل إصدار.",
+        "في الإصدار الخفيف: «حزمة البرامج الأساسية» تضيف بنقرة برامج الإصدار القياسي (LibreOffice وVLC وOkular وغيرها)، وتتوفر فيه أيضاً حزم الإنتاج والألعاب وWine.",
+        "من يحتاج تعريف NVIDIA في الإصدار الخفيف ينتقل تلقائياً إلى صورة NVIDIA من الإصدار القياسي."
+      ],
+      "en": [
+        "A third edition: GNUTUX OS Lite, the smallest GNUTUX OS. It has the GNUTUX desktop, Arabic, every media format, automatic updates and GT-STACER.",
+        "New \"Editions\" page: switch between Lite, Standard and Pro with one click, without reinstalling; your files and settings stay. The page also shows the matching terminal command.",
+        "In Lite, the \"Essentials bundle\" adds the Standard edition's apps (LibreOffice, VLC, Okular and more) in one click; the production, gaming and Wine bundles are there too.",
+        "Lite users who need the NVIDIA driver move to the Standard edition's NVIDIA image automatically."
+      ],
+      "fr": [
+        "Une troisième édition : GNUTUX OS Lite, la plus petite. Elle comprend le bureau GNUTUX, l'arabe, tous les formats multimédia, les mises à jour automatiques et GT-STACER.",
+        "Nouvelle page « Éditions » : passez de Lite à Standard ou Pro en un clic, sans réinstaller ; vos fichiers et réglages restent. La page montre aussi la commande équivalente.",
+        "Dans Lite, le « Pack essentiel » ajoute en un clic les applications du Standard (LibreOffice, VLC, Okular…) ; les packs production, jeux et Wine sont aussi disponibles.",
+        "Avec Lite, le pilote NVIDIA fait passer à l'image NVIDIA de l'édition Standard."
+      ]
+    }
+  },
+  {
     "date": "2026-11-28",
     "title": {
       "ar": "أول إصدار من GNUTUX OS بإصدارين: القياسي والشامل",

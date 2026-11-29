@@ -5,7 +5,8 @@
 set -euo pipefail
 EDITION="$(cat /usr/share/gnutux/edition 2>/dev/null || echo standard)"
 case "$EDITION" in
-    pro) NAME="GNUTUX OS Pro"; VARIANT="Pro" ;;
+    pro)  NAME="GNUTUX OS Pro";  VARIANT="Pro" ;;
+    lite) NAME="GNUTUX OS Lite"; VARIANT="Lite" ;;
     *)   NAME="GNUTUX OS";     VARIANT="Standard" ;;
 esac
 # NVIDIA images (marker written by recipes/modules/nvidia.yml)

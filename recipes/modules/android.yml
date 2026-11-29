@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
+# GNUTUX OS — Android apps: Waydroid (VANILLA) with F-Droid, set up on first boot.
+# Every edition except Lite.
+modules:
+  - type: dnf
+    install:
+      packages:
+        - waydroid
+
+  # F-Droid APK (pinned + SHA-256 verified), installed into Waydroid on first login
+  - type: script
+    scripts:
+      - install-android-apks.sh
+
+  - type: systemd
+    system:
+      enabled:
+        - waydroid-container.service
+        - gnutux-waydroid-init.service

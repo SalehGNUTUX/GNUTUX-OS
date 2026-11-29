@@ -17,6 +17,10 @@ WORK="$(mktemp -d /tmp/gnutux-rpms-XXXXXX)"
 trap 'rm -rf "$WORK"' EXIT
 
 [ -f "$LIST" ] || { echo "missing $LIST" >&2; exit 1; }
+# The Lite edition keeps only the small apps (the rest weighs ~750 MB);
+# its users get the others by switching to the Standard edition.
+EDITION="$(cat /usr/share/gnutux/edition 2>/dev/null || echo standard)"
+LITE_APPS=" gt-stacer "
 
 # Make /opt a writable target during the build (it points into /var).
 mkdir -p /var/opt
@@ -25,6 +29,9 @@ rpms=()
 while IFS=$'\t' read -r name sha url; do
     [ -z "${name:-}" ] && continue
     case "$name" in \#*) continue ;; esac
+    if [ "$EDITION" = lite ] && [[ "$LITE_APPS" != *" $name "* ]]; then
+        echo "==> $name: skipped in the Lite edition"; continue
+    fi
     file="$WORK/$(basename "$url")"
     echo "==> $name: $url"
     curl -fL --retry 5 --retry-delay 5 --connect-timeout 30 -o "$file" "$url"

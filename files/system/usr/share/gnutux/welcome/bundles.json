@@ -1,4 +1,47 @@
 {
+  "basics": {
+    "icon": "applications-office",
+    "name": {
+      "ar": "حزمة البرامج الأساسية",
+      "en": "Essentials bundle",
+      "fr": "Pack essentiel"
+    },
+    "desc": {
+      "ar": "البرامج التي يأتي بها الإصدار القياسي: المكتب، ومشغّل الوسائط، وقارئ المستندات، وعارض الصور، والحاسبة، وبرامج ويندوز، وتطبيقات AppImage.",
+      "en": "The apps the Standard edition ships: office suite, media player, document reader, image viewer, calculator, Windows programs and AppImages.",
+      "fr": "Les applications du Standard : bureautique, lecteur multimédia, lecteur de documents, visionneuse d'images, calculatrice, programmes Windows et AppImages."
+    },
+    "size": {
+      "ar": "قرابة 2 جيجابايت",
+      "en": "about 2 GB",
+      "fr": "environ 2 Go"
+    },
+    "apps": [
+      "LibreOffice",
+      "VLC",
+      "Okular",
+      "Gwenview",
+      "KCalc",
+      "Bottles",
+      "Gear Lever",
+      "BoxBuddy"
+    ],
+    "flatpaks": [
+      "org.libreoffice.LibreOffice",
+      "org.videolan.VLC",
+      "org.kde.okular",
+      "org.kde.gwenview",
+      "org.kde.kcalc",
+      "com.usebottles.bottles",
+      "it.mijorus.gearlever",
+      "io.github.dvlv.boxbuddyrs"
+    ],
+    "rpms": [],
+    "post": "",
+    "editions": [
+      "lite"
+    ]
+  },
   "production": {
     "icon": "applications-multimedia",
     "name": {
@@ -35,6 +78,7 @@
     "rpms": [],
     "post": "",
     "editions": [
+      "lite",
       "standard"
     ]
   },
@@ -74,6 +118,7 @@
     "rpms": [],
     "post": "gaming-setup",
     "editions": [
+      "lite",
       "standard"
     ]
   },
@@ -107,6 +152,7 @@
     ],
     "post": "wine-defaults",
     "editions": [
+      "lite",
       "standard"
     ]
   },
@@ -163,5 +209,78 @@
     "rpms": [],
     "post": "",
     "download": "https://www.blackmagicdesign.com/products/davinciresolve"
+  },
+  "lite": {
+    "type": "edition",
+    "icon": "gnutux-os",
+    "name": {
+      "ar": "GNUTUX OS الخفيف",
+      "en": "GNUTUX OS Lite",
+      "fr": "GNUTUX OS Lite"
+    },
+    "desc": {
+      "ar": "أصغر إصدار: سطح مكتب KDE بهوية GNUTUX، والعربية، وكل صيغ الوسائط، والتحديث التلقائي. تضيف ما تحتاجه لاحقاً من «حزم إضافية».",
+      "en": "The smallest edition: KDE Plasma with the GNUTUX look, Arabic, every media format and automatic updates. Add what you need later from \"Extra bundles\".",
+      "fr": "La plus petite édition : KDE Plasma aux couleurs de GNUTUX, l'arabe, tous les formats multimédia et les mises à jour automatiques. Ajoutez le reste depuis « Packs supplémentaires »."
+    },
+    "apps": [
+      "KDE Plasma",
+      "GT-STACER",
+      "Firefox",
+      "Discover"
+    ],
+    "image": "gnutux-os-lite"
+  },
+  "standard": {
+    "type": "edition",
+    "icon": "gnutux-os",
+    "name": {
+      "ar": "GNUTUX OS القياسي",
+      "en": "GNUTUX OS",
+      "fr": "GNUTUX OS"
+    },
+    "desc": {
+      "ar": "كل برامج GNUTUX، والمكتب والوسائط، وبرامج أندرويد عبر Waydroid مع F-Droid، وبرامج ويندوز عبر Bottles.",
+      "en": "Every GNUTUX app, office and media apps, Android apps through Waydroid with F-Droid, and Windows programs through Bottles.",
+      "fr": "Toutes les applications GNUTUX, bureautique et multimédia, applications Android via Waydroid avec F-Droid, et programmes Windows via Bottles."
+    },
+    "apps": [
+      "GT-SALAT",
+      "GT-MISHKATKIDS",
+      "GT-IpNet",
+      "GT-MARKDAWIN",
+      "LibreOffice",
+      "VLC",
+      "Waydroid",
+      "F-Droid",
+      "Bottles"
+    ],
+    "image": "gnutux-os"
+  },
+  "pro": {
+    "type": "edition",
+    "icon": "gnutux-os",
+    "name": {
+      "ar": "GNUTUX OS الشامل",
+      "en": "GNUTUX OS Pro",
+      "fr": "GNUTUX OS Pro"
+    },
+    "desc": {
+      "ar": "القياسي، ومعه الألعاب (Steam وWine وProton) وبرامج الإنتاج (المونتاج والتسجيل والصوت والتصميم) جاهزة.",
+      "en": "The Standard edition plus gaming (Steam, Wine, Proton) and production apps (video, recording, audio, design), ready.",
+      "fr": "Le Standard avec les jeux (Steam, Wine, Proton) et la production (vidéo, enregistrement, audio, graphisme), prêts."
+    },
+    "apps": [
+      "Steam",
+      "Lutris",
+      "Heroic",
+      "Wine",
+      "Kdenlive",
+      "OBS Studio",
+      "Audacity",
+      "GIMP",
+      "Inkscape"
+    ],
+    "image": "gnutux-os-pro"
   }
 }

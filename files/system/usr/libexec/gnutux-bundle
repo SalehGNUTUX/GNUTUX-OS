@@ -1,6 +1,7 @@
 #!/usr/bin/bash
-# GNUTUX OS — install or remove an optional bundle (Standard edition).
-#   pkexec /usr/libexec/gnutux-bundle install|remove production|gaming|wine|nvidia
+# GNUTUX OS — install or remove an optional bundle, or switch edition.
+#   pkexec /usr/libexec/gnutux-bundle install|remove basics|production|gaming|wine|nvidia
+#   pkexec /usr/libexec/gnutux-bundle install lite|standard|pro     (switch edition)
 # Runs as root through polkit (org.gnutux.bundle). It only accepts bundle names
 # defined in the root-owned /usr/share/gnutux/welcome/bundles.json and reads the
 # package lists from there, never from the caller.
@@ -28,23 +29,53 @@ for v in ([val] if isinstance(val, str) else val):
         print(v)
 PY
 }
-# ---- NVIDIA driver: switch to the matching GNUTUX NVIDIA image ----------------
-# Everything is decided here, not by the caller: the card generation comes from
-# gnutux-hwdetect, the current image from rpm-ostree, and only GNUTUX images on
-# ghcr.io/salehgnutux are accepted.
-if [ "$name" = nvidia ]; then
-    REGISTRY=ghcr.io/salehgnutux
-    CERT=/usr/share/gnutux/secureboot/akmods-blue-build.der
-    MOK_PASSWORD=gnutux
+REGISTRY=ghcr.io/salehgnutux
+# The booted GNUTUX image: sets repo, tag, base (edition image without the
+# NVIDIA suffix) and nv ("", "-nvidia" or "-nvidia-580"). Only GNUTUX images
+# on ghcr.io/salehgnutux are accepted.
+booted_image() {
+    local ref image
     ref="$(rpm-ostree status --json | python3 -I -c 'import json,sys
 d=[x for x in json.load(sys.stdin)["deployments"] if x.get("booted")]
 print(d[0].get("container-image-reference","") if d else "")')"
     image="${ref##*docker://}"; image="${image##*registry:}"   # ghcr.io/salehgnutux/gnutux-os-pro:latest
     repo="${image%:*}"; tag="${image##*:}"; [ "$repo" != "$image" ] || tag=latest
-    base="${repo##*/}"; base="${base%-nvidia-580}"; base="${base%-nvidia}"
+    base="${repo##*/}"; nv=""
+    case "$base" in *-nvidia-580) nv=-nvidia-580 ;; *-nvidia) nv=-nvidia ;; esac
+    base="${base%"$nv"}"
     case "$repo" in "$REGISTRY"/gnutux-os|"$REGISTRY"/gnutux-os-*) ;; *) echo "not a GNUTUX image: $ref" >&2; exit 4 ;; esac
-    case "$base" in gnutux-os|gnutux-os-pro) ;; *) echo "unknown GNUTUX image: $base" >&2; exit 4 ;; esac
+    case "$base" in gnutux-os|gnutux-os-pro|gnutux-os-lite) ;; *) echo "unknown GNUTUX image: $base" >&2; exit 4 ;; esac
+}
+rebase_to() {  # rebase_to <image name>
+    echo "STEP: $1"
+    run rpm-ostree rebase "ostree-image-signed:docker://${REGISTRY}/$1:${tag}"
+    echo "REBOOT"
+    echo "DONE"
+    exit 0
+}
+
+# ---- Edition switch: Lite, Standard or Pro, keeping the NVIDIA driver --------
+if [ "$(field type 2>/dev/null)" = edition ]; then
+    [ "$action" = install ] || { echo "an edition cannot be removed; switch to another one" >&2; exit 2; }
+    booted_image
+    target="$(field image)"
+    case "$target" in gnutux-os|gnutux-os-pro|gnutux-os-lite) ;; *) echo "unknown edition image: $target" >&2; exit 4 ;; esac
+    [ "$target" != "$base" ] || { echo "already on $target" >&2; exit 0; }
+    if [ -n "$nv" ] && [ "$target" = gnutux-os-lite ]; then
+        echo "the Lite edition has no NVIDIA image; remove the NVIDIA driver first" >&2; exit 6
+    fi
+    rebase_to "${target}${nv}"
+fi
+
+# ---- NVIDIA driver: switch to the matching GNUTUX NVIDIA image ----------------
+# The card generation comes from gnutux-hwdetect, not from the caller. Lite has
+# no NVIDIA image: it moves to the Standard edition's.
+if [ "$name" = nvidia ]; then
+    CERT=/usr/share/gnutux/secureboot/akmods-blue-build.der
+    MOK_PASSWORD=gnutux
+    booted_image
     if [ "$action" = install ]; then
+        [ "$base" != gnutux-os-lite ] || base=gnutux-os
         rec="$(/usr/libexec/gnutux-hwdetect | python3 -I -c 'import json,sys; print(json.load(sys.stdin)["nvidia"]["recommend"])')"
         case "$rec" in
             open) target="${base}-nvidia" ;;
@@ -62,11 +93,7 @@ print(d[0].get("container-image-reference","") if d else "")')"
     else
         target="$base"
     fi
-    echo "STEP: $target"
-    run rpm-ostree rebase "ostree-image-signed:docker://${REGISTRY}/${target}:${tag}"
-    echo "REBOOT"
-    echo "DONE"
-    exit 0
+    rebase_to "$target"
 fi
 
 field name >/dev/null 2>&1 || { echo "unknown bundle: $name" >&2; exit 2; }

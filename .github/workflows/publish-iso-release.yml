@@ -43,6 +43,7 @@ jobs:
           case "$image" in
             gnutux-os) title="GNUTUX OS $version" ;;
             gnutux-os-pro) title="GNUTUX OS Pro $version" ;;
+            gnutux-os-lite) title="GNUTUX OS Lite $version" ;;
             *) title="$image $version" ;;
           esac
           split -b 1900M -d -a 2 "$iso" "$iso.part"
@@ -50,9 +51,10 @@ jobs:
           parts="$(ls "$iso".part* | tr '\n' ' ')"
           winparts="$(ls "$iso".part* | paste -sd+)"
           sum="$(cut -d' ' -f1 "$iso.sha256")"
-          if [ "$image" = gnutux-os-pro ]; then
-            edition_arg=" -s pro"
-            ps_cmd='& ([scriptblock]::Create((irm https://salehgnutux.github.io/GNUTUX-OS/get-iso.ps1))) pro'
+          if [ "$image" = gnutux-os-pro ] || [ "$image" = gnutux-os-lite ]; then
+            ed="${image#gnutux-os-}"
+            edition_arg=" -s $ed"
+            ps_cmd="& ([scriptblock]::Create((irm https://salehgnutux.github.io/GNUTUX-OS/get-iso.ps1))) $ed"
           else
             edition_arg=""
             ps_cmd='irm https://salehgnutux.github.io/GNUTUX-OS/get-iso.ps1 | iex'

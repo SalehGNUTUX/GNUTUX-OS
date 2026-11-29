@@ -2,13 +2,14 @@
 # and verify it, in one PowerShell command:
 #   irm https://salehgnutux.github.io/GNUTUX-OS/get-iso.ps1 | iex                       # Standard
 #   & ([scriptblock]::Create((irm https://salehgnutux.github.io/GNUTUX-OS/get-iso.ps1))) pro   # Pro
+#   & ([scriptblock]::Create((irm https://salehgnutux.github.io/GNUTUX-OS/get-iso.ps1))) lite  # Lite
 # The ISO is saved in the Downloads folder. Parts are deleted once joined.
-param([ValidateSet("standard", "pro")][string]$Edition = "standard")
+param([ValidateSet("standard", "pro", "lite")][string]$Edition = "standard")
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"   # much faster downloads in Windows PowerShell
 
 $repo = "SalehGNUTUX/GNUTUX-OS"
-$prefix = if ($Edition -eq "pro") { "gnutux-os-pro-" } else { "gnutux-os-" }
+$prefix = switch ($Edition) { "pro" { "gnutux-os-pro-" } "lite" { "gnutux-os-lite-" } default { "gnutux-os-" } }
 Write-Host "==> GNUTUX OS: looking for the newest $Edition ISO..."
 $releases = Invoke-RestMethod "https://api.github.com/repos/$repo/releases?per_page=30"
 $release = $releases | Where-Object { $_.tag_name -match ("^" + [regex]::Escape($prefix) + "[0-9]") } | Select-Object -First 1

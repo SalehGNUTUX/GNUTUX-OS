@@ -9,7 +9,7 @@ on:
         type: choice
         required: true
         default: standard
-        options: [standard, pro, standard-nvidia, pro-nvidia, standard-nvidia-580, pro-nvidia-580]
+        options: [lite, standard, pro, standard-nvidia, pro-nvidia, standard-nvidia-580, pro-nvidia-580]
       tag:
         description: "Image tag to package"
         required: true
@@ -45,13 +45,18 @@ jobs:
           # Pro set (Steam, Kdenlive, OBS...) does not fit the runner's disk in the
           # live image, and the installed system adds the missing Pro apps from
           # Flathub at first boot (default-flatpaks service).
+          # The Lite edition preinstalls none.
           flatpaks="flatpaks-standard.yml"
           name="$(yq -r '.name' "recipes/$recipe")"
           image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/${name}:${{ inputs.tag }}"
           echo "image=$image" >> "$GITHUB_OUTPUT"
           echo "name=$name" >> "$GITHUB_OUTPUT"
-          yq -r '.modules[] | select(.type == "default-flatpaks") | .configurations[].install[]' \
-            "recipes/modules/$flatpaks" > live/src/flatpaks
+          if [ "$edition" = lite ]; then
+            echo "# none (Lite edition)" > live/src/flatpaks
+          else
+            yq -r '.modules[] | select(.type == "default-flatpaks") | .configurations[].install[]' \
+              "recipes/modules/$flatpaks" > live/src/flatpaks
+          fi
           echo "Image: $image"; cat live/src/flatpaks
 
       - name: Build the live image

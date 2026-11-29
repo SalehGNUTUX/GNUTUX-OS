@@ -3,6 +3,7 @@
 # and verify it, in one command:
 #   curl -fsSL https://salehgnutux.github.io/GNUTUX-OS/get-iso.sh | sh            # Standard
 #   curl -fsSL https://salehgnutux.github.io/GNUTUX-OS/get-iso.sh | sh -s pro     # Pro
+#   curl -fsSL https://salehgnutux.github.io/GNUTUX-OS/get-iso.sh | sh -s lite    # Lite
 # The ISO is saved in the current folder. Parts are deleted once joined.
 # GNUTUX_DRY=1 prints what would be downloaded, without downloading.
 set -eu
@@ -12,13 +13,14 @@ edition="${1:-standard}"
 case "$edition" in
     standard) prefix=gnutux-os- ;;
     pro) prefix=gnutux-os-pro- ;;
-    *) echo "usage: sh get-iso.sh [standard|pro]" >&2; exit 2 ;;
+    lite) prefix=gnutux-os-lite- ;;
+    *) echo "usage: sh get-iso.sh [standard|pro|lite]" >&2; exit 2 ;;
 esac
 
 echo "==> GNUTUX OS: looking for the newest ${edition} ISO..."
 urls="$(curl -fsSL "https://api.github.com/repos/${REPO}/releases?per_page=30" |
         grep -o '"browser_download_url": *"[^"]*"' | sed 's/.*"\(https[^"]*\)"/\1/')"
-# Releases are listed newest first; "gnutux-os-" + digit excludes "gnutux-os-pro-".
+# Releases are listed newest first; "gnutux-os-" + digit excludes "gnutux-os-pro-" and "gnutux-os-lite-".
 tag="$(printf '%s\n' "$urls" | sed -n "s#.*/download/\(${prefix}[0-9][0-9.]*\)/.*#\1#p" | head -n1)"
 [ -n "$tag" ] || { echo "No ${edition} ISO has been published yet." >&2; exit 1; }
 files="$(printf '%s\n' "$urls" | grep "/download/${tag}/")"

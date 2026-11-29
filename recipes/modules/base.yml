@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
 # GNUTUX OS — modules shared by every image (Fedora Kinoite and BlueBuild NVIDIA bases):
-# packages, GNUTUX apps, Android, system files and services.
+# packages, GNUTUX apps, system files and services (Android: android.yml).
 modules:
   # 1-2. RPM Fusion (free + nonfree) and the packages missing from Kinoite.
   # The dnf module works on both bases; rpm-ostree refuses to run on the
@@ -26,16 +26,13 @@ modules:
         # Game controller udev rules (tiny): needed by Steam in both editions,
         # including the Standard edition's optional gaming bundle
         - steam-devices
-        # Android apps
-        - waydroid
 
   # 3. Default GNUTUX and third-party apps (pinned + SHA-256 verified):
   #    GT-STACER, GT-SALAT, GT-MISHKATKIDS, GT-IpNet, GT-MARKDAWIN, ArtCraft Launcher, XDM
-  #    plus the Android APKs (F-Droid) installed into Waydroid on first login
+  #    (the Lite edition keeps only GT-STACER; see install-external-apps.sh)
   - type: script
     scripts:
       - install-external-apps.sh
-      - install-android-apks.sh
 
   # GNUTUX system files (files/system -> /): services, theme, welcome, defaults
   - type: files
@@ -46,6 +43,4 @@ modules:
   - type: systemd
     system:
       enabled:
-        - waydroid-container.service
-        - gnutux-waydroid-init.service
         - gnutux-boot-menu.service

@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
+# GNUTUX OS Lite — what makes it small.
+modules:
+  - type: script
+    snippets:
+      # Wallpapers: only the default (GNUTUX-3D) and the login screen's (GNUTUX-Login)
+      - "find /usr/share/wallpapers -maxdepth 1 -name 'GNUTUX*' ! -name GNUTUX-3D ! -name GNUTUX-Login -exec rm -rf {} +"
+      # No preinstalled Flatpaks, but Flathub ready for Discover and the bundles
+      - "mkdir -p /etc/flatpak/remotes.d && curl --retry 3 -fLo /etc/flatpak/remotes.d/flathub.flatpakrepo https://dl.flathub.org/repo/flathub.flatpakrepo"

@@ -14,10 +14,10 @@ on:
   workflow_dispatch:
     inputs:
       recipe:
-        description: "Image to build (all = the six images)"
+        description: "Image to build (all = the seven images)"
         type: choice
         default: recipe.yml
-        options: [all, recipe.yml, recipe-pro.yml, recipe-nvidia.yml, recipe-pro-nvidia.yml,
+        options: [all, recipe-lite.yml, recipe.yml, recipe-pro.yml, recipe-nvidia.yml, recipe-pro-nvidia.yml,
                   recipe-nvidia-580.yml, recipe-pro-nvidia-580.yml]
 
 concurrency:
@@ -36,6 +36,7 @@ jobs:
       fail-fast: false
       matrix:
         recipe:
+          - recipe-lite.yml            # GNUTUX OS Lite
           - recipe.yml                 # GNUTUX OS (Standard)
           - recipe-pro.yml             # GNUTUX OS Pro
           - recipe-nvidia.yml          # Standard, NVIDIA RTX 20 / GTX 16 and newer

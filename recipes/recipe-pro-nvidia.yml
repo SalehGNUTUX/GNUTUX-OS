@@ -8,13 +8,15 @@ base-image: ghcr.io/blue-build/base-images/fedora-kinoite-nvidia-open
 image-version: 45
 
 modules:
-  - from-file: modules/base.yml
-  - from-file: modules/nvidia.yml
-  - from-file: modules/pro.yml
-
+  # Edition marker first: the shared modules read it
   - type: script
     snippets:
       - "mkdir -p /usr/share/gnutux && echo pro > /usr/share/gnutux/edition && echo ${IMAGE_NAME} > /usr/share/gnutux/image"
+
+  - from-file: modules/base.yml
+  - from-file: modules/android.yml
+  - from-file: modules/nvidia.yml
+  - from-file: modules/pro.yml
 
   - from-file: modules/flatpaks-pro.yml
   - from-file: modules/identity.yml

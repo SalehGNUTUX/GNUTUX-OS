@@ -54,7 +54,7 @@ def edition():
                 val = f.read().strip()
         except OSError:
             val = "standard"
-    return "pro" if val == "pro" else "standard"
+    return val if val in ("lite", "pro") else "standard"
 
 
 EDITION = edition()
@@ -116,6 +116,12 @@ UI = {
         "live_note": "أنت تجرّب {name} دون تثبيت، ولن يُحفظ شيء بعد إعادة التشغيل.",
         "games_std": "برامج ويندوز", "games_std_sub": "برامج ويندوز تعمل داخل Bottles في بيئات معزولة.",
         "studio": "الإنتاج: الفيديو والصوت والتصميم",
+        "editions": "الإصدارات",
+        "editions_sub": "ثلاثة إصدارات من النظام نفسه. تنتقل بينها متى شئت دون إعادة تثبيت: يُنزَّل الإصدار الجديد في الخلفية، ويبدأ بعد إعادة التشغيل، وتبقى ملفاتك وإعداداتك وبرامجك المثبّتة كما هي. ويمكنك الرجوع إلى الإصدار السابق من قائمة الإقلاع.",
+        "ed_current": "الإصدار الحالي", "ed_switch": "انتقل إليه", "ed_this": "هذا هو إصدارك",
+        "ed_cmd": "أو من الطرفية:",
+        "ed_nv_lite": "الإصدار الخفيف لا يتضمّن تعريف NVIDIA: أزل التعريف أولاً من «حزم إضافية».",
+        "lite_note": "يأتي الإصدار الخفيف بـ GT-STACER فقط. بقية برامج GNUTUX وبرامج أندرويد في الإصدار القياسي، وتنتقل إليه بنقرة من صفحة «الإصدارات».",
         "pro_note": "تريد ألعاب Steam وWine الأصلي وبرامج الإنتاج؟ أضفها بنقرة من صفحة «حزم إضافية»، أو استعمل إصدار GNUTUX OS الشامل الذي يأتي بها جاهزة.",
     },
     "en": {
@@ -174,6 +180,12 @@ UI = {
         "live_note": "You are trying {name} without installing it; nothing is kept after a restart.",
         "games_std": "Windows programs", "games_std_sub": "Windows programs run inside Bottles, in isolated environments.",
         "studio": "Production: video, audio and design",
+        "editions": "Editions",
+        "editions_sub": "Three editions of the same system. Switch between them at any time without reinstalling: the new edition downloads in the background and starts after a restart, and your files, settings and installed apps stay as they are. The previous edition stays in the boot menu.",
+        "ed_current": "Current edition", "ed_switch": "Switch to it", "ed_this": "This is your edition",
+        "ed_cmd": "Or from a terminal:",
+        "ed_nv_lite": "The Lite edition has no NVIDIA driver: remove the driver first from \"Extra bundles\".",
+        "lite_note": "GNUTUX OS Lite ships only GT-STACER. The other GNUTUX apps and Android apps come with the Standard edition: switch to it with one click from \"Editions\".",
         "pro_note": "Want Steam games, native Wine and production apps? Add them with one click from \"Extra bundles\", or use GNUTUX OS Pro, which ships them ready.",
     },
     "fr": {
@@ -232,6 +244,12 @@ UI = {
         "live_note": "Vous essayez {name} sans l'installer ; rien n'est conservé après un redémarrage.",
         "games_std": "Programmes Windows", "games_std_sub": "Les programmes Windows s'exécutent dans Bottles, dans des environnements isolés.",
         "studio": "Production : vidéo, audio et graphisme",
+        "editions": "Éditions",
+        "editions_sub": "Trois éditions du même système. Passez de l'une à l'autre à tout moment sans réinstaller : la nouvelle édition se télécharge en arrière-plan et démarre après un redémarrage ; vos fichiers, réglages et applications restent en place. L'édition précédente reste dans le menu de démarrage.",
+        "ed_current": "Édition actuelle", "ed_switch": "Passer à celle-ci", "ed_this": "C'est votre édition",
+        "ed_cmd": "Ou depuis un terminal :",
+        "ed_nv_lite": "L'édition Lite n'a pas de pilote NVIDIA : retirez d'abord le pilote depuis « Packs supplémentaires ».",
+        "lite_note": "GNUTUX OS Lite ne contient que GT-STACER. Les autres applications GNUTUX et Android viennent avec l'édition Standard : passez-y en un clic depuis « Éditions ».",
         "pro_note": "Envie de jeux Steam, de Wine natif et d'applications de production ? Ajoutez-les en un clic depuis « Packs supplémentaires », ou utilisez GNUTUX OS Pro qui les fournit prêts.",
     },
 }
@@ -265,6 +283,7 @@ CSS = """
   border-radius: 16px;
   box-shadow: inset 0 1px rgba(255,240,200,0.07), 0 10px 28px rgba(0,0,0,0.45);
 }
+.glass.current { border: 1px solid rgba(238,210,41,0.85); }
 .glass-row { padding: 12px 16px; }
 .glass-row + .glass-row { border-top: 1px solid rgba(217,170,42,0.14); }
 .gold-title { color: #EED229; font-weight: 800; font-size: 26pt; }
@@ -299,11 +318,11 @@ def lang():
 
 L = lang()
 
-# Edition names: in Arabic "القياسي" (Standard) and "الشامل" (Pro).
+# Edition names: in Arabic "الخفيف" (Lite), "القياسي" (Standard) and "الشامل" (Pro).
 EDITION_NAMES = {
-    "ar": {"standard": "GNUTUX OS القياسي", "pro": "GNUTUX OS الشامل"},
-    "en": {"standard": "GNUTUX OS", "pro": "GNUTUX OS Pro"},
-    "fr": {"standard": "GNUTUX OS", "pro": "GNUTUX OS Pro"},
+    "ar": {"lite": "GNUTUX OS الخفيف", "standard": "GNUTUX OS القياسي", "pro": "GNUTUX OS الشامل"},
+    "en": {"lite": "GNUTUX OS Lite", "standard": "GNUTUX OS", "pro": "GNUTUX OS Pro"},
+    "fr": {"lite": "GNUTUX OS Lite", "standard": "GNUTUX OS", "pro": "GNUTUX OS Pro"},
 }
 OS_NAME = EDITION_NAMES[L][EDITION]
 
@@ -434,8 +453,8 @@ class Welcome(Adw.Application):
         autostart = "--autostart" in args
         start_page = "home"
         for i, a in enumerate(args):
-            if a == "--page" and i + 1 < len(args) and args[i + 1] in ("home", "news", "apps", "customize", "games", "bundles", "hardware",
-                                                   "system"):
+            if a == "--page" and i + 1 < len(args) and args[i + 1] in ("home", "news", "apps", "customize", "games", "bundles", "editions",
+                                                   "hardware", "system"):
                 start_page = args[i + 1]
         if autostart:
             newest = newest_news_date(self.news)
@@ -468,6 +487,8 @@ class Welcome(Adw.Application):
         provider.load_from_string(CSS) if hasattr(provider, "load_from_string") else provider.load_from_data(CSS.encode())
         Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), provider,
                                                   Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 1)
+        if os.environ.get("GNUTUX_ICONS"):  # previews from the source tree: logo not installed
+            Gtk.IconTheme.get_for_display(Gdk.Display.get_default()).add_search_path(os.environ["GNUTUX_ICONS"])
 
         self.win = Adw.ApplicationWindow(application=self, title=tr("title"),
                                          default_width=1000, default_height=680)
@@ -487,6 +508,7 @@ class Welcome(Adw.Application):
                          self.build_customize))
         if not LIVE:
             pages.insert(4, ("bundles", tr("bundles"), "list-add-symbolic", self.build_bundles))
+            pages.insert(5, ("editions", tr("editions"), "view-paged-symbolic", self.build_editions))
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, hexpand=True, vexpand=True)
         for key, _title, _icon, build in pages:
             self.stack.add_named(build(), key)
@@ -634,6 +656,8 @@ class Welcome(Adw.Application):
         entries = [e for e in entries
                    if EDITION in e.get("editions", ["standard", "pro"]) or find_app(e)]
         card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        if not entries:  # e.g. the Lite edition's games page before any bundle
+            return card
         card.add_css_class("glass")
         for e in entries:
             row = Gtk.Box(spacing=14)
@@ -692,7 +716,18 @@ class Welcome(Adw.Application):
         if key == "apps" and self.catalog.get("extras"):
             box.append(label(tr("extras"), "news-date"))
             box.append(self.app_list(self.catalog["extras"]))
+        if key == "apps" and EDITION == "lite":
+            box.append(self.tips_card([("lite_note", None)]))
+            if not LIVE:
+                box.append(self.goto_button("editions", tr("editions")))
         return outer
+
+    def goto_button(self, key, title):
+        b = Gtk.Button(label=title, halign=Gtk.Align.START)
+        b.add_css_class("glass-btn")
+        b.connect("clicked", lambda _b: self.sidebar.select_row(
+            self.sidebar.get_row_at_index(self.page_keys.index(key))))
+        return b
 
     def tips_card(self, tips):
         """tips: list of (text key, command or path shown verbatim, or None)."""
@@ -873,11 +908,18 @@ class Welcome(Adw.Application):
             return bool(hw.get("nvidia_image") or (nv.get("present") and nv.get("recommend") in ("open", "580")))
         if kind == "davinci":
             return True
+        if kind == "edition":
+            return False  # shown on the "Editions" page
         return EDITION in b.get("editions", ["standard", "pro"])
 
     def bundle_status(self, b):
         """Return none, partial, installed or pending (takes effect after a restart)."""
         kind = b.get("type", "packages")
+        if kind == "edition":
+            booted, staged = self.ostree_refs()
+            if staged and self.image_base(staged) == b["image"] != self.image_base(booted):
+                return "pending"
+            return "installed" if b["image"] == self.image_base(booted) else "none"
         if kind == "nvidia":
             booted, staged = self.ostree_refs()
             if staged and (("-nvidia" in staged) != ("-nvidia" in booted)):
@@ -923,31 +965,81 @@ class Welcome(Adw.Application):
                 return True
         return False
 
+    @staticmethod
+    def image_base(ref):
+        """ostree-image-signed:docker://ghcr.io/salehgnutux/gnutux-os-pro-nvidia:latest -> gnutux-os-pro"""
+        name = ref.rsplit("/", 1)[-1].split(":", 1)[0]
+        for suffix in ("-nvidia-580", "-nvidia"):
+            if name.endswith(suffix):
+                return name[: -len(suffix)]
+        if not name:  # not booted from a registry image (tests, development)
+            return {"lite": "gnutux-os-lite", "pro": "gnutux-os-pro"}.get(EDITION, "gnutux-os")
+        return name
+
+    def build_editions(self):
+        outer, box = page_box(tr("editions"), tr("editions_sub"))
+        self.bundle_ui = getattr(self, "bundle_ui", {})
+        booted, _staged = self.ostree_refs()
+        booted_name = booted.rsplit("/", 1)[-1].split(":", 1)[0]
+        nv = next((sfx for sfx in ("-nvidia-580", "-nvidia") if booted_name.endswith(sfx)), "")
+        for key, b in load_json("bundles.json", {}).items():
+            if b.get("type") != "edition":
+                continue
+            card, inner, status, spinner, btn, progress = self.bundle_card(b)
+            if b["image"] == self.image_base(booted):
+                card.add_css_class("current")
+            inner.append(label(tr("b_includes", apps="، ".join(b["apps"]) if L == "ar" else ", ".join(b["apps"])),
+                               "muted"))
+            blocked = bool(nv) and b["image"] == "gnutux-os-lite"
+            if blocked:
+                inner.append(label(tr("ed_nv_lite"), "muted"))
+            inner.append(label(tr("ed_cmd"), "muted"))
+            cmd = label(f"rpm-ostree rebase ostree-image-signed:docker://ghcr.io/salehgnutux/{b['image']}"
+                        f"{'' if b['image'] == 'gnutux-os-lite' else nv}:latest", "code", wrap=True)
+            cmd.set_selectable(True)
+            cmd.set_direction(Gtk.TextDirection.LTR)  # commands always read left to right
+            cmd.set_xalign(0.0)
+            inner.append(cmd)
+            inner.append(progress)
+            box.append(card)
+            self.bundle_ui[key] = dict(bundle=b, status=status, btn=btn, spinner=spinner, progress=progress,
+                                       busy=False, handler=None, blocked=blocked)
+            self.update_bundle(key)
+        return outer
+
+    def bundle_card(self, b):
+        """Glass card with icon, name, status line, spinner and action button."""
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        card.add_css_class("glass")
+        inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_top=16, margin_bottom=16,
+                        margin_start=18, margin_end=18)
+        head = Gtk.Box(spacing=14)
+        icon = Gtk.Image.new_from_icon_name(b.get("icon", "package-x-generic"))
+        icon.set_pixel_size(44)
+        head.append(icon)
+        text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True)
+        text.append(label(loc(b.get("name", {})), "app-name"))
+        status = label("", "news-date")
+        text.append(status)
+        head.append(text)
+        spinner = Gtk.Spinner(valign=Gtk.Align.CENTER)
+        head.append(spinner)
+        btn = Gtk.Button(valign=Gtk.Align.CENTER)
+        head.append(btn)
+        inner.append(head)
+        inner.append(label(loc(b.get("desc", {}))))
+        progress = label("", "muted")
+        progress.set_visible(False)
+        card.append(inner)
+        return card, inner, status, spinner, btn, progress
+
     def build_bundles(self):
         outer, box = page_box(tr("bundles"), tr("bundles_sub"))
-        self.bundle_ui = {}
+        self.bundle_ui = getattr(self, "bundle_ui", {})
         for key, b in load_json("bundles.json", {}).items():
             if not self.bundle_visible(b):
                 continue
-            card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-            card.add_css_class("glass")
-            inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_top=16, margin_bottom=16,
-                            margin_start=18, margin_end=18)
-            head = Gtk.Box(spacing=14)
-            icon = Gtk.Image.new_from_icon_name(b.get("icon", "package-x-generic"))
-            icon.set_pixel_size(44)
-            head.append(icon)
-            text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True)
-            text.append(label(loc(b.get("name", {})), "app-name"))
-            status = label("", "news-date")
-            text.append(status)
-            head.append(text)
-            spinner = Gtk.Spinner(valign=Gtk.Align.CENTER)
-            head.append(spinner)
-            btn = Gtk.Button(valign=Gtk.Align.CENTER)
-            head.append(btn)
-            inner.append(head)
-            inner.append(label(loc(b.get("desc", {}))))
+            card, inner, status, spinner, btn, progress = self.bundle_card(b)
             if b.get("type") == "nvidia":
                 rec = self.hw().get("nvidia", {}).get("recommend")
                 if rec in ("open", "580"):
@@ -961,10 +1053,7 @@ class Welcome(Adw.Application):
                 dl.add_css_class("glass-btn")
                 dl.connect("clicked", lambda _b, u=b["download"]: Gtk.UriLauncher.new(u).launch(self.win, None, None))
                 inner.append(dl)
-            progress = label("", "muted")
-            progress.set_visible(False)
             inner.append(progress)
-            card.append(inner)
             box.append(card)
             ui = dict(bundle=b, status=status, btn=btn, spinner=spinner, progress=progress, busy=False, handler=None)
             self.bundle_ui[key] = ui
@@ -986,6 +1075,20 @@ class Welcome(Adw.Application):
             btn.set_label(tr("b_restart"))
             btn.add_css_class("gold")
             ui["handler"] = btn.connect("clicked", lambda _b: subprocess.Popen(["systemctl", "reboot"]))
+        elif state == "installed" and ui["bundle"].get("type") == "edition":
+            btn.set_label(tr("ed_this"))
+            btn.add_css_class("glass-btn")
+            ui["handler"] = None
+            ui["status"].set_label(tr("ed_current"))
+            btn.set_sensitive(False)
+            return
+        elif ui["bundle"].get("type") == "edition":
+            btn.set_label(tr("ed_switch"))
+            btn.add_css_class("gold")
+            ui["status"].set_label("")
+            ui["handler"] = btn.connect("clicked", lambda _b: self.run_bundle(key, "install"))
+            btn.set_sensitive(not ui["busy"] and not ui.get("blocked"))
+            return
         elif state == "installed":
             btn.set_label(tr("b_remove"))
             btn.add_css_class("glass-btn")

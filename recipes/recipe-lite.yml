@@ -1,0 +1,25 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
+# GNUTUX OS Lite - the smallest GNUTUX OS: Fedora Kinoite with the GNUTUX look,
+# the welcome screen, Arabic support, full codecs and automatic updates.
+# No preinstalled apps or Android: everything else is one click away in the
+# welcome screen (bundles, or a switch to the Standard or Pro edition).
+# Shared parts live in recipes/modules/.
+name: gnutux-os-lite
+description: GNUTUX OS Lite - the smallest GNUTUX OS, the rest one click away
+base-image: quay.io/fedora-ostree-desktops/kinoite
+image-version: 45
+
+modules:
+  # Edition marker first: the shared modules read it
+  - type: script
+    snippets:
+      - "mkdir -p /usr/share/gnutux && echo lite > /usr/share/gnutux/edition && echo ${IMAGE_NAME} > /usr/share/gnutux/image"
+
+  - from-file: modules/base.yml
+  - from-file: modules/fedora.yml
+  - from-file: modules/lite.yml
+  - from-file: modules/identity.yml
+
+  # Signing policy (needs the SIGNING_SECRET repository secret + cosign.pub)
+  - type: signing
