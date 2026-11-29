@@ -14,7 +14,7 @@
 
 ‏**GNUTUX OS** توزيعة غنو/لينكس **ذرية** مبنية على **Fedora Kinoite 45** وسطح مكتب **KDE Plasma**، بهوية عربية بالأسود والذهبي، من [مشاريع غنوتوكس](https://salehgnutux.github.io/gnutux/). تُبنى بأداة [BlueBuild](https://blue-build.org/).
 
-> **حالة المشروع:** بُنيت الصور السبع بنجاح (2026-11-29)، ومعها ملفات ISO للإصدارات الثلاثة. وهي قيد الاختبار، فلا تُستعمل على جهاز أساسي قبل انتهائه. الموقع: [salehgnutux.github.io/GNUTUX-OS](https://salehgnutux.github.io/GNUTUX-OS/)، والتفاصيل في [PLAN-AR.md](PLAN-AR.md).
+> **حالة المشروع:** بُنيت الصور السبع بنجاح (2026-11-29)، ومعها ملفات ISO للإصدارات الثلاثة. وهي قيد الاختبار، فلا تُستعمل على جهاز أساسي قبل انتهائه. الموقع: [salehgnutux.github.io/GNUTUX-OS](https://salehgnutux.github.io/GNUTUX-OS/)، والتفاصيل في [PLAN-AR.md](PLAN-AR.md). لاختبار التوزيعة في جهاز افتراضي، اتبع [صفحة الويكي](wiki/Testing-in-a-VM.md).
 
 ### التنزيل
 
@@ -138,7 +138,7 @@ rpm-ostree rebase ostree-image-signed:docker://ghcr.io/salehgnutux/gnutux-os-pro
 
 **GNUTUX OS** is an **atomic** GNU/Linux distribution built on **Fedora Kinoite 45** and the **KDE Plasma** desktop, with an Arabic identity in black and gold, from the [GNUTUX projects](https://salehgnutux.github.io/gnutux/). It is built with [BlueBuild](https://blue-build.org/).
 
-> **Project status:** all seven images were built successfully (2026-11-29), with ISOs for the three editions. They are being tested, so do not use them on a main computer yet. Website: [salehgnutux.github.io/GNUTUX-OS](https://salehgnutux.github.io/GNUTUX-OS/en/); details (in Arabic) in [PLAN-AR.md](PLAN-AR.md).
+> **Project status:** all seven images were built successfully (2026-11-29), with ISOs for the three editions. They are being tested, so do not use them on a main computer yet. Website: [salehgnutux.github.io/GNUTUX-OS](https://salehgnutux.github.io/GNUTUX-OS/en/); details (in Arabic) in [PLAN-AR.md](PLAN-AR.md). To test it in a virtual machine, follow [the wiki page](wiki/Testing-in-a-VM.md).
 
 ### Download
 

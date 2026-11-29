@@ -1,0 +1,41 @@
+name: sync-wiki
+# Publish wiki/*.md to the GitHub wiki (github.com/SalehGNUTUX/GNUTUX-OS/wiki).
+# The wiki/ folder is the source of truth; edits made in the web wiki are
+# overwritten. GitHub creates the wiki's git repository only after its first
+# page is saved in the web interface, so the job waits until that is done.
+on:
+  push:
+    branches: [main]
+    paths: ["wiki/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: sync-wiki
+  cancel-in-progress: true
+
+jobs:
+  wiki:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Push wiki/ to the GitHub wiki
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          url="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git"
+          if ! git ls-remote "$url" >/dev/null 2>&1; then
+            echo "::warning::The wiki has no pages yet: open the Wiki tab, save any first page, then re-run"
+            exit 0
+          fi
+          w=$(mktemp -d)
+          cp wiki/*.md "$w/"
+          cd "$w"
+          git init -q -b master
+          git add -A
+          git -c user.name=SalehGNUTUX -c user.email=SalehGNUTUX@users.noreply.github.com \
+            commit -qm "Wiki from GNUTUX-OS@${GITHUB_SHA::7}"
+          git push --force -q "$url" master
+          echo "Wiki: https://github.com/${GITHUB_REPOSITORY}/wiki"
