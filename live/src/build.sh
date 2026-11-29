@@ -35,6 +35,15 @@ systemctl enable livesys.service livesys-late.service
 # 5. Installer: Anaconda (installs the embedded GNUTUX image)
 dnf5 install -y --allowerasing anaconda-live libblockdev-{btrfs,lvm,dm} firefox
 mkdir -p /var/lib/rpm-state /etc/anaconda/conf.d
+# Installer launcher (taskbar and the live desktop icon): GNUTUX name and logo
+# instead of Fedora's "Install to Hard Drive" and Anaconda icon.
+EDITION_NAME="$(. /usr/lib/os-release && echo "$NAME")"
+for d in /usr/share/applications/liveinst.desktop /usr/share/applications/org.fedoraproject.AnacondaInstaller.desktop; do
+    [ -f "$d" ] || continue
+    # only in the [Desktop Entry] group, not in its actions
+    sed -i '/^\[Desktop Entry\]/,/^\[/{/^Name\(\[[^]]*\]\)\?=/d;/^GenericName\(\[[^]]*\]\)\?=/d;s/^Icon=.*/Icon=gnutux-os/}' "$d"
+    sed -i "/^\[Desktop Entry\]/a Name=Install ${EDITION_NAME}\nName[ar]=ثبّت ${EDITION_NAME}\nName[fr]=Installer ${EDITION_NAME}" "$d"
+done
 cat >/etc/anaconda/conf.d/90-gnutux.conf <<'CONF'
 # GNUTUX OS installer defaults
 [Network]

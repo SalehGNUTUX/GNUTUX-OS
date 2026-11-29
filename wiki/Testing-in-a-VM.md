@@ -75,9 +75,9 @@ sudo usermod -aG libvirt "$USER"
 | الذاكرة | 4 GB (6 GB أفضل) | 6 GB (8 GB أفضل) |
 | القرص | 40 GB | 64 GB |
 | المعالجات | 2 أو أكثر | 4 أو أكثر |
-| نوع الإقلاع | UEFI | UEFI |
+| نوع الإقلاع | UEFI (مستحسن) | UEFI (مستحسن) |
 
-**UEFI ضروري:** صورة GNUTUX OS مُعدّة للإقلاع بنظام UEFI.
+**UEFI أم BIOS؟** ملفات ISO الأولى (26.11.28 و26.11.29) تُقلع بنظام UEFI فقط؛ وإن اخترت BIOS ظهرت الرسالة `Boot failed: Could not read from CDROM (code 0009)`. الملفات التالية تُقلع بالنظامين، ويبقى UEFI هو الأفضل لأنه يدعم الإقلاع الآمن.
 - **Boxes:** افتح خصائص الجهاز بعد إنشائه، وتأكد أن نوع الإقلاع UEFI إن ظهر الخيار.
 - **virt-manager:** فعّل «Customize configuration before install» في الخطوة الأخيرة. ثم اختر في «Overview» ‏Firmware: ‏UEFI (على Debian: ‏`/usr/share/OVMF/OVMF_CODE_4M.fd`). لتجربة الإقلاع الآمن اختر الملف الذي ينتهي بـ `.secboot.fd`.
 
@@ -199,9 +199,9 @@ Then log out and back in.
 | Memory | 4 GB (6 GB is better) | 6 GB (8 GB is better) |
 | Disk | 40 GB | 64 GB |
 | CPUs | 2 or more | 4 or more |
-| Firmware | UEFI | UEFI |
+| Firmware | UEFI (recommended) | UEFI (recommended) |
 
-**UEFI is required:** the GNUTUX OS image is made to boot with UEFI.
+**UEFI or BIOS?** The first ISOs (26.11.28 and 26.11.29) boot with UEFI only; with BIOS you get `Boot failed: Could not read from CDROM (code 0009)`. Later ISOs boot with both, and UEFI stays the better choice because it supports Secure Boot.
 - **Boxes:** open the machine's properties after creating it and make sure the firmware is UEFI, if the option is shown.
 - **virt-manager:** tick "Customize configuration before install" in the last step. Then, under "Overview", set Firmware to UEFI (on Debian: `/usr/share/OVMF/OVMF_CODE_4M.fd`). To try Secure Boot, choose the file ending in `.secboot.fd`.
 

@@ -1,5 +1,6 @@
 name: build-gnutux-os-iso
-# Live ISO ("Try GNUTUX OS" / "Install GNUTUX OS"), built with Titanoboa.
+# Live ISO ("Try GNUTUX OS" / "Install GNUTUX OS"): the live image is built here,
+# the ISO by live/build-iso.sh (adapted from Titanoboa; boots with UEFI and BIOS).
 # Manual only: run it from the Actions tab after the image itself has been built.
 on:
   workflow_dispatch:
@@ -65,11 +66,20 @@ jobs:
             --build-arg BASE_IMAGE="${{ steps.meta.outputs.image }}" \
             -t localhost/gnutux-os-live:latest live/
 
+      # live/build-iso.sh: Titanoboa's ISO step plus BIOS boot and the GNUTUX
+      # GRUB theme on the boot menu.
       - name: Build the ISO
         id: iso
-        uses: ublue-os/titanoboa@main
-        with:
-          image-ref: localhost/gnutux-os-live:latest
+        run: |
+          mkdir -p "$RUNNER_TEMP/iso"
+          sudo podman run --rm --cap-add sys_admin --security-opt label=disable \
+            -v "$PWD/live/build-iso.sh:/src/build-iso.sh:ro" \
+            --mount type=image,source=localhost/gnutux-os-live:latest,dst=/rootfs \
+            -v "$RUNNER_TEMP/iso:/output" \
+            quay.io/fedora/fedora:latest bash -exo pipefail /src/build-iso.sh
+          iso="$(ls "$RUNNER_TEMP"/iso/*.iso | head -1)"
+          sudo chown "$(id -u):$(id -g)" "$iso"
+          echo "iso-dest=$iso" >> "$GITHUB_OUTPUT"
 
       - name: Name and checksum the ISO
         run: |

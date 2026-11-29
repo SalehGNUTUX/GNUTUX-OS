@@ -61,6 +61,8 @@ if [ -f "${prefix}/themes/gnutux/theme.txt" ]; then
   loadfont "${prefix}/themes/gnutux/gnutux-bold-20.pf2"
   loadfont "${prefix}/themes/gnutux/gnutux-bold-34.pf2"
   set gfxmode=auto
+  # gfxterm would pick the last loaded (34 pt) font and refuse to start
+  set gfxterm_font="GNUTUX Regular 16"
   terminal_output gfxterm
   set theme="${prefix}/themes/gnutux/theme.txt"
   export theme
