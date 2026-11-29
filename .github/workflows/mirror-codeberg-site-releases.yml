@@ -1,0 +1,107 @@
+name: mirror-codeberg-site-releases
+# 1) The website (docs/) on Codeberg Pages: https://gnutux.codeberg.page/
+#    It is the "pages" branch of the repository codeberg.org/gnutux/pages,
+#    which this workflow creates. Codeberg publishes it through a "git-pages"
+#    webhook that is added once by hand (the API does not offer that type).
+# 2) Release pages on codeberg.org/gnutux/GNUTUXOS mirroring the GitHub
+#    releases. The ISOs themselves stay on SourceForge and GitHub: Codeberg
+#    takes at most 512 MB per file and is not a file host, so each release
+#    carries the download links and the .sha256 file only.
+# Uses the secret CODEBERG_TOKEN (see mirror-codeberg.yml). Skipped without it.
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**"]
+  workflow_run:
+    workflows: ["publish-iso-release"]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: mirror-codeberg-site-releases
+  cancel-in-progress: false
+
+env:
+  CODEBERG_TOKEN: ${{ secrets.CODEBERG_TOKEN }}
+  API: https://codeberg.org/api/v1
+  OWNER: gnutux
+
+jobs:
+  site:
+    if: github.event_name != 'workflow_run'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Push docs/ to the pages branch of codeberg.org/gnutux/pages
+        run: |
+          if [ -z "$CODEBERG_TOKEN" ]; then echo "::notice::CODEBERG_TOKEN is not set; skipping"; exit 0; fi
+          auth=(-H "Authorization: token $CODEBERG_TOKEN" -H "Content-Type: application/json")
+          code=$(curl -s -o /dev/null -w '%{http_code}' "${auth[@]}" "$API/repos/$OWNER/pages")
+          if [ "$code" = 404 ]; then
+            curl -fsS -X POST "${auth[@]}" "$API/user/repos" -d '{"name":"pages","private":false,"default_branch":"pages","description":"GNUTUX OS website, published at https://gnutux.codeberg.page/ (generated from github.com/SalehGNUTUX/GNUTUX-OS/docs)","website":"https://gnutux.codeberg.page/"}' > /dev/null
+            echo "created codeberg.org/$OWNER/pages"
+          fi
+          site=$(mktemp -d)
+          cp -a docs/. "$site/"
+          rm -f "$site/.nojekyll"
+          cd "$site"
+          git init -q -b pages
+          git add -A
+          git -c user.name=SalehGNUTUX -c user.email=noreply@codeberg.org commit -qm "Website from GNUTUX-OS@${GITHUB_SHA::7}"
+          git push --force -q "https://$OWNER:${CODEBERG_TOKEN}@codeberg.org/$OWNER/pages.git" pages
+          echo "Site: https://$OWNER.codeberg.page/"
+
+  releases:
+    if: github.event_name != 'push' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: GNUTUXOS
+    steps:
+      - name: Mirror the GitHub releases as link-only Codeberg releases
+        run: |
+          if [ -z "$CODEBERG_TOKEN" ]; then echo "::notice::CODEBERG_TOKEN is not set; skipping"; exit 0; fi
+          auth=(-H "Authorization: token $CODEBERG_TOKEN")
+          # Releases are off on the mirror by default; turn them on and point at the sites.
+          curl -fsS -X PATCH "${auth[@]}" -H "Content-Type: application/json" "$API/repos/$OWNER/$REPO" \
+            -d '{"has_releases":true,"website":"https://gnutux.codeberg.page/"}' > /dev/null
+          work=$(mktemp -d); cd "$work"
+          gh release list -R "$GITHUB_REPOSITORY" --limit 50 --json tagName,name,isPrerelease \
+            --jq '.[] | [.tagName, .name, .isPrerelease] | @tsv' |
+          while IFS=$'\t' read -r tag name pre; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "${auth[@]}" "$API/repos/$OWNER/$REPO/releases/tags/$tag")
+            if [ "$code" = 200 ]; then echo "$tag: already on Codeberg"; continue; fi
+            edition=${tag%-*}; ver=${tag##*-}
+            iso="$edition-$ver.iso"
+            sf="https://sourceforge.net/projects/gnutux-os/files/$edition/$ver/$iso/download"
+            ghrel="https://github.com/$GITHUB_REPOSITORY/releases/tag/$tag"
+            gh release download "$tag" -R "$GITHUB_REPOSITORY" -p '*.sha256' -D . --clobber
+            sum=$(cut -d' ' -f1 "$iso.sha256")
+            {
+              echo "**Download / التنزيل**"
+              echo
+              echo "- SourceForge (one file / ملف واحد): $sf"
+              echo "- GitHub (parts / أجزاء): $ghrel"
+              echo
+              echo "Codeberg holds no ISO files (512 MB limit per file); the links above are the official copies."
+              echo "لا يستضيف Codeberg ملفات ISO (الحد 512 ميغابايت للملف)؛ الروابط أعلاه هي النسخ الرسمية."
+              echo
+              echo "SHA-256: \`$sum\`"
+              echo
+              echo "---"
+              echo
+              gh release view "$tag" -R "$GITHUB_REPOSITORY" --json body --jq .body
+            } > body.md
+            id=$(jq -n --arg tag "$tag" --arg name "$name" --rawfile body body.md --argjson pre "$pre" \
+                   '{tag_name:$tag, name:$name, body:$body, prerelease:$pre, draft:false}' |
+                 curl -fsS -X POST "${auth[@]}" -H "Content-Type: application/json" \
+                   "$API/repos/$OWNER/$REPO/releases" -d @- | jq -r .id)
+            curl -fsS -X POST "${auth[@]}" -F "attachment=@$iso.sha256" \
+              "$API/repos/$OWNER/$REPO/releases/$id/assets?name=$iso.sha256" > /dev/null
+            echo "$tag: created on Codeberg (release $id)"
+          done
