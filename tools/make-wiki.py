@@ -23,10 +23,10 @@ REPO = "https://github.com/SalehGNUTUX/GNUTUX-OS"
 
 L = {
     "ar": {"dir": "rtl", "out": DOCS / "wiki", "root": "../", "other": ("English", "../en/wiki/"),
-           "site": "الموقع", "wiki": "الويكي", "edit": "عدّل هذه الصفحة على GitHub",
+           "site": "الموقع", "wiki": "الويكي", "store": "المتجر", "edit": "عدّل هذه الصفحة على GitHub",
            "copy": ("نسخ", "نُسخ ✓")},
     "en": {"dir": "ltr", "out": DOCS / "en" / "wiki", "root": "../../", "other": ("العربية", "../../wiki/"),
-           "site": "Website", "wiki": "Wiki", "edit": "Edit this page on GitHub",
+           "site": "Website", "wiki": "Wiki", "store": "Store", "edit": "Edit this page on GitHub",
            "copy": ("Copy", "Copied ✓")},
 }
 
@@ -177,7 +177,7 @@ def page(lang, md, name):
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="{site_home}"><img src="{a}logo.png" alt="">GNUTUX OS</a>
-  <nav><a href="index.html">{t['wiki']}</a></nav>
+  <nav><a href="{site_home}">{t['site']}</a><a href="index.html">{t['wiki']}</a><a href="../store/">{t['store']}</a></nav>
   <a class="lang" href="{other}">{t['other'][0]}</a>
 </div></header>
 <main class="wiki"><div class="wrap">

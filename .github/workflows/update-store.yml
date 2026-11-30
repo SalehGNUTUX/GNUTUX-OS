@@ -1,0 +1,58 @@
+name: update-store
+# GNUTUX store (docs/store, docs/en/store): rebuilt from the owner's GitHub
+# repositories every six hours and on demand, by tools/make-store.py.
+# New projects, releases, icons and screenshots show up by themselves; deleted,
+# private, archived or "gnutux-hide" projects disappear with their pictures.
+# Another repository can ask for an update right after a release with
+#   gh api repos/SalehGNUTUX/GNUTUX-OS/dispatches -f event_type=store-update
+# (needs a token with access to this repository).
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [store-update]
+
+concurrency:
+  group: update-store
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # commit the catalog
+  pages: write      # start the Pages build (pushes by this token start no workflow)
+  actions: write    # start the site mirrors (same reason)
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  store:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tools
+        run: pip install --quiet --disable-pip-version-check pillow segno
+
+      - name: Build the store
+        run: python3 tools/make-store.py
+
+      - name: Publish if something changed
+        run: |
+          git add -A docs/store docs/en/store docs/assets/store.css docs/assets/store.js
+          if git diff --cached --quiet; then
+            echo "The store is up to date."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Store: update the app catalog from GitHub"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || echo "::warning::Pages build not started"
+          for w in mirror-site-sourceforge.yml mirror-codeberg.yml mirror-codeberg-site-releases.yml; do
+            gh workflow run "$w" --ref main || echo "::warning::$w not started"
+          done
