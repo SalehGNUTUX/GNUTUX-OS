@@ -56,6 +56,15 @@ for d in /usr/share/applications/liveinst.desktop /usr/share/applications/org.fe
     sed -i '/^\[Desktop Entry\]/,/^\[/{/^Name\(\[[^]]*\]\)\?=/d;/^GenericName\(\[[^]]*\]\)\?=/d;s/^Icon=.*/Icon=gnutux-os/}' "$d"
     sed -i "/^\[Desktop Entry\]/a Name=Install ${EDITION_NAME}\nName[ar]=ثبّت ${EDITION_NAME}\nName[fr]=Installer ${EDITION_NAME}" "$d"
 done
+# Installer look: GNUTUX gold and logo instead of Fedora's blue. Cockpit serves
+# branding.css and logo.png from the first of branding/<ID>-<VERSION_ID>,
+# branding/<ID>, branding/default holding them, so every Fedora folder gets both.
+for B in /usr/share/cockpit/branding/fedora /usr/share/cockpit/branding/fedora-*; do
+    [ -d "$B" ] || continue
+    install -m 0644 "$SRC/installer-branding/branding.css" "$B/branding.css"
+    rm -f "$B/logo.png"
+    install -m 0644 /usr/share/icons/hicolor/256x256/apps/gnutux-os.png "$B/logo.png"
+done
 cat >/etc/anaconda/conf.d/90-gnutux.conf <<'CONF'
 # GNUTUX OS installer defaults
 [Network]

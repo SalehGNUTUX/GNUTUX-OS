@@ -1,0 +1,63 @@
+/* GNUTUX OS: installer (Anaconda Web UI) branding, black and gold.
+   Cockpit serves /cockpit/static/branding.css (and logo.png) from the first of
+   branding/<ID>-<VERSION_ID>, branding/<ID>, branding/default that holds it, so this
+   file goes to every Fedora branding folder (live/src/build.sh). */
+#badge {
+    inline-size: 225px;
+    block-size: 80px;
+    background-image: url("logo.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+#brand::before {
+    content: "${NAME}";
+}
+
+.anaconda {
+    /* GNUTUX gold */
+    --brand-default-light: #EED229;
+    --brand-default: #D9AA2A;
+    --brand-default-dark: #B8860B;
+    --pf-t--global--color--brand--default: var(--brand-default);
+    --pf-t--global--color--brand--hover: var(--brand-default-light);
+    --pf-t--global--color--brand--clicked: var(--brand-default-dark);
+    --pf-t--global--color--brand--accent--default: var(--brand-default);
+    --pf-t--global--border--color--brand--default: var(--brand-default);
+    --pf-t--global--icon--color--brand--default: var(--brand-default);
+    --pf-t--global--text--color--brand--default: var(--brand-default-light);
+    --pf-t--global--text--color--brand--hover: #F6E05A;
+    --pf-t--global--text--color--brand--clicked: var(--brand-default);
+    --pf-t--global--text--color--on-brand--default: #120E05;
+    --pf-t--global--text--color--on-brand--hover: #120E05;
+    --pf-t--global--text--color--on-brand--clicked: #120E05;
+    --pf-t--global--text--color--link--default: var(--brand-default-light);
+    --pf-t--global--text--color--link--hover: #F6E05A;
+
+    /* the GNUTUX OS logo in full color (the installer whitens the Fedora one) */
+    .logo {
+        background-image: url("logo.png");
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        filter: none;
+        mix-blend-mode: normal;
+        inline-size: 2.5rem;
+        block-size: 2.5rem;
+    }
+
+    /* header bar: black glass with a gold edge and a gold title */
+    .pf-v6-c-page__main-group > .pf-v6-c-page__main-section:first-child {
+        --_text: #EED229;
+        color: #EED229;
+        background: linear-gradient(100deg, #0B0A07 0%, #17130A 50%, #3A2D0C 100%);
+        border-block-end: 2px solid var(--brand-default);
+        h1 { color: #EED229; font-weight: 700; }
+    }
+
+    /* language list: tall enough to show every suggested language (Arabic and French
+       included) without scrolling; PatternFly limits menus to 12rem on short screens */
+    [id$="-language-menu"].pf-v6-c-menu.pf-m-scrollable {
+        --pf-v6-c-menu__content--MaxHeight: max(12rem, min(56vh, 32rem));
+    }
+}
