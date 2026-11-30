@@ -101,6 +101,12 @@ jobs:
           EOF
           sed -i 's/^          //' notes.md
           tag="${image}-${version}"
+          # The ISO carries the image's version: a second ISO of the same image
+          # would reuse the tag.
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::Release $tag already exists (same image version). Rebuild the images first, or delete that release."
+            exit 1
+          fi
           flag=""; [ "${{ inputs.prerelease }}" = true ] && flag="--prerelease"
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --title "$title" \
             --notes-file notes.md $flag $parts "$iso.sha256"

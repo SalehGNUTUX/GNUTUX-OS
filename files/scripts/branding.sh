@@ -44,6 +44,8 @@ put("kdeglobals][Icons", "Theme", "breeze-dark")
 put("kdeglobals][KDE", "widgetStyle", "Breeze")
 put("plasmarc][Theme", "name", "default")
 put("Wallpaper", "Image", "GNUTUX-3D")
+put("ksplashrc][KSplash", "Engine", "KSplashQML")
+put("ksplashrc][KSplash", "Theme", "org.gnutux.desktop")
 dpath.parent.mkdir(parents=True, exist_ok=True)
 with dpath.open("w") as f:
     cp.write(f, space_around_delimiters=False)
@@ -55,6 +57,17 @@ for js in "$LNF"/org.gnutux.desktop/contents/plasmoidsetupscripts/*.js \
           /usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/00-start-here-2.js; do
     [ -f "$js" ] && sed -i 's|"start-here"|"gnutux-os"|g' "$js"
 done
+
+# Login splash (ksplash): GNUTUX logo and gold progress bar on the boot-menu
+# background, instead of the inherited "Plasma by KDE" one.
+SPL="$LNF/org.gnutux.desktop/contents/splash"
+rm -rf "$SPL"
+mkdir -p "$SPL/images"
+cp /usr/share/gnutux/ksplash/Splash.qml "$SPL/"
+cp /usr/share/gnutux/grub-theme/gnutux/background.png "$SPL/images/background.png"
+cp /usr/share/icons/hicolor/256x256/apps/gnutux-os.png "$SPL/images/logo.png"
+mkdir -p /etc/xdg
+printf '[KSplash]\nEngine=KSplashQML\nTheme=org.gnutux.desktop\n' >/etc/xdg/ksplashrc
 
 # Layout variants: one global theme per ready-made desktop layout, all with the
 # GNUTUX colors (org.gnutux.<id>.desktop), from /usr/share/gnutux/layouts.
