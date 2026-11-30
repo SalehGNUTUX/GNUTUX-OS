@@ -2,6 +2,40 @@
   {
     "date": "2026-11-30",
     "title": {
+      "ar": "أول إصدار مستقر من GNUTUX OS (26.12.02)",
+      "en": "The first stable GNUTUX OS release (26.12.02)",
+      "fr": "La première version stable de GNUTUX OS (26.12.02)"
+    },
+    "items": {
+      "ar": [
+        "GNUTUX OS 26.12.02 هو أول إصدار مستقر، بعد الإصدارات التجريبية.",
+        "المثبّت صار بهوية GNUTUX: الشعار، وشريط علوي أسود بعنوان ذهبي، وأزرار ذهبية. والعربية والفرنسية ظاهرتان في اللغات المقترحة.",
+        "تحت الاسم والشعار في الترحيب والمتجر شارة ذهبية تبيّن إصدارك: خفيف أو قياسي أو شامل.",
+        "خط Markazi Text صار يظهر أيضاً في Firefox وصفحات الويب، والخط الذي تختاره من «اللغة والخطوط» يبقى مقدَّماً على الخط الافتراضي.",
+        "أُصلحت أيقونات كانت تظهر مربعات حمراء في المتجر والترحيب.",
+        "تصلك التحديثات تلقائياً مرتين في الأسبوع، وتُطبَّق عند إعادة التشغيل التالية."
+      ],
+      "en": [
+        "GNUTUX OS 26.12.02 is the first stable release, after the test releases.",
+        "The installer now carries the GNUTUX identity: the logo, a black header with a gold title, and gold buttons. Arabic and French are among the suggested languages.",
+        "Under the name and logo in the welcome app and the Store, a gold label shows your edition: Lite, Standard or Pro.",
+        "Markazi Text is now also used in Firefox and on web pages, and a font you choose under \"Language and fonts\" stays ahead of the default one.",
+        "Icons that showed as red squares in the Store and the welcome app are fixed.",
+        "Updates arrive automatically twice a week and apply at your next restart."
+      ],
+      "fr": [
+        "GNUTUX OS 26.12.02 est la première version stable, après les versions de test.",
+        "L'installateur porte l'identité GNUTUX : le logo, un bandeau noir au titre doré et des boutons dorés. L'arabe et le français figurent parmi les langues suggérées.",
+        "Sous le nom et le logo, dans l'accueil et la Boutique, une étiquette dorée indique votre édition : Lite, Standard ou Pro.",
+        "Markazi Text est désormais aussi utilisée dans Firefox et sur les pages web, et la police choisie dans « Langue et polices » reste prioritaire.",
+        "Les icônes qui s'affichaient en carrés rouges dans la Boutique et l'accueil sont corrigées.",
+        "Les mises à jour arrivent automatiquement deux fois par semaine et s'appliquent au prochain redémarrage."
+      ]
+    }
+  },
+  {
+    "date": "2026-11-30",
+    "title": {
       "ar": "متجر GNUTUX، وأنماط سطح مكتب مكتملة، وخط عربي جديد",
       "en": "The GNUTUX Store, complete desktop layouts and a new Arabic font",
       "fr": "La Boutique GNUTUX, des dispositions complètes et une nouvelle police arabe"

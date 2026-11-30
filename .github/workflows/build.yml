@@ -1,22 +1,17 @@
 name: build-gnutux-os
-# Automatic triggers are paused until the design is finalised: no build runs
-# on push, pull request or schedule. Start a build by hand from the Actions tab
-# (workflow_dispatch). To re-enable, restore the block below.
-#  schedule:
-#    - cron: "00 06 * * 1,4" # Mondays and Thursdays 06:00 UTC
-#  push:
-#    branches: [main]
-#    paths-ignore:
-#      - "**.md"
-#      - "docs/**"
-#  pull_request:
+# Since the first stable release (26.12.02) the seven images are rebuilt twice a
+# week, so installed systems get Fedora's fixes; a manual build is still possible
+# from the Actions tab (workflow_dispatch; choose "all" for the seven images).
+# Push and pull-request builds stay off.
 on:
+  schedule:
+    - cron: "00 06 * * 1,4" # Mondays and Thursdays 06:00 UTC
   workflow_dispatch:
     inputs:
       recipe:
         description: "Image to build (all = the seven images)"
         type: choice
-        default: recipe.yml
+        default: all
         options: [all, recipe-lite.yml, recipe.yml, recipe-pro.yml, recipe-nvidia.yml, recipe-pro-nvidia.yml,
                   recipe-nvidia-580.yml, recipe-pro-nvidia-580.yml]
 
