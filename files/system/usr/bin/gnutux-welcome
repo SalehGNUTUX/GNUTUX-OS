@@ -85,7 +85,7 @@ UI = {
         "customize_sub": "أنماط جاهزة لسطح المكتب بألوان GNUTUX، وخلفيات بالأسود والذهبي. التطبيق فوري، ويمكنك التغيير في أي وقت.",
         "layouts": "أنماط سطح المكتب", "wallpapers": "الخلفيات",
         "apply": "تطبيق", "applied": "طُبّق ✓", "apply_failed": "تعذّر التطبيق",
-        "layout_note": "يعيد التطبيق ترتيب الألواح فقط، وتبقى برامجك وملفاتك كما هي.",
+        "layout_note": "يعيد التطبيق ترتيب الألواح فقط، وتبقى برامجك وملفاتك كما هي. القائمة الشاملة في الأشرطة العلوية تعرض قوائم البرامج التي تدعمها (مثل برامج KDE)، للنوافذ التي تُفتح بعد التطبيق.",
         "hardware": "العتاد والتعريفات",
         "hw_sub": "ما في جهازك، والتعريف الذي يعمل لكل قطعة: حرّ أو مغلق، وما يمكن إضافته.",
         "hw_cpu": "المعالج", "hw_ram": "الذاكرة", "hw_kernel": "النواة", "hw_sb": "الإقلاع الآمن",
@@ -122,7 +122,7 @@ UI = {
         "ed_current": "الإصدار الحالي", "ed_switch": "انتقل إليه", "ed_this": "هذا هو إصدارك",
         "ed_cmd": "أو من الطرفية:",
         "ed_nv_lite": "الإصدار الخفيف لا يتضمّن تعريف NVIDIA: أزل التعريف أولاً من «حزم إضافية».",
-        "lite_note": "يأتي الإصدار الخفيف بـ GT-STACER فقط. بقية برامج GNUTUX وبرامج أندرويد في الإصدار القياسي، وتنتقل إليه بنقرة من صفحة «الإصدارات».",
+        "lite_note": "يأتي الإصدار الخفيف بأربعة من برامج GNUTUX: GT-STACER وGT-SALAT ومشكاة وGMD. وبقية البرامج في متجر GNUTUX، أو في الإصدار القياسي الذي تنتقل إليه بنقرة من صفحة «الإصدارات».", "live_editions": "تبديل الإصدار متاح بعد تثبيت النظام، فالنظام الذي يعمل من الأسطوانة الحية لا يُبدَّل. ثبّت GNUTUX OS، ثم افتح هذه الصفحة من برنامج الترحيب.", "live_bundles": "الحزم الإضافية تُثبَّت بعد تثبيت النظام، لأن ما يُضاف في الجلسة الحية يضيع عند إعادة التشغيل. ثبّت GNUTUX OS، ثم أضف ما تحتاجه من هذه الصفحة.", "live_apps": "أنت في الجلسة الحية: يمكنك تجربة البرامج، وما تثبّته من المتجر يضيع عند إعادة التشغيل. بعد تثبيت النظام تبقى برامجك، وتصبح صفحتا «الإصدارات» و«حزم إضافية» متاحتين.",
         "pro_note": "تريد ألعاب Steam وWine الأصلي وبرامج الإنتاج؟ أضفها بنقرة من صفحة «حزم إضافية»، أو استعمل إصدار GNUTUX OS الشامل الذي يأتي بها جاهزة.",
         "language": "اللغة والخطوط",
         "language_sub": "غيّر لغة هذا البرنامج ولغة النظام، واستعرض الخطوط العربية واللاتينية وجرّبها حتى تستقر على ما يريحك.",
@@ -165,7 +165,7 @@ UI = {
         "customize_sub": "Ready-made desktop layouts in the GNUTUX colors, and black and gold wallpapers. Applied instantly; change any time.",
         "layouts": "Desktop layouts", "wallpapers": "Wallpapers",
         "apply": "Apply", "applied": "Applied ✓", "apply_failed": "Could not apply",
-        "layout_note": "Applying only rearranges the panels; your apps and files stay as they are.",
+        "layout_note": "Applying only rearranges the panels; your apps and files stay as they are. The global menu in top bars shows the menus of the apps that support it (such as KDE apps), for windows opened after applying.",
         "hardware": "Hardware and drivers",
         "hw_sub": "What is in your computer, the driver each part uses (free or proprietary), and what you can add.",
         "hw_cpu": "Processor", "hw_ram": "Memory", "hw_kernel": "Kernel", "hw_sb": "Secure Boot",
@@ -202,7 +202,7 @@ UI = {
         "ed_current": "Current edition", "ed_switch": "Switch to it", "ed_this": "This is your edition",
         "ed_cmd": "Or from a terminal:",
         "ed_nv_lite": "The Lite edition has no NVIDIA driver: remove the driver first from \"Extra bundles\".",
-        "lite_note": "GNUTUX OS Lite ships only GT-STACER. The other GNUTUX apps and Android apps come with the Standard edition: switch to it with one click from \"Editions\".",
+        "lite_note": "GNUTUX OS Lite ships four GNUTUX apps: GT-STACER, GT-SALAT, Mishkat and GMD. The others are in the GNUTUX Store, or in the Standard edition, one click away in \"Editions\".", "live_editions": "Switching editions is available once the system is installed: the system running from the live media cannot be switched. Install GNUTUX OS, then open this page from the welcome app.", "live_bundles": "Extra bundles are added after installing the system, since anything added in the live session is lost at restart. Install GNUTUX OS, then add what you need from this page.", "live_apps": "This is the live session: you can try the apps, and what you install from the store is lost at restart. Once the system is installed, your apps stay, and the \"Editions\" and \"Extra bundles\" pages become available.",
         "pro_note": "Want Steam games, native Wine and production apps? Add them with one click from \"Extra bundles\", or use GNUTUX OS Pro, which ships them ready.",
         "language": "Language and fonts",
         "language_sub": "Change the language of this app and of the system, and browse and try Arabic and Latin fonts until you settle on the ones you like.",
@@ -245,7 +245,7 @@ UI = {
         "customize_sub": "Des dispositions de bureau prêtes aux couleurs de GNUTUX, et des fonds noir et or. Application immédiate, modifiable à tout moment.",
         "layouts": "Dispositions du bureau", "wallpapers": "Fonds d'écran",
         "apply": "Appliquer", "applied": "Appliqué ✓", "apply_failed": "Application impossible",
-        "layout_note": "L'application ne réorganise que les barres ; vos applications et fichiers restent intacts.",
+        "layout_note": "L'application ne réorganise que les barres ; vos applications et fichiers restent intacts. Le menu global des barres du haut affiche les menus des applications qui le prennent en charge (comme celles de KDE), pour les fenêtres ouvertes après l'application.",
         "hardware": "Matériel et pilotes",
         "hw_sub": "Le contenu de votre ordinateur, le pilote de chaque composant (libre ou propriétaire) et ce que vous pouvez ajouter.",
         "hw_cpu": "Processeur", "hw_ram": "Mémoire", "hw_kernel": "Noyau", "hw_sb": "Secure Boot",
@@ -282,7 +282,7 @@ UI = {
         "ed_current": "Édition actuelle", "ed_switch": "Passer à celle-ci", "ed_this": "C'est votre édition",
         "ed_cmd": "Ou depuis un terminal :",
         "ed_nv_lite": "L'édition Lite n'a pas de pilote NVIDIA : retirez d'abord le pilote depuis « Packs supplémentaires ».",
-        "lite_note": "GNUTUX OS Lite ne contient que GT-STACER. Les autres applications GNUTUX et Android viennent avec l'édition Standard : passez-y en un clic depuis « Éditions ».",
+        "lite_note": "GNUTUX OS Lite contient quatre applications GNUTUX : GT-STACER, GT-SALAT, Mishkat et GMD. Les autres sont dans la Boutique GNUTUX, ou dans l'édition Standard, à un clic dans « Éditions ».", "live_editions": "Le changement d'édition est possible une fois le système installé : le système lancé depuis le support live ne peut pas être changé. Installez GNUTUX OS, puis rouvrez cette page depuis l'accueil.", "live_bundles": "Les packs s'ajoutent après l'installation du système, car ce qui est ajouté en session live est perdu au redémarrage. Installez GNUTUX OS, puis ajoutez ce qu'il vous faut depuis cette page.", "live_apps": "Vous êtes en session live : vous pouvez essayer les applications, et ce que vous installez depuis la boutique est perdu au redémarrage. Une fois le système installé, vos applications restent, et les pages « Éditions » et « Packs supplémentaires » deviennent disponibles.",
         "pro_note": "Envie de jeux Steam, de Wine natif et d'applications de production ? Ajoutez-les en un clic depuis « Packs supplémentaires », ou utilisez GNUTUX OS Pro qui les fournit prêts.",
         "language": "Langue et polices",
         "language_sub": "Changez la langue de cette application et du système, et parcourez et essayez les polices arabes et latines jusqu'à trouver celles qui vous conviennent.",
@@ -509,7 +509,8 @@ def page_box(title, subtitle):
 # "Region & Language" page writes). Plasma exports it as LANGUAGE at login.
 SYS_LANGS = (("ar", "العربية", "ar:en_US"), ("en", "English", "en_US"), ("fr", "Français", "fr:en_US"))
 # Fonts offered first when installed; any other installed Arabic font follows.
-FONTS_AR = ("Noto Sans Arabic", "Noto Naskh Arabic", "Noto Kufi Arabic", "IBM Plex Sans Arabic", "Vazirmatn",
+FONTS_AR = ("Markazi Text", "Noto Sans Arabic", "Noto Naskh Arabic", "Noto Kufi Arabic", "IBM Plex Sans Arabic", "Vazirmatn",
+            "Cairo", "Tajawal", "Almarai",
             "Amiri", "Scheherazade New", "Lateef", "KacstBook", "KacstOffice", "PakType Naskh Basic")
 FONTS_LAT = ("Noto Sans", "Noto Serif", "Inter", "IBM Plex Sans", "Cantarell", "Adwaita Sans", "Liberation Sans",
              "Liberation Serif", "Carlito", "Caladea", "DejaVu Sans")
@@ -588,11 +589,19 @@ def apply_fonts(latin, size, arabic):
                     qfont(latin, size)], check=False)
     if arabic:
         os.makedirs(os.path.dirname(FC_FILE), exist_ok=True)
+        esc = GLib.markup_escape_text
+        # named fonts: the Arabic font right after them; generic families: the
+        # Latin font first (Latin letters), then the Arabic one, before the
+        # system's own list (which may hold another font with Arabic letters)
         rules = "".join(
-            f'  <match target="pattern"><test name="family"><string>{GLib.markup_escape_text(f)}</string></test>'
-            f'<edit name="family" mode="append" binding="strong"><string>{GLib.markup_escape_text(arabic)}</string>'
-            f"</edit></match>\n"
-            for f in dict.fromkeys((latin, "Noto Sans", "sans-serif", "serif", "system-ui")))
+            f'  <match target="pattern"><test name="family"><string>{esc(f)}</string></test>'
+            f'<edit name="family" mode="append" binding="strong"><string>{esc(arabic)}</string></edit></match>\n'
+            for f in dict.fromkeys((latin, "Noto Sans")))
+        rules += "".join(
+            f'  <match target="pattern"><test name="family"><string>{g}</string></test>'
+            f'<edit name="family" mode="prepend" binding="strong"><string>{esc(lat)}</string>'
+            f'<string>{esc(arabic)}</string></edit></match>\n'
+            for g, lat in (("sans-serif", latin), ("serif", "Noto Serif"), ("system-ui", latin)))
         with open(FC_FILE, "w", encoding="utf-8") as f:
             f.write('<?xml version="1.0"?>\n<!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">\n'
                     "<!-- GNUTUX OS welcome: Arabic letters in the chosen Arabic font -->\n"
@@ -694,9 +703,9 @@ class Welcome(Adw.Application):
         pages.insert(4, ("hardware", tr("hardware"), "computer-symbolic", self.build_hardware))
         pages.insert(3, ("customize", tr("customize"), "preferences-desktop-theme-global-symbolic",
                          self.build_customize))
-        if not LIVE:
-            pages.insert(4, ("bundles", tr("bundles"), "list-add-symbolic", self.build_bundles))
-            pages.insert(5, ("editions", tr("editions"), "view-paged-symbolic", self.build_editions))
+        # live session: both pages explain they come after installing
+        pages.insert(4, ("bundles", tr("bundles"), "list-add-symbolic", self.build_bundles))
+        pages.insert(5, ("editions", tr("editions"), "view-paged-symbolic", self.build_editions))
         pages.insert([k for k, *_ in pages].index("customize") + 1,
                      ("language", tr("language"), "preferences-desktop-locale-symbolic", self.build_language))
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, hexpand=True, vexpand=True)
@@ -923,6 +932,8 @@ class Welcome(Adw.Application):
         if key == "apps" and self.catalog.get("extras"):
             box.append(label(tr("extras"), "news-date"))
             box.append(self.app_list(self.catalog["extras"]))
+        if key == "apps" and LIVE:
+            box.append(self.tips_card([("live_apps", None)]))
         if key == "apps" and EDITION == "lite":
             box.append(self.tips_card([("lite_note", None)]))
             if not LIVE:
@@ -1298,7 +1309,24 @@ class Welcome(Adw.Application):
             return {"lite": "gnutux-os-lite", "pro": "gnutux-os-pro"}.get(EDITION, "gnutux-os")
         return name
 
+    def live_page(self, title, sub, key):
+        outer, box = page_box(title, sub)
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
+        card.add_css_class("glass")
+        inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14, margin_top=18, margin_bottom=18,
+                        margin_start=20, margin_end=20)
+        icon = Gtk.Image.new_from_icon_name("dialog-information-symbolic")
+        icon.set_pixel_size(32)
+        inner.append(icon)
+        inner.append(label(tr(key), xalign=0.5))
+        inner.append(self.install_button())
+        card.append(inner)
+        box.append(card)
+        return outer
+
     def build_editions(self):
+        if LIVE:
+            return self.live_page(tr("editions"), tr("editions_sub"), "live_editions")
         outer, box = page_box(tr("editions"), tr("editions_sub"))
         self.bundle_ui = getattr(self, "bundle_ui", {})
         booted, _staged = self.ostree_refs()
@@ -1356,6 +1384,8 @@ class Welcome(Adw.Application):
         return card, inner, status, spinner, btn, progress
 
     def build_bundles(self):
+        if LIVE:
+            return self.live_page(tr("bundles"), tr("bundles_sub"), "live_bundles")
         outer, box = page_box(tr("bundles"), tr("bundles_sub"))
         self.bundle_ui = getattr(self, "bundle_ui", {})
         for key, b in load_json("bundles.json", {}).items():

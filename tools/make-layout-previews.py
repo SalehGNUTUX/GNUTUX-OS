@@ -23,15 +23,16 @@ APP_COLORS = [(61, 174, 233), (233, 84, 32), (39, 174, 96), (155, 89, 182), (241
 # Each panel: edge, thickness (px at 960x540), floating, length "fill"/"fit", align, widgets
 # widgets: menu, dash, apps, tasks (labelled), appmenu, spacer, clock, tray, pager, desk
 LAYOUTS = {
-    "classic": [("bottom", 40, True, "fill", "left", ["menu", "pager", "apps", "spacer", "tray", "clock", "desk"])],
-    "modern": [("top", 26, False, "fill", "left", ["menu", "appmenu", "spacer", "clock", "spacer", "tray"]),
-               ("bottom", 34, False, "fill", "left", ["tasks", "spacer", "pager", "desk"])],
+    "modern": [("bottom", 40, True, "fill", "left", ["menu", "apps", "spacer", "tray", "clock", "desk"])],
+    "classic": [("bottom", 36, False, "fill", "left", ["menu", "tasks", "spacer", "tray", "clock", "desk"])],
+    "twin": [("top", 26, False, "fill", "left", ["menu", "appmenu", "spacer", "tray", "clock"]),
+             ("bottom", 34, False, "fill", "left", ["tasks", "spacer", "pager", "desk"])],
     "dock": [("top", 26, False, "fill", "left", ["menu", "appmenu", "spacer", "tray", "clock"]),
              ("bottom", 48, True, "fit", "center", ["apps"])],
     "centered": [("bottom", 40, True, "fill", "left", ["spacer", "menu", "apps", "spacer", "tray", "clock", "desk"])],
     "unity": [("top", 26, False, "fill", "left", ["appmenu", "spacer", "tray", "clock"]),
               ("left", 50, False, "fill", "left", ["menu", "apps"])],
-    "topbar": [("top", 30, False, "fill", "left", ["dash", "apps", "spacer", "clock", "spacer", "tray"])],
+    "topbar": [("top", 30, False, "fill", "left", ["dash", "appmenu", "spacer", "apps", "tray", "clock"])],
 }
 
 

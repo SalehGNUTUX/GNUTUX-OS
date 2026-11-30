@@ -40,11 +40,18 @@ modules:
         - steam-devices
 
   # 3. Default GNUTUX and third-party apps (pinned + SHA-256 verified):
-  #    GT-STACER, GT-SALAT, GT-MISHKATKIDS, GT-IpNet, GT-MARKDAWIN, ArtCraft Launcher, XDM
-  #    (the Lite edition keeps only GT-STACER; see install-external-apps.sh)
+  #    GT-STACER, GT-SALAT, GT-MISHKATKIDS, GMD, GT-IpNet, GT-MARKDAWIN, ArtCraft Launcher, XDM
+  #    (the Lite edition keeps GT-STACER, GT-SALAT, GT-MISHKATKIDS and GMD; see install-external-apps.sh)
   - type: script
     scripts:
       - install-external-apps.sh
+
+  # KDE's own welcome window opened before the GNUTUX one (first login, after
+  # Plasma updates and in the live session): remove only its packages.
+  - type: script
+    snippets:
+      - "rpm -e --nodeps plasma-welcome plasma-welcome-fedora 2>/dev/null || rpm -e --nodeps plasma-welcome 2>/dev/null || echo 'plasma-welcome is not installed'"
+      - "! rpm -q plasma-welcome"
 
   # GNUTUX system files (files/system -> /): services, theme, welcome, defaults
   - type: files

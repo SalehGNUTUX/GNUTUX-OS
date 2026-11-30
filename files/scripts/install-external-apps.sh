@@ -20,7 +20,8 @@ trap 'rm -rf "$WORK"' EXIT
 # The Lite edition keeps only the small apps (the rest weighs ~750 MB);
 # its users get the others by switching to the Standard edition.
 EDITION="$(cat /usr/share/gnutux/edition 2>/dev/null || echo standard)"
-LITE_APPS=" gt-stacer "
+# The four apps every edition ships (user decision 2026-11-30).
+LITE_APPS=" gt-stacer gt-salat gt-mishkatkids gmd "
 
 # Make /opt a writable target during the build (it points into /var).
 mkdir -p /var/opt
@@ -40,6 +41,26 @@ while IFS=$'\t' read -r name sha url; do
 done < "$LIST"
 
 [ "${#rpms[@]}" -gt 0 ] || { echo "no RPMs listed" >&2; exit 1; }
+
+# GMD requires the package "ffmpeg". Fedora's ffmpeg-free ships the same
+# /usr/bin/ffmpeg under another name, and RPM Fusion's "ffmpeg" would clash
+# with the codec libraries set up in fedora.yml. Where nothing provides
+# "ffmpeg" (Kinoite base; the NVIDIA base has it), install ffmpeg-free and let
+# the packages that only lack that name through without it.
+ffmpeg_alias=0
+if ! rpm -q --whatprovides ffmpeg >/dev/null 2>&1; then
+    command -v ffmpeg >/dev/null 2>&1 || dnf5 -y install --setopt=install_weak_deps=False ffmpeg-free
+    command -v ffmpeg >/dev/null 2>&1 && ffmpeg_alias=1
+fi
+plain=() alias=()
+for f in "${rpms[@]}"; do
+    if [ "$ffmpeg_alias" = 1 ] && rpm -qp --requires "$f" 2>/dev/null | awk '{print $1}' | grep -qx ffmpeg; then
+        alias+=("$f")
+    else
+        plain+=("$f")
+    fi
+done
+rpms=("${plain[@]}")
 
 # Snapshot /var/opt so only what these packages add is relocated.
 before="$(ls -1A /var/opt)"
@@ -84,7 +105,25 @@ if ! dnf5 -y install --setopt=install_weak_deps=False "${rpms[@]}"; then
     echo "==> installing the external RPMs one by one"
     for f in "${rpms[@]}"; do install_one "$f"; done
 fi
-rpm -q gt-stacer gt-salat tilmithi gt-ipnet gt-markdawin artcraft-launcher xdm-app || true
+for f in "${alias[@]}"; do
+    echo "==> $(basename "$f"): needs \"ffmpeg\", provided here by ffmpeg-free (/usr/bin/ffmpeg)"
+    mapfile -t reqs < <(rpm -qp --requires "$f" 2>/dev/null | grep -v -e '^rpmlib(' -e '^/' | awk '{print $1}' | grep -vx ffmpeg | sort -u)
+    [ "${#reqs[@]}" -eq 0 ] || dnf5 -y install --setopt=install_weak_deps=False "${reqs[@]}"
+    # every other requirement is installed just above; the file was checked
+    # against its pinned SHA-256
+    rpm -Uvh --nodeps --replacefiles --nosignature --noscripts "$f"
+    run_post "$f"
+done
+rpm -q gt-stacer gt-salat tilmithi gt-ipnet gt-markdawin artcraft-launcher xdm-app gmd-gui || true
+
+# GMD's menu entry asks for the icon "gmd", but its package ships it as
+# hicolor/0x0/apps/gmd-gui.png (not a valid size folder): install it properly.
+if [ -f /usr/share/icons/hicolor/0x0/apps/gmd-gui.png ]; then
+    for n in gmd gmd-gui; do
+        install -Dm644 /usr/share/icons/hicolor/0x0/apps/gmd-gui.png "/usr/share/icons/hicolor/256x256/apps/$n.png"
+    done
+    gtk-update-icon-cache -f /usr/share/icons/hicolor 2>/dev/null || :
+fi
 
 mkdir -p /usr/lib/opt /usr/lib/tmpfiles.d
 tmpconf=/usr/lib/tmpfiles.d/gnutux-opt.conf

@@ -2,28 +2,43 @@
   {
     "date": "2026-11-30",
     "title": {
-      "ar": "متجر GNUTUX، وشاشة تحميل جديدة",
-      "en": "The GNUTUX Store, and a new loading screen",
-      "fr": "La Boutique GNUTUX, et un nouvel écran de chargement"
+      "ar": "متجر GNUTUX، وأنماط سطح مكتب مكتملة، وخط عربي جديد",
+      "en": "The GNUTUX Store, complete desktop layouts and a new Arabic font",
+      "fr": "La Boutique GNUTUX, des dispositions complètes et une nouvelle police arabe"
     },
     "items": {
       "ar": [
         "متجر GNUTUX الجديد: كل مشاريع GNUTUX في مكان واحد، من برامج لينكس وتطبيقات الهاتف والويب وأدوات الطرفية، مقسّمة حسب المجال والمنصة، مع الصور والبحث.",
         "ثبّت برامج لينكس بنقرة دون صلاحيات المدير، بعد التحقق من بصمة كل ملف، ثم حدّثها أو أزلها من المتجر نفسه.",
         "تطبيقات الهاتف برمز QR تمسحه بكاميرا هاتفك، وتطبيقات الويب تفتحها أو تضيفها إلى قائمة التطبيقات.",
-        "شاشة تحميل سطح المكتب صارت بهوية GNUTUX الذهبية: الشعار والاسم وشريط تقدّم."
+        "شاشة تحميل سطح المكتب صارت بهوية GNUTUX الذهبية: الشعار والاسم وشريط تقدّم.",
+        "أنماط سطح المكتب أُعيد ضبطها لتكون مكتملة من أول نقرة: «عصري» بالأيقونات، و«كلاسيكي» بأزرار عريضة تحمل اسم البرنامج والنافذة، ونمط جديد «شريطان». وكل شريط علوي فيه القائمة الشاملة، تليها مسافة تدفع بقية العناصر إلى الطرف.",
+        "الخط العربي الافتراضي صار Markazi Text، ومعه خطوط Cairo وTajawal وAlmarai مضمّنة في النظام للاختيار من صفحة «اللغة والخطوط».",
+        "الأرقام في العربية صارت 0123456789 افتراضياً.",
+        "GT-STACER وGT-SALAT ومشكاة وGMD مثبّتة في كل الإصدارات، ومنها الخفيف.",
+        "لم تعد نافذة ترحيب KDE تظهر قبل ترحيب GNUTUX."
       ],
       "en": [
         "The new GNUTUX Store: every GNUTUX project in one place, Linux apps, phone apps, web apps and terminal tools, sorted by topic and platform, with screenshots and search.",
         "Install Linux apps with one click and without administrator rights, each file checked against its checksum, then update or remove them from the store.",
         "Phone apps come with a QR code to scan with your phone's camera; web apps open in the browser or go into the application menu.",
-        "The desktop loading screen now wears the GNUTUX gold identity: logo, name and a progress bar."
+        "The desktop loading screen now wears the GNUTUX gold identity: logo, name and a progress bar.",
+        "Desktop layouts reworked to be complete from the first click: icon-based \"Modern\", \"Classic\" with wide buttons showing the app and window names, and a new \"Twin bars\". Every top bar has the global menu, followed by a spacer that pushes the rest to the far end.",
+        "The default Arabic font is now Markazi Text; Cairo, Tajawal and Almarai are also included, to pick in \"Language and fonts\".",
+        "Arabic now uses the digits 0123456789 by default.",
+        "GT-STACER, GT-SALAT, Mishkat and GMD come with every edition, Lite included.",
+        "KDE's own welcome window no longer opens before the GNUTUX one."
       ],
       "fr": [
         "La nouvelle Boutique GNUTUX : tous les projets GNUTUX au même endroit, applications Linux, mobiles, web et outils en terminal, classés par thème et par plateforme, avec captures et recherche.",
         "Installez les applications Linux en un clic, sans droits d'administrateur, chaque fichier vérifié par sa somme de contrôle, puis mettez-les à jour ou supprimez-les depuis la boutique.",
         "Les applications mobiles ont un code QR à scanner avec l'appareil photo du téléphone ; les applications web s'ouvrent dans le navigateur ou s'ajoutent au menu.",
-        "L'écran de chargement du bureau prend l'identité dorée de GNUTUX : logo, nom et barre de progression."
+        "L'écran de chargement du bureau prend l'identité dorée de GNUTUX : logo, nom et barre de progression.",
+        "Dispositions du bureau revues pour être complètes dès le premier clic : « Moderne » à icônes, « Classique » avec de larges boutons portant le nom de l'application et de la fenêtre, et une nouvelle « Deux barres ». Chaque barre du haut a le menu global, suivi d'un espace qui repousse le reste au bout.",
+        "La police arabe par défaut est désormais Markazi Text ; Cairo, Tajawal et Almarai sont aussi incluses, au choix dans « Langue et polices ».",
+        "L'arabe utilise désormais les chiffres 0123456789 par défaut.",
+        "GT-STACER, GT-SALAT, Mishkat et GMD sont livrées avec toutes les éditions, Lite compris.",
+        "La fenêtre d'accueil de KDE ne s'ouvre plus avant celle de GNUTUX."
       ]
     }
   },

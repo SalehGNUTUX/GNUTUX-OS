@@ -1,32 +1,93 @@
 [
-  {"id": "classic", "default": true,
-   "name": {"ar": "كلاسيكي", "en": "Classic", "fr": "Classique"},
-   "desc": {"ar": "شريط واحد في الأسفل: القائمة والبرامج والساعة. التخطيط الافتراضي.",
-            "en": "One bottom panel with the menu, apps and clock. The default layout.",
-            "fr": "Une barre en bas : menu, applications et horloge. La disposition par défaut."}},
-  {"id": "modern",
-   "name": {"ar": "حديث", "en": "Modern", "fr": "Moderne"},
-   "desc": {"ar": "شريط القوائم الشاملة في الأعلى، وشريط النوافذ المفتوحة في الأسفل.",
-            "en": "Global menu bar on top, open-windows bar at the bottom.",
-            "fr": "Barre de menu globale en haut, barre des fenêtres ouvertes en bas."}},
-  {"id": "dock",
-   "name": {"ar": "الرصيف", "en": "Dock", "fr": "Dock"},
-   "desc": {"ar": "القوائم الشاملة في الأعلى، ورصيف عائم في وسط الأسفل يبتعد عن النوافذ.",
-            "en": "Global menu on top, a floating centred dock at the bottom that moves out of the way.",
-            "fr": "Menu global en haut, un dock flottant centré en bas qui s'efface devant les fenêtres."}},
-  {"id": "centered",
-   "name": {"ar": "في الوسط", "en": "Centered", "fr": "Centré"},
-   "desc": {"ar": "شريط سفلي، والقائمة والبرامج في منتصفه.",
-            "en": "A bottom panel with the menu and apps in the middle.",
-            "fr": "Une barre en bas avec le menu et les applications au centre."}},
-  {"id": "unity",
-   "name": {"ar": "يونيتي", "en": "Unity", "fr": "Unity"},
-   "desc": {"ar": "شريط علوي بالقوائم الشاملة، ورصيف عمودي على الجانب.",
-            "en": "Top bar with the global menu, a vertical dock on the side.",
-            "fr": "Barre du haut avec le menu global, un dock vertical sur le côté."}},
-  {"id": "topbar",
-   "name": {"ar": "علوي بسيط", "en": "Top minimal", "fr": "Haut minimal"},
-   "desc": {"ar": "شريط واحد في الأعلى، والبرامج من لوحة ملء الشاشة.",
-            "en": "One top bar; apps open from a full-screen dashboard.",
-            "fr": "Une seule barre en haut ; les applications depuis un tableau plein écran."}}
+ {
+  "id": "modern",
+  "name": {
+   "ar": "عصري",
+   "en": "Modern",
+   "fr": "Moderne"
+  },
+  "desc": {
+   "ar": "شريط سفلي عائم بالأيقونات: البرامج المثبّتة عليه تُفتح في أيقونتها، وما تفتحه من القائمة يظهر أيقونةً يمكن تثبيتها. النمط الافتراضي.",
+   "en": "A floating bottom bar of icons: pinned apps open in their own icon, and apps opened from the menu show as icons you can pin. The default layout.",
+   "fr": "Une barre d'icônes flottante en bas : les applications épinglées s'ouvrent dans leur icône, et celles lancées depuis le menu apparaissent en icône épinglable. La disposition par défaut."
+  }
+ },
+ {
+  "id": "classic",
+  "name": {
+   "ar": "كلاسيكي",
+   "en": "Classic",
+   "fr": "Classique"
+  },
+  "desc": {
+   "ar": "شريط سفلي تقليدي: كل نافذة مفتوحة زرّ عريض يعرض اسم البرنامج وعنوان النافذة.",
+   "en": "A traditional bottom bar: every open window is a wide button with the app's name and the window title.",
+   "fr": "Une barre classique en bas : chaque fenêtre ouverte est un large bouton avec le nom de l'application et le titre de la fenêtre."
+  }
+ },
+ {
+  "id": "twin",
+  "name": {
+   "ar": "شريطان",
+   "en": "Twin bars",
+   "fr": "Deux barres"
+  },
+  "desc": {
+   "ar": "شريط علوي فيه القائمة والقائمة الشاملة والساعة، وشريط سفلي للنوافذ المفتوحة بأسمائها.",
+   "en": "A top bar with the menu, the global menu and the clock, and a bottom bar of open windows with their names.",
+   "fr": "Une barre en haut avec le menu, le menu global et l'horloge, et une barre en bas des fenêtres ouvertes avec leur nom."
+  }
+ },
+ {
+  "id": "dock",
+  "name": {
+   "ar": "الرصيف",
+   "en": "Dock",
+   "fr": "Dock"
+  },
+  "desc": {
+   "ar": "شريط علوي فيه القائمة والقائمة الشاملة، ورصيف أيقونات عائم في وسط الأسفل.",
+   "en": "A top bar with the menu and the global menu, and a floating dock of icons at the bottom centre.",
+   "fr": "Une barre en haut avec le menu et le menu global, et un dock d'icônes flottant en bas au centre."
+  }
+ },
+ {
+  "id": "centered",
+  "name": {
+   "ar": "في الوسط",
+   "en": "Centered",
+   "fr": "Centré"
+  },
+  "desc": {
+   "ar": "شريط سفلي عائم، القائمة والأيقونات في منتصفه.",
+   "en": "A floating bottom bar with the menu and the icons in its middle.",
+   "fr": "Une barre flottante en bas, le menu et les icônes au milieu."
+  }
+ },
+ {
+  "id": "unity",
+  "name": {
+   "ar": "يونيتي",
+   "en": "Unity",
+   "fr": "Unity"
+  },
+  "desc": {
+   "ar": "شريط علوي بالقائمة الشاملة والساعة، ورصيف أيقونات عمودي على الجانب.",
+   "en": "A top bar with the global menu and the clock, and a vertical dock of icons on the side.",
+   "fr": "Une barre en haut avec le menu global et l'horloge, et un dock d'icônes vertical sur le côté."
+  }
+ },
+ {
+  "id": "topbar",
+  "name": {
+   "ar": "علوي بسيط",
+   "en": "Top minimal",
+   "fr": "Barre unique en haut"
+  },
+  "desc": {
+   "ar": "شريط واحد في الأعلى: لوحة البرامج بملء الشاشة، والقائمة الشاملة، ثم الأيقونات والساعة في الطرف.",
+   "en": "One top bar: the full-screen app dashboard, the global menu, then the icons and the clock at the end.",
+   "fr": "Une seule barre en haut : le tableau des applications en plein écran, le menu global, puis les icônes et l'horloge au bout."
+  }
+ }
 ]

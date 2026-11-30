@@ -60,6 +60,25 @@
     },
     {
       "ids": [
+        "gmd-gui.desktop",
+        "GMD.desktop"
+      ],
+      "keyword": "gmd",
+      "rpm": "gmd-gui",
+      "icon": "gmd",
+      "name": {
+        "ar": "GMD",
+        "en": "GMD",
+        "fr": "GMD"
+      },
+      "desc": {
+        "ar": "تنزيل الوسائط وتحويلها",
+        "en": "Download and convert media",
+        "fr": "Télécharger et convertir des médias"
+      }
+    },
+    {
+      "ids": [
         "gt-ipnet.desktop"
       ],
       "keyword": "ipnet",

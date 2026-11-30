@@ -58,6 +58,11 @@ for js in "$LNF"/org.gnutux.desktop/contents/plasmoidsetupscripts/*.js \
     [ -f "$js" ] && sed -i 's|"start-here"|"gnutux-os"|g' "$js"
 done
 
+# Default desktop: the GNUTUX "Modern" layout (GNUTUX menu, pinned apps including
+# the GNUTUX Store), the same one the welcome screen offers.
+mkdir -p "$LNF/org.gnutux.desktop/contents/layouts"
+cp /usr/share/gnutux/layouts/modern.js "$LNF/org.gnutux.desktop/contents/layouts/org.kde.plasma.desktop-layout.js"
+
 # Login splash (ksplash): GNUTUX logo and gold progress bar on the boot-menu
 # background, instead of the inherited "Plasma by KDE" one.
 SPL="$LNF/org.gnutux.desktop/contents/splash"
