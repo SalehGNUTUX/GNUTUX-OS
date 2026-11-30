@@ -84,7 +84,7 @@ sudo usermod -aG libvirt "$USER"
 ## تحقق من الملف قبل الإقلاع
 
 ```
-sha256sum gnutux-os-lite-26.11.30.iso
+sha256sum gnutux-os-lite-26.12.01.iso
 ```
 
 قارن الناتج بملف `.sha256` المنشور مع الإصدار. سكربت التنزيل `get-iso.sh` يجري هذا التحقق تلقائياً.

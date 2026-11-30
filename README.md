@@ -20,9 +20,9 @@
 
 ‏**ملفات ISO** (نسخة اختبارية):
 
-- ‏**الخفيف** (4.4 جيجابايت): [تنزيل مباشر من SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/26.11.30/gnutux-os-lite-26.11.30.iso/download)، أو [من GitHub مقسّماً](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-26.11.30).
-- ‏**القياسي** (7.9 جيجابايت): [تنزيل مباشر من SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os/26.11.30/gnutux-os-26.11.30.iso/download)، أو [من GitHub مقسّماً](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.11.30).
-- ‏**الشامل** (8.7 جيجابايت): [تنزيل مباشر من SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/26.11.30/gnutux-os-pro-26.11.30.iso/download)، أو [من GitHub مقسّماً](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-26.11.30).
+- ‏**الخفيف** (5.2 جيجابايت): [تنزيل مباشر من SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/26.12.01/gnutux-os-lite-26.12.01.iso/download)، أو [من GitHub مقسّماً](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-26.12.01).
+- ‏**القياسي** (8.0 جيجابايت): [تنزيل مباشر من SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os/26.12.01/gnutux-os-26.12.01.iso/download)، أو [من GitHub مقسّماً](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.12.01).
+- ‏**الشامل** (8.9 جيجابايت): [تنزيل مباشر من SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/26.12.01/gnutux-os-pro-26.12.01.iso/download)، أو [من GitHub مقسّماً](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-26.12.01).
 
 ### الإصدارات الثلاثة
 
@@ -144,9 +144,9 @@ rpm-ostree rebase ostree-image-signed:docker://ghcr.io/salehgnutux/gnutux-os-pro
 
 **ISO images** (test release):
 
-- **Lite** (4.4 GB): [direct download from SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/26.11.30/gnutux-os-lite-26.11.30.iso/download), or [from GitHub in parts](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-26.11.30).
-- **Standard** (7.9 GB): [direct download from SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os/26.11.30/gnutux-os-26.11.30.iso/download), or [from GitHub in parts](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.11.30).
-- **Pro** (8.7 GB): [direct download from SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/26.11.30/gnutux-os-pro-26.11.30.iso/download), or [from GitHub in parts](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-26.11.30).
+- **Lite** (5.2 GB): [direct download from SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/26.12.01/gnutux-os-lite-26.12.01.iso/download), or [from GitHub in parts](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-26.12.01).
+- **Standard** (8.0 GB): [direct download from SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os/26.12.01/gnutux-os-26.12.01.iso/download), or [from GitHub in parts](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.12.01).
+- **Pro** (8.9 GB): [direct download from SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/26.12.01/gnutux-os-pro-26.12.01.iso/download), or [from GitHub in parts](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-26.12.01).
 
 ### Three editions
 
