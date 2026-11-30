@@ -46,7 +46,7 @@
 <ul><li><b>Boxes:</b> افتح خصائص الجهاز بعد إنشائه، وتأكد أن نوع الإقلاع UEFI إن ظهر الخيار.</li><li><b>virt-manager:</b> فعّل «Customize configuration before install» في الخطوة الأخيرة. ثم اختر في «Overview» ‏Firmware: ‏UEFI (على Debian: ‏<code>/usr/share/OVMF/OVMF_CODE_4M.fd</code>). لتجربة الإقلاع الآمن اختر الملف الذي ينتهي بـ <code>.secboot.fd</code>.</li></ul>
 <p><b>الرسوميات:</b> فعّل «3D acceleration» في Boxes، أو «Virtio» مع OpenGL في virt-manager، لتكون واجهة KDE سلسة.</p>
 <h2>تحقق من الملف قبل الإقلاع</h2>
-<div class="cmd"><pre>sha256sum gnutux-os-lite-26.11.29.iso</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div>
+<div class="cmd"><pre>sha256sum gnutux-os-lite-26.11.30.iso</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div>
 <p>قارن الناتج بملف <code>.sha256</code> المنشور مع الإصدار. سكربت التنزيل <code>get-iso.sh</code> يجري هذا التحقق تلقائياً.</p>
 <h2>قائمة الفحص</h2>
 <ol><li><b>الإقلاع:</b> تظهر قائمة GRUB بهوية GNUTUX، ثم شاشة Plymouth، ثم سطح المكتب في الجلسة الحية.</li><li><b>الجلسة الحية:</b> تفتح شاشة الترحيب، ويظهر الشعار والخلفية، ويظهر النص العربي في الاتجاه الصحيح.</li><li><b>التثبيت:</b> يكتمل مثبّت Anaconda، ثم تعيد التشغيل وتسجّل الدخول.</li><li><p><b>بعد التثبيت:</b></p><ul><li>تعرض صفحة «الإصدارات» في شاشة الترحيب الإصدار الحالي بشكل صحيح.</li><li>يعمل الانتقال إلى إصدار آخر: يُطلب منك كلمة المرور، ثم تنتهي العملية، ثم تعيد التشغيل.</li></ul></li><li><p><b>التحقق من الإصدار بعد الانتقال:</b></p><div class="cmd"><pre>cat /usr/share/gnutux/edition</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div>

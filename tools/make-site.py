@@ -12,15 +12,15 @@ import html
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 REPO = "https://github.com/SalehGNUTUX/GNUTUX-OS"
-ISO_STD = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os/26.11.28/gnutux-os-26.11.28.iso/download"
-ISO_STD_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.11.28"
+ISO_STD = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os/26.11.30/gnutux-os-26.11.30.iso/download"
+ISO_STD_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.11.30"
 SF_FILES = "https://sourceforge.net/projects/gnutux-os/files/"
-ISO_PRO = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/26.11.28/gnutux-os-pro-26.11.28.iso/download"
-ISO_PRO_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-26.11.28"
-ISO_LITE = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/26.11.29/gnutux-os-lite-26.11.29.iso/download"
-ISO_LITE_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-26.11.29"
+ISO_PRO = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/26.11.30/gnutux-os-pro-26.11.30.iso/download"
+ISO_PRO_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-26.11.30"
+ISO_LITE = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/26.11.30/gnutux-os-lite-26.11.30.iso/download"
+ISO_LITE_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-26.11.30"
 LITE_GB = {"ar": "4.4", "en": "4.4"}
-ISO_FILE = "gnutux-os-26.11.28.iso"
+ISO_FILE = "gnutux-os-26.11.30.iso"
 GNUTUX = "https://salehgnutux.github.io/gnutux/"
 
 T = {

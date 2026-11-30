@@ -62,14 +62,14 @@
 <section id="install"><div class="wrap">
   <h2>Install</h2>
   <p class="sub">The ISOs of all three editions are available to try now (test release): boot one and try the system without installing, then install it if you like.</p>
-  <a class="btn gold" href="https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/26.11.29/gnutux-os-lite-26.11.29.iso/download">Download GNUTUX OS Lite (4.4 GB)</a>
-  <a class="btn glass" href="https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-26.11.29">Lite from GitHub (parts)</a>
+  <a class="btn gold" href="https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/26.11.30/gnutux-os-lite-26.11.30.iso/download">Download GNUTUX OS Lite (4.4 GB)</a>
+  <a class="btn glass" href="https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-26.11.30">Lite from GitHub (parts)</a>
   <br>
-  <a class="btn gold" href="https://sourceforge.net/projects/gnutux-os/files/gnutux-os/26.11.28/gnutux-os-26.11.28.iso/download">Download GNUTUX OS Standard (7.9 GB)</a>
-  <a class="btn glass" href="https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.11.28">Standard from GitHub (parts)</a>
+  <a class="btn gold" href="https://sourceforge.net/projects/gnutux-os/files/gnutux-os/26.11.30/gnutux-os-26.11.30.iso/download">Download GNUTUX OS Standard (7.9 GB)</a>
+  <a class="btn glass" href="https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.11.30">Standard from GitHub (parts)</a>
   <br>
-  <a class="btn gold" href="https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/26.11.28/gnutux-os-pro-26.11.28.iso/download">Download GNUTUX OS Pro (8.7 GB)</a>
-  <a class="btn glass" href="https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-26.11.28">Pro from GitHub (parts)</a>
+  <a class="btn gold" href="https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/26.11.30/gnutux-os-pro-26.11.30.iso/download">Download GNUTUX OS Pro (8.7 GB)</a>
+  <a class="btn glass" href="https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-26.11.30">Pro from GitHub (parts)</a>
   <p class="note">The Pro edition installs its other apps (Steam, Lutris, Heroic, Kdenlive, OBS...) from the internet at the first boot after installation.</p>
   <p class="note">A direct SourceForge link to one complete file. Verify it after downloading with the SHA-256 checksum file next to it. · <a href="https://sourceforge.net/projects/gnutux-os/files/">All files on SourceForge</a></p>
   <details class="manual"><summary>Other ways: one command, or joining the parts from GitHub</summary>
@@ -90,7 +90,7 @@
   <div class="cmd"><pre>&amp; ([scriptblock]::Create((irm https://salehgnutux.github.io/GNUTUX-OS/get-iso.ps1))) pro</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div>
   <details class="manual"><summary>Or join the parts by hand</summary>
   <p class="note">Test release: the file is split into five parts because GitHub accepts files up to 2 GB. Download every part and the checksum file into one folder, then join and verify them:</p>
-  <p class="step"><b>1.</b> On Linux: join the parts</p><div class="cmd"><pre>cat gnutux-os-26.11.28.iso.part* &gt; gnutux-os-26.11.28.iso</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div><p class="step"><b>2.</b> Verify the file (it must print OK):</p><div class="cmd"><pre>sha256sum -c gnutux-os-26.11.28.iso.sha256</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div><p class="step">On Windows (cmd): join the parts</p><div class="cmd"><pre>copy /b gnutux-os-26.11.28.iso.part00+gnutux-os-26.11.28.iso.part01+gnutux-os-26.11.28.iso.part02+gnutux-os-26.11.28.iso.part03+gnutux-os-26.11.28.iso.part04 gnutux-os-26.11.28.iso</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div>
+  <p class="step"><b>1.</b> On Linux: join the parts</p><div class="cmd"><pre>cat gnutux-os-26.11.30.iso.part* &gt; gnutux-os-26.11.30.iso</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div><p class="step"><b>2.</b> Verify the file (it must print OK):</p><div class="cmd"><pre>sha256sum -c gnutux-os-26.11.30.iso.sha256</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div><p class="step">On Windows (cmd): join the parts</p><div class="cmd"><pre>copy /b gnutux-os-26.11.30.iso.part00+gnutux-os-26.11.30.iso.part01+gnutux-os-26.11.30.iso.part02+gnutux-os-26.11.30.iso.part03+gnutux-os-26.11.30.iso.part04 gnutux-os-26.11.30.iso</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div>
   </details>
   </details>
   <p class="note">Then write it to a USB stick of 8 GB or more with Fedora Media Writer or Ventoy, boot from it and choose &quot;Try GNUTUX OS&quot;.</p>

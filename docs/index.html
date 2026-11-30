@@ -62,14 +62,14 @@
 <section id="install"><div class="wrap">
   <h2>التثبيت</h2>
   <p class="sub">ملفات ISO للإصدارات الثلاثة متاحة الآن للتجربة (نسخة اختبارية): أقلع من الملف وجرّب النظام دون تثبيت، ثم ثبّته إن شئت.</p>
-  <a class="btn gold" href="https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/26.11.29/gnutux-os-lite-26.11.29.iso/download">تنزيل GNUTUX OS الخفيف (4.4 جيجابايت)</a>
-  <a class="btn glass" href="https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-26.11.29">الخفيف من GitHub (أجزاء)</a>
+  <a class="btn gold" href="https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/26.11.30/gnutux-os-lite-26.11.30.iso/download">تنزيل GNUTUX OS الخفيف (4.4 جيجابايت)</a>
+  <a class="btn glass" href="https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-26.11.30">الخفيف من GitHub (أجزاء)</a>
   <br>
-  <a class="btn gold" href="https://sourceforge.net/projects/gnutux-os/files/gnutux-os/26.11.28/gnutux-os-26.11.28.iso/download">تنزيل GNUTUX OS القياسي (7.9 جيجابايت)</a>
-  <a class="btn glass" href="https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.11.28">القياسي من GitHub (أجزاء)</a>
+  <a class="btn gold" href="https://sourceforge.net/projects/gnutux-os/files/gnutux-os/26.11.30/gnutux-os-26.11.30.iso/download">تنزيل GNUTUX OS القياسي (7.9 جيجابايت)</a>
+  <a class="btn glass" href="https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.11.30">القياسي من GitHub (أجزاء)</a>
   <br>
-  <a class="btn gold" href="https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/26.11.28/gnutux-os-pro-26.11.28.iso/download">تنزيل GNUTUX OS الشامل (8.7 جيجابايت)</a>
-  <a class="btn glass" href="https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-26.11.28">الشامل من GitHub (أجزاء)</a>
+  <a class="btn gold" href="https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/26.11.30/gnutux-os-pro-26.11.30.iso/download">تنزيل GNUTUX OS الشامل (8.7 جيجابايت)</a>
+  <a class="btn glass" href="https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-26.11.30">الشامل من GitHub (أجزاء)</a>
   <p class="note">الإصدار الشامل يثبّت بقية تطبيقاته (Steam وLutris وHeroic وKdenlive وOBS…) من الإنترنت عند أول إقلاع بعد التثبيت.</p>
   <p class="note">رابط مباشر من SourceForge لملف واحد كامل. تحقق منه بعد التنزيل بملف البصمة SHA-256 المرفق. · <a href="https://sourceforge.net/projects/gnutux-os/files/">كل الملفات على SourceForge</a></p>
   <details class="manual"><summary>طرق أخرى: أمر واحد، أو تجميع الأجزاء من GitHub</summary>
@@ -90,7 +90,7 @@
   <div class="cmd"><pre>&amp; ([scriptblock]::Create((irm https://salehgnutux.github.io/GNUTUX-OS/get-iso.ps1))) pro</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div>
   <details class="manual"><summary>أو اجمع الأجزاء يدوياً</summary>
   <p class="note">نسخة اختبارية: الملف مقسّم إلى خمسة أجزاء لأن GitHub لا يقبل ملفاً أكبر من 2 جيجابايت. نزّل الأجزاء كلها وملف البصمة إلى مجلد واحد، ثم اجمعها وتحقق منها:</p>
-  <p class="step"><b>1.</b> على لينكس: جمع الأجزاء</p><div class="cmd"><pre>cat gnutux-os-26.11.28.iso.part* &gt; gnutux-os-26.11.28.iso</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div><p class="step"><b>2.</b> التحقق من سلامة الملف (يجب أن تظهر كلمة OK):</p><div class="cmd"><pre>sha256sum -c gnutux-os-26.11.28.iso.sha256</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div><p class="step">على ويندوز (موجّه الأوامر cmd): جمع الأجزاء</p><div class="cmd"><pre>copy /b gnutux-os-26.11.28.iso.part00+gnutux-os-26.11.28.iso.part01+gnutux-os-26.11.28.iso.part02+gnutux-os-26.11.28.iso.part03+gnutux-os-26.11.28.iso.part04 gnutux-os-26.11.28.iso</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div>
+  <p class="step"><b>1.</b> على لينكس: جمع الأجزاء</p><div class="cmd"><pre>cat gnutux-os-26.11.30.iso.part* &gt; gnutux-os-26.11.30.iso</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div><p class="step"><b>2.</b> التحقق من سلامة الملف (يجب أن تظهر كلمة OK):</p><div class="cmd"><pre>sha256sum -c gnutux-os-26.11.30.iso.sha256</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div><p class="step">على ويندوز (موجّه الأوامر cmd): جمع الأجزاء</p><div class="cmd"><pre>copy /b gnutux-os-26.11.30.iso.part00+gnutux-os-26.11.30.iso.part01+gnutux-os-26.11.30.iso.part02+gnutux-os-26.11.30.iso.part03+gnutux-os-26.11.30.iso.part04 gnutux-os-26.11.30.iso</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div>
   </details>
   </details>
   <p class="note">ثم اكتب الملف على ذاكرة USB بسعة 8 جيجابايت أو أكثر ببرنامج Fedora Media Writer أو Ventoy، وأقلع منها واختر «Try GNUTUX OS».</p>
