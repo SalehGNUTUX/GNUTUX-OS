@@ -8,6 +8,11 @@ docs/assets (copied from the system files; see PLAN-AR.md).
 """
 from pathlib import Path
 import html
+import json
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fa import fa  # noqa: E402  Font Awesome Free icons, inlined
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
@@ -22,6 +27,13 @@ ISO_LITE_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-l
 LITE_GB = {"ar": "5.2", "en": "5.2"}
 ISO_FILE = "gnutux-os-26.12.01.iso"
 GNUTUX = "https://salehgnutux.github.io/gnutux/"
+LAYOUTS = json.loads((ROOT / "files/system/usr/share/gnutux/layouts/layouts.json").read_text(encoding="utf-8"))
+
+
+def icon(spec, cls="fa"):
+    """'name' (solid) or 'name:brands'."""
+    name, _, style = spec.partition(":")
+    return fa(name, style or "solid", cls)
 
 T = {
 "ar": {
@@ -29,27 +41,31 @@ T = {
   "title": "GNUTUX OS — نظام ذري بهوية عربية",
   "desc": "GNUTUX OS توزيعة لينكس ذرية مبنية على Fedora Kinoite وKDE Plasma، بهوية عربية بالأسود والذهبي، للعمل والدراسة والألعاب.",
   "nav": [("#features", "المزايا"), ("#editions", "الإصدارات"), ("#look", "المظهر"), ("#install", "التثبيت"), ("wiki/", "الويكي"), ("store/", "المتجر")],
-  "status": "نسخة اختبارية متاحة للتجربة",
+  "status": "الإصدار 26.12.01 · نسخة اختبارية متاحة للتجربة",
   "hero_title": "GNUTUX OS",
   "hero_sub": "نظام ذري سريع وآمن بهوية عربية، بالأسود والذهبي. مبني على Fedora Kinoite وسطح مكتب KDE Plasma، جاهز للعمل والدراسة والألعاب منذ اللحظة الأولى.",
   "cta_install": "كيف أثبّته؟", "cta_github": "المشروع على GitHub",
   "features_title": "لماذا GNUTUX OS؟",
   "features": [
-    ("🛡️", "ذري لا ينكسر", "النظام صورة واحدة كاملة لا تُعدَّل أجزاؤها. وإذا ظهرت مشكلة بعد تحديث، تختار النسخة السابقة من قائمة الإقلاع."),
-    ("⚡", "تحديث بلا انتظار", "يُجهَّز التحديث في الخلفية، ويُطبَّق عند إعادة التشغيل التالية العادية، دون شاشة تثبيت ولا انتظار."),
-    ("🌙", "هوية عربية كاملة", "قائمة إقلاع وشاشة إقلاع وشاشة دخول وسطح مكتب بالأسود والذهبي، ولوحة المفاتيح العربية جاهزة بجانب لوحتك (Alt+Shift)."),
-    ("✨", "ترحيب يتجدد", "شاشة ترحيب بالعربية والإنجليزية والفرنسية، تعرض «ما الجديد» بعد كل تحديث، وتثبّت الحزم الإضافية بنقرة، وتنقلك بين الخفيف والقياسي والشامل دون إعادة تثبيت."),
-    ("🎮", "ألعاب وبرامج ويندوز", "Steam وProton وLutris وHeroic وWine 11 مع DXVK وMangoHud وGamescope، بإعدادات جاهزة."),
-    ("🤖", "تطبيقات أندرويد", "Waydroid يُجهَّز تلقائياً عند أول إقلاع، ومعه متجر F-Droid."),
-    ("🧩", "العتاد والتعريفات", "أداة تعرض كل قطعة في جهازك وتعريفها (حرّ أو مغلق)، وتثبّت تعريف NVIDIA المناسب لبطاقتك بنقرة."),
-    ("🎨", "تخصيص KDE جاهز", "ستة أنماط لسطح المكتب بألوان GNUTUX، منها شريط القوائم الشاملة في الأعلى، ومجموعة خلفيات خاصة."),
+    ("shield-halved", "ذري لا ينكسر", "النظام صورة واحدة كاملة لا تُعدَّل أجزاؤها. وإذا ظهرت مشكلة بعد تحديث، تختار النسخة السابقة من قائمة الإقلاع."),
+    ("rotate", "تحديث بلا انتظار", "يُجهَّز التحديث في الخلفية، ويُطبَّق عند إعادة التشغيل التالية العادية، دون شاشة تثبيت ولا انتظار."),
+    ("moon", "هوية عربية كاملة", "قائمة إقلاع وشاشة إقلاع وشاشة دخول GNUTUX وسطح مكتب بالأسود والذهبي، ولوحة المفاتيح العربية جاهزة بجانب لوحتك (Alt+Shift)."),
+    ("font", "خط عربي وأرقام مغربية", "الخط العربي الافتراضي Markazi Text، ومعه Cairo وTajawal وAlmarai مضمّنة في النظام، والأرقام 0123456789 افتراضياً في الواجهة العربية."),
+    ("bag-shopping", "متجر GNUTUX", "كل مشاريع GNUTUX في متجر واحد داخل النظام وعلى الموقع: برامج لينكس تُثبَّت وتُحدَّث بنقرة ويُتحقَّق من بصمتها، وتطبيقات الهاتف برمز QR، وتطبيقات الويب في القائمة."),
+    ("wand-magic-sparkles", "ترحيب يتجدد", "شاشة ترحيب بالعربية والإنجليزية والفرنسية، تعرض «ما الجديد» بعد كل تحديث، وتثبّت الحزم الإضافية بنقرة، وتنقلك بين الخفيف والقياسي والشامل دون إعادة تثبيت."),
+    ("gamepad", "ألعاب وبرامج ويندوز", "Steam وProton وLutris وHeroic وWine 11 مع DXVK وMangoHud وGamescope، بإعدادات جاهزة."),
+    ("android:brands", "تطبيقات أندرويد", "Waydroid يُجهَّز تلقائياً عند أول إقلاع، ومعه متجر F-Droid."),
+    ("microchip", "العتاد والتعريفات", "أداة تعرض كل قطعة في جهازك وتعريفها (حرّ أو مغلق)، وتثبّت تعريف NVIDIA المناسب لبطاقتك بنقرة."),
+    ("display", "تخصيص KDE جاهز", "سبعة أنماط مكتملة لسطح المكتب بألوان GNUTUX، والعصري هو الافتراضي. في كل شريط علوي القائمة الشاملة، وفي كل نمط قائمة GNUTUX وبرامجك المثبّتة. ومعها مجموعة خلفيات خاصة."),
   ],
   "apps_title": "برامج GNUTUX مدمجة",
-  "apps_sub": "من مشاريع GNUTUX، جاهزة في الإصدارين القياسي والشامل (ويأتي الخفيف بـ GT-STACER وحده):",
-  "apps": [("GT-STACER", "مراقبة النظام وتنظيفه"), ("GT-SALAT", "مواقيت الصلاة والأذكار"), ("مشكاة", "تعليم الأطفال"),
-           ("GT-IpNet", "التحكم في الشبكة"), ("GT-MARKDAWIN", "محرر Markdown")],
+  "apps_sub": "من مشاريع GNUTUX. الأربعة الأولى في كل الإصدارات بما فيها الخفيف، والباقي في القياسي والشامل، وكلها في «متجر GNUTUX»:",
+  "apps": [("gauge-high", "GT-STACER", "مراقبة النظام وتنظيفه"), ("mosque", "GT-SALAT", "مواقيت الصلاة والأذكار"),
+           ("child-reaching", "مِشكاة الطفل", "تعليم الأطفال"), ("photo-film", "GMD", "تنزيل الوسائط وتحويلها"),
+           ("network-wired", "GT-IpNet", "التحكم في الشبكة"), ("markdown:brands", "GT-MARKDAWIN", "محرر Markdown")],
+  "store_btn": "تصفّح متجر GNUTUX",
   "extras_title": "ومعها برامج مستقلة مختارة:",
-  "extras": [("ArtCraft Launcher", "تثبيت برامج Craft"), ("XDM", "مدير التنزيل"), ("Gear Lever", "إدارة AppImage")],
+  "extras": [("cubes", "ArtCraft Launcher", "تثبيت برامج Craft"), ("cloud-arrow-down", "XDM", "مدير التنزيل"), ("gear", "Gear Lever", "إدارة AppImage")],
   "editions_title": "ثلاثة إصدارات، وللقياسي والشامل نسخ NVIDIA",
   "ed_lite": "GNUTUX OS الخفيف", "ed_lite_sub": "الأصغر حجماً، والباقي بنقرة",
   "ed_std": "GNUTUX OS القياسي", "ed_std_sub": "للعمل والدراسة والاستعمال اليومي",
@@ -57,7 +73,8 @@ T = {
   "rows": [
     ("الأساس والهوية والترحيب وكل صيغ الوسائط", True, True, True),
     ("الانتقال بين الإصدارات بنقرة", True, True, True),
-    ("برامج GNUTUX", "GT-STACER", True, True),
+    ("GT-STACER وGT-SALAT ومِشكاة الطفل وGMD ومتجر GNUTUX", True, True, True),
+    ("GT-IpNet وGT-MARKDAWIN", "من المتجر", True, True),
     ("LibreOffice وVLC وOkular وبرامج ويندوز عبر Bottles", "حزمة بنقرة", True, True),
     ("تطبيقات أندرويد مع F-Droid", "بالانتقال إلى القياسي", True, True),
     ("Wine 11 أصلي مع DXVK", "حزمة بنقرة", "حزمة بنقرة", True),
@@ -70,9 +87,9 @@ T = {
   "shots": [("grub.jpg", "قائمة الإقلاع"), ("boot.jpg", "شاشة الإقلاع"), ("welcome-ar.jpg", "شاشة الترحيب"),
             ("games-ar.jpg", "الألعاب والإنتاج (الشامل)"), ("bundles-ar.jpg", "حزم إضافية (القياسي)"),
             ("editions-ar.jpg", "الإصدارات والانتقال بينها")],
-  "layouts_title": "ستة أنماط لسطح المكتب",
-  "layouts": [("classic", "كلاسيكي"), ("modern", "حديث"), ("dock", "الرصيف"), ("centered", "في الوسط"),
-              ("unity", "يونيتي"), ("topbar", "علوي بسيط")],
+  "layouts_title": "سبعة أنماط لسطح المكتب",
+  "layouts_sub": "تختار النمط من شاشة الترحيب، فيُطبَّق مكتملاً: قائمة GNUTUX والبرامج المثبّتة، والقائمة الشاملة مع فاصل يدفع بقية العناصر إلى الطرف في كل شريط علوي.",
+  "default": "الافتراضي",
   "walls_title": "خلفيات GNUTUX",
   "walls": [("GNUTUX-3D", "ثلاثي الأبعاد"), ("GNUTUX", "الذهبي"), ("GNUTUX-Glass-Logo", "زجاجي بالشعار"),
             ("GNUTUX-Glass", "زجاجي"), ("GNUTUX-Arabesque", "أرابيسك"), ("GNUTUX-Waves", "أمواج"), ("GNUTUX-Minimal", "بسيط")],
@@ -89,13 +106,14 @@ T = {
   "manual": "أو اجمع الأجزاء يدوياً",
   "join_linux": "على لينكس: جمع الأجزاء", "join_check": "التحقق من سلامة الملف (يجب أن تظهر كلمة OK):",
   "join_win": "على ويندوز (موجّه الأوامر cmd): جمع الأجزاء",
-  "usb_note": "ثم اكتب الملف على ذاكرة USB بسعة 8 جيجابايت أو أكثر ببرنامج Fedora Media Writer أو Ventoy، وأقلع منها واختر «Try GNUTUX OS».",
+  "usb_note": "ثم اكتب الملف على ذاكرة USB بسعة 8 جيجابايت أو أكثر للخفيف (16 جيجابايت للقياسي والشامل) ببرنامج Fedora Media Writer أو Ventoy، وأقلع منها واختر «Try GNUTUX OS».",
   "rebase_title": "من نظام Fedora ذري مثبّت (Kinoite أو Silverblue)",
   "rebase_note": "يمكنك التحويل إليه مباشرة بالأوامر الأربعة التالية. للإصدار الشامل ضع gnutux-os-pro مكان gnutux-os، وللخفيف gnutux-os-lite، ولبطاقات NVIDIA استعمل gnutux-os-nvidia أو gnutux-os-nvidia-580 (أو مثيليهما للشامل).",
   "req_title": "المتطلبات",
-  "req": ["معالج 64 بت، وذاكرة 8 جيجابايت (4 جيجابايت كحد أدنى)", "مساحة 64 جيجابايت على الأقل", "إقلاع UEFI، والإقلاع الآمن مدعوم"],
+  "req": ["معالج 64 بت، وذاكرة 8 جيجابايت (4 جيجابايت كحد أدنى)", "مساحة 64 جيجابايت على الأقل", "إقلاع UEFI (والإقلاع الآمن مدعوم) أو BIOS قديم"],
   "footer_credit": "مبني على Fedora Kinoite وKDE Plasma بأداة BlueBuild. خطة المشروع مستوحاة من توزيعة سديم.",
   "footer_license": "الرخصة: GPL-3.0",
+  "footer_icons": "الرموز: Font Awesome Free (CC BY 4.0)",
   "gnutux_projects": "مشاريع GNUTUX",
 },
 "en": {
@@ -103,27 +121,31 @@ T = {
   "title": "GNUTUX OS — an atomic system with an Arabic identity",
   "desc": "GNUTUX OS is an atomic Linux distribution built on Fedora Kinoite and KDE Plasma, with an Arabic identity in black and gold, for work, study and games.",
   "nav": [("#features", "Features"), ("#editions", "Editions"), ("#look", "Look"), ("#install", "Install"), ("wiki/", "Wiki"), ("store/", "Store")],
-  "status": "Test release available to try",
+  "status": "Release 26.12.01 · test release available to try",
   "hero_title": "GNUTUX OS",
   "hero_sub": "A fast, safe atomic system with an Arabic identity, in black and gold. Built on Fedora Kinoite and KDE Plasma, ready for work, study and games from the very first boot.",
   "cta_install": "How to install", "cta_github": "Project on GitHub",
   "features_title": "Why GNUTUX OS?",
   "features": [
-    ("🛡️", "Atomic and unbreakable", "The system is one complete image that is never changed piece by piece. If an update causes trouble, pick the previous version in the boot menu."),
-    ("⚡", "Updates with no waiting", "Updates are prepared in the background and apply at your next normal restart: no install screen, no waiting."),
-    ("🌙", "A full Arabic identity", "Boot menu, boot splash, login screen and desktop in black and gold, with the Arabic keyboard ready next to yours (Alt+Shift)."),
-    ("✨", "A welcome that stays current", "A welcome screen in Arabic, English and French that shows what's new after every update, installs extra bundles in one click and switches between Lite, Standard and Pro without reinstalling."),
-    ("🎮", "Games and Windows programs", "Steam, Proton, Lutris, Heroic and Wine 11 with DXVK, MangoHud and Gamescope, already configured."),
-    ("🤖", "Android apps", "Waydroid sets itself up on first boot, with the F-Droid store."),
-    ("🧩", "Hardware and drivers", "A tool that shows every part of your computer and its driver (free or proprietary), and installs the right NVIDIA driver in one click."),
-    ("🎨", "KDE, customized", "Six desktop layouts in the GNUTUX colors, including a global menu bar on top, and a wallpaper collection."),
+    ("shield-halved", "Atomic and unbreakable", "The system is one complete image that is never changed piece by piece. If an update causes trouble, pick the previous version in the boot menu."),
+    ("rotate", "Updates with no waiting", "Updates are prepared in the background and apply at your next normal restart: no install screen, no waiting."),
+    ("moon", "A full Arabic identity", "Boot menu, boot splash, GNUTUX login splash and desktop in black and gold, with the Arabic keyboard ready next to yours (Alt+Shift)."),
+    ("font", "Arabic font and Western digits", "Markazi Text is the default Arabic font, with Cairo, Tajawal and Almarai bundled, and the Arabic interface shows the digits 0123456789 by default."),
+    ("bag-shopping", "GNUTUX Store", "Every GNUTUX project in one store, in the system and on the website: Linux apps installed and updated in one click with their checksum verified, phone apps by QR code, and web apps in the menu."),
+    ("wand-magic-sparkles", "A welcome that stays current", "A welcome screen in Arabic, English and French that shows what's new after every update, installs extra bundles in one click and switches between Lite, Standard and Pro without reinstalling."),
+    ("gamepad", "Games and Windows programs", "Steam, Proton, Lutris, Heroic and Wine 11 with DXVK, MangoHud and Gamescope, already configured."),
+    ("android:brands", "Android apps", "Waydroid sets itself up on first boot, with the F-Droid store."),
+    ("microchip", "Hardware and drivers", "A tool that shows every part of your computer and its driver (free or proprietary), and installs the right NVIDIA driver in one click."),
+    ("display", "KDE, customized", "Seven complete desktop layouts in the GNUTUX colors, with Modern as the default. Every top bar has the global menu, and every layout has the GNUTUX menu and your pinned apps. Plus a wallpaper collection."),
   ],
   "apps_title": "GNUTUX apps built in",
-  "apps_sub": "From the GNUTUX projects, ready in the Standard and Pro editions (Lite ships GT-STACER only):",
-  "apps": [("GT-STACER", "System monitor and cleaner"), ("GT-SALAT", "Prayer times and adhkar"), ("Mishkat", "Learning for children"),
-           ("GT-IpNet", "Network control"), ("GT-MARKDAWIN", "Markdown editor")],
+  "apps_sub": "From the GNUTUX projects. The first four are in every edition, Lite included; the rest are in Standard and Pro, and all of them are in the GNUTUX Store:",
+  "apps": [("gauge-high", "GT-STACER", "System monitor and cleaner"), ("mosque", "GT-SALAT", "Prayer times and adhkar"),
+           ("child-reaching", "Mishkat Kids", "Learning for children"), ("photo-film", "GMD", "Media downloader and converter"),
+           ("network-wired", "GT-IpNet", "Network control"), ("markdown:brands", "GT-MARKDAWIN", "Markdown editor")],
+  "store_btn": "Browse the GNUTUX Store",
   "extras_title": "Plus selected independent apps:",
-  "extras": [("ArtCraft Launcher", "Craft apps installer"), ("XDM", "Download manager"), ("Gear Lever", "AppImage manager")],
+  "extras": [("cubes", "ArtCraft Launcher", "Craft apps installer"), ("cloud-arrow-down", "XDM", "Download manager"), ("gear", "Gear Lever", "AppImage manager")],
   "editions_title": "Three editions; Standard and Pro have NVIDIA versions",
   "ed_lite": "GNUTUX OS Lite", "ed_lite_sub": "The smallest; the rest is one click away",
   "ed_std": "GNUTUX OS", "ed_std_sub": "For work, study and everyday use",
@@ -131,7 +153,8 @@ T = {
   "rows": [
     ("Base, identity, welcome, every media format", True, True, True),
     ("Switch editions in one click", True, True, True),
-    ("GNUTUX apps", "GT-STACER", True, True),
+    ("GT-STACER, GT-SALAT, Mishkat Kids, GMD and the GNUTUX Store", True, True, True),
+    ("GT-IpNet, GT-MARKDAWIN", "From the Store", True, True),
     ("LibreOffice, VLC, Okular, Windows programs through Bottles", "One-click bundle", True, True),
     ("Android apps with F-Droid", "By switching to Standard", True, True),
     ("Native Wine 11 with DXVK", "One-click bundle", "One-click bundle", True),
@@ -144,9 +167,9 @@ T = {
   "shots": [("grub.jpg", "Boot menu"), ("boot.jpg", "Boot splash"), ("welcome-en.jpg", "Welcome screen"),
             ("games-en.jpg", "Games and production (Pro)"), ("bundles-en.jpg", "Extra bundles (Standard)"),
             ("editions-en.jpg", "Editions, and switching between them")],
-  "layouts_title": "Six desktop layouts",
-  "layouts": [("classic", "Classic"), ("modern", "Modern"), ("dock", "Dock"), ("centered", "Centered"),
-              ("unity", "Unity"), ("topbar", "Top minimal")],
+  "layouts_title": "Seven desktop layouts",
+  "layouts_sub": "Pick one on the welcome screen and it is applied complete: the GNUTUX menu and your pinned apps, and in every top bar the global menu with a spacer that pushes the rest to the far end.",
+  "default": "Default",
   "walls_title": "GNUTUX wallpapers",
   "walls": [("GNUTUX-3D", "3D"), ("GNUTUX", "Gold"), ("GNUTUX-Glass-Logo", "Glass logo"),
             ("GNUTUX-Glass", "Glass"), ("GNUTUX-Arabesque", "Arabesque"), ("GNUTUX-Waves", "Waves"), ("GNUTUX-Minimal", "Minimal")],
@@ -163,13 +186,14 @@ T = {
   "manual": "Or join the parts by hand",
   "join_linux": "On Linux: join the parts", "join_check": "Verify the file (it must print OK):",
   "join_win": "On Windows (cmd): join the parts",
-  "usb_note": "Then write it to a USB stick of 8 GB or more with Fedora Media Writer or Ventoy, boot from it and choose \"Try GNUTUX OS\".",
+  "usb_note": "Then write it to a USB stick of 8 GB or more for Lite (16 GB for Standard and Pro) with Fedora Media Writer or Ventoy, boot from it and choose \"Try GNUTUX OS\".",
   "rebase_title": "From an installed Fedora Atomic system (Kinoite or Silverblue)",
   "rebase_note": "You can switch to it directly. Replace gnutux-os with gnutux-os-pro for the Pro edition or gnutux-os-lite for Lite, and add -nvidia or -nvidia-580 for NVIDIA cards:",
   "req_title": "Requirements",
-  "req": ["64-bit processor and 8 GB of memory (4 GB minimum)", "At least 64 GB of storage", "UEFI boot (Secure Boot supported)"],
+  "req": ["64-bit processor and 8 GB of memory (4 GB minimum)", "At least 64 GB of storage", "UEFI boot (Secure Boot supported) or legacy BIOS"],
   "footer_credit": "Built on Fedora Kinoite and KDE Plasma with BlueBuild. The project plan was inspired by the Sadeem distribution.",
   "footer_license": "License: GPL-3.0",
+  "footer_icons": "Icons: Font Awesome Free (CC BY 4.0)",
   "gnutux_projects": "GNUTUX projects",
 },
 }
@@ -188,7 +212,7 @@ STEPS = {
            "After the first boot, switch to the signed image so every update is verified:",
            "Restart one last time:"],
 }
-COPY = {"ar": ("نسخ", "نُسخ ✓"), "en": ("Copy", "Copied ✓")}
+COPY = {"ar": ("نسخ", "نُسخ"), "en": ("Copy", "Copied")}
 
 CSS = """
 :root { --gold:#D9AA2A; --gold-hi:#EED229; --ink:#F1E9D2; --muted:#A39C8A; --bg:#07060A; --glass:rgba(30,28,22,.55);
@@ -218,7 +242,7 @@ nav a:hover { color:var(--gold-hi); opacity:1; }
 .hero h1 { font-size:clamp(2.6rem,7vw,5rem); margin:.3em 0 .1em; color:var(--gold-hi); letter-spacing:.02em;
            text-shadow:0 4px 30px rgba(0,0,0,.8); }
 .hero p { max-width:720px; margin:0 auto 1.6em; font-size:1.15rem; text-shadow:0 2px 14px rgba(0,0,0,.9); }
-.btn { display:inline-block; padding:.7em 1.6em; border-radius:12px; font-weight:700; text-decoration:none; margin:.3em; }
+.btn { padding:.7em 1.6em; border-radius:12px; font-weight:700; text-decoration:none; margin:.3em; }
 .btn.gold { background:linear-gradient(180deg,var(--gold-hi),var(--gold)); color:#120E05; }
 .btn.glass { background:rgba(217,170,42,.10); border:1px solid rgba(217,170,42,.5); color:var(--ink); }
 .btn.off { opacity:.55; pointer-events:none; }
@@ -230,10 +254,27 @@ h2 { color:var(--gold-hi); font-size:clamp(1.6rem,3.5vw,2.3rem); margin:0 0 .3em
         box-shadow:inset 0 1px rgba(255,240,200,.07),0 12px 30px rgba(0,0,0,.45); }
 .card h3 { margin:.2em 0 .3em; color:var(--ink); font-size:1.1rem; }
 .card p { margin:0; color:var(--muted); }
-.icon { font-size:1.7rem; }
+svg.fa { width:1em; height:1em; fill:currentColor; vertical-align:-.125em; flex:none; }
+.icon { display:inline-grid; place-items:center; width:52px; height:52px; border-radius:14px; color:var(--gold-hi);
+        background:linear-gradient(160deg,rgba(238,210,41,.22),rgba(217,170,42,.06)); border:1px solid var(--line);
+        box-shadow:inset 0 1px rgba(255,240,200,.12); }
+.icon svg.fa { width:24px; height:24px; }
+.card { transition:transform .18s ease, border-color .18s ease; }
+.card:hover { transform:translateY(-3px); border-color:rgba(238,210,41,.55); }
 .apps { display:flex; flex-wrap:wrap; gap:10px; }
-.apps span { background:var(--glass); border:1px solid var(--line); border-radius:999px; padding:6px 16px; }
+.apps span { display:inline-flex; align-items:center; gap:8px; background:var(--glass); border:1px solid var(--line);
+             border-radius:999px; padding:6px 16px; }
+.apps span svg.fa { color:var(--gold-hi); }
 .apps b { color:var(--gold-hi); }
+.btn { display:inline-flex; align-items:center; gap:.55em; }
+.btn svg.fa { width:1.05em; height:1.05em; }
+td.c.yes svg.fa { width:1.1em; height:1.1em; }
+.copy { display:inline-flex; align-items:center; gap:6px; }
+.copy svg.fa { width:.95em; height:.95em; }
+.tag { display:inline-block; margin-inline-start:8px; padding:0 10px; border-radius:999px; font-size:.78rem;
+       background:linear-gradient(180deg,var(--gold-hi),var(--gold)); color:#120E05; font-weight:700; }
+.shots figcaption b { color:var(--ink); display:block; }
+footer svg.fa { margin-inline-end:4px; }
 table { width:100%; border-collapse:separate; border-spacing:0; background:var(--glass); border:1px solid var(--line);
         border-radius:18px; overflow:hidden; }
 th, td { padding:14px 16px; text-align:start; border-bottom:1px solid rgba(217,170,42,.14); }
@@ -275,34 +316,38 @@ def page(k):
     root = t["root"]
     a = root + "assets/"
     nav = "".join(f'<a href="{h}">{e(n)}</a>' for h, n in t["nav"])
-    feats = "".join(f'<div class="card"><div class="icon">{i}</div><h3>{e(h)}</h3><p>{e(p)}</p></div>'
+    feats = "".join(f'<div class="card"><div class="icon">{icon(i)}</div><h3>{e(h)}</h3><p>{e(p)}</p></div>'
                     for i, h, p in t["features"])
-    apps = "".join(f"<span><b>{e(n)}</b> · {e(d)}</span>" for n, d in t["apps"])
-    extras = "".join(f"<span><b>{e(n)}</b> · {e(d)}</span>" for n, d in t["extras"])
+    apps = "".join(f"<span>{icon(i)}<b>{e(n)}</b> · {e(d)}</span>" for i, n, d in t["apps"])
+    extras = "".join(f"<span>{icon(i)}<b>{e(n)}</b> · {e(d)}</span>" for i, n, d in t["extras"])
+    dl, gh = icon("download"), icon("github:brands")
 
     def cell(v):
         if v is True:
-            return '<td class="c yes">✓</td>'
+            return f'<td class="c yes">{icon("check")}</td>'
         return f'<td class="c opt">{e(v)}</td>'
     rows = "".join(f"<tr><td>{e(r)}</td>{cell(li)}{cell(s)}{cell(p)}</tr>" for r, li, s, p in t["rows"])
     shots = "".join(f'<figure><img loading="lazy" src="{a}shots/{f}" alt="{e(c)}"><figcaption>{e(c)}</figcaption></figure>'
                     for f, c in t["shots"])
-    lays = "".join(f'<figure><img loading="lazy" src="{a}layouts/{i}.jpg" alt="{e(n)}"><figcaption>{e(n)}</figcaption></figure>'
-                   for i, n in t["layouts"])
+    lays = "".join(f'<figure><img loading="lazy" src="{a}layouts/{L["id"]}.jpg" alt="{e(L["name"][k])}">'
+                   f'<figcaption><b>{e(L["name"][k])}'
+                   + (f'<span class="tag">{e(t["default"])}</span>' if L["id"] == "modern" else "")
+                   + f'</b>{e(L["desc"][k])}</figcaption></figure>' for L in LAYOUTS)
     walls = "".join(f'<figure><img loading="lazy" src="{a}wallpapers/{i}.jpg" alt="{e(n)}"><figcaption>{e(n)}</figcaption></figure>'
                     for i, n in t["walls"])
     req = "".join(f"<li>{e(r)}</li>" for r in t["req"])
     cp, done = COPY[k]
+    copy_ic = icon("copy")
     def box(cmd):
         return (f'<div class="cmd"><pre>{e(cmd)}</pre><button type="button" class="copy" '
-                f'data-done="{e(done)}">{e(cp)}</button></div>')
+                f'data-done="{e(done)}">{copy_ic}<span>{e(cp)}</span></button></div>')
     parts = "+".join(f"{ISO_FILE}.part0{i}" for i in range(5))
     join = (f'<p class="step"><b>1.</b> {e(t["join_linux"])}</p>' + box(f"cat {ISO_FILE}.part* > {ISO_FILE}")
             + f'<p class="step"><b>2.</b> {e(t["join_check"])}</p>' + box(f"sha256sum -c {ISO_FILE}.sha256")
             + f'<p class="step">{e(t["join_win"])}</p>' + box(f"copy /b {parts} {ISO_FILE}"))
     steps = "".join(
         f'<p class="step"><b>{i}.</b> {e(st)}</p>'
-        f'<div class="cmd"><pre>{e(c)}</pre><button type="button" class="copy" data-done="{e(done)}">{e(cp)}</button></div>'
+        f'<div class="cmd"><pre>{e(c)}</pre><button type="button" class="copy" data-done="{e(done)}">{copy_ic}<span>{e(cp)}</span></button></div>'
         for i, (st, c) in enumerate(zip(STEPS[k], CMDS), 1))
     return f"""<!doctype html>
 <html lang="{t['lang']}" dir="{t['dir']}">
@@ -330,8 +375,9 @@ def page(k):
   <span class="badge">{e(t['status'])}</span>
   <h1>{e(t['hero_title'])}</h1>
   <p>{e(t['hero_sub'])}</p>
-  <a class="btn gold" href="#install">{e(t['cta_install'])}</a>
-  <a class="btn glass" href="{REPO}">{e(t['cta_github'])}</a>
+  <a class="btn gold" href="#install">{dl}{e(t['cta_install'])}</a>
+  <a class="btn glass" href="{REPO}">{gh}{e(t['cta_github'])}</a>
+  <a class="btn glass" href="store/">{icon("bag-shopping")}{e(t['store_btn'])}</a>
 </div></section>
 
 <section id="features"><div class="wrap">
@@ -340,6 +386,7 @@ def page(k):
   <h2 style="margin-top:56px">{e(t['apps_title'])}</h2>
   <p class="sub">{e(t['apps_sub'])}</p>
   <div class="apps">{apps}</div>
+  <p style="margin-top:18px"><a class="btn glass" href="store/">{icon("bag-shopping")}{e(t['store_btn'])}</a></p>
   <p class="sub" style="margin-top:22px">{e(t['extras_title'])}</p>
   <div class="apps">{extras}</div>
 </div></section>
@@ -360,6 +407,7 @@ def page(k):
   <p class="sub">{e(t['look_sub'])}</p>
   <div class="shots">{shots}</div>
   <h2 style="margin-top:56px">{e(t['layouts_title'])}</h2>
+  <p class="sub">{e(t['layouts_sub'])}</p>
   <div class="shots">{lays}</div>
   <h2 style="margin-top:56px">{e(t['walls_title'])}</h2>
   <div class="thumbs">{walls}</div>
@@ -368,14 +416,14 @@ def page(k):
 <section id="install"><div class="wrap">
   <h2>{e(t['install_title'])}</h2>
   <p class="sub">{e(t['install_status'])}</p>
-  <a class="btn gold" href="{ISO_LITE}">{e(t['iso_lite'].format(size=LITE_GB[k]))}</a>
-  <a class="btn glass" href="{ISO_LITE_GH}">{e(t['iso_lite_gh'])}</a>
+  <a class="btn gold" href="{ISO_LITE}">{dl}{e(t['iso_lite'].format(size=LITE_GB[k]))}</a>
+  <a class="btn glass" href="{ISO_LITE_GH}">{gh}{e(t['iso_lite_gh'])}</a>
   <br>
-  <a class="btn gold" href="{ISO_STD}">{e(t['iso_std'])}</a>
-  <a class="btn glass" href="{ISO_STD_GH}">{e(t['iso_gh'])}</a>
+  <a class="btn gold" href="{ISO_STD}">{dl}{e(t['iso_std'])}</a>
+  <a class="btn glass" href="{ISO_STD_GH}">{gh}{e(t['iso_gh'])}</a>
   <br>
-  <a class="btn gold" href="{ISO_PRO}">{e(t['iso_pro'])}</a>
-  <a class="btn glass" href="{ISO_PRO_GH}">{e(t['iso_pro_gh'])}</a>
+  <a class="btn gold" href="{ISO_PRO}">{dl}{e(t['iso_pro'])}</a>
+  <a class="btn glass" href="{ISO_PRO_GH}">{gh}{e(t['iso_pro_gh'])}</a>
   <p class="note">{e(t['pro_note'])}</p>
   <p class="note">{e(t['dl_note'])} · <a href="{SF_FILES}">{e(t['sf_files'])}</a></p>
   <details class="manual"><summary>{e(t['other_ways'])}</summary>
@@ -409,16 +457,16 @@ def page(k):
 
 <footer><div class="wrap">
   <span>{e(t['footer_credit'])}</span>
-  <span>{e(t['footer_license'])} · <a href="{REPO}">GitHub</a> · <a href="{GNUTUX}">{e(t['gnutux_projects'])}</a></span>
+  <span>{e(t['footer_license'])} · <a href="{REPO}">{gh}GitHub</a> · <a href="{GNUTUX}">{e(t['gnutux_projects'])}</a> · {e(t['footer_icons'])}</span>
 </div></footer>
 <script>
 document.querySelectorAll(".cmd .copy").forEach(function (b) {{
-  var label = b.textContent;
+  var span = b.querySelector("span"), label = span.textContent;
   b.addEventListener("click", function () {{
     var text = b.parentElement.querySelector("pre").textContent;
     navigator.clipboard.writeText(text).then(function () {{
-      b.textContent = b.dataset.done;
-      setTimeout(function () {{ b.textContent = label; }}, 1600);
+      span.textContent = b.dataset.done;
+      setTimeout(function () {{ span.textContent = label; }}, 1600);
     }});
   }});
 }});

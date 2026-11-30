@@ -8,7 +8,7 @@
   border-radius:14px; padding:0 14px; max-width:520px; }
 .search:focus-within { border-color:var(--gold); box-shadow:0 0 0 3px rgba(217,170,42,.18); }
 .search input { flex:1; background:none; border:0; color:var(--ink); font:inherit; padding:11px 0; outline:none; }
-.ic { width:20px; height:20px; flex:none; }
+.ic { width:18px; height:18px; flex:none; fill:currentColor; }
 .search .ic { color:var(--gold); }
 .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
 .chip { display:inline-flex; align-items:center; gap:7px; font:inherit; color:var(--ink); cursor:pointer;
