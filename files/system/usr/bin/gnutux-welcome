@@ -13,6 +13,7 @@
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 
@@ -68,7 +69,7 @@ UI = {
         "games": "الألعاب والإنتاج", "system": "النظام والمساعدة",
         "news_sub": "آخر التغييرات في GNUTUX OS. تُحدَّث هذه الصفحة مع كل تحديث للنظام.",
         "new_badge": "جديد",
-        "apps_sub": "برامج GNUTUX المثبّتة مسبقاً.", "extras": "برامج أخرى مدمجة (مشاريع مستقلة)",
+        "apps_sub": "برامج GNUTUX المثبّتة مسبقاً.", "store_card": "كل مشاريع GNUTUX الأخرى، من برامج لينكس وتطبيقات الهاتف والويب، في متجر GNUTUX: تثبيت بنقرة وتحديث وإزالة، دون صلاحيات المدير.", "store_open": "افتح متجر GNUTUX", "extras": "برامج أخرى مدمجة (مشاريع مستقلة)",
         "games_sub": "ألعاب Steam وبرامج ويندوز وبرامج الإنتاج، تعمل مباشرة بإعدادات جاهزة.",
         "system_sub": "التحديثات والإعدادات والمساعدة.",
         "open": "فتح", "installing": "قيد التثبيت…", "unavailable": "غير متاح", "refresh": "تحديث القائمة",
@@ -148,7 +149,7 @@ UI = {
         "games": "Games and production", "system": "System and help",
         "news_sub": "The latest changes in GNUTUX OS. This page updates with every system update.",
         "new_badge": "New",
-        "apps_sub": "GNUTUX apps installed out of the box.", "extras": "Other built-in apps (independent projects)",
+        "apps_sub": "GNUTUX apps installed out of the box.", "store_card": "Every other GNUTUX project, Linux, phone and web apps, is in the GNUTUX Store: one-click install, updates and removal, without administrator rights.", "store_open": "Open the GNUTUX Store", "extras": "Other built-in apps (independent projects)",
         "games_sub": "Steam games, Windows programs and production apps work straight away, already configured.",
         "system_sub": "Updates, settings and help.",
         "open": "Open", "installing": "Installing…", "unavailable": "Unavailable", "refresh": "Refresh",
@@ -228,7 +229,7 @@ UI = {
         "games": "Jeux et production", "system": "Système et aide",
         "news_sub": "Les derniers changements de GNUTUX OS. Cette page se met à jour à chaque mise à jour du système.",
         "new_badge": "Nouveau",
-        "apps_sub": "Les applications GNUTUX installées d'origine.", "extras": "Autres applications intégrées (projets indépendants)",
+        "apps_sub": "Les applications GNUTUX installées d'origine.", "store_card": "Tous les autres projets GNUTUX, applications Linux, mobiles et web, sont dans la Boutique GNUTUX : installation en un clic, mises à jour et suppression, sans droits d'administrateur.", "store_open": "Ouvrir la Boutique GNUTUX", "extras": "Autres applications intégrées (projets indépendants)",
         "games_sub": "Jeux Steam, programmes Windows et applications de production fonctionnent directement, déjà configurés.",
         "system_sub": "Mises à jour, paramètres et aide.",
         "open": "Ouvrir", "installing": "Installation…", "unavailable": "Indisponible", "refresh": "Actualiser",
@@ -903,6 +904,21 @@ class Welcome(Adw.Application):
 
     def build_apps(self, key, title, sub):
         outer, box = page_box(title, sub)
+        if key == "apps" and shutil.which("gnutux-store"):
+            card = Gtk.Box(spacing=16)
+            card.add_css_class("glass")
+            card.add_css_class("glass-row")
+            icon = Gtk.Image.new_from_icon_name("org.gnutux.Store")
+            icon.set_pixel_size(48)
+            card.append(icon)
+            text = label(tr("store_card"))
+            text.set_hexpand(True)
+            card.append(text)
+            btn = Gtk.Button(label=tr("store_open"), valign=Gtk.Align.CENTER)
+            btn.add_css_class("gold")
+            btn.connect("clicked", lambda _b: subprocess.Popen(["gnutux-store"], start_new_session=True))
+            card.append(btn)
+            box.append(card)
         box.append(self.app_list(self.catalog.get(key, [])))
         if key == "apps" and self.catalog.get("extras"):
             box.append(label(tr("extras"), "news-date"))

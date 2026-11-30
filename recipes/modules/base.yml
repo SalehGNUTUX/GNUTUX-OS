@@ -14,6 +14,8 @@ modules:
         - unrar
         # AppImage support (type-2 AppImages need libfuse.so.2) and containers
         - fuse-libs
+        # WebP pictures (GNUTUX Store icons and screenshots) in GTK apps
+        - webp-pixbuf-loader
         - distrobox
         # Fonts: Kinoite already has Noto Arabic, Vazirmatn and Liberation
         - amiri-fonts

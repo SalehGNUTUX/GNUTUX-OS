@@ -2,6 +2,34 @@
   {
     "date": "2026-11-30",
     "title": {
+      "ar": "متجر GNUTUX، وشاشة تحميل جديدة",
+      "en": "The GNUTUX Store, and a new loading screen",
+      "fr": "La Boutique GNUTUX, et un nouvel écran de chargement"
+    },
+    "items": {
+      "ar": [
+        "متجر GNUTUX الجديد: كل مشاريع GNUTUX في مكان واحد، من برامج لينكس وتطبيقات الهاتف والويب وأدوات الطرفية، مقسّمة حسب المجال والمنصة، مع الصور والبحث.",
+        "ثبّت برامج لينكس بنقرة دون صلاحيات المدير، بعد التحقق من بصمة كل ملف، ثم حدّثها أو أزلها من المتجر نفسه.",
+        "تطبيقات الهاتف برمز QR تمسحه بكاميرا هاتفك، وتطبيقات الويب تفتحها أو تضيفها إلى قائمة التطبيقات.",
+        "شاشة تحميل سطح المكتب صارت بهوية GNUTUX الذهبية: الشعار والاسم وشريط تقدّم."
+      ],
+      "en": [
+        "The new GNUTUX Store: every GNUTUX project in one place, Linux apps, phone apps, web apps and terminal tools, sorted by topic and platform, with screenshots and search.",
+        "Install Linux apps with one click and without administrator rights, each file checked against its checksum, then update or remove them from the store.",
+        "Phone apps come with a QR code to scan with your phone's camera; web apps open in the browser or go into the application menu.",
+        "The desktop loading screen now wears the GNUTUX gold identity: logo, name and a progress bar."
+      ],
+      "fr": [
+        "La nouvelle Boutique GNUTUX : tous les projets GNUTUX au même endroit, applications Linux, mobiles, web et outils en terminal, classés par thème et par plateforme, avec captures et recherche.",
+        "Installez les applications Linux en un clic, sans droits d'administrateur, chaque fichier vérifié par sa somme de contrôle, puis mettez-les à jour ou supprimez-les depuis la boutique.",
+        "Les applications mobiles ont un code QR à scanner avec l'appareil photo du téléphone ; les applications web s'ouvrent dans le navigateur ou s'ajoutent au menu.",
+        "L'écran de chargement du bureau prend l'identité dorée de GNUTUX : logo, nom et barre de progression."
+      ]
+    }
+  },
+  {
+    "date": "2026-11-30",
+    "title": {
       "ar": "اللغة والخطوط، وقائمة إقلاع جديدة",
       "en": "Language and fonts, and a new boot menu",
       "fr": "Langue et polices, et un nouveau menu de démarrage"
