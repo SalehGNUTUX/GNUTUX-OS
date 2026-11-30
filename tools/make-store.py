@@ -633,7 +633,7 @@ dialog::backdrop { background:rgba(0,0,0,.65); backdrop-filter:blur(4px); }
 .qr { display:flex; gap:14px; align-items:center; margin-top:10px; }
 .qr img { width:120px; height:120px; border-radius:10px; }
 .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
-@media (max-width:640px) { .gal img { height:220px; } .st-grid { grid-template-columns:1fr; } .controls { top:64px; } }
+@media (max-width:640px) { .gal img { height:220px; } .st-grid { grid-template-columns:1fr; } .controls { top:var(--hdr-m,98px); } }
 @media (prefers-reduced-motion:reduce) { .app { transition:none; } }
 """
 
