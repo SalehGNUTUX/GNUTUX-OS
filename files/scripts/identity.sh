@@ -12,6 +12,16 @@ esac
 # NVIDIA images (marker written by recipes/modules/nvidia.yml)
 [ -e /usr/share/gnutux/nvidia ] && VARIANT="${VARIANT} (NVIDIA)"
 GNUTUX_VERSION="$(date -u +%y.%m.%d)"
+# version-floor (optional, YY.MM.DD): an exceptional release numbered ahead of
+# its build date. The higher of the two wins, so the floor stops mattering by
+# itself once the calendar reaches it.
+FLOOR_FILE="$(dirname "${BASH_SOURCE[0]}")/version-floor"
+if [ -f "$FLOOR_FILE" ]; then
+    FLOOR="$(tr -d '[:space:]' < "$FLOOR_FILE")"
+    if [[ "$FLOOR" =~ ^[0-9]{2}\.[0-9]{2}\.[0-9]{2}$ ]] && [[ "$FLOOR" > "$GNUTUX_VERSION" ]]; then
+        GNUTUX_VERSION="$FLOOR"
+    fi
+fi
 echo "${NAME} ${GNUTUX_VERSION} (${EDITION})"
 set_key() {  # set_key FILE KEY VALUE
     if grep -q "^$2=" "$1"; then sed -i "s|^$2=.*|$2=\"$3\"|" "$1"; else echo "$2=\"$3\"" >> "$1"; fi
