@@ -17,15 +17,15 @@ from fa import fa  # noqa: E402  Font Awesome Free icons, inlined
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 REPO = "https://github.com/SalehGNUTUX/GNUTUX-OS"
-ISO_STD = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os/26.12.01/gnutux-os-26.12.01.iso/download"
-ISO_STD_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.12.01"
+ISO_STD = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os/26.12.02/gnutux-os-26.12.02.iso/download"
+ISO_STD_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.12.02"
 SF_FILES = "https://sourceforge.net/projects/gnutux-os/files/"
-ISO_PRO = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/26.12.01/gnutux-os-pro-26.12.01.iso/download"
-ISO_PRO_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-26.12.01"
-ISO_LITE = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/26.12.01/gnutux-os-lite-26.12.01.iso/download"
-ISO_LITE_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-26.12.01"
+ISO_PRO = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/26.12.02/gnutux-os-pro-26.12.02.iso/download"
+ISO_PRO_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-26.12.02"
+ISO_LITE = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/26.12.02/gnutux-os-lite-26.12.02.iso/download"
+ISO_LITE_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-26.12.02"
 LITE_GB = {"ar": "5.2", "en": "5.2"}
-ISO_FILE = "gnutux-os-26.12.01.iso"
+ISO_FILE = "gnutux-os-26.12.02.iso"
 GNUTUX = "https://salehgnutux.github.io/gnutux/"
 LAYOUTS = json.loads((ROOT / "files/system/usr/share/gnutux/layouts/layouts.json").read_text(encoding="utf-8"))
 
@@ -41,7 +41,7 @@ T = {
   "title": "GNUTUX OS — نظام ذري بهوية عربية",
   "desc": "GNUTUX OS توزيعة لينكس ذرية مبنية على Fedora Kinoite وKDE Plasma، بهوية عربية بالأسود والذهبي، للعمل والدراسة والألعاب.",
   "nav": [("#features", "المزايا"), ("#editions", "الإصدارات"), ("#look", "المظهر"), ("#install", "التثبيت"), ("wiki/", "الويكي"), ("store/", "المتجر")],
-  "status": "الإصدار 26.12.01 · نسخة اختبارية متاحة للتجربة",
+  "status": "الإصدار المستقر الأول 26.12.02",
   "hero_title": "GNUTUX OS",
   "hero_sub": "نظام ذري سريع وآمن بهوية عربية، بالأسود والذهبي. مبني على Fedora Kinoite وسطح مكتب KDE Plasma، جاهز للعمل والدراسة والألعاب منذ اللحظة الأولى.",
   "cta_install": "كيف أثبّته؟", "cta_github": "المشروع على GitHub",
@@ -94,12 +94,12 @@ T = {
   "walls": [("GNUTUX-3D", "ثلاثي الأبعاد"), ("GNUTUX", "الذهبي"), ("GNUTUX-Glass-Logo", "زجاجي بالشعار"),
             ("GNUTUX-Glass", "زجاجي"), ("GNUTUX-Arabesque", "أرابيسك"), ("GNUTUX-Waves", "أمواج"), ("GNUTUX-Minimal", "بسيط")],
   "install_title": "التثبيت",
-  "install_status": "ملفات ISO للإصدارات الثلاثة متاحة الآن للتجربة (نسخة اختبارية): أقلع من الملف وجرّب النظام دون تثبيت، ثم ثبّته إن شئت.",
+  "install_status": "الإصدار المستقر 26.12.02 متاح للإصدارات الثلاثة: أقلع من الملف وجرّب النظام دون تثبيت، ثم ثبّته إن شئت.",
   "iso_lite": "تنزيل GNUTUX OS الخفيف ({size} جيجابايت)", "iso_lite_gh": "الخفيف من GitHub (أجزاء)",
   "iso": "تنزيل ISO", "soon": "قريباً",
   "iso_std": "تنزيل GNUTUX OS القياسي (8.0 جيجابايت)", "iso_gh": "القياسي من GitHub (أجزاء)", "sf_files": "كل الملفات على SourceForge",
   "dl_note": "رابط مباشر من SourceForge لملف واحد كامل. تحقق منه بعد التنزيل بملف البصمة SHA-256 المرفق.", "other_ways": "طرق أخرى: أمر واحد، أو تجميع الأجزاء من GitHub", "iso_pro": "تنزيل GNUTUX OS الشامل (8.9 جيجابايت)", "iso_pro_gh": "الشامل من GitHub (أجزاء)", "pro_note": "الإصدار الشامل يثبّت بقية تطبيقاته (Steam وLutris وHeroic وKdenlive وOBS…) من الإنترنت عند أول إقلاع بعد التثبيت.",
-  "iso_note": "نسخة اختبارية: الملف مقسّم إلى خمسة أجزاء لأن GitHub لا يقبل ملفاً أكبر من 2 جيجابايت. نزّل الأجزاء كلها وملف البصمة إلى مجلد واحد، ثم اجمعها وتحقق منها:",
+  "iso_note": "على GitHub، الملف مقسّم إلى أجزاء لأن GitHub لا يقبل ملفاً أكبر من 2 جيجابايت. نزّل الأجزاء كلها وملف البصمة إلى مجلد واحد، ثم اجمعها وتحقق منها:",
   "one_title": "تنزيل وتجميع وتحقق بأمر واحد",
   "one_linux": "على لينكس: الصق هذا الأمر في الطرفية، فينزّل أحدث نسخة ويجمعها ويتحقق منها في المجلد الحالي:",
   "one_win": "على ويندوز: الصق هذا الأمر في PowerShell، فيُحفظ الملف في مجلد التنزيلات:",
@@ -121,7 +121,7 @@ T = {
   "title": "GNUTUX OS — an atomic system with an Arabic identity",
   "desc": "GNUTUX OS is an atomic Linux distribution built on Fedora Kinoite and KDE Plasma, with an Arabic identity in black and gold, for work, study and games.",
   "nav": [("#features", "Features"), ("#editions", "Editions"), ("#look", "Look"), ("#install", "Install"), ("wiki/", "Wiki"), ("store/", "Store")],
-  "status": "Release 26.12.01 · test release available to try",
+  "status": "First stable release 26.12.02",
   "hero_title": "GNUTUX OS",
   "hero_sub": "A fast, safe atomic system with an Arabic identity, in black and gold. Built on Fedora Kinoite and KDE Plasma, ready for work, study and games from the very first boot.",
   "cta_install": "How to install", "cta_github": "Project on GitHub",
@@ -174,12 +174,12 @@ T = {
   "walls": [("GNUTUX-3D", "3D"), ("GNUTUX", "Gold"), ("GNUTUX-Glass-Logo", "Glass logo"),
             ("GNUTUX-Glass", "Glass"), ("GNUTUX-Arabesque", "Arabesque"), ("GNUTUX-Waves", "Waves"), ("GNUTUX-Minimal", "Minimal")],
   "install_title": "Install",
-  "install_status": "The ISOs of all three editions are available to try now (test release): boot one and try the system without installing, then install it if you like.",
+  "install_status": "The stable release 26.12.02 is available for all three editions: boot one and try the system without installing, then install it if you like.",
   "iso_lite": "Download GNUTUX OS Lite ({size} GB)", "iso_lite_gh": "Lite from GitHub (parts)",
   "iso": "Download ISO", "soon": "Soon",
   "iso_std": "Download GNUTUX OS Standard (8.0 GB)", "iso_gh": "Standard from GitHub (parts)", "sf_files": "All files on SourceForge",
   "dl_note": "A direct SourceForge link to one complete file. Verify it after downloading with the SHA-256 checksum file next to it.", "other_ways": "Other ways: one command, or joining the parts from GitHub", "iso_pro": "Download GNUTUX OS Pro (8.9 GB)", "iso_pro_gh": "Pro from GitHub (parts)", "pro_note": "The Pro edition installs its other apps (Steam, Lutris, Heroic, Kdenlive, OBS...) from the internet at the first boot after installation.",
-  "iso_note": "Test release: the file is split into five parts because GitHub accepts files up to 2 GB. Download every part and the checksum file into one folder, then join and verify them:",
+  "iso_note": "On GitHub the file is split into parts because GitHub accepts files up to 2 GB. Download every part and the checksum file into one folder, then join and verify them:",
   "one_title": "Download, join and verify in one command",
   "one_linux": "On Linux: paste this command in a terminal; it downloads the newest version, joins and verifies it in the current folder:",
   "one_win": "On Windows: paste this command in PowerShell; the file is saved in your Downloads folder:",
