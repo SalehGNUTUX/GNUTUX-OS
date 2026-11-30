@@ -139,13 +139,13 @@ CATEGORIES = [  # id, icon, ar, en, fr (same order and ids as tools/make-store.p
     ("islamic", "starred-symbolic", "إسلاميات وقرآن", "Islamic & Quran", "Islam et Coran"),
     ("education", "accessories-dictionary-symbolic", "تعليم وأطفال", "Learning & kids", "Éducation et enfants"),
     ("media", "multimedia-player-symbolic", "وسائط وتنزيل", "Media & downloads", "Médias et téléchargements"),
-    ("productivity", "x-office-document-symbolic", "إنتاجية وأعمال", "Productivity & business", "Productivité et commerce"),
-    ("internet", "web-browser-symbolic", "إنترنت ومواقع", "Internet & websites", "Internet et sites"),
+    ("productivity", "applications-office-symbolic", "إنتاجية وأعمال", "Productivity & business", "Productivité et commerce"),
+    ("internet", "globe-symbolic", "إنترنت ومواقع", "Internet & websites", "Internet et sites"),
     ("network", "network-wired-symbolic", "شبكات", "Networking", "Réseau"),
     ("system", "emblem-system-symbolic", "أدوات النظام", "System tools", "Outils système"),
     ("utilities", "applications-utilities-symbolic", "أدوات متنوعة", "Utilities", "Utilitaires"),
 ]
-PLAT_ICONS = {"desktop": "computer-symbolic", "android": "phone-symbolic", "web": "web-browser-symbolic",
+PLAT_ICONS = {"desktop": "computer-symbolic", "android": "phone-symbolic", "web": "globe-symbolic",
               "cli": "utilities-terminal-symbolic"}
 MENU_CATS = {"islamic": "Education;", "education": "Education;", "media": "AudioVideo;", "productivity": "Office;",
              "internet": "Network;", "network": "Network;", "system": "System;", "utilities": "Utility;"}
@@ -181,6 +181,8 @@ button.card:hover { border-color: #D9AA2A; background-color: rgba(48,42,28,0.65)
 .sec-title { color: #EED229; font-weight: 800; font-size: 13pt; }
 .app-name { font-weight: 700; font-size: 11.5pt; }
 .muted { color: #A39C8A; }
+.edition-pill { background: linear-gradient(180deg, #EED229, #D9AA2A); color: #120E05; font-weight: 800;
+                border-radius: 999px; padding: 2px 16px; margin-top: 2px; }
 .pill { color: #EED229; border: 1px solid rgba(217,170,42,0.40); border-radius: 999px; padding: 0 8px; font-size: 8.5pt; }
 .pill-on { background: #D9AA2A; color: #120E05; border-radius: 999px; padding: 0 8px; font-size: 8.5pt; font-weight: 700; }
 .pill-up { background: rgba(39,174,96,0.85); color: #04140A; border-radius: 999px; padding: 0 8px; font-size: 8.5pt; font-weight: 700; }
@@ -216,6 +218,22 @@ def lang():
 
 
 L = lang()
+
+
+def edition():
+    """The installed GNUTUX OS edition (lite, standard, pro), or None outside GNUTUX OS."""
+    try:
+        with open("/usr/share/gnutux/edition", encoding="utf-8") as f:
+            val = f.read().strip()
+    except OSError:
+        return None
+    return val if val in ("lite", "pro") else "standard"
+
+
+EDITION = edition()
+EDITION_WORDS = {"ar": {"lite": "خفيف", "standard": "قياسي", "pro": "شامل"},
+                 "en": {"lite": "Lite", "standard": "Standard", "pro": "Pro"},
+                 "fr": {"lite": "Lite", "standard": "Standard", "pro": "Pro"}}
 
 
 def tr(key, **kw):
@@ -461,6 +479,11 @@ class Store(Adw.Application):
         logo.set_margin_top(22)
         side.append(logo)
         side.append(label(tr("title"), "page-title", xalign=0.5))
+        if EDITION:  # the edition (Lite / Standard / Pro) under the name and logo
+            words = EDITION_WORDS.get(L, EDITION_WORDS["en"])
+            pill = label(f"GNUTUX OS · {words[EDITION]}", "edition-pill", xalign=0.5)
+            pill.set_halign(Gtk.Align.CENTER)
+            side.append(pill)
         side.append(label(tr("sub"), "muted", xalign=0.5))
         side.append(Gtk.Box(height_request=8))
         self.side_keys = ["all", "installed", "updates"] + [c[0] for c in CATEGORIES]
@@ -468,7 +491,7 @@ class Store(Adw.Application):
         self.side.add_css_class("navigation-sidebar")
         self.counts = {}
         rows = [("all", "view-app-grid-symbolic", tr("all")), ("installed", "object-select-symbolic", tr("installed")),
-                ("updates", "software-update-available-symbolic", tr("updates"))]
+                ("updates", "system-software-update-symbolic", tr("updates"))]
         rows += [(cid, icon, cat_name(cid)) for cid, icon, *_ in CATEGORIES]
         for key, icon, text in rows:
             box = Gtk.Box(spacing=10)

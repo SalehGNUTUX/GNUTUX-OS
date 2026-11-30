@@ -338,6 +338,8 @@ CSS = """
 .gold-title { color: #EED229; font-weight: 800; font-size: 26pt; }
 .page-title { color: #EED229; font-weight: 800; font-size: 18pt; }
 .muted { color: #A39C8A; }
+.edition-pill { background: linear-gradient(180deg, #EED229, #D9AA2A); color: #120E05; font-weight: 800;
+                border-radius: 999px; padding: 2px 16px; margin-top: 2px; }
 .news-date { color: #D9AA2A; font-weight: 700; }
 .badge { background: #D9AA2A; color: #120E05; border-radius: 999px; padding: 1px 10px; font-weight: 700; font-size: 9pt; }
 .app-name { font-weight: 700; }
@@ -386,6 +388,9 @@ EDITION_NAMES = {
     "fr": {"lite": "GNUTUX OS Lite", "standard": "GNUTUX OS", "pro": "GNUTUX OS Pro"},
 }
 OS_NAME = EDITION_NAMES[L][EDITION]
+EDITION_WORDS = {"ar": {"lite": "خفيف", "standard": "قياسي", "pro": "شامل"},
+                 "en": {"lite": "Lite", "standard": "Standard", "pro": "Pro"},
+                 "fr": {"lite": "Lite", "standard": "Standard", "pro": "Pro"}}
 
 
 def tr(key, **kw):
@@ -697,7 +702,7 @@ class Welcome(Adw.Application):
             ("home", tr("home"), "go-home-symbolic", self.build_home),
             ("news", tr("news"), "starred-symbolic", self.build_news),
             ("apps", tr("apps"), "view-app-grid-symbolic", lambda: self.build_apps("apps", tr("apps"), tr("apps_sub"))),
-            ("games", tr("games") if EDITION == "pro" else tr("games_std"), "input-gaming-symbolic", self.build_games),
+            ("games", tr("games") if EDITION == "pro" else tr("games_std"), "input-gamepad-symbolic", self.build_games),
             ("system", tr("system"), "emblem-system-symbolic", self.build_system),
         ]
         pages.insert(4, ("hardware", tr("hardware"), "computer-symbolic", self.build_hardware))
@@ -705,7 +710,7 @@ class Welcome(Adw.Application):
                          self.build_customize))
         # live session: both pages explain they come after installing
         pages.insert(4, ("bundles", tr("bundles"), "list-add-symbolic", self.build_bundles))
-        pages.insert(5, ("editions", tr("editions"), "view-paged-symbolic", self.build_editions))
+        pages.insert(5, ("editions", tr("editions"), "view-pages-overview-symbolic", self.build_editions))
         pages.insert([k for k, *_ in pages].index("customize") + 1,
                      ("language", tr("language"), "preferences-desktop-locale-symbolic", self.build_language))
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, hexpand=True, vexpand=True)
@@ -729,7 +734,11 @@ class Welcome(Adw.Application):
         logo.set_pixel_size(72)
         logo.set_margin_top(24)
         side.append(logo)
-        side.append(label(OS_NAME, "page-title", xalign=0.5))
+        side.append(label("GNUTUX OS", "page-title", xalign=0.5))
+        # the edition (Lite / Standard / Pro) right under the name and logo
+        pill = label(EDITION_WORDS[L][EDITION], "edition-pill", xalign=0.5)
+        pill.set_halign(Gtk.Align.CENTER)
+        side.append(pill)
         if self.version:
             side.append(label(tr("version", v=self.version), "muted", xalign=0.5))
         side.append(Gtk.Box(height_request=12))
@@ -792,7 +801,7 @@ class Welcome(Adw.Application):
         grid = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, max_children_per_line=3,
                            min_children_per_line=1, column_spacing=12, row_spacing=12, homogeneous=True)
         for key, icon in (("news", "starred-symbolic"), ("apps", "view-app-grid-symbolic"),
-                          ("games", "input-gaming-symbolic")):
+                          ("games", "input-gamepad-symbolic")):
             title = tr(key) if key != "games" or EDITION == "pro" else tr("games_std")
             btn = Gtk.Button()
             btn.add_css_class("glass-btn")
@@ -826,7 +835,7 @@ class Welcome(Adw.Application):
     def install_button(self):
         btn = Gtk.Button(halign=Gtk.Align.CENTER)
         inner = Gtk.Box(spacing=10, margin_start=10, margin_end=10, margin_top=4, margin_bottom=4)
-        inner.append(Gtk.Image.new_from_icon_name("system-software-install-symbolic"))
+        inner.append(Gtk.Image.new_from_icon_name("install-symbolic"))
         inner.append(label(tr("install"), wrap=False))
         btn.set_child(inner)
         btn.add_css_class("gold")
