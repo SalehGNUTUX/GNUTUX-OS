@@ -14,15 +14,15 @@
 
 ‏**GNUTUX OS** توزيعة غنو/لينكس **ذرية** مبنية على **Fedora Kinoite 45** وسطح مكتب **KDE Plasma**، بهوية عربية بالأسود والذهبي، من [مشاريع غنوتوكس](https://salehgnutux.github.io/gnutux/). تُبنى بأداة [BlueBuild](https://blue-build.org/).
 
-> **حالة المشروع:** الإصدار المستقر الأول **26.12.02** متاح للإصدارات الثلاثة (الخفيف والقياسي والشامل)، والصور السبع تُبنى تلقائياً مرتين في الأسبوع فتصل التحديثات إلى الأجهزة المثبّتة. الموقع: [salehgnutux.github.io/GNUTUX-OS](https://salehgnutux.github.io/GNUTUX-OS/)، والتفاصيل في [PLAN-AR.md](PLAN-AR.md). لاختبار التوزيعة في جهاز افتراضي، اتبع [صفحة الويكي](https://salehgnutux.github.io/GNUTUX-OS/wiki/Testing-in-a-VM.html). وكل مشاريع GNUTUX في [متجر GNUTUX](https://salehgnutux.github.io/GNUTUX-OS/store/).
+> **حالة المشروع:** الإصدار المستقر **سلا 12.2026** متاح للإصدارات الثلاثة (الخفيف والقياسي والشامل). كل إصدار يحمل اسم مدينة مع شهره وسنته، والتجريبية تحمل الاسم نفسه مع «ألفا» أو «بيتا». والصور السبع تُبنى تلقائياً مرتين في الأسبوع، فيحدّث النظام المثبّت نفسه وينتقل إلى الإصدارات الجديدة دون ملف تثبيت جديد، مع إشعار حين يجهز التحديث. الموقع: [salehgnutux.github.io/GNUTUX-OS](https://salehgnutux.github.io/GNUTUX-OS/)، والتفاصيل في [PLAN-AR.md](PLAN-AR.md). لاختبار التوزيعة في جهاز افتراضي، اتبع [صفحة الويكي](https://salehgnutux.github.io/GNUTUX-OS/wiki/Testing-in-a-VM.html). وكل مشاريع GNUTUX في [متجر GNUTUX](https://salehgnutux.github.io/GNUTUX-OS/store/).
 
 ### التنزيل
 
 ‏**ملفات ISO** (الإصدار المستقر):
 
-- ‏**الخفيف** (5.2 جيجابايت): [تنزيل مباشر من SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/26.12.02/gnutux-os-lite-26.12.02.iso/download)، أو [من GitHub مقسّماً](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-26.12.02).
-- ‏**القياسي** (8.0 جيجابايت): [تنزيل مباشر من SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os/26.12.02/gnutux-os-26.12.02.iso/download)، أو [من GitHub مقسّماً](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.12.02).
-- ‏**الشامل** (8.9 جيجابايت): [تنزيل مباشر من SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/26.12.02/gnutux-os-pro-26.12.02.iso/download)، أو [من GitHub مقسّماً](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-26.12.02).
+- ‏**الخفيف** (5.2 جيجابايت): [تنزيل مباشر من SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/sale-12.2026/gnutux-os-lite-sale-12.2026.iso/download)، أو [من GitHub مقسّماً](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-sale-12.2026).
+- ‏**القياسي** (8.0 جيجابايت): [تنزيل مباشر من SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os/sale-12.2026/gnutux-os-sale-12.2026.iso/download)، أو [من GitHub مقسّماً](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-sale-12.2026).
+- ‏**الشامل** (8.9 جيجابايت): [تنزيل مباشر من SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/sale-12.2026/gnutux-os-pro-sale-12.2026.iso/download)، أو [من GitHub مقسّماً](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-sale-12.2026).
 
 ### الإصدارات الثلاثة
 
@@ -138,15 +138,15 @@ rpm-ostree rebase ostree-image-signed:docker://ghcr.io/salehgnutux/gnutux-os-pro
 
 **GNUTUX OS** is an **atomic** GNU/Linux distribution built on **Fedora Kinoite 45** and the **KDE Plasma** desktop, with an Arabic identity in black and gold, from the [GNUTUX projects](https://salehgnutux.github.io/gnutux/). It is built with [BlueBuild](https://blue-build.org/).
 
-> **Project status:** the first stable release, **26.12.02**, is available for the three editions (Lite, Standard and Pro), and the seven images are rebuilt automatically twice a week, so installed systems keep getting updates. Website: [salehgnutux.github.io/GNUTUX-OS](https://salehgnutux.github.io/GNUTUX-OS/en/); details (in Arabic) in [PLAN-AR.md](PLAN-AR.md). To test it in a virtual machine, follow [the wiki page](https://salehgnutux.github.io/GNUTUX-OS/en/wiki/Testing-in-a-VM.html). Every GNUTUX project is in the [GNUTUX Store](https://salehgnutux.github.io/GNUTUX-OS/en/store/).
+> **Project status:** the stable release **Salé 12.2026** is available for the three editions (Lite, Standard and Pro). Each release is named after a city with its month and year; test releases keep the name with "Alpha" or "Beta". The seven images are rebuilt automatically twice a week, so an installed system updates itself and moves to new releases without a new ISO, with a notification when an update is ready. Website: [salehgnutux.github.io/GNUTUX-OS](https://salehgnutux.github.io/GNUTUX-OS/en/); details (in Arabic) in [PLAN-AR.md](PLAN-AR.md). To test it in a virtual machine, follow [the wiki page](https://salehgnutux.github.io/GNUTUX-OS/en/wiki/Testing-in-a-VM.html). Every GNUTUX project is in the [GNUTUX Store](https://salehgnutux.github.io/GNUTUX-OS/en/store/).
 
 ### Download
 
 **ISO images** (stable release):
 
-- **Lite** (5.2 GB): [direct download from SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/26.12.02/gnutux-os-lite-26.12.02.iso/download), or [from GitHub in parts](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-26.12.02).
-- **Standard** (8.0 GB): [direct download from SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os/26.12.02/gnutux-os-26.12.02.iso/download), or [from GitHub in parts](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.12.02).
-- **Pro** (8.9 GB): [direct download from SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/26.12.02/gnutux-os-pro-26.12.02.iso/download), or [from GitHub in parts](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-26.12.02).
+- **Lite** (5.2 GB): [direct download from SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/sale-12.2026/gnutux-os-lite-sale-12.2026.iso/download), or [from GitHub in parts](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-sale-12.2026).
+- **Standard** (8.0 GB): [direct download from SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os/sale-12.2026/gnutux-os-sale-12.2026.iso/download), or [from GitHub in parts](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-sale-12.2026).
+- **Pro** (8.9 GB): [direct download from SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/sale-12.2026/gnutux-os-pro-sale-12.2026.iso/download), or [from GitHub in parts](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-sale-12.2026).
 
 ### Three editions
 

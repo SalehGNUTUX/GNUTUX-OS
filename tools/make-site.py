@@ -17,15 +17,15 @@ from fa import fa  # noqa: E402  Font Awesome Free icons, inlined
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 REPO = "https://github.com/SalehGNUTUX/GNUTUX-OS"
-ISO_STD = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os/26.12.02/gnutux-os-26.12.02.iso/download"
-ISO_STD_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-26.12.02"
+ISO_STD = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os/sale-12.2026/gnutux-os-sale-12.2026.iso/download"
+ISO_STD_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-sale-12.2026"
 SF_FILES = "https://sourceforge.net/projects/gnutux-os/files/"
-ISO_PRO = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/26.12.02/gnutux-os-pro-26.12.02.iso/download"
-ISO_PRO_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-26.12.02"
-ISO_LITE = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/26.12.02/gnutux-os-lite-26.12.02.iso/download"
-ISO_LITE_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-26.12.02"
+ISO_PRO = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/sale-12.2026/gnutux-os-pro-sale-12.2026.iso/download"
+ISO_PRO_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-sale-12.2026"
+ISO_LITE = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/sale-12.2026/gnutux-os-lite-sale-12.2026.iso/download"
+ISO_LITE_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-sale-12.2026"
 LITE_GB = {"ar": "5.2", "en": "5.2"}
-ISO_FILE = "gnutux-os-26.12.02.iso"
+ISO_FILE = "gnutux-os-sale-12.2026.iso"
 GNUTUX = "https://salehgnutux.github.io/gnutux/"
 LAYOUTS = json.loads((ROOT / "files/system/usr/share/gnutux/layouts/layouts.json").read_text(encoding="utf-8"))
 
@@ -41,14 +41,14 @@ T = {
   "title": "GNUTUX OS — نظام ذري بهوية عربية",
   "desc": "GNUTUX OS توزيعة لينكس ذرية مبنية على Fedora Kinoite وKDE Plasma، بهوية عربية بالأسود والذهبي، للعمل والدراسة والألعاب.",
   "nav": [("#features", "المزايا"), ("#editions", "الإصدارات"), ("#look", "المظهر"), ("#install", "التثبيت"), ("wiki/", "الويكي"), ("store/", "المتجر")],
-  "status": "الإصدار المستقر الأول 26.12.02",
+  "status": "الإصدار المستقر: سلا 12.2026",
   "hero_title": "GNUTUX OS",
   "hero_sub": "نظام ذري سريع وآمن بهوية عربية، بالأسود والذهبي. مبني على Fedora Kinoite وسطح مكتب KDE Plasma، جاهز للعمل والدراسة والألعاب منذ اللحظة الأولى.",
   "cta_install": "كيف أثبّته؟", "cta_github": "المشروع على GitHub",
   "features_title": "لماذا GNUTUX OS؟",
   "features": [
     ("shield-halved", "ذري لا ينكسر", "النظام صورة واحدة كاملة لا تُعدَّل أجزاؤها. وإذا ظهرت مشكلة بعد تحديث، تختار النسخة السابقة من قائمة الإقلاع."),
-    ("rotate", "تحديث بلا انتظار", "يُجهَّز التحديث في الخلفية، ويُطبَّق عند إعادة التشغيل التالية العادية، دون شاشة تثبيت ولا انتظار."),
+    ("rotate", "يحدّث نفسه", "كل تحديث وكل إصدار جديد يُنزَّل في الخلفية دون ملف تثبيت جديد، ويصلك إشعار حين يجهز، فيُطبَّق عند إعادة التشغيل التالية دون شاشة تثبيت ولا انتظار. وتختار من شاشة الترحيب قناة المستقر أو بيتا."),
     ("moon", "هوية عربية كاملة", "قائمة إقلاع وشاشة إقلاع وشاشة دخول GNUTUX وسطح مكتب بالأسود والذهبي، ولوحة المفاتيح العربية جاهزة بجانب لوحتك (Alt+Shift)."),
     ("font", "خط عربي وأرقام مغربية", "الخط العربي الافتراضي Markazi Text، ومعه Cairo وTajawal وAlmarai مضمّنة في النظام، والأرقام 0123456789 افتراضياً في الواجهة العربية."),
     ("bag-shopping", "متجر GNUTUX", "كل مشاريع GNUTUX في متجر واحد داخل النظام وعلى الموقع: برامج لينكس تُثبَّت وتُحدَّث بنقرة ويُتحقَّق من بصمتها، وتطبيقات الهاتف برمز QR، وتطبيقات الويب في القائمة."),
@@ -56,6 +56,7 @@ T = {
     ("gamepad", "ألعاب وبرامج ويندوز", "Steam وProton وLutris وHeroic وWine 11 مع DXVK وMangoHud وGamescope، بإعدادات جاهزة."),
     ("android:brands", "تطبيقات أندرويد", "Waydroid يُجهَّز تلقائياً عند أول إقلاع، ومعه متجر F-Droid."),
     ("microchip", "العتاد والتعريفات", "أداة تعرض كل قطعة في جهازك وتعريفها (حرّ أو مغلق)، وتثبّت تعريف NVIDIA المناسب لبطاقتك بنقرة."),
+    ("terminal", "طرفية جاهزة", "طرفية Konsole بمظهر GNUTUX الأسود والذهبي، وسطر أوامر Powerline يعرض المجلد وحالة Git والأوامر بوضوح."),
     ("display", "تخصيص KDE جاهز", "سبعة أنماط مكتملة لسطح المكتب بألوان GNUTUX، والعصري هو الافتراضي. في كل شريط علوي القائمة الشاملة، وفي كل نمط قائمة GNUTUX وبرامجك المثبّتة. ومعها مجموعة خلفيات خاصة."),
   ],
   "apps_title": "برامج GNUTUX مدمجة",
@@ -94,7 +95,7 @@ T = {
   "walls": [("GNUTUX-3D", "ثلاثي الأبعاد"), ("GNUTUX", "الذهبي"), ("GNUTUX-Glass-Logo", "زجاجي بالشعار"),
             ("GNUTUX-Glass", "زجاجي"), ("GNUTUX-Arabesque", "أرابيسك"), ("GNUTUX-Waves", "أمواج"), ("GNUTUX-Minimal", "بسيط")],
   "install_title": "التثبيت",
-  "install_status": "الإصدار المستقر 26.12.02 متاح للإصدارات الثلاثة: أقلع من الملف وجرّب النظام دون تثبيت، ثم ثبّته إن شئت.",
+  "install_status": "الإصدار المستقر «سلا 12.2026» متاح للإصدارات الثلاثة: أقلع من الملف وجرّب النظام دون تثبيت، ثم ثبّته إن شئت. كل إصدار يحمل اسم مدينة مع شهره وسنته، والنظام المثبّت ينتقل إلى الإصدارات الجديدة بالتحديث التلقائي دون إعادة تثبيت.",
   "iso_lite": "تنزيل GNUTUX OS الخفيف ({size} جيجابايت)", "iso_lite_gh": "الخفيف من GitHub (أجزاء)",
   "iso": "تنزيل ISO", "soon": "قريباً",
   "iso_std": "تنزيل GNUTUX OS القياسي (8.0 جيجابايت)", "iso_gh": "القياسي من GitHub (أجزاء)", "sf_files": "كل الملفات على SourceForge",
@@ -121,14 +122,14 @@ T = {
   "title": "GNUTUX OS — an atomic system with an Arabic identity",
   "desc": "GNUTUX OS is an atomic Linux distribution built on Fedora Kinoite and KDE Plasma, with an Arabic identity in black and gold, for work, study and games.",
   "nav": [("#features", "Features"), ("#editions", "Editions"), ("#look", "Look"), ("#install", "Install"), ("wiki/", "Wiki"), ("store/", "Store")],
-  "status": "First stable release 26.12.02",
+  "status": "Stable release: Salé 12.2026",
   "hero_title": "GNUTUX OS",
   "hero_sub": "A fast, safe atomic system with an Arabic identity, in black and gold. Built on Fedora Kinoite and KDE Plasma, ready for work, study and games from the very first boot.",
   "cta_install": "How to install", "cta_github": "Project on GitHub",
   "features_title": "Why GNUTUX OS?",
   "features": [
     ("shield-halved", "Atomic and unbreakable", "The system is one complete image that is never changed piece by piece. If an update causes trouble, pick the previous version in the boot menu."),
-    ("rotate", "Updates with no waiting", "Updates are prepared in the background and apply at your next normal restart: no install screen, no waiting."),
+    ("rotate", "It updates itself", "Every update and every new release downloads in the background, with no new ISO; a notification tells you when it is ready, and it applies at your next restart with no install screen and no waiting. Pick the stable or beta channel in the welcome app."),
     ("moon", "A full Arabic identity", "Boot menu, boot splash, GNUTUX login splash and desktop in black and gold, with the Arabic keyboard ready next to yours (Alt+Shift)."),
     ("font", "Arabic font and Western digits", "Markazi Text is the default Arabic font, with Cairo, Tajawal and Almarai bundled, and the Arabic interface shows the digits 0123456789 by default."),
     ("bag-shopping", "GNUTUX Store", "Every GNUTUX project in one store, in the system and on the website: Linux apps installed and updated in one click with their checksum verified, phone apps by QR code, and web apps in the menu."),
@@ -136,6 +137,7 @@ T = {
     ("gamepad", "Games and Windows programs", "Steam, Proton, Lutris, Heroic and Wine 11 with DXVK, MangoHud and Gamescope, already configured."),
     ("android:brands", "Android apps", "Waydroid sets itself up on first boot, with the F-Droid store."),
     ("microchip", "Hardware and drivers", "A tool that shows every part of your computer and its driver (free or proprietary), and installs the right NVIDIA driver in one click."),
+    ("terminal", "A ready terminal", "Konsole in the GNUTUX black and gold, with a Powerline prompt that shows the folder, the Git state and your commands clearly."),
     ("display", "KDE, customized", "Seven complete desktop layouts in the GNUTUX colors, with Modern as the default. Every top bar has the global menu, and every layout has the GNUTUX menu and your pinned apps. Plus a wallpaper collection."),
   ],
   "apps_title": "GNUTUX apps built in",
@@ -174,7 +176,7 @@ T = {
   "walls": [("GNUTUX-3D", "3D"), ("GNUTUX", "Gold"), ("GNUTUX-Glass-Logo", "Glass logo"),
             ("GNUTUX-Glass", "Glass"), ("GNUTUX-Arabesque", "Arabesque"), ("GNUTUX-Waves", "Waves"), ("GNUTUX-Minimal", "Minimal")],
   "install_title": "Install",
-  "install_status": "The stable release 26.12.02 is available for all three editions: boot one and try the system without installing, then install it if you like.",
+  "install_status": "The stable release \"Salé 12.2026\" is available for all three editions: boot one and try the system without installing, then install it if you like. Each release is named after a city with its month and year, and an installed system moves to new releases through automatic updates, without reinstalling.",
   "iso_lite": "Download GNUTUX OS Lite ({size} GB)", "iso_lite_gh": "Lite from GitHub (parts)",
   "iso": "Download ISO", "soon": "Soon",
   "iso_std": "Download GNUTUX OS Standard (8.0 GB)", "iso_gh": "Standard from GitHub (parts)", "sf_files": "All files on SourceForge",

@@ -84,7 +84,7 @@ Then log out and back in.
 ## Verify the file before booting
 
 ```
-sha256sum gnutux-os-lite-26.12.02.iso
+sha256sum gnutux-os-lite-sale-12.2026.iso
 ```
 
 Compare the result with the `.sha256` file published with the release. The `get-iso.sh` download script does this check for you.
