@@ -16,6 +16,7 @@ import os
 import shutil
 import subprocess
 import sys
+import threading
 
 import gi
 
@@ -64,6 +65,16 @@ UI = {
     "ar": {
         "title": "مرحباً بك في {name}",
         "version": "الإصدار {v}",
+        "updates": "التحديثات", "updates_sub": "يحدّث GNUTUX OS نفسه: ينزّل كل بناء جديد في الخلفية، ويصبح فعّالاً عند إعادة التشغيل التالية، دون إعادة تنزيل ملف التثبيت.",
+        "up_current": "الإصدار الحالي", "up_build": "البناء {b}", "up_checking": "جارٍ الفحص…",
+        "up_ready": "جاهز للتطبيق: {name} (البناء {b}). أعد التشغيل ليصبح فعّالاً.", "up_new_release": "إصدار جديد جاهز: {name}. أعد التشغيل للانتقال إليه.",
+        "up_none": "نظامك محدّث. يبحث النظام عن التحديثات وينزّلها تلقائياً.", "up_unknown": "تعذّر معرفة حالة التحديثات.",
+        "up_check": "ابحث عن تحديث الآن", "up_restart": "أعد التشغيل الآن", "up_working": "جارٍ البحث والتنزيل… قد يستغرق ذلك دقائق.",
+        "up_failed": "تعذّر التحديث: {e}", "up_channel": "قناة التحديثات", "up_stable": "مستقر", "up_beta": "بيتا (تجريبي)",
+        "up_channel_note": "قناة بيتا تجرّب الإصدار القادم قبل صدوره، وقد تحمل أخطاء. يمكنك العودة إلى المستقر في أي وقت، والإصدار السابق يبقى في قائمة الإقلاع.",
+        "up_switch": "انتقل إلى هذه القناة", "up_switched": "جُهّز الانتقال. أعد التشغيل ليصبح فعّالاً.",
+        "up_apps": "تطبيقات Flatpak تُحدَّث تلقائياً كل يوم، ويمكنك رؤيتها في Discover.", "up_discover": "افتح Discover",
+        "up_live": "التحديثات تعمل بعد تثبيت النظام.", "ch_alpha": "ألفا", "ch_beta": "بيتا",
         "intro": "نظام ذري سريع وآمن، بهوية عربية، جاهز للعمل والدراسة والألعاب منذ اللحظة الأولى.",
         "home": "البداية", "news": "ما الجديد", "apps": "برامج GNUTUX",
         "games": "الألعاب والإنتاج", "system": "النظام والمساعدة",
@@ -72,7 +83,7 @@ UI = {
         "apps_sub": "برامج GNUTUX المثبّتة مسبقاً.", "store_card": "كل مشاريع GNUTUX الأخرى، من برامج لينكس وتطبيقات الهاتف والويب، في متجر GNUTUX: تثبيت بنقرة وتحديث وإزالة، دون صلاحيات المدير.", "store_open": "افتح متجر GNUTUX", "extras": "برامج أخرى مدمجة (مشاريع مستقلة)",
         "games_sub": "ألعاب Steam وبرامج ويندوز وبرامج الإنتاج، تعمل مباشرة بإعدادات جاهزة.",
         "system_sub": "التحديثات والإعدادات والمساعدة.",
-        "open": "فتح", "installing": "قيد التثبيت…", "unavailable": "غير متاح", "refresh": "تحديث القائمة",
+        "open": "فتح", "installing": "قيد التثبيت…", "after_install": "بعد تثبيت النظام", "unavailable": "غير متاح", "refresh": "تحديث القائمة",
         "tips": "نصائح",
         "tip_games": "ضع ألعابك في هذا المجلد أو على قرص آخر، فكل مشغّلات الألعاب تصل إليها:",
         "tip_mango": "لعرض معدل الإطارات في لعبة Steam، اكتب في خيارات التشغيل:",
@@ -84,7 +95,7 @@ UI = {
         "customize": "التخصيص",
         "customize_sub": "أنماط جاهزة لسطح المكتب بألوان GNUTUX، وخلفيات بالأسود والذهبي. التطبيق فوري، ويمكنك التغيير في أي وقت.",
         "layouts": "أنماط سطح المكتب", "wallpapers": "الخلفيات",
-        "apply": "تطبيق", "applied": "طُبّق ✓", "apply_failed": "تعذّر التطبيق",
+        "apply": "تطبيق", "applied": "مطبَّق حالياً ✓", "apply_failed": "تعذّر التطبيق",
         "layout_note": "يعيد التطبيق ترتيب الألواح فقط، وتبقى برامجك وملفاتك كما هي. القائمة الشاملة في الأشرطة العلوية تعرض قوائم البرامج التي تدعمها (مثل برامج KDE)، للنوافذ التي تُفتح بعد التطبيق.",
         "hardware": "العتاد والتعريفات",
         "hw_sub": "ما في جهازك، والتعريف الذي يعمل لكل قطعة: حرّ أو مغلق، وما يمكن إضافته.",
@@ -144,6 +155,16 @@ UI = {
     "en": {
         "title": "Welcome to {name}",
         "version": "Version {v}",
+        "updates": "Updates", "updates_sub": "GNUTUX OS updates itself: every new build is downloaded in the background and becomes active at the next restart, without downloading the ISO again.",
+        "up_current": "Current release", "up_build": "Build {b}", "up_checking": "Checking…",
+        "up_ready": "Ready: {name} (build {b}). Restart to make it active.", "up_new_release": "New release ready: {name}. Restart to move to it.",
+        "up_none": "Your system is up to date. Updates are found and downloaded automatically.", "up_unknown": "Could not read the update state.",
+        "up_check": "Check for an update now", "up_restart": "Restart now", "up_working": "Checking and downloading… this can take minutes.",
+        "up_failed": "Update failed: {e}", "up_channel": "Update channel", "up_stable": "Stable", "up_beta": "Beta (testing)",
+        "up_channel_note": "The beta channel tries the next release before it comes out and may have bugs. You can go back to stable at any time; the previous system stays in the boot menu.",
+        "up_switch": "Switch to this channel", "up_switched": "The switch is ready. Restart to make it active.",
+        "up_apps": "Flatpak apps are updated automatically every day; you can see them in Discover.", "up_discover": "Open Discover",
+        "up_live": "Updates work once the system is installed.", "ch_alpha": "Alpha", "ch_beta": "Beta",
         "intro": "A fast, safe atomic system, ready for work, study and games from the very first boot.",
         "home": "Start", "news": "What's new", "apps": "GNUTUX apps",
         "games": "Games and production", "system": "System and help",
@@ -152,7 +173,7 @@ UI = {
         "apps_sub": "GNUTUX apps installed out of the box.", "store_card": "Every other GNUTUX project, Linux, phone and web apps, is in the GNUTUX Store: one-click install, updates and removal, without administrator rights.", "store_open": "Open the GNUTUX Store", "extras": "Other built-in apps (independent projects)",
         "games_sub": "Steam games, Windows programs and production apps work straight away, already configured.",
         "system_sub": "Updates, settings and help.",
-        "open": "Open", "installing": "Installing…", "unavailable": "Unavailable", "refresh": "Refresh",
+        "open": "Open", "installing": "Installing…", "after_install": "After installing", "unavailable": "Unavailable", "refresh": "Refresh",
         "tips": "Tips",
         "tip_games": "Keep games in this folder or on another drive; every game launcher can reach them:",
         "tip_mango": "To show the frame rate in a Steam game, set its launch options to:",
@@ -164,7 +185,7 @@ UI = {
         "customize": "Customize",
         "customize_sub": "Ready-made desktop layouts in the GNUTUX colors, and black and gold wallpapers. Applied instantly; change any time.",
         "layouts": "Desktop layouts", "wallpapers": "Wallpapers",
-        "apply": "Apply", "applied": "Applied ✓", "apply_failed": "Could not apply",
+        "apply": "Apply", "applied": "Current ✓", "apply_failed": "Could not apply",
         "layout_note": "Applying only rearranges the panels; your apps and files stay as they are. The global menu in top bars shows the menus of the apps that support it (such as KDE apps), for windows opened after applying.",
         "hardware": "Hardware and drivers",
         "hw_sub": "What is in your computer, the driver each part uses (free or proprietary), and what you can add.",
@@ -224,6 +245,16 @@ UI = {
     "fr": {
         "title": "Bienvenue dans {name}",
         "version": "Version {v}",
+        "updates": "Mises à jour", "updates_sub": "GNUTUX OS se met à jour tout seul : chaque nouvelle version est téléchargée en arrière-plan et devient active au redémarrage suivant, sans retélécharger l'ISO.",
+        "up_current": "Version actuelle", "up_build": "Build {b}", "up_checking": "Vérification…",
+        "up_ready": "Prête : {name} (build {b}). Redémarrez pour l'activer.", "up_new_release": "Nouvelle version prête : {name}. Redémarrez pour y passer.",
+        "up_none": "Votre système est à jour. Les mises à jour sont trouvées et téléchargées automatiquement.", "up_unknown": "État des mises à jour illisible.",
+        "up_check": "Chercher une mise à jour", "up_restart": "Redémarrer", "up_working": "Recherche et téléchargement… cela peut prendre quelques minutes.",
+        "up_failed": "Échec de la mise à jour : {e}", "up_channel": "Canal de mises à jour", "up_stable": "Stable", "up_beta": "Bêta (test)",
+        "up_channel_note": "Le canal bêta essaie la prochaine version avant sa sortie et peut contenir des bogues. Vous pouvez revenir au stable à tout moment ; le système précédent reste dans le menu de démarrage.",
+        "up_switch": "Passer à ce canal", "up_switched": "Le changement est prêt. Redémarrez pour l'activer.",
+        "up_apps": "Les applications Flatpak sont mises à jour chaque jour ; vous les voyez dans Discover.", "up_discover": "Ouvrir Discover",
+        "up_live": "Les mises à jour fonctionnent une fois le système installé.", "ch_alpha": "Alpha", "ch_beta": "Bêta",
         "intro": "Un système atomique rapide et sûr, prêt pour le travail, les études et les jeux dès le premier démarrage.",
         "home": "Accueil", "news": "Nouveautés", "apps": "Applications GNUTUX",
         "games": "Jeux et production", "system": "Système et aide",
@@ -232,7 +263,7 @@ UI = {
         "apps_sub": "Les applications GNUTUX installées d'origine.", "store_card": "Tous les autres projets GNUTUX, applications Linux, mobiles et web, sont dans la Boutique GNUTUX : installation en un clic, mises à jour et suppression, sans droits d'administrateur.", "store_open": "Ouvrir la Boutique GNUTUX", "extras": "Autres applications intégrées (projets indépendants)",
         "games_sub": "Jeux Steam, programmes Windows et applications de production fonctionnent directement, déjà configurés.",
         "system_sub": "Mises à jour, paramètres et aide.",
-        "open": "Ouvrir", "installing": "Installation…", "unavailable": "Indisponible", "refresh": "Actualiser",
+        "open": "Ouvrir", "installing": "Installation…", "after_install": "Après l'installation", "unavailable": "Indisponible", "refresh": "Actualiser",
         "tips": "Astuces",
         "tip_games": "Placez vos jeux dans ce dossier ou sur un autre disque ; tous les lanceurs y ont accès :",
         "tip_mango": "Pour afficher les images par seconde dans un jeu Steam, options de lancement :",
@@ -244,7 +275,7 @@ UI = {
         "customize": "Personnaliser",
         "customize_sub": "Des dispositions de bureau prêtes aux couleurs de GNUTUX, et des fonds noir et or. Application immédiate, modifiable à tout moment.",
         "layouts": "Dispositions du bureau", "wallpapers": "Fonds d'écran",
-        "apply": "Appliquer", "applied": "Appliqué ✓", "apply_failed": "Application impossible",
+        "apply": "Appliquer", "applied": "Actuel ✓", "apply_failed": "Application impossible",
         "layout_note": "L'application ne réorganise que les barres ; vos applications et fichiers restent intacts. Le menu global des barres du haut affiche les menus des applications qui le prennent en charge (comme celles de KDE), pour les fenêtres ouvertes après l'application.",
         "hardware": "Matériel et pilotes",
         "hw_sub": "Le contenu de votre ordinateur, le pilote de chaque composant (libre ou propriétaire) et ce que vous pouvez ajouter.",
@@ -356,6 +387,10 @@ button.glass-btn { background: rgba(217,170,42,0.10); border: 1px solid rgba(217
 button.glass-btn:hover { background: rgba(217,170,42,0.22); }
 button.glass-btn:checked { background: rgba(217,170,42,0.38); border-color: #EED229; color: #FFF4D0; }
 .section { margin-top: 14px; }
+.action-bar { background: rgba(14,12,8,0.96); border-top: 1px solid rgba(217,170,42,0.35); padding: 10px 24px; }
+.gnutux-sidebar row label { font-size: 11.5pt; }
+.glass-row label, .muted { font-size: 11pt; }
+.app-name { font-size: 12pt; }
 """
 
 
@@ -411,9 +446,24 @@ def load_json(name, default):
         return default
 
 
+def release_info():
+    try:
+        with open("/usr/share/gnutux/release.json", encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
 def os_version():
+    """The release name in the UI language ("سلا 12.2026", "Salé 12.2026 Beta"),
+    or the build date for builds made before release names."""
     if os.environ.get("GNUTUX_VERSION"):  # for screenshots and tests
         return os.environ["GNUTUX_VERSION"]
+    rel = release_info()
+    if rel.get("name"):
+        name = f'{loc(rel["name"])} {rel.get("number", "")}'.strip()
+        ch = rel.get("channel", "stable")
+        return f'{name} {tr("ch_" + ch)}' if ch in ("alpha", "beta") else name
     for path in ("/etc/os-release", "/usr/lib/os-release"):
         try:
             with open(path, encoding="utf-8") as f:
@@ -453,6 +503,10 @@ def find_app(entry):
             info = None
         if info:
             return info
+    if entry.get("rpm"):
+        info = opt_app(entry)
+        if info:
+            return info
     kw = entry.get("keyword")
     if kw:
         for info in Gio.AppInfo.get_all():
@@ -460,6 +514,40 @@ def find_app(entry):
             exe = (info.get_executable() or "").lower()
             if kw in ident or kw in exe:
                 return info
+    return None
+
+
+def themed_icon(name, fallback=None):
+    """The app's icon, or a generic one instead of a red "missing" square (apps
+    installed at first boot, such as Steam, are not there in the live session)."""
+    theme = Gtk.IconTheme.get_for_display(Gdk.Display.get_default())
+    for n in (name, fallback, "application-x-executable"):
+        if n and theme.has_icon(n):
+            return n
+    return "application-x-executable"
+
+
+def opt_app(entry):
+    """A packaged app whose menu entry starts /opt/<App>/..., when the /opt link
+    is missing (it is made at boot): run it from /usr/lib/opt instead."""
+    for app_id in entry.get("ids", []):
+        path = os.path.join("/usr/share/applications", app_id)
+        kf = GLib.KeyFile()
+        try:
+            kf.load_from_file(path, GLib.KeyFileFlags.NONE)
+            cmd = kf.get_string("Desktop Entry", "Exec")
+        except GLib.Error:
+            continue
+        if not cmd.startswith("/opt/"):
+            continue
+        cmd = "/usr/lib/opt/" + cmd[len("/opt/"):]
+        if not os.path.exists(cmd.split()[0]):
+            continue
+        cmd = " ".join(w for w in cmd.split() if not w.startswith("%"))
+        try:
+            return Gio.AppInfo.create_from_commandline(cmd, app_id[:-8], Gio.AppInfoCreateFlags.NONE)
+        except GLib.Error:
+            continue
     return None
 
 
@@ -496,6 +584,20 @@ def app_names(apps):
     return ("، " if L == "ar" else ", ").join(names)
 
 
+def fit_size(width, height):
+    """Default window size that fits the screen with room for the panel (the
+    window would otherwise reach under the taskbar on short screens)."""
+    try:
+        mons = Gdk.Display.get_default().get_monitors()
+        geo = mons.get_item(0).get_geometry() if mons.get_n_items() else None
+    except (AttributeError, TypeError):
+        geo = None
+    if geo:
+        width = min(width, max(640, geo.width - 80))
+        height = min(height, max(480, geo.height - 130))
+    return width, height
+
+
 def page_box(title, subtitle):
     outer = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
     clamp = Adw.Clamp(maximum_size=760, tightening_threshold=600)
@@ -519,7 +621,7 @@ FONTS_AR = ("Markazi Text", "Noto Sans Arabic", "Noto Naskh Arabic", "Noto Kufi 
             "Amiri", "Scheherazade New", "Lateef", "KacstBook", "KacstOffice", "PakType Naskh Basic")
 FONTS_LAT = ("Noto Sans", "Noto Serif", "Inter", "IBM Plex Sans", "Cantarell", "Adwaita Sans", "Liberation Sans",
              "Liberation Serif", "Carlito", "Caladea", "DejaVu Sans")
-FONT_DEFAULT = ("Noto Sans", 10)
+FONT_DEFAULT = ("Noto Sans", 11)
 FC_FILE = os.path.join(GLib.get_user_config_dir(), "fontconfig", "conf.d", "60-gnutux-arabic.conf")
 
 
@@ -654,7 +756,7 @@ class Welcome(Adw.Application):
         start_page = "home"
         for i, a in enumerate(args):
             if a == "--page" and i + 1 < len(args) and args[i + 1] in ("home", "news", "apps", "customize", "language", "games", "bundles", "editions",
-                                                   "hardware", "system"):
+                                                   "hardware", "updates", "system"):
                 start_page = args[i + 1]
         if autostart:
             newest = newest_news_date(self.news)
@@ -692,8 +794,9 @@ class Welcome(Adw.Application):
         if os.environ.get("GNUTUX_ICONS"):  # previews from the source tree: logo not installed
             Gtk.IconTheme.get_for_display(Gdk.Display.get_default()).add_search_path(os.environ["GNUTUX_ICONS"])
 
-        self.win = Adw.ApplicationWindow(application=self, title=tr("title"),
-                                         default_width=1000, default_height=680)
+        w, h = fit_size(1040, 700)
+        self.win = Adw.ApplicationWindow(application=self, title=tr("title"), icon_name="gnutux-welcome",
+                                         default_width=w, default_height=h)
         self.win.add_css_class("gnutux-bg")
         self.win.connect("close-request", self.on_close)
 
@@ -703,6 +806,7 @@ class Welcome(Adw.Application):
             ("news", tr("news"), "starred-symbolic", self.build_news),
             ("apps", tr("apps"), "view-app-grid-symbolic", lambda: self.build_apps("apps", tr("apps"), tr("apps_sub"))),
             ("games", tr("games") if EDITION == "pro" else tr("games_std"), "input-gamepad-symbolic", self.build_games),
+            ("updates", tr("updates"), "system-software-update-symbolic", self.build_updates),
             ("system", tr("system"), "emblem-system-symbolic", self.build_system),
         ]
         pages.insert(4, ("hardware", tr("hardware"), "computer-symbolic", self.build_hardware))
@@ -742,9 +846,9 @@ class Welcome(Adw.Application):
         if self.version:
             side.append(label(tr("version", v=self.version), "muted", xalign=0.5))
         side.append(Gtk.Box(height_request=12))
-        side.append(sidebar)
-        spacer = Gtk.Box(vexpand=True)
-        side.append(spacer)
+        # the page list scrolls on short screens, so the window always fits
+        # above the panel and the button below it stays visible
+        side.append(Gtk.ScrolledWindow(child=sidebar, vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER))
         if LIVE:  # live ISO: installing replaces the "what's new" preference
             ib = self.install_button()
             ib.set_margin_bottom(16)
@@ -872,7 +976,7 @@ class Welcome(Adw.Application):
         for e in entries:
             row = Gtk.Box(spacing=14)
             row.add_css_class("glass-row")
-            icon = Gtk.Image.new_from_icon_name(e.get("icon") or "application-x-executable")
+            icon = Gtk.Image.new_from_icon_name(themed_icon(e.get("icon"), e.get("fallback_icon")))
             icon.set_pixel_size(40)
             row.append(icon)
             text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True)
@@ -905,7 +1009,9 @@ class Welcome(Adw.Application):
         else:
             # Flatpaks and Waydroid appear in the background after first boot;
             # a missing built-in (RPM) app is simply unavailable.
-            btn.set_label(tr("unavailable") if entry.get("rpm") else tr("installing"))
+            # (in the live session they come only with the installed system)
+            btn.set_label(tr("unavailable") if entry.get("rpm") else
+                          tr("after_install") if LIVE else tr("installing"))
             btn.set_sensitive(False)
             btn.add_css_class("glass-btn")
 
@@ -1011,6 +1117,7 @@ class Welcome(Adw.Application):
                 layouts = json.load(f)
         except (OSError, ValueError):
             layouts = []
+        self.layout_status = {}
         for lay in layouts:
             card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
             card.add_css_class("glass")
@@ -1025,6 +1132,10 @@ class Welcome(Adw.Application):
             head.append(Gtk.Box(hexpand=True))
             status = label("", "news-date", wrap=False)
             head.append(status)
+            self.layout_status[lay["id"]] = status
+            current = self.state.get("layout") or next((x["id"] for x in layouts if x.get("default")), "modern")
+            if lay["id"] == current:
+                status.set_label(tr("applied"))
             btn = Gtk.Button(label=tr("apply"))
             btn.add_css_class("gold")
             btn.connect("clicked", self.apply_layout, lay["id"], status)
@@ -1173,8 +1284,14 @@ class Welcome(Adw.Application):
         apply.connect("clicked", lambda _b: (apply_fonts(chosen["lat"], chosen["size"], chosen["ar"]),
                                              fstatus.set_label(tr("font_applied"))))
         bar.append(apply)
-        box.append(bar)
-        return outer
+        # the buttons stay at the bottom of the window, visible while the font
+        # lists scroll (they were below the lists, out of sight)
+        bar.add_css_class("action-bar")
+        page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        outer.set_vexpand(True)
+        page.append(outer)
+        page.append(bar)
+        return page
 
     @staticmethod
     def wallpaper_name(path, fallback):
@@ -1198,6 +1315,11 @@ class Welcome(Adw.Application):
 
         def done(p, res):
             ok = p.wait_finish(res) and p.get_exit_status() == 0
+            if ok:  # only the layout in use carries the "current" mark
+                for other in self.layout_status.values():
+                    other.set_label("")
+                self.state["layout"] = lid
+                save_state(self.state)
             status.set_label(tr("applied") if ok else tr("apply_failed"))
             btn.set_sensitive(True)
             # a global theme resets the wallpaper: bring back the one chosen here
@@ -1651,6 +1773,124 @@ class Welcome(Adw.Application):
         self.stack.add_named(self.build_games(), key)
         if visible:
             self.stack.set_visible_child_name(visible)
+
+    # ---- updates ---------------------------------------------------------------
+    def build_updates(self):
+        outer, box = page_box(tr("updates"), tr("updates_sub"))
+        if LIVE:
+            box.append(label(tr("up_live"), "muted"))
+            return outer
+        rel = release_info()
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        card.add_css_class("glass")
+        inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin_top=14, margin_bottom=14,
+                        margin_start=18, margin_end=18)
+        inner.append(label(tr("up_current"), "news-date"))
+        inner.append(label(f"{OS_NAME} {self.version}", "app-name"))
+        if rel.get("build"):
+            inner.append(label(tr("up_build", b=rel["build"]), "muted", ltr=True))
+        self.up_status = label(tr("up_checking"), "muted")
+        inner.append(self.up_status)
+        btns = Gtk.Box(spacing=10)
+        self.up_check_btn = Gtk.Button(label=tr("up_check"))
+        self.up_check_btn.add_css_class("glass-btn")
+        self.up_check_btn.connect("clicked", lambda _b: self.run_update(["rpm-ostree", "upgrade"]))
+        btns.append(self.up_check_btn)
+        self.up_restart_btn = Gtk.Button(label=tr("up_restart"), visible=False)
+        self.up_restart_btn.add_css_class("gold")
+        self.up_restart_btn.connect("clicked", lambda _b: self.restart())
+        btns.append(self.up_restart_btn)
+        inner.append(btns)
+        card.append(inner)
+        box.append(card)
+
+        # channel: stable (tag latest) or beta (tag beta)
+        box.append(label(tr("up_channel"), "news-date section"))
+        box.append(label(tr("up_channel_note"), "muted"))
+        self.up_image = ""
+        current = "beta" if rel.get("channel") in ("beta", "alpha") else "stable"
+        self.up_channel_pick = current
+        box.append(self.choice_row([("stable", tr("up_stable")), ("beta", tr("up_beta"))], current,
+                                   lambda c: setattr(self, "up_channel_pick", c)))
+        sw = Gtk.Button(label=tr("up_switch"), halign=Gtk.Align.START)
+        sw.add_css_class("glass-btn")
+        sw.connect("clicked", lambda _b: self.switch_channel(current))
+        box.append(sw)
+
+        box.append(label(tr("up_apps"), "muted section"))
+        disc = Gtk.Button(label=tr("up_discover"), halign=Gtk.Align.START)
+        disc.add_css_class("glass-btn")
+        disc.connect("clicked", lambda _b: subprocess.Popen(["plasma-discover", "--mode", "update"],
+                                                            start_new_session=True))
+        box.append(disc)
+        GLib.idle_add(self.refresh_updates)
+        return outer
+
+    def refresh_updates(self):
+        def work():
+            try:
+                out = subprocess.run([os.path.join(LIBEXEC, "gnutux-update-check"), "--json"],
+                                     capture_output=True, text=True, timeout=90)
+                info = json.loads(out.stdout or "null")
+            except (OSError, ValueError, subprocess.SubprocessError):
+                info = None
+            GLib.idle_add(self.show_updates, info)
+        threading.Thread(target=work, daemon=True).start()
+        return False
+
+    def show_updates(self, info):
+        if not info:
+            self.up_status.set_label(tr("up_unknown"))
+            return False
+        self.up_image = info.get("current", {}).get("image", "")
+        st = info.get("staged")
+        if st:
+            key = "up_new_release" if st.get("new_release") else "up_ready"
+            self.up_status.set_label(tr(key, name=st.get("label", ""), b=st.get("build", "")))
+            self.up_restart_btn.set_visible(True)
+        else:
+            self.up_status.set_label(tr("up_none"))
+        return False
+
+    def run_update(self, argv, done_key=None):
+        self.up_check_btn.set_sensitive(False)
+        self.up_status.set_label(tr("up_working"))
+        try:  # rpm-ostree asks for the administrator password itself (polkit)
+            proc = Gio.Subprocess.new(argv, Gio.SubprocessFlags.STDOUT_SILENCE | Gio.SubprocessFlags.STDERR_PIPE)
+        except GLib.Error as err:
+            self.up_status.set_label(tr("up_failed", e=err.message))
+            self.up_check_btn.set_sensitive(True)
+            return
+
+        def finished(p, res):
+            try:
+                _ok, _out, err = p.communicate_utf8_finish(res)
+            except GLib.Error as e:
+                err = e.message
+            self.up_check_btn.set_sensitive(True)
+            if p.get_exit_status() != 0:
+                lines = (err or "").strip().splitlines()
+                self.up_status.set_label(tr("up_failed", e=lines[-1] if lines else "?"))
+                return
+            if done_key:
+                self.up_status.set_label(tr(done_key))
+                self.up_restart_btn.set_visible(True)
+            else:
+                self.refresh_updates()
+        proc.communicate_utf8_async(None, None, finished)
+
+    def switch_channel(self, current):
+        want = self.up_channel_pick
+        ref = self.up_image
+        if want == current or ":" not in ref.split("/")[-1]:
+            return
+        tag = "latest" if want == "stable" else "beta"
+        self.run_update(["rpm-ostree", "rebase", ref.rsplit(":", 1)[0] + ":" + tag], "up_switched")
+
+    @staticmethod
+    def restart():
+        if subprocess.run(["qdbus6", "org.kde.LogoutPrompt", "/LogoutPrompt", "promptReboot"]).returncode != 0:
+            subprocess.run(["systemctl", "reboot"])
 
     def build_system(self):
         outer, box = page_box(tr("system"), tr("system_sub"))

@@ -27,3 +27,7 @@ modules:
       enabled:
         - rpm-ostreed-automatic.timer
         - gnutux-flatpak-update.timer
+    # notification when a staged update is ready (restart / details)
+    user:
+      enabled:
+        - gnutux-update-check.timer

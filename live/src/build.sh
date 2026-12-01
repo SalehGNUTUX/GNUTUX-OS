@@ -53,8 +53,45 @@ EDITION_NAME="$(. /usr/lib/os-release && echo "$NAME")"
 for d in /usr/share/applications/liveinst.desktop /usr/share/applications/org.fedoraproject.AnacondaInstaller.desktop; do
     [ -f "$d" ] || continue
     # only in the [Desktop Entry] group, not in its actions
-    sed -i '/^\[Desktop Entry\]/,/^\[/{/^Name\(\[[^]]*\]\)\?=/d;/^GenericName\(\[[^]]*\]\)\?=/d;s/^Icon=.*/Icon=gnutux-os/}' "$d"
+    sed -i '/^\[Desktop Entry\]/,/^\[/{/^Name\(\[[^]]*\]\)\?=/d;/^GenericName\(\[[^]]*\]\)\?=/d;s/^Icon=.*/Icon=gnutux-installer/}' "$d"
     sed -i "/^\[Desktop Entry\]/a Name=Install ${EDITION_NAME}\nName[ar]=ثبّت ${EDITION_NAME}\nName[fr]=Installer ${EDITION_NAME}" "$d"
+done
+# Installer window: a normal KDE title bar (move, resize, maximize, close)
+# instead of Firefox's own client-side one, which the installer's Firefox
+# profile hides (the window could not be moved or closed). It opens maximized,
+# inside the screen space the panel leaves free.
+WEBUI=/usr/libexec/anaconda/webui-desktop
+if [ -f "$WEBUI" ]; then
+    sed -i 's/MOZ_GTK_TITLEBAR_DECORATION=client/MOZ_GTK_TITLEBAR_DECORATION=system/' "$WEBUI"
+    grep -q 'MOZ_GTK_TITLEBAR_DECORATION=system' "$WEBUI" || echo "WARNING: installer title bar not patched" >&2
+fi
+for UJS in /usr/share/anaconda/firefox-theme/*/user.js; do
+    [ -f "$UJS" ] && echo 'user_pref("browser.tabs.inTitlebar", 0);' >> "$UJS"
+done
+mkdir -p /etc/xdg
+cat >/etc/xdg/kwinrulesrc <<'RULES'
+[General]
+count=1
+rules=gnutux-installer
+
+[gnutux-installer]
+Description=GNUTUX OS installer: maximized, with a title bar
+wmclass=liveinst
+wmclassmatch=1
+maximizehoriz=true
+maximizehorizrule=3
+maximizevert=true
+maximizevertrule=3
+noborder=false
+noborderrule=2
+RULES
+# Installer wording in Arabic: "إعداد" (setting up) instead of "تضبيط", e.g.
+# "اكتمل إعداد التخزين".
+for PO in /usr/share/cockpit/anaconda-webui/po.ar*.js.gz; do
+    [ -f "$PO" ] || continue
+    zcat "$PO" | sed -e 's/التضبيط/الإعداد/g' -e 's/تضبيط/إعداد/g' | gzip -9n > "$PO.new"
+    mv "$PO.new" "$PO"
+    echo "==> $(basename "$PO"): $(zcat "$PO" | grep -c 'تضبيط' || :) left"
 done
 # Installer look: GNUTUX gold and logo instead of Fedora's blue. Cockpit serves
 # branding.css and logo.png from the first of branding/<ID>-<VERSION_ID>,

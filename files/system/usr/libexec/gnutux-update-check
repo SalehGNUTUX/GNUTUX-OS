@@ -1,0 +1,144 @@
+#!/usr/bin/python3 -I
+"""GNUTUX OS — tell the user when a system update is ready.
+
+rpm-ostreed-automatic.timer downloads a new image in the background and stages
+it (AutomaticUpdatePolicy=stage): it becomes the running system at the next
+restart. This user service (gnutux-update-check.timer) looks for a staged
+deployment and shows one notification per new build, with "Restart now" and
+"Details" (the Updates page of the welcome screen). A new release (a new city
+name) is announced as such; an update of the same release as an update.
+
+  gnutux-update-check            notify if a new build is staged
+  gnutux-update-check --json     print the update state (used by the welcome screen)
+"""
+import json
+import os
+import subprocess
+import sys
+
+STATE = os.path.join(os.environ.get("XDG_STATE_HOME") or os.path.expanduser("~/.local/state"),
+                     "gnutux", "update-notified")
+
+TEXT = {
+    "ar": {"title_update": "تحديث GNUTUX OS جاهز", "title_release": "إصدار جديد من GNUTUX OS: {name}",
+           "body": "نُزّل التحديث {name} ({build}) وجُهّز. يصبح فعّالاً بعد إعادة التشغيل، ويبقى الإصدار الحالي متاحاً في قائمة الإقلاع.",
+           "restart": "أعد التشغيل الآن", "details": "التفاصيل"},
+    "en": {"title_update": "GNUTUX OS update ready", "title_release": "New GNUTUX OS release: {name}",
+           "body": "{name} ({build}) is downloaded and ready. It becomes active after a restart; the current system stays available in the boot menu.",
+           "restart": "Restart now", "details": "Details"},
+    "fr": {"title_update": "Mise à jour de GNUTUX OS prête", "title_release": "Nouvelle version de GNUTUX OS : {name}",
+           "body": "{name} ({build}) est téléchargée et prête. Elle sera active après un redémarrage ; le système actuel reste disponible dans le menu de démarrage.",
+           "restart": "Redémarrer", "details": "Détails"},
+}
+CHANNEL_WORDS = {"ar": {"alpha": "ألفا", "beta": "بيتا"}, "en": {"alpha": "Alpha", "beta": "Beta"},
+                 "fr": {"alpha": "Alpha", "beta": "Bêta"}}
+
+
+def lang():
+    for var in ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
+        for part in os.environ.get(var, "").split(":"):
+            if part[:2].lower() in TEXT:
+                return part[:2].lower()
+    return "en"
+
+
+def os_release(root="/"):
+    vals = {}
+    for rel in ("usr/lib/os-release", "etc/os-release"):
+        try:
+            with open(os.path.join(root, rel), encoding="utf-8") as f:
+                for line in f:
+                    if "=" in line and not line.startswith("#"):
+                        k, v = line.rstrip("\n").split("=", 1)
+                        vals.setdefault(k, v.strip().strip('"'))
+        except OSError:
+            continue
+    return vals
+
+
+def release_json(root="/"):
+    try:
+        with open(os.path.join(root, "usr/share/gnutux/release.json"), encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def label(rel, osr, lg):
+    """'سلا 12.2026 بيتا' / 'Salé 12.2026 Beta' (older builds: their date)."""
+    if rel.get("name"):
+        name = f'{rel["name"].get(lg) or rel["name"].get("en")} {rel.get("number", "")}'.strip()
+        word = CHANNEL_WORDS[lg].get(rel.get("channel", "stable"))
+        return f"{name} {word}" if word else name
+    return osr.get("VERSION", "")
+
+
+def status():
+    try:
+        out = subprocess.run(["rpm-ostree", "status", "--json"], capture_output=True, text=True, timeout=60)
+        data = json.loads(out.stdout)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+    deps = data.get("deployments", [])
+    booted = next((d for d in deps if d.get("booted")), None)
+    staged = next((d for d in deps if d.get("staged")), None)
+    lg = lang()
+    cur_osr, cur_rel = os_release(), release_json()
+    info = {"current": {"label": label(cur_rel, cur_osr, lg), "build": cur_osr.get("BUILD_ID") or cur_osr.get("IMAGE_VERSION", ""),
+                        "release": cur_rel.get("release", ""), "channel": cur_rel.get("channel", "stable"),
+                        "image": (booted or {}).get("container-image-reference", "")},
+            "staged": None}
+    if staged and staged.get("checksum") != (booted or {}).get("checksum"):
+        root = f'/ostree/deploy/{staged.get("osname", "default")}/deploy/{staged["checksum"]}.{staged.get("serial", 0)}'
+        osr, rel = os_release(root), release_json(root)
+        info["staged"] = {"checksum": staged["checksum"], "label": label(rel, osr, lg) or staged.get("version", ""),
+                          "build": osr.get("BUILD_ID") or osr.get("IMAGE_VERSION") or staged.get("version", ""),
+                          "release": rel.get("release", ""),
+                          "new_release": bool(rel.get("codename")) and
+                                         (rel.get("codename"), rel.get("number")) != (cur_rel.get("codename"), cur_rel.get("number"))}
+    return info
+
+
+def notify(info):
+    st = info["staged"]
+    try:
+        with open(STATE, encoding="utf-8") as f:
+            if f.read().strip() == st["checksum"]:
+                return  # already told about this build
+    except OSError:
+        pass
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    with open(STATE, "w", encoding="utf-8") as f:
+        f.write(st["checksum"])
+    t = TEXT[lang()]
+    title = t["title_release" if st["new_release"] else "title_update"].format(name=st["label"])
+    body = t["body"].format(name=st["label"], build=st["build"])
+    try:
+        out = subprocess.run(["notify-send", "--app-name=GNUTUX OS", "--icon=gnutux-os", "--urgency=normal",
+                              f"--action=restart={t['restart']}", f"--action=details={t['details']}",
+                              "--wait", title, body], capture_output=True, text=True, timeout=6 * 3600)
+    except (OSError, subprocess.SubprocessError):
+        return
+    choice = out.stdout.strip()
+    if choice == "restart":
+        # Plasma's own restart prompt (lets the user save work), else a plain restart
+        if subprocess.run(["qdbus6", "org.kde.LogoutPrompt", "/LogoutPrompt", "promptReboot"]).returncode != 0:
+            subprocess.run(["systemctl", "reboot"])
+    elif choice == "details":
+        subprocess.Popen(["gnutux-welcome", "--page", "updates"], start_new_session=True)
+
+
+def main():
+    if not os.path.exists("/run/ostree-booted"):
+        return 0  # live session or not an atomic system
+    info = status()
+    if "--json" in sys.argv:
+        print(json.dumps(info, ensure_ascii=False))
+        return 0
+    if info and info["staged"]:
+        notify(info)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -84,11 +84,13 @@ jobs:
       - name: Name and checksum the ISO
         run: |
           mkdir -p output
-          # Same number as the system inside (os-release IMAGE_VERSION, the image's
-          # build date), so the file name matches what the welcome screen shows.
+          # The release of the system inside (os-release GNUTUX_RELEASE: city,
+          # month.year and channel, e.g. sale-12.2026 or sale-12.2026-beta), so the
+          # file name matches what the welcome screen shows. Older images: the
+          # build date (IMAGE_VERSION).
           version="$(sudo podman run --rm --entrypoint sh localhost/gnutux-os-live:latest \
-                     -c '. /usr/lib/os-release && echo "$IMAGE_VERSION"' || :)"
-          echo "$version" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$' || version="$(date -u +%y.%m.%d)"
+                     -c '. /usr/lib/os-release && echo "${GNUTUX_RELEASE:-$IMAGE_VERSION}"' || :)"
+          echo "$version" | grep -qE '^([a-z]+-)?[0-9]+\.[0-9]+(\.[0-9]+)?(-alpha|-beta)?$' || version="$(date -u +%y.%m.%d)"
           iso="${{ steps.meta.outputs.name }}-${version}.iso"
           mv "${{ steps.iso.outputs.iso-dest }}" "output/$iso"
           (cd output && sha256sum "$iso" | tee "$iso.sha256")
@@ -116,7 +118,7 @@ jobs:
           install -m 700 -d ~/.ssh
           printf '%s\n' "$SF_SSH_KEY" > ~/.ssh/sf && chmod 600 ~/.ssh/sf
           ssh-keyscan -t ed25519,rsa frs.sourceforge.net >> ~/.ssh/known_hosts 2>/dev/null
-          version="$(ls output/*.iso | sed -E 's/.*-([0-9]+\.[0-9]+\.[0-9]+)\.iso$/\1/')"
+          iso="$(basename "$(ls output/*.iso)")"; version="${iso#"${NAME}"-}"; version="${version%.iso}"
           base="/home/frs/project/${SF_PROJECT}"
           # SourceForge's file server allows sftp/rsync only: create the folders
           # with sftp ("-" ignores "already exists"), then upload with rsync.

@@ -3,3 +3,5 @@ cosign.key
 build-output/
 GTOSCID.txt
 __pycache__/
+# written by the build workflow (release channel)
+files/scripts/channel

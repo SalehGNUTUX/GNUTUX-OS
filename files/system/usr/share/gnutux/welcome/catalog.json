@@ -17,7 +17,8 @@
         "ar": "مراقبة النظام وتنظيفه وتحسين أدائه",
         "en": "Monitor, clean and optimize your system",
         "fr": "Surveiller, nettoyer et optimiser le système"
-      }
+      },
+      "fallback_icon": "gnutux-os"
     },
     {
       "ids": [
@@ -36,7 +37,8 @@
         "ar": "مواقيت الصلاة والأذان والأذكار",
         "en": "Prayer times, adhan and adhkar",
         "fr": "Heures de prière, adhan et adhkar"
-      }
+      },
+      "fallback_icon": "gnutux-os"
     },
     {
       "ids": [
@@ -46,7 +48,7 @@
       ],
       "keyword": "mishkat",
       "rpm": "tilmithi",
-      "icon": "gt-mishkatkids",
+      "icon": "tilmithi",
       "name": {
         "ar": "مشكاة",
         "en": "Mishkat Kids",
@@ -56,7 +58,8 @@
         "ar": "تعليم الأطفال بطريقة ممتعة",
         "en": "Fun learning for children",
         "fr": "Apprentissage ludique pour les enfants"
-      }
+      },
+      "fallback_icon": "gnutux-os"
     },
     {
       "ids": [
@@ -75,7 +78,8 @@
         "ar": "تنزيل الوسائط وتحويلها",
         "en": "Download and convert media",
         "fr": "Télécharger et convertir des médias"
-      }
+      },
+      "fallback_icon": "gnutux-os"
     },
     {
       "ids": [
@@ -93,7 +97,8 @@
         "ar": "التحكم في الشبكة ومراقبتها",
         "en": "Network control and monitoring",
         "fr": "Contrôle et surveillance du réseau"
-      }
+      },
+      "fallback_icon": "gnutux-os"
     },
     {
       "ids": [
@@ -111,7 +116,8 @@
         "ar": "محرر Markdown يدعم العربية",
         "en": "Markdown editor with Arabic support",
         "fr": "Éditeur Markdown avec prise en charge de l'arabe"
-      }
+      },
+      "fallback_icon": "gnutux-os"
     }
   ],
   "games": [
@@ -132,7 +138,8 @@
       },
       "editions": [
         "pro"
-      ]
+      ],
+      "fallback_icon": "applications-games"
     },
     {
       "ids": [
@@ -151,7 +158,8 @@
       },
       "editions": [
         "pro"
-      ]
+      ],
+      "fallback_icon": "applications-games"
     },
     {
       "ids": [
@@ -170,7 +178,8 @@
       },
       "editions": [
         "pro"
-      ]
+      ],
+      "fallback_icon": "applications-games"
     },
     {
       "ids": [
@@ -186,7 +195,8 @@
         "ar": "بيئات Wine معزولة لكل برنامج",
         "en": "Isolated Wine environments per program",
         "fr": "Environnements Wine isolés par programme"
-      }
+      },
+      "fallback_icon": "applications-games"
     },
     {
       "ids": [
@@ -205,7 +215,8 @@
       },
       "editions": [
         "pro"
-      ]
+      ],
+      "fallback_icon": "applications-games"
     },
     {
       "ids": [
@@ -226,7 +237,8 @@
       },
       "editions": [
         "pro"
-      ]
+      ],
+      "fallback_icon": "applications-games"
     }
   ],
   "system": [
@@ -341,7 +353,8 @@
       },
       "editions": [
         "pro"
-      ]
+      ],
+      "fallback_icon": "applications-multimedia"
     },
     {
       "ids": [
@@ -360,7 +373,8 @@
       },
       "editions": [
         "pro"
-      ]
+      ],
+      "fallback_icon": "applications-multimedia"
     },
     {
       "ids": [
@@ -379,7 +393,8 @@
       },
       "editions": [
         "pro"
-      ]
+      ],
+      "fallback_icon": "applications-multimedia"
     },
     {
       "ids": [
@@ -398,7 +413,8 @@
       },
       "editions": [
         "pro"
-      ]
+      ],
+      "fallback_icon": "applications-multimedia"
     },
     {
       "ids": [
@@ -417,7 +433,8 @@
       },
       "editions": [
         "pro"
-      ]
+      ],
+      "fallback_icon": "applications-multimedia"
     },
     {
       "ids": [
@@ -436,7 +453,8 @@
       },
       "editions": [
         "pro"
-      ]
+      ],
+      "fallback_icon": "applications-multimedia"
     }
   ],
   "extras": [
@@ -457,7 +475,8 @@
         "ar": "تثبيت برامج Craft وتحديثها",
         "en": "Install and update Craft apps",
         "fr": "Installer et mettre à jour les applications Craft"
-      }
+      },
+      "fallback_icon": "application-x-executable"
     },
     {
       "ids": [
@@ -477,7 +496,8 @@
         "ar": "مدير تنزيل سريع",
         "en": "Fast download manager",
         "fr": "Gestionnaire de téléchargement rapide"
-      }
+      },
+      "fallback_icon": "application-x-executable"
     },
     {
       "ids": [
@@ -494,7 +514,8 @@
         "ar": "إدارة ملفات AppImage ودمجها في القائمة",
         "en": "Manage and integrate AppImages",
         "fr": "Gérer et intégrer les AppImage"
-      }
+      },
+      "fallback_icon": "application-x-executable"
     }
   ]
 }

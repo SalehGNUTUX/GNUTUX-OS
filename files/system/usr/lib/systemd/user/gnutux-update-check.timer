@@ -1,0 +1,10 @@
+[Unit]
+Description=GNUTUX OS: look for a ready system update (after login, then every 3 hours)
+
+[Timer]
+OnStartupSec=4min
+OnUnitActiveSec=3h
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

@@ -1,7 +1,7 @@
 name: build-gnutux-os
-# Since the first stable release (26.12.02) the seven images are rebuilt twice a
-# week, so installed systems get Fedora's fixes; a manual build is still possible
-# from the Actions tab (workflow_dispatch; choose "all" for the seven images).
+# The seven images are rebuilt twice a week, so installed systems get Fedora's
+# fixes; a manual build is still possible from the Actions tab (workflow_dispatch;
+# "all" for the seven images, and the channel: stable, beta or alpha).
 # Push and pull-request builds stay off.
 on:
   schedule:
@@ -14,6 +14,11 @@ on:
         default: all
         options: [all, recipe-lite.yml, recipe.yml, recipe-pro.yml, recipe-nvidia.yml, recipe-pro-nvidia.yml,
                   recipe-nvidia-580.yml, recipe-pro-nvidia-580.yml]
+      channel:
+        description: "Build type: stable (tag latest), beta or alpha (tags beta / alpha only)"
+        type: choice
+        default: stable
+        options: [stable, beta, alpha]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref || github.run_id }}
@@ -39,10 +44,29 @@ jobs:
           - recipe-nvidia-580.yml      # Standard, NVIDIA GTX 900 / GTX 10 (driver 580)
           - recipe-pro-nvidia-580.yml  # Pro, NVIDIA GTX 900 / GTX 10 (driver 580)
     steps:
+      - uses: actions/checkout@v4
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.recipe == 'all' || inputs.recipe == matrix.recipe }}
+
+      # Release channel, chosen when the build starts (scheduled builds: CHANNEL
+      # in files/scripts/release). identity.sh reads files/scripts/channel.
+      # Stable builds get BlueBuild's usual tags (latest, ...); beta and alpha
+      # builds only their own tag, so installed stable systems never get them.
+      - name: Release channel
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.recipe == 'all' || inputs.recipe == matrix.recipe }}
+        run: |
+          channel="${{ inputs.channel }}"
+          [ -n "$channel" ] || channel="$(. files/scripts/release && echo "${CHANNEL:-stable}")"
+          echo "$channel" > files/scripts/channel
+          if [ "$channel" != stable ]; then
+            yq -i ".alt-tags = [\"$channel\"]" "recipes/${{ matrix.recipe }}"
+          fi
+          echo "Channel: $channel"; grep -A2 '^alt-tags' "recipes/${{ matrix.recipe }}" || echo "tags: BlueBuild defaults (latest)"
+
       - name: Build and push with BlueBuild
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.recipe == 'all' || inputs.recipe == matrix.recipe }}
         uses: blue-build/github-action@v1.14
         with:
+          skip_checkout: true
           recipe: ${{ matrix.recipe }}
           cosign_private_key: ${{ secrets.SIGNING_SECRET }}
           registry_token: ${{ github.token }}

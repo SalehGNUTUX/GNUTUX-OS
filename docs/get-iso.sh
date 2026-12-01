@@ -20,8 +20,11 @@ esac
 echo "==> GNUTUX OS: looking for the newest ${edition} ISO..."
 urls="$(curl -fsSL "https://api.github.com/repos/${REPO}/releases?per_page=30" |
         grep -o '"browser_download_url": *"[^"]*"' | sed 's/.*"\(https[^"]*\)"/\1/')"
-# Releases are listed newest first; "gnutux-os-" + digit excludes "gnutux-os-pro-" and "gnutux-os-lite-".
-tag="$(printf '%s\n' "$urls" | sed -n "s#.*/download/\(${prefix}[0-9][0-9.]*\)/.*#\1#p" | head -n1)"
+# Releases are listed newest first. Stable releases only: "<city>-<month.year>"
+# (e.g. gnutux-os-sale-12.2026) or, before city names, the date (26.12.02).
+# Alpha/beta releases end in -alpha/-beta and are skipped; "gnutux-os-" + one
+# word excludes "gnutux-os-pro-..." and "gnutux-os-lite-...".
+tag="$(printf '%s\n' "$urls" | sed -n -E "s#.*/download/(${prefix}([0-9][0-9.]*|[a-z]+-[0-9]+\.[0-9]+))/.*#\1#p" | head -n1)"
 [ -n "$tag" ] || { echo "No ${edition} ISO has been published yet." >&2; exit 1; }
 files="$(printf '%s\n' "$urls" | grep "/download/${tag}/")"
 sumurl="$(printf '%s\n' "$files" | grep '\.sha256$')"

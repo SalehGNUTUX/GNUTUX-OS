@@ -3,6 +3,11 @@
 # user sessions (Fedora's kde-settings profile, which matches, comes first).
 [General]
 ColorScheme=GNUTUXGold
+# one step larger than Fedora's 10 pt: Arabic (Markazi Text) reads small at 10
+font=Noto Sans,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+menuFont=Noto Sans,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+toolBarFont=Noto Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+smallestReadableFont=Noto Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 
 [Icons]
 Theme=breeze-dark

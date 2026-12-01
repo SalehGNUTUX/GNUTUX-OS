@@ -12,7 +12,8 @@ $repo = "SalehGNUTUX/GNUTUX-OS"
 $prefix = switch ($Edition) { "pro" { "gnutux-os-pro-" } "lite" { "gnutux-os-lite-" } default { "gnutux-os-" } }
 Write-Host "==> GNUTUX OS: looking for the newest $Edition ISO..."
 $releases = Invoke-RestMethod "https://api.github.com/repos/$repo/releases?per_page=30"
-$release = $releases | Where-Object { $_.tag_name -match ("^" + [regex]::Escape($prefix) + "[0-9]") } | Select-Object -First 1
+# stable releases only: <city>-<month.year> (e.g. sale-12.2026) or the older date numbers
+$release = $releases | Where-Object { $_.tag_name -match ("^" + [regex]::Escape($prefix) + "([0-9][0-9.]*|[a-z]+-[0-9]+\.[0-9]+)$") } | Select-Object -First 1
 if (-not $release) { throw "No $Edition ISO has been published yet." }
 
 $sum = $release.assets | Where-Object { $_.name -like "*.sha256" } | Select-Object -First 1

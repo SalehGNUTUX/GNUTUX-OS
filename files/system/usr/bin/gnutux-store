@@ -56,7 +56,8 @@ UI = {
         "retry": "أعد المحاولة", "loading": "جارٍ تحميل التطبيقات…",
         "empty": "لا يوجد تطبيق هنا.", "empty_installed": "لم تثبّت أي تطبيق من المتجر بعد.",
         "empty_updates": "كل تطبيقاتك محدّثة.",
-        "is_installed": "مثبّت", "has_update": "تحديث متاح",
+        "is_installed": "مثبّت", "has_update": "تحديث متاح", "in_system": "مثبّت مع النظام", "back": "رجوع",
+        "system_note": "هذا البرنامج مثبّت مع النظام، ويُحدَّث مع تحديثاته.",
         "install": "ثبّت", "update": "حدّث إلى {v}", "remove": "أزل", "run": "شغّل",
         "installing": "جارٍ التنزيل… {p}", "verifying": "جارٍ التحقق والتثبيت…",
         "done_install": "ثُبّت {n}، وتجده في قائمة التطبيقات.", "done_remove": "أُزيل {n}.",
@@ -85,7 +86,8 @@ UI = {
         "retry": "Try again", "loading": "Loading apps…",
         "empty": "No apps here.", "empty_installed": "You have not installed any app from the store yet.",
         "empty_updates": "All your apps are up to date.",
-        "is_installed": "Installed", "has_update": "Update available",
+        "is_installed": "Installed", "has_update": "Update available", "in_system": "Comes with the system", "back": "Back",
+        "system_note": "This app comes with the system and is updated with it.",
         "install": "Install", "update": "Update to {v}", "remove": "Remove", "run": "Run",
         "installing": "Downloading… {p}", "verifying": "Verifying and installing…",
         "done_install": "{n} is installed; you will find it in the application menu.", "done_remove": "{n} was removed.",
@@ -114,7 +116,8 @@ UI = {
         "retry": "Réessayer", "loading": "Chargement des applications…",
         "empty": "Aucune application ici.", "empty_installed": "Vous n'avez encore installé aucune application de la boutique.",
         "empty_updates": "Toutes vos applications sont à jour.",
-        "is_installed": "Installée", "has_update": "Mise à jour disponible",
+        "is_installed": "Installée", "has_update": "Mise à jour disponible", "in_system": "Fournie avec le système", "back": "Retour",
+        "system_note": "Cette application est fournie avec le système et mise à jour avec lui.",
         "install": "Installer", "update": "Mettre à jour vers {v}", "remove": "Supprimer", "run": "Lancer",
         "installing": "Téléchargement… {p}", "verifying": "Vérification et installation…",
         "done_install": "{n} est installée ; elle est dans le menu des applications.", "done_remove": "{n} a été supprimée.",
@@ -179,7 +182,9 @@ button.card:hover { border-color: #D9AA2A; background-color: rgba(48,42,28,0.65)
 .gold-title { color: #EED229; font-weight: 800; font-size: 24pt; }
 .page-title { color: #EED229; font-weight: 800; font-size: 18pt; }
 .sec-title { color: #EED229; font-weight: 800; font-size: 13pt; }
-.app-name { font-weight: 700; font-size: 11.5pt; }
+.app-name { font-weight: 700; font-size: 12.5pt; }
+.gnutux-sidebar row label { font-size: 11.5pt; }
+.muted { font-size: 11pt; }
 .muted { color: #A39C8A; }
 .edition-pill { background: linear-gradient(180deg, #EED229, #D9AA2A); color: #120E05; font-weight: 800;
                 border-radius: 999px; padding: 2px 16px; margin-top: 2px; }
@@ -261,6 +266,24 @@ def label(text, css=None, wrap=True, xalign=0.0, lines=0):
     for c in (css or "").split():
         lb.add_css_class(c)
     return lb
+
+
+def fit_size(width, height):
+    """Default window size that fits the screen with room for the panel."""
+    try:
+        mons = Gdk.Display.get_default().get_monitors()
+        geo = mons.get_item(0).get_geometry() if mons.get_n_items() else None
+    except (AttributeError, TypeError):
+        geo = None
+    if geo:
+        width = min(width, max(640, geo.width - 80))
+        height = min(height, max(480, geo.height - 130))
+    return width, height
+
+
+# Menu entries of GNUTUX apps whose name differs from their store id.
+SYSTEM_IDS = {"GT-MISHKATKIDS": ["tilmithi"], "GMD": ["gmd-gui"], "GT-STACER": ["gt-stacer"],
+              "GT-SALAT": ["gt-salat"], "GT-IpNet": ["gt-ipnet"], "GT-MARKDAWIN": ["gt-markdawin"]}
 
 
 def http(url, timeout=30):
@@ -377,6 +400,7 @@ class Store(Adw.Application):
         self.query = ""
         self.busy = {}  # app id -> running operation
         self.detail = None  # (app id, refresh function) of the open app page
+        self._system = {}  # app id -> menu entry of the copy that came with the system
         self.start_app = None
 
     # ---- data --------------------------------------------------------------
@@ -386,9 +410,35 @@ class Store(Adw.Application):
     def app(self, aid):
         return next((a for a in self.apps() if a["id"] == aid), None)
 
+    def system_entry(self, a):
+        """Path of the menu entry of an app that came with the system (RPM in the
+        image, or installed by other means), or "" when there is none."""
+        aid = a["id"]
+        if aid not in self._system:
+            found = ""
+            if aid == "GNUTUX-OS":
+                found = "os" if EDITION else ""
+            else:
+                names = [aid, aid.lower(), aid.lower().replace("_", "-")] + SYSTEM_IDS.get(aid, [])
+                dirs = ["/usr/share/applications", "/usr/local/share/applications",
+                        "/var/lib/flatpak/exports/share/applications",
+                        os.path.join(GLib.get_user_data_dir(), "flatpak/exports/share/applications")]
+                for n in dict.fromkeys(names):
+                    for d in dirs:
+                        path = os.path.join(d, n + ".desktop")
+                        if os.path.exists(path):
+                            found = path
+                            break
+                    if found:
+                        break
+            self._system[aid] = found
+        return self._system[aid]
+
     def state(self, a):
-        """'' | 'installed' | 'update'"""
+        """'' | 'installed' | 'update' | 'system'"""
         rec = self.installed.get(a["id"])
+        if not rec and self.system_entry(a):
+            return "system"
         if not rec or rec.get("type") == "web":
             return ""
         return "update" if a.get("version") and rec.get("version") != a["version"] and self.linux_asset(a) else "installed"
@@ -467,7 +517,9 @@ class Store(Adw.Application):
                                                   Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 1)
         if os.environ.get("GNUTUX_ICONS"):  # previews from the source tree
             Gtk.IconTheme.get_for_display(Gdk.Display.get_default()).add_search_path(os.environ["GNUTUX_ICONS"])
-        self.win = Adw.ApplicationWindow(application=self, title=tr("title"), default_width=1120, default_height=740)
+        w, h = fit_size(1120, 740)
+        self.win = Adw.ApplicationWindow(application=self, title=tr("title"), icon_name="org.gnutux.Store",
+                                         default_width=w, default_height=h)
         self.win.add_css_class("gnutux-bg")
 
         # sidebar: lists and categories
@@ -514,6 +566,12 @@ class Store(Adw.Application):
         header = Adw.HeaderBar(show_title=False)
         self.search = Gtk.SearchEntry(placeholder_text=tr("search"), width_request=320)
         self.search.connect("search-changed", self.on_search)
+        # back from an app page to the list (the header is outside the pages,
+        # so the navigation view's own back button does not show)
+        self.back_btn = Gtk.Button(icon_name="go-previous-symbolic", tooltip_text=tr("back"), visible=False)
+        self.back_btn.add_css_class("gold")
+        self.back_btn.connect("clicked", lambda *_a: self.nav.pop_to_tag("browse"))
+        header.pack_start(self.back_btn)
         header.pack_start(self.search)
         self.refresh_btn = Gtk.Button(icon_name="view-refresh-symbolic", tooltip_text=tr("refresh"))
         self.refresh_btn.connect("clicked", self.refresh_catalog)
@@ -546,7 +604,13 @@ class Store(Adw.Application):
         browse.append(self.body)
         self.nav = Adw.NavigationView()
         self.nav.add(Adw.NavigationPage(child=browse, title=tr("title"), tag="browse"))
-        self.nav.connect("popped", lambda *_a: setattr(self, "detail", None))
+        self.nav.connect("popped", lambda *_a: (setattr(self, "detail", None), self.back_btn.set_visible(False)))
+        self.nav.connect("pushed", lambda *_a: self.back_btn.set_visible(True))
+        esc = Gtk.ShortcutController()
+        for key in ("Escape", "<Alt>Left"):
+            esc.add_shortcut(Gtk.Shortcut(trigger=Gtk.ShortcutTrigger.parse_string(key),
+                                          action=Gtk.CallbackAction.new(self.go_back)))
+        self.nav.add_controller(esc)
 
         self.toasts = Adw.ToastOverlay(child=self.nav)
         content = Adw.ToolbarView()
@@ -559,6 +623,12 @@ class Store(Adw.Application):
         idx = {"all": 0, "installed": 1, "updates": 2}.get(self.list, 0)
         self.side.select_row(self.side.get_row_at_index(idx))
         self.win.present()
+
+    def go_back(self, *_a):
+        if self.detail:
+            self.nav.pop_to_tag("browse")
+            return True
+        return False
 
     # ---- browsing ------------------------------------------------------------
     def on_side(self, _lb, row):
@@ -602,7 +672,7 @@ class Store(Adw.Application):
 
     def update_counts(self):
         apps = self.apps()
-        n = {"all": len(apps), "installed": sum(1 for a in apps if a["id"] in self.installed),
+        n = {"all": len(apps), "installed": sum(1 for a in apps if a["id"] in self.installed or self.state(a)),
              "updates": sum(1 for a in apps if self.state(a) == "update")}
         for cid, *_ in CATEGORIES:
             n[cid] = sum(1 for a in apps if a.get("category") == cid)
@@ -680,8 +750,8 @@ class Store(Adw.Application):
         if with_state:
             st = self.state(a)
             if st:
-                box.append(label(tr("has_update") if st == "update" else tr("is_installed"),
-                                 "pill-up" if st == "update" else "pill-on", wrap=False))
+                text = {"update": tr("has_update"), "system": tr("in_system")}.get(st, tr("is_installed"))
+                box.append(label(text, "pill-up" if st == "update" else "pill-on", wrap=False))
         for p in a.get("platforms", []):
             if p in PLAT_ICONS:
                 box.append(label(tr(p), "pill", wrap=False))
@@ -808,6 +878,11 @@ class Store(Adw.Application):
     def sec_linux(self, a, box):
         asset = self.linux_asset(a)
         rec = self.installed.get(a["id"])
+        if not rec and self.system_entry(a):
+            if self.system_entry(a) != "os":
+                box.append(self.buttons((tr("run"), "gold", lambda: self.launch_system(a))))
+            box.append(label(tr("system_note"), "muted"))
+            return
         if a["id"] in self.busy:
             st = self.busy[a["id"]]
             for w in (st["label"], st["bar"]):
@@ -1030,6 +1105,24 @@ class Store(Adw.Application):
         else:
             finish("")
         return False
+
+    def launch_system(self, a):
+        path = self.system_entry(a)
+        kf = GLib.KeyFile()
+        try:
+            kf.load_from_file(path, GLib.KeyFileFlags.NONE)
+            cmd = kf.get_string("Desktop Entry", "Exec")
+        except GLib.Error as ex:
+            self.toast(tr("fail", e=ex.message))
+            return
+        argv = [w for w in GLib.shell_parse_argv(cmd)[1] if not (w.startswith("%") and len(w) == 2)]
+        # apps under /opt also live in /usr/lib/opt (the /opt link is made at boot)
+        if argv and argv[0].startswith("/opt/") and not os.path.exists(argv[0]):
+            argv[0] = "/usr/lib/opt/" + argv[0][len("/opt/"):]
+        try:
+            subprocess.Popen(argv, start_new_session=True, cwd=GLib.get_home_dir())
+        except OSError as ex:
+            self.toast(tr("fail", e=ex))
 
     def launch_app(self, a):
         rec = self.installed.get(a["id"]) or {}

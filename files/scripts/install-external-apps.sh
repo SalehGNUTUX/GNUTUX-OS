@@ -139,5 +139,27 @@ for entry in /var/opt/*; do
     echo "L+ /var/opt/$app - - - - /usr/lib/opt/$app" >> "$tmpconf"
 done
 
+# Menu entries that start /opt/<App>/...: point them at /usr/lib/opt directly.
+# The /opt/<App> links come from tmpfiles at boot, but on a first boot (and so
+# on every live session) they are processed before /var/opt exists and are
+# missing; the menu, the welcome screen and the store then treat the app as
+# not installed because its program "does not exist".
+for d in /usr/share/applications/*.desktop; do
+    grep -qE '^(Exec|TryExec)=/opt/' "$d" || continue
+    for app in $(grep -oE '^(Exec|TryExec)=/opt/[^/ ]+' "$d" | sed 's|.*=/opt/||' | sort -u); do
+        if [ -d "/usr/lib/opt/$app" ]; then
+            sed -i -E "s#^(Exec|TryExec)=/opt/$app/#\1=/usr/lib/opt/$app/#" "$d"
+            echo "==> $(basename "$d"): runs /usr/lib/opt/$app"
+        fi
+    done
+done
+# Links in /usr/bin for the GNUTUX apps installed under /opt, so they also start
+# from a terminal by name.
+for pair in GT-SALAT/gt-salat GT-MISHKATKIDS/tilmithi GMD/gmd-gui GT-IpNet/gt-ipnet \
+            GT-MARKDAWIN/gt-markdawin xdm-app/bin/xdm-app; do
+    src="/usr/lib/opt/$pair"; name="$(basename "$pair")"
+    [ -x "$src" ] && [ ! -e "/usr/bin/$name" ] && ln -s "$src" "/usr/bin/$name" || :
+done
+
 dnf5 clean all
 echo "==> external apps installed"

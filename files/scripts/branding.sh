@@ -52,6 +52,19 @@ with dpath.open("w") as f:
 print(dpath.read_text())
 PY
 
+# Default font sizes one step larger than Fedora's (10/9/8 pt): Arabic letters
+# use Markazi Text, which reads small at 10 pt (menus, app list, panels).
+for KG in /usr/share/kde-settings/kde-profile/default/xdg/kdeglobals \
+          /usr/share/kde-settings/kde-profile/default/share/config/kdeglobals; do
+    [ -f "$KG" ] || continue
+    sed -i -E \
+        -e 's/^(font|menuFont|desktopFont)=Noto Sans,10,/\1=Noto Sans,11,/' \
+        -e 's/^toolBarFont=Noto Sans,9,/toolBarFont=Noto Sans,10,/' \
+        -e 's/^smallestReadableFont=Noto Sans,8,/smallestReadableFont=Noto Sans,9,/' \
+        -e 's/^activeFont=Noto Sans,9,/activeFont=Noto Sans,11,/' "$KG"
+    grep -H -E '^(font|menuFont|toolBarFont|smallestReadableFont|activeFont)=' "$KG" || :
+done
+
 # Application launcher (Kickoff/Kicker) icon: GNUTUX logo instead of Fedora's.
 for js in "$LNF"/org.gnutux.desktop/contents/plasmoidsetupscripts/*.js \
           /usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/00-start-here-2.js; do

@@ -35,6 +35,9 @@ modules:
         - langpacks-ar
         - langpacks-fr
         - fastfetch
+        # Terminal: Powerline prompt (enabled in /etc/profile.d/gnutux-powerline.sh)
+        - powerline
+        - powerline-fonts
         # Game controller udev rules (tiny): needed by Steam in both editions,
         # including the Standard edition's optional gaming bundle
         - steam-devices

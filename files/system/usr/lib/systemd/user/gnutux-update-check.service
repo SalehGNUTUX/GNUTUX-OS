@@ -1,0 +1,8 @@
+[Unit]
+Description=GNUTUX OS: tell the user when a system update is ready
+ConditionPathExists=/run/ostree-booted
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/libexec/gnutux-update-check
