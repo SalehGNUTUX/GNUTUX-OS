@@ -1044,9 +1044,10 @@ class Welcome(Adw.Application):
             card.append(btn)
             box.append(card)
         box.append(self.app_list(self.catalog.get(key, [])))
-        if key == "apps" and self.catalog.get("extras"):
+        extras = self.app_list(self.catalog.get("extras", [])) if key == "apps" else None
+        if extras is not None and extras.get_first_child():  # Lite ships none of them
             box.append(label(tr("extras"), "news-date"))
-            box.append(self.app_list(self.catalog["extras"]))
+            box.append(extras)
         if key == "apps" and LIVE:
             box.append(self.tips_card([("live_apps", None)]))
         if key == "apps" and EDITION == "lite":
