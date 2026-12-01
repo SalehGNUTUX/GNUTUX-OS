@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T07:47Z",
+ "generated": "2026-12-01T02:09Z",
  "owner": "SalehGNUTUX",
  "apps": [
   {
@@ -27,7 +27,7 @@
    "shots": [],
    "shot_src": [],
    "qr": null,
-   "version": "gnutux-os-pro-26.11.30",
+   "version": "gnutux-os-pro-26.12.02",
    "released": "2026-11-30",
    "updated": "2026-11-30",
    "license": "GPL-3.0",
@@ -61,9 +61,9 @@
    "shots": [],
    "shot_src": [],
    "qr": "media/gt-bms/qr.svg",
-   "version": "v1.9.7",
-   "released": "2026-11-29",
-   "updated": "2026-11-29",
+   "version": "v1.9.8",
+   "released": "2026-11-30",
+   "updated": "2026-11-30",
    "license": "GPL-3.0",
    "language": "Kotlin",
    "stars": 2,
@@ -72,10 +72,10 @@
     {
      "kind": "apk",
      "platform": "android",
-     "name": "GT-BMS-v1.9.7-release.apk",
-     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/v1.9.7/GT-BMS-v1.9.7-release.apk",
-     "size": 6990984,
-     "sha256": "69e37e7c31f76005bcdc9f9cb569e47d9254e93477b52970aefd1908891a53bd",
+     "name": "GT-BMS-v1.9.8-release.apk",
+     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/v1.9.8/GT-BMS-v1.9.8-release.apk",
+     "size": 6996752,
+     "sha256": "4649e2eca23f6a6195776549fc56efb5c81566321254541bcafa2e805b9e1e82",
      "arch": ""
     }
    ]
