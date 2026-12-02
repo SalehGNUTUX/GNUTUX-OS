@@ -250,7 +250,7 @@ def release_assets(rel):
     out = [a for a in out if not test_build(a["name"])
            or not any(b["kind"] == a["kind"] and not test_build(b["name"]) for b in out)]
     for a in out:
-        m = re.search(r"(arm64-v8a|armeabi-v7a|aarch64|arm64|armhf|x86_64|amd64|i386|x86|universal)", a["name"], re.I)
+        m = re.search(r"(arm64-v8a|armeabi-v7a|aarch64|arm64|armv7l|armv7|armhf|x86_64|amd64|i386|x86|universal)", a["name"], re.I)
         a["arch"] = m.group(1) if m else ""
     return out
 
@@ -437,7 +437,10 @@ T = {
            "on_os": "على نظام GNUTUX OS تجد كثيراً من هذه البرامج جاهزة، وغيرها بنقرة من برنامج الترحيب.",
            "gen": "حُدّثت القائمة تلقائياً من GitHub في", "fork": "نسخة معدّلة من مشروع آخر",
            "kinds": {"apk": "APK", "appimage": "AppImage", "deb": "DEB", "rpm": "RPM", "flatpak": "Flatpak",
-                     "snap": "Snap", "windows": "ويندوز", "mac": "ماك"}},
+                     "snap": "Snap", "windows": "ويندوز", "mac": "ماك"},
+           "sys": "نظامك:", "fams": {"deb": "ديبيان / أوبونتو / مينت", "rpm": "فيدورا / أوبن سوزي",
+                                     "atomic": "GNUTUX OS / نظام ذرّي", "other": "توزيعة أخرى"},
+           "best": "الأنسب لنظامك"},
     "en": {"dir": "ltr", "title": "GNUTUX Store", "root": "../../", "media": "../../store/", "other": ("العربية", "../../store/"),
            "site": "Website", "wiki": "Wiki", "store": "Store",
            "sub": "Every free GNUTUX project in one place: Linux apps, phone apps, web apps and websites, and terminal tools.",
@@ -449,7 +452,10 @@ T = {
            "on_os": "On GNUTUX OS many of these apps come ready, and others are one click away in the welcome app.",
            "gen": "List updated automatically from GitHub on", "fork": "Modified version of another project",
            "kinds": {"apk": "APK", "appimage": "AppImage", "deb": "DEB", "rpm": "RPM", "flatpak": "Flatpak",
-                     "snap": "Snap", "windows": "Windows", "mac": "macOS"}},
+                     "snap": "Snap", "windows": "Windows", "mac": "macOS"},
+           "sys": "Your system:", "fams": {"deb": "Debian / Ubuntu / Mint", "rpm": "Fedora / openSUSE",
+                                           "atomic": "GNUTUX OS / atomic", "other": "Other distribution"},
+           "best": "Best for your system"},
 }
 
 # Font Awesome Free icons (tools/fa.py), the same set as the main site.
@@ -510,7 +516,7 @@ def render_page(k, data):
               for a in apps]
     payload = json.dumps({"apps": public, "t": {key: t[key] for key in (
         "download", "open", "source", "page", "version", "updated", "license", "close", "scan", "sha", "copy",
-        "copied", "cli_hint", "fork", "kinds")}, "plat": plat_name, "media": t["media"], "lang": k},
+        "copied", "cli_hint", "fork", "kinds", "sys", "fams", "best")}, "plat": plat_name, "media": t["media"], "lang": k},
         ensure_ascii=False).replace("</", "<\\/")
     a = t["root"] + "assets/"
     site_home = t["root"] if k == "ar" else t["root"] + "en/"
@@ -566,6 +572,8 @@ def render():
 
 
 STORE_CSS = """
+/* the filters hide cards and sections with the hidden attribute: .app's display:flex must not win */
+.store [hidden] { display:none !important; }
 .store { padding:34px 0 72px; }
 .intro h1 { color:var(--gold-hi); font-size:clamp(2rem,5vw,3rem); margin:.1em 0 .1em; }
 .intro p { color:var(--muted); margin:0 0 1.4em; max-width:760px; }
@@ -623,6 +631,10 @@ dialog::backdrop { background:rgba(0,0,0,.65); backdrop-filter:blur(4px); }
 .dl { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
 .dl .btn { margin:0; padding:.5em 1.1em; }
 .dl small { opacity:.72; font-weight:600; }
+.sysbar { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0 0 10px; font-size:.85rem; color:var(--muted); }
+.sysbar button { font:inherit; color:var(--ink); cursor:pointer; background:rgba(217,170,42,.07);
+  border:1px solid var(--line); border-radius:999px; padding:2px 10px; }
+.sysbar button.on { border-color:var(--gold); color:var(--gold-hi); font-weight:700; }
 .sums { margin-top:10px; font-size:.85rem; }
 .sums summary { cursor:pointer; color:var(--muted); }
 .sums .sha { display:grid; grid-template-columns:1fr auto; gap:2px 10px; margin-top:8px; padding-top:8px; border-top:1px solid rgba(217,170,42,.15); }
@@ -683,8 +695,49 @@ STORE_JS = r"""(function () {
     var b = document.querySelector('.chip[data-plat="' + p + '"] svg');
     return b ? b.outerHTML : "";
   }
+  // The visitor's system: which Linux package to suggest first, for which CPU.
+  // Browsers only say "Linux"; the distribution shows in some user agents
+  // (Firefox on Ubuntu, Fedora...). The visitor's own choice is remembered.
+  var UA = navigator.userAgent, FAMKEY = "gnutux-store-system";
+  function guessFam() {
+    try { var f = localStorage.getItem(FAMKEY); if (f && T.fams[f]) return f; } catch (e) {}
+    if (/GNUTUX|Kinoite|Silverblue|Bazzite|Aurora|Bluefin/i.test(UA)) return "atomic";
+    if (/Ubuntu|Debian|Mint|Kali|Pop!_OS|elementary|Zorin|Deepin|Raspbian|Devuan|MX Linux/i.test(UA)) return "deb";
+    if (/Fedora|Red Hat|RHEL|CentOS|openSUSE|SUSE|Mageia|Rocky|Alma|Nobara/i.test(UA)) return "rpm";
+    return "other";
+  }
+  var fam = guessFam(), arch = /aarch64|arm64|armv8/i.test(UA) ? "arm64" : /armv7|armv6|arm/i.test(UA) ? "armv7" : "x86_64";
+  if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues)
+    navigator.userAgentData.getHighEntropyValues(["architecture", "bitness"]).then(function (v) {
+      if (v.architecture === "arm") arch = v.bitness === "32" ? "armv7" : "arm64";
+      else if (v.architecture === "x86") arch = "x86_64";
+    }).catch(function () {});
+  function archOf(x) {
+    var n = (x.arch || x.name || "").toLowerCase();
+    if (/aarch64|arm64/.test(n)) return "arm64";
+    if (/armv7|armhf|armeabi|armv6|arm32/.test(n)) return "armv7";
+    if (/x86_64|amd64|x64/.test(n)) return "x86_64";
+    if (/i386|i686|x86/.test(n)) return "x86";
+    return "";
+  }
+  var ORDER = { deb: ["deb", "appimage", "flatpak", "snap", "rpm"], rpm: ["rpm", "flatpak", "appimage", "snap", "deb"],
+                atomic: ["flatpak", "appimage", "rpm", "snap", "deb"], other: ["appimage", "flatpak", "snap", "deb", "rpm"] };
+  function rank(items) {
+    var o = ORDER[fam];
+    return items.map(function (x, i) {
+      var a = archOf(x), k = o.indexOf(x.kind);
+      return { x: x, s: (a && a !== arch ? 100 : 0) + (k < 0 ? 50 : k * 10), i: i };
+    }).sort(function (p, q) { return p.s - q.s || p.i - q.i; }).map(function (p) { return p.x; });
+  }
+  function sysbar() {
+    return '<div class="sysbar">' + esc(T.sys) + Object.keys(T.fams).map(function (f) {
+      return '<button type="button" data-fam="' + f + '"' + (f === fam ? ' class="on"' : "") + ">" + esc(T.fams[f]) + "</button>";
+    }).join("") + "</div>";
+  }
+  var current = null;
+
   function show(id) {
-    var a = byId[id]; if (!a) return;
+    var a = byId[id]; if (!a) return; current = id;
     var h = '<div class="dh">' + icon(a) + "<div><h2>" + esc(a.name[D.lang]) + '</h2><div class="meta">';
     var meta = [];
     if (a.version) meta.push(esc(T.version) + ' <span dir="ltr">' + esc(a.version) + "</span>");
@@ -695,14 +748,17 @@ STORE_JS = r"""(function () {
     h += "<p>" + esc(a.desc[D.lang]) + "</p>";
     a.platforms.forEach(function (p) {
       var items = a.assets.filter(function (x) { return x.platform === p; });
+      if (p === "desktop") items = rank(items);
       var s = '<div class="dsec"><h3>' + plIcon(p) + esc(D.plat[p]) + "</h3>";
       if (p === "web" && a.web) s += '<div class="dl"><a class="btn gold" href="' + esc(a.web) + '">' + esc(T.open) + "</a></div>";
       else if (p === "cli") s += "<p>" + esc(T.cli_hint) + "</p>";
       if (items.length) {
+        if (p === "desktop" && items.length > 1) s += sysbar();
         s += '<div class="dl">' + items.map(function (x) {
           var dup = items.filter(function (y) { return y.kind === x.kind; }).length > 1;
-          var extra = dup ? (x.arch || x.name) : "";
-          return '<a class="btn ' + (x === items[0] ? "gold" : "glass") + '" href="' + esc(x.url) + '">' + esc(T.download) + " " +
+          var extra = dup ? (x.arch || archOf(x) || x.name) : "";
+          return '<a class="btn ' + (x === items[0] ? "gold" : "glass") + '" href="' + esc(x.url) + '"' +
+            (x === items[0] && p === "desktop" && items.length > 1 ? ' title="' + esc(T.best) + '"' : "") + ">" + esc(T.download) + " " +
             esc(T.kinds[x.kind] || x.kind) + (extra ? ' <small dir="ltr">' + esc(extra) + "</small>" : "") +
             " <small>" + size(x.size) + "</small></a>";
         }).join("") + "</div>";
@@ -726,6 +782,8 @@ STORE_JS = r"""(function () {
   document.addEventListener("click", function (ev) {
     var c = ev.target.closest(".app"); if (c) { show(c.dataset.id); return; }
     if (ev.target.closest(".x") || ev.target === dlg) dlg.close();
+    var fb = ev.target.closest("[data-fam]");
+    if (fb) { fam = fb.dataset.fam; try { localStorage.setItem(FAMKEY, fam); } catch (e) {} if (current) show(current); return; }
     var cp = ev.target.closest("[data-copy]");
     if (cp) navigator.clipboard.writeText(cp.dataset.copy).then(function () {
       cp.textContent = T.copied; setTimeout(function () { cp.textContent = T.copy; }, 1500);
