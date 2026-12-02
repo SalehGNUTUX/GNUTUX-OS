@@ -63,6 +63,9 @@ cat >>/usr/libexec/livesys/sessions.d/livesys-kde <<'LIVESYS'
 sed -i '/^#\?Relogin=/d' "${LOGIN_MANAGER_CONFIG}"
 sed -i '/^\[Autologin\]/a Relogin=true' "${LOGIN_MANAGER_CONFIG}"
 printf '\n[Wallet]\nEnabled=false\n' >> /home/liveuser/.config/kwalletrc
+# no lock screen while trying the system or waiting for the installer
+printf '\n[Daemon]\nAutolock=false\nLockOnResume=false\n' >> /home/liveuser/.config/kscreenlockerrc
+chown liveuser:liveuser /home/liveuser/.config/kscreenlockerrc
 LIVESYS
 
 # 5. Installer: Anaconda (installs the embedded GNUTUX image)
@@ -256,3 +259,7 @@ flatpak uninstall --system -y --noninteractive --unused || :
 dnf5 clean all || :
 rm -rf /var/cache/dnf /var/cache/libdnf5/* /var/log/dnf5.log* /tmp/* 2>/dev/null || :
 du -sh /var/lib/flatpak /var/lib/containers 2>/dev/null || :
+
+# 10. Library cache ready in the image: without it ldconfig.service rebuilds it
+#     at every live boot (13 s in a VM).
+ldconfig && test -s /etc/ld.so.cache

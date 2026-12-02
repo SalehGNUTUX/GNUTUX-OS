@@ -12,3 +12,9 @@ modules:
     scripts:
       - branding.sh
       - welcome.sh
+
+  # Library cache ready in the image, so the first boot does not wait for
+  # ldconfig.service to rebuild it
+  - type: script
+    snippets:
+      - "ldconfig && test -s /etc/ld.so.cache"
