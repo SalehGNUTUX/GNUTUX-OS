@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T02:09Z",
+ "generated": "2026-12-02T02:36Z",
  "owner": "SalehGNUTUX",
  "apps": [
   {
@@ -27,9 +27,9 @@
    "shots": [],
    "shot_src": [],
    "qr": null,
-   "version": "gnutux-os-pro-26.12.02",
-   "released": "2026-11-30",
-   "updated": "2026-11-30",
+   "version": "gnutux-os-sale-12.2026",
+   "released": "2026-12-01",
+   "updated": "2026-12-01",
    "license": "GPL-3.0",
    "language": "Python",
    "stars": 1,
@@ -48,6 +48,7 @@
    },
    "category": "utilities",
    "platforms": [
+    "desktop",
     "android"
    ],
    "repo": "https://github.com/SalehGNUTUX/GT-BMS",
@@ -60,23 +61,41 @@
    ],
    "shots": [],
    "shot_src": [],
-   "qr": "media/gt-bms/qr.svg",
-   "version": "v1.9.8",
-   "released": "2026-11-30",
-   "updated": "2026-11-30",
+   "qr": null,
+   "version": "desktop-v0.1.6",
+   "released": "2026-12-01",
+   "updated": "2026-12-01",
    "license": "GPL-3.0",
    "language": "Kotlin",
    "stars": 2,
    "fork": false,
    "assets": [
     {
-     "kind": "apk",
-     "platform": "android",
-     "name": "GT-BMS-v1.9.8-release.apk",
-     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/v1.9.8/GT-BMS-v1.9.8-release.apk",
-     "size": 6996752,
-     "sha256": "4649e2eca23f6a6195776549fc56efb5c81566321254541bcafa2e805b9e1e82",
-     "arch": ""
+     "kind": "rpm",
+     "platform": "desktop",
+     "name": "gt-bms-desktop-0.1.6-1.x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v0.1.6/gt-bms-desktop-0.1.6-1.x86_64.rpm",
+     "size": 78020321,
+     "sha256": "3fec83fe8862512041ca08c11c46f30f81ed63f197616023e69f992e1cc3470f",
+     "arch": "x86_64"
+    },
+    {
+     "kind": "appimage",
+     "platform": "desktop",
+     "name": "GT-BMS-desktop-0.1.6-x86_64.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v0.1.6/GT-BMS-desktop-0.1.6-x86_64.AppImage",
+     "size": 75602424,
+     "sha256": "b8d13e2a768deba6e5d7a9b29f9c2beaf3db985e38947d08feb42a5aa3a35a86",
+     "arch": "x86_64"
+    },
+    {
+     "kind": "deb",
+     "platform": "desktop",
+     "name": "gt-bms-desktop_0.1.6_amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v0.1.6/gt-bms-desktop_0.1.6_amd64.deb",
+     "size": 65450988,
+     "sha256": "cf1115591c328eb7469f0dc3e67e9c677a5a70089aa0759358abde3810606226",
+     "arch": "amd64"
     }
    ]
   },
