@@ -15,7 +15,9 @@ iso=$work/iso-root
 mkdir -p "$iso/boot/grub2" "$iso/images/pxeboot" "$iso/LiveOS"
 cd "$work"
 
-mksquashfs /rootfs "$iso/LiveOS/squashfs.img" -all-root -noappend -e sysroot -e ostree -comp zstd -Xcompression-level 19
+# -e must come last: mksquashfs reads every argument after it as a name to
+# exclude (the compressor options used to be swallowed there: gzip, not zstd).
+mksquashfs /rootfs "$iso/LiveOS/squashfs.img" -all-root -noappend -comp zstd -Xcompression-level 19 -e sysroot ostree
 
 cfg=/rootfs/usr/lib/bootc-image-builder/iso.yaml
 [ -f "$cfg" ] || { echo >&2 "ERROR: missing $cfg"; exit 1; }
