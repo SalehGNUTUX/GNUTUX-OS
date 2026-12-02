@@ -6,6 +6,10 @@ name: gnutux-os
 description: GNUTUX OS (Standard) - Fedora Kinoite with KDE Plasma, GNUTUX apps, office, Android
 base-image: quay.io/fedora-ostree-desktops/kinoite
 image-version: 45
+# BlueBuild build tools are not copied into the image (cosign alone is ~145 MB);
+# rpm-ostree checks the signature without them.
+blue-build-tag: none
+cosign-version: none
 
 modules:
   # Edition marker first: the shared modules read it

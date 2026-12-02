@@ -72,3 +72,7 @@ jobs:
           registry_token: ${{ github.token }}
           pr_event_number: ${{ github.event.number }}
           maximize_build_space: true
+          # Rechunk (rpm-ostree build-chunked-oci): no stale copies of replaced
+          # files left in lower layers (smaller image, ISO and updates).
+          # Alpha and beta first; stable once tested.
+          build_chunked_oci: ${{ inputs.channel == 'alpha' || inputs.channel == 'beta' }}

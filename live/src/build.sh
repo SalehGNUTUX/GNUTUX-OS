@@ -39,8 +39,13 @@ install() {
 }
 EOF
 chmod 755 /usr/lib/dracut/modules.d/99gnutux-ventoy/module-setup.sh
+# Smaller live initramfs, faster to load from USB: no network/SAN boot, and no
+# GPU drivers with their big firmware (the splash uses the firmware's
+# framebuffer; the GPU driver loads from the live system after switch-root).
 DRACUT_NO_XATTR=1 dracut -v --force --zstd --reproducible --no-hostonly \
     --add "dmsquash-live dmsquash-live-autooverlay gnutux-ventoy" \
+    --omit "nfs iscsi fcoe fcoe-uefi nbd multipath network network-manager ifcfg url-lib livenet" \
+    --omit-drivers "amdgpu radeon nouveau i915 xe nvidia nvidia_drm nvidia_modeset nvidia_uvm" \
     "/usr/lib/modules/${kernel}/initramfs.img" "${kernel}"
 
 # 4. Live user session (KDE, auto-login as liveuser)

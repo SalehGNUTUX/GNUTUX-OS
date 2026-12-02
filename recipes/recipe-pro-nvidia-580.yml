@@ -6,6 +6,10 @@ name: gnutux-os-pro-nvidia-580
 description: GNUTUX OS Pro for NVIDIA GTX 900 / GTX 10 (driver 580)
 base-image: ghcr.io/blue-build/base-images/fedora-kinoite-nvidia
 image-version: 45
+# BlueBuild build tools are not copied into the image (cosign alone is ~145 MB);
+# rpm-ostree checks the signature without them.
+blue-build-tag: none
+cosign-version: none
 
 modules:
   # Edition marker first: the shared modules read it
