@@ -23,8 +23,24 @@ podman pull "${IMAGE_REF}:${IMAGE_TAG}"
 # 3. Live initramfs
 dnf5 install -y dracut-live
 kernel=$(kernel-install list --json pretty | jq -r '.[] | select(.has_kernel == true) | .version')
+# Ventoy: its boot hooks are copied into /lib/dracut/hooks, but this dracut
+# keeps them in /var/lib/dracut/hooks; without a link Ventoy's copy fails, the
+# ISO file is never found ("/dev/root does not exist") and boot stops in the
+# emergency shell. The module only adds that link.
+mkdir -p /usr/lib/dracut/modules.d/99gnutux-ventoy
+cat > /usr/lib/dracut/modules.d/99gnutux-ventoy/module-setup.sh <<'EOF'
+#!/bin/bash
+check() { return 255; }   # only when asked for with --add
+depends() { return 0; }
+install() {
+    [ "${hookdir:-}" = /lib/dracut/hooks ] && return 0
+    mkdir -p "${initdir}/usr/lib/dracut"
+    ln -sfn ../../../var/lib/dracut/hooks "${initdir}/usr/lib/dracut/hooks"
+}
+EOF
+chmod 755 /usr/lib/dracut/modules.d/99gnutux-ventoy/module-setup.sh
 DRACUT_NO_XATTR=1 dracut -v --force --zstd --reproducible --no-hostonly \
-    --add "dmsquash-live dmsquash-live-autooverlay" \
+    --add "dmsquash-live dmsquash-live-autooverlay gnutux-ventoy" \
     "/usr/lib/modules/${kernel}/initramfs.img" "${kernel}"
 
 # 4. Live user session (KDE, auto-login as liveuser)
