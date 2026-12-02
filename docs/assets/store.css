@@ -66,5 +66,12 @@ dialog::backdrop { background:rgba(0,0,0,.65); backdrop-filter:blur(4px); }
 .qr { display:flex; gap:14px; align-items:center; margin-top:10px; }
 .qr img { width:120px; height:120px; border-radius:10px; }
 .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
-@media (max-width:640px) { .gal img { height:220px; } .st-grid { grid-template-columns:1fr; } .controls { top:var(--hdr-m,98px); } }
+@media (max-width:640px) { .gal img { height:220px; } .st-grid { grid-template-columns:1fr; }
+  /* phones: the filters scroll with the page (sticky, they covered half the
+     screen and the cards under them), each row of chips swipes sideways */
+  .controls { position:static; background:none; padding-bottom:0; }
+  .chips { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; padding-bottom:4px;
+    -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; }
+  .chips::-webkit-scrollbar { display:none; }
+  .chip { flex:none; white-space:nowrap; } }
 @media (prefers-reduced-motion:reduce) { .app { transition:none; } }
