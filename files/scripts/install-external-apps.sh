@@ -20,8 +20,9 @@ trap 'rm -rf "$WORK"' EXIT
 # The Lite edition keeps only the small apps (the rest weighs ~750 MB);
 # its users get the others by switching to the Standard edition.
 EDITION="$(cat /usr/share/gnutux/edition 2>/dev/null || echo standard)"
-# The four apps every edition ships (user decision 2026-11-30).
-LITE_APPS=" gt-stacer gt-salat gt-mishkatkids gmd "
+# The three apps every edition ships (user decisions 2026-11-30, 2026-12-03:
+# Mishkat Kids, ~540 MB, left Lite; it is one click away in the Store).
+LITE_APPS=" gt-stacer gt-salat gmd "
 
 # Make /opt a writable target during the build (it points into /var).
 mkdir -p /var/opt

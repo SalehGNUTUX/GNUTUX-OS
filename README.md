@@ -38,7 +38,7 @@
 - **ترحيب GNUTUX:** شاشة ترحيب بالعربية والإنجليزية والفرنسية، تعرض «ما الجديد» بعد كل تحديث، وتثبّت الحزم الإضافية بنقرة.
 - **التحديث:** يُجهَّز في الخلفية ويُطبَّق عند إعادة التشغيل التالية دون انتظار، مع الرجوع إلى النسخة السابقة من قائمة الإقلاع.
 - **العربية:** خطوط عربية ومكتبية، ولوحة المفاتيح العربية بجانب لوحتك (Alt+Shift)، واللغتان العربية والفرنسية.
-- **برامج غنوتوكس:** GT-STACER، وGT-SALAT، ومشكاة، وGT-IpNet، وGT-MARKDAWIN (في الخفيف GT-STACER وحده).
+- **برامج غنوتوكس:** GT-STACER، وGT-SALAT، ومشكاة، وGT-IpNet، وGT-MARKDAWIN (في الخفيف GT-STACER وGT-SALAT وGMD).
 - **برامج مستقلة مختارة:** ArtCraft Launcher، وXDM (مدير التنزيل)، وGear Lever.
 - **الألعاب وبرامج ويندوز:** Wine 11 مع DXVK، وSteam وProton وLutris وHeroic، وntsync وGameMode وMangoHud وGamescope.
 - **أندرويد:** Waydroid يُجهَّز تلقائياً عند أول إقلاع، ومعه متجر F-Droid.
@@ -162,7 +162,7 @@ rpm-ostree rebase ostree-image-signed:docker://ghcr.io/salehgnutux/gnutux-os-pro
 - **GNUTUX Welcome:** in Arabic, English and French; shows what's new after every update and installs extra bundles in one click.
 - **Updates:** prepared in the background and applied at the next restart with no waiting; the previous version stays in the boot menu.
 - **Arabic:** Arabic and office fonts, the Arabic keyboard next to yours (Alt+Shift), Arabic and French languages.
-- **GNUTUX apps:** GT-STACER, GT-SALAT, Mishkat, GT-IpNet, GT-MARKDAWIN (Lite: GT-STACER only).
+- **GNUTUX apps:** GT-STACER, GT-SALAT, Mishkat, GT-IpNet, GT-MARKDAWIN (Lite: GT-STACER, GT-SALAT and GMD).
 - **Selected independent apps:** ArtCraft Launcher, XDM (download manager), Gear Lever.
 - **Games and Windows programs:** Wine 11 with DXVK, Steam, Proton, Lutris, Heroic, ntsync, GameMode, MangoHud, Gamescope.
 - **Android:** Waydroid sets itself up on first boot, with the F-Droid store.
