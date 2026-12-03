@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T02:36Z",
+ "generated": "2026-12-03T07:26Z",
  "owner": "SalehGNUTUX",
  "apps": [
   {
@@ -29,7 +29,7 @@
    "qr": null,
    "version": "gnutux-os-sale-12.2026",
    "released": "2026-12-01",
-   "updated": "2026-12-01",
+   "updated": "2026-12-03",
    "license": "GPL-3.0",
    "language": "Python",
    "stars": 1,
@@ -48,7 +48,6 @@
    },
    "category": "utilities",
    "platforms": [
-    "desktop",
     "android"
    ],
    "repo": "https://github.com/SalehGNUTUX/GT-BMS",
@@ -61,41 +60,23 @@
    ],
    "shots": [],
    "shot_src": [],
-   "qr": null,
-   "version": "desktop-v0.1.6",
-   "released": "2026-12-01",
-   "updated": "2026-12-01",
+   "qr": "media/gt-bms/qr.svg",
+   "version": "v1.9.9",
+   "released": "2026-12-02",
+   "updated": "2026-12-02",
    "license": "GPL-3.0",
    "language": "Kotlin",
    "stars": 2,
    "fork": false,
    "assets": [
     {
-     "kind": "rpm",
-     "platform": "desktop",
-     "name": "gt-bms-desktop-0.1.6-1.x86_64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v0.1.6/gt-bms-desktop-0.1.6-1.x86_64.rpm",
-     "size": 78020321,
-     "sha256": "3fec83fe8862512041ca08c11c46f30f81ed63f197616023e69f992e1cc3470f",
-     "arch": "x86_64"
-    },
-    {
-     "kind": "appimage",
-     "platform": "desktop",
-     "name": "GT-BMS-desktop-0.1.6-x86_64.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v0.1.6/GT-BMS-desktop-0.1.6-x86_64.AppImage",
-     "size": 75602424,
-     "sha256": "b8d13e2a768deba6e5d7a9b29f9c2beaf3db985e38947d08feb42a5aa3a35a86",
-     "arch": "x86_64"
-    },
-    {
-     "kind": "deb",
-     "platform": "desktop",
-     "name": "gt-bms-desktop_0.1.6_amd64.deb",
-     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v0.1.6/gt-bms-desktop_0.1.6_amd64.deb",
-     "size": 65450988,
-     "sha256": "cf1115591c328eb7469f0dc3e67e9c677a5a70089aa0759358abde3810606226",
-     "arch": "amd64"
+     "kind": "apk",
+     "platform": "android",
+     "name": "GT-BMS-v1.9.9-release.apk",
+     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/v1.9.9/GT-BMS-v1.9.9-release.apk",
+     "size": 7007496,
+     "sha256": "1cacf12193c384430dbd99d05dc380c40dfae4ac639bdb77f1237eece13fc661",
+     "arch": ""
     }
    ]
   },
@@ -274,7 +255,7 @@
      "url": "https://github.com/SalehGNUTUX/GT-SALAT/releases/download/GT-SALAT-2.5.1/GT-SALAT-2.5.1-armv7l.AppImage",
      "size": 144822190,
      "sha256": "d5384c76ee7f7382571c02738e688533d07b9550155f0b880801f6eddf228b0d",
-     "arch": ""
+     "arch": "armv7l"
     },
     {
      "kind": "appimage",
@@ -310,7 +291,7 @@
      "url": "https://github.com/SalehGNUTUX/GT-SALAT/releases/download/GT-SALAT-2.5.1/GT-SALAT_2.5.1_armv7l.deb",
      "size": 115986940,
      "sha256": "eeab546d10297eb44919b7020fbd53c6d201706aae51e6b4b68471559ef90ad4",
-     "arch": ""
+     "arch": "armv7l"
     }
    ]
   },
@@ -819,7 +800,7 @@
      "url": "https://github.com/SalehGNUTUX/bassam-gnu-linux/releases/download/v1.0.0/bassam-social-1.0.0-armv7l.AppImage",
      "size": 573145974,
      "sha256": "",
-     "arch": ""
+     "arch": "armv7l"
     },
     {
      "kind": "snap",
