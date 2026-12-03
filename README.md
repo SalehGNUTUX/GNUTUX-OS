@@ -20,7 +20,7 @@
 
 ‏**ملفات ISO** (الإصدار المستقر):
 
-- ‏**الخفيف** (3.8 جيجابايت): [تنزيل مباشر من SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/sale-12.2026-alpha/gnutux-os-lite-sale-12.2026-alpha.iso/download)، أو [من GitHub مقسّماً](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-sale-12.2026-alpha).
+- ‏**الخفيف** (3.3 جيجابايت): [تنزيل مباشر من SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/sale-12.2026-alpha/gnutux-os-lite-sale-12.2026-alpha.iso/download)، أو [من GitHub مقسّماً](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-sale-12.2026-alpha).
 - ‏**القياسي** (7.0 جيجابايت): [تنزيل مباشر من SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os/sale-12.2026-alpha/gnutux-os-sale-12.2026-alpha.iso/download)، أو [من GitHub مقسّماً](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-sale-12.2026-alpha).
 - ‏**الشامل** (7.8 جيجابايت): [تنزيل مباشر من SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/sale-12.2026-alpha/gnutux-os-pro-sale-12.2026-alpha.iso/download)، أو [من GitHub مقسّماً](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-sale-12.2026-alpha).
 
@@ -144,7 +144,7 @@ rpm-ostree rebase ostree-image-signed:docker://ghcr.io/salehgnutux/gnutux-os-pro
 
 **ISO images** (stable release):
 
-- **Lite** (3.8 GB): [direct download from SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/sale-12.2026-alpha/gnutux-os-lite-sale-12.2026-alpha.iso/download), or [from GitHub in parts](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-sale-12.2026-alpha).
+- **Lite** (3.3 GB): [direct download from SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/sale-12.2026-alpha/gnutux-os-lite-sale-12.2026-alpha.iso/download), or [from GitHub in parts](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-sale-12.2026-alpha).
 - **Standard** (7.0 GB): [direct download from SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os/sale-12.2026-alpha/gnutux-os-sale-12.2026-alpha.iso/download), or [from GitHub in parts](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-sale-12.2026-alpha).
 - **Pro** (7.8 GB): [direct download from SourceForge](https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/sale-12.2026-alpha/gnutux-os-pro-sale-12.2026-alpha.iso/download), or [from GitHub in parts](https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-sale-12.2026-alpha).
 

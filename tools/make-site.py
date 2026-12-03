@@ -24,7 +24,7 @@ ISO_PRO = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/sale-1
 ISO_PRO_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-sale-12.2026-alpha"
 ISO_LITE = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/sale-12.2026-alpha/gnutux-os-lite-sale-12.2026-alpha.iso/download"
 ISO_LITE_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-sale-12.2026-alpha"
-LITE_GB = {"ar": "3.8", "en": "3.8"}
+LITE_GB = {"ar": "3.3", "en": "3.3"}
 ISO_FILE = "gnutux-os-sale-12.2026-alpha.iso"
 GNUTUX = "https://salehgnutux.github.io/gnutux/"
 LAYOUTS = json.loads((ROOT / "files/system/usr/share/gnutux/layouts/layouts.json").read_text(encoding="utf-8"))
