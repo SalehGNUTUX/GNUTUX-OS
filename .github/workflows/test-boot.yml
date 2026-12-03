@@ -90,13 +90,13 @@ jobs:
             grep -q GNUTUX-BOOTTEST-END serial.log 2>/dev/null && break; sleep 5
           done
           echo "Report after $(( $(date +%s) - start )) s (from power-on, including firmware)"
-          sleep 30   # let the desktop or login screen settle for the screenshot
+          # the setup-session part comes about 40 s later (and lets the screen settle)
+          for i in $(seq 1 30); do grep -q GNUTUX-SESSION-END serial.log && break; sleep 5; done
           python3 - <<'EOF'
           import socket, time
           s = socket.socket(socket.AF_UNIX); s.connect("m.sock"); time.sleep(0.3); s.recv(65536)
           s.send(b"screendump screen.ppm\n"); time.sleep(2); s.send(b"quit\n"); time.sleep(1)
           EOF
-          for i in $(seq 1 24); do grep -q GNUTUX-SESSION-END serial.log && break; sleep 5; done
           sed -n '/GNUTUX-BOOTTEST-BEGIN/,/GNUTUX-SESSION-END/p' serial.log | tr -d '\r' > report.txt || :
           { echo '## Boot test: `${{ inputs.image }}`'; echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           cat report.txt
