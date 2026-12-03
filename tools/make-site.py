@@ -24,7 +24,7 @@ ISO_PRO = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/sale-1
 ISO_PRO_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-sale-12.2026-alpha"
 ISO_LITE = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/sale-12.2026-alpha/gnutux-os-lite-sale-12.2026-alpha.iso/download"
 ISO_LITE_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-sale-12.2026-alpha"
-LITE_GB = {"ar": "3.3", "en": "3.3"}
+LITE_GB = {"ar": "3.2", "en": "3.2"}
 ISO_FILE = "gnutux-os-sale-12.2026-alpha.iso"
 GNUTUX = "https://salehgnutux.github.io/gnutux/"
 LAYOUTS = json.loads((ROOT / "files/system/usr/share/gnutux/layouts/layouts.json").read_text(encoding="utf-8"))
@@ -98,8 +98,8 @@ T = {
   "install_status": "الإصدار التجريبي «سلا 12.2026 ألفا» متاح للإصدارات الثلاثة، وهو أصغر حجماً وأسرع إقلاعاً ويعمل من Ventoy، وما زال في طور الاختبار: أقلع من الملف وجرّب النظام دون تثبيت، ثم ثبّته إن شئت. كل إصدار يحمل اسم مدينة مع شهره وسنته، والنظام المثبّت ينتقل إلى الإصدارات الجديدة بالتحديث التلقائي دون إعادة تثبيت.",
   "iso_lite": "تنزيل GNUTUX OS الخفيف ({size} جيجابايت)", "iso_lite_gh": "الخفيف من GitHub (أجزاء)",
   "iso": "تنزيل ISO", "soon": "قريباً",
-  "iso_std": "تنزيل GNUTUX OS القياسي (7.0 جيجابايت)", "iso_gh": "القياسي من GitHub (أجزاء)", "sf_files": "كل الملفات على SourceForge",
-  "dl_note": "رابط مباشر من SourceForge لملف واحد كامل. تحقق منه بعد التنزيل بملف البصمة SHA-256 المرفق.", "other_ways": "طرق أخرى: أمر واحد، أو تجميع الأجزاء من GitHub", "iso_pro": "تنزيل GNUTUX OS الشامل (7.8 جيجابايت)", "iso_pro_gh": "الشامل من GitHub (أجزاء)", "pro_note": "الإصدار الشامل يثبّت بقية تطبيقاته (Steam وLutris وHeroic وKdenlive وOBS…) من الإنترنت عند أول إقلاع بعد التثبيت.",
+  "iso_std": "تنزيل GNUTUX OS القياسي (7.1 جيجابايت)", "iso_gh": "القياسي من GitHub (أجزاء)", "sf_files": "كل الملفات على SourceForge",
+  "dl_note": "رابط مباشر من SourceForge لملف واحد كامل. تحقق منه بعد التنزيل بملف البصمة SHA-256 المرفق.", "other_ways": "طرق أخرى: أمر واحد، أو تجميع الأجزاء من GitHub", "iso_pro": "تنزيل GNUTUX OS الشامل (7.9 جيجابايت)", "iso_pro_gh": "الشامل من GitHub (أجزاء)", "pro_note": "الإصدار الشامل يثبّت بقية تطبيقاته (Steam وLutris وHeroic وKdenlive وOBS…) من الإنترنت عند أول إقلاع بعد التثبيت.",
   "iso_note": "على GitHub، الملف مقسّم إلى أجزاء لأن GitHub لا يقبل ملفاً أكبر من 2 جيجابايت. نزّل الأجزاء كلها وملف البصمة إلى مجلد واحد، ثم اجمعها وتحقق منها:",
   "one_title": "تنزيل وتجميع وتحقق بأمر واحد",
   "one_linux": "على لينكس: الصق هذا الأمر في الطرفية، فينزّل أحدث نسخة ويجمعها ويتحقق منها في المجلد الحالي:",
@@ -179,8 +179,8 @@ T = {
   "install_status": "The test release \"Salé 12.2026 Alpha\" is available for all three editions; it is smaller, boots faster and works from Ventoy, and is still being tested: boot one and try the system without installing, then install it if you like. Each release is named after a city with its month and year, and an installed system moves to new releases through automatic updates, without reinstalling.",
   "iso_lite": "Download GNUTUX OS Lite ({size} GB)", "iso_lite_gh": "Lite from GitHub (parts)",
   "iso": "Download ISO", "soon": "Soon",
-  "iso_std": "Download GNUTUX OS Standard (7.0 GB)", "iso_gh": "Standard from GitHub (parts)", "sf_files": "All files on SourceForge",
-  "dl_note": "A direct SourceForge link to one complete file. Verify it after downloading with the SHA-256 checksum file next to it.", "other_ways": "Other ways: one command, or joining the parts from GitHub", "iso_pro": "Download GNUTUX OS Pro (7.8 GB)", "iso_pro_gh": "Pro from GitHub (parts)", "pro_note": "The Pro edition installs its other apps (Steam, Lutris, Heroic, Kdenlive, OBS...) from the internet at the first boot after installation.",
+  "iso_std": "Download GNUTUX OS Standard (7.1 GB)", "iso_gh": "Standard from GitHub (parts)", "sf_files": "All files on SourceForge",
+  "dl_note": "A direct SourceForge link to one complete file. Verify it after downloading with the SHA-256 checksum file next to it.", "other_ways": "Other ways: one command, or joining the parts from GitHub", "iso_pro": "Download GNUTUX OS Pro (7.9 GB)", "iso_pro_gh": "Pro from GitHub (parts)", "pro_note": "The Pro edition installs its other apps (Steam, Lutris, Heroic, Kdenlive, OBS...) from the internet at the first boot after installation.",
   "iso_note": "On GitHub the file is split into parts because GitHub accepts files up to 2 GB. Download every part and the checksum file into one folder, then join and verify them:",
   "one_title": "Download, join and verify in one command",
   "one_linux": "On Linux: paste this command in a terminal; it downloads the newest version, joins and verifies it in the current folder:",
