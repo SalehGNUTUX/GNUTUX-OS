@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T10:49Z",
+ "generated": "2026-12-03T10:59Z",
  "owner": "SalehGNUTUX",
  "apps": [
   {
@@ -160,8 +160,8 @@
     "web"
    ],
    "repo": "https://github.com/SalehGNUTUX/GT-MISHKATKIDS",
-   "web": "https://salehgnutux.github.io/GT-MISHKATKIDS/",
-   "page": "",
+   "web": "https://salehgnutux.github.io/GT-MISHKATKIDS/GT-MK/app/",
+   "page": "https://salehgnutux.github.io/GT-MISHKATKIDS/",
    "icon": "media/gt-mishkatkids/icon.webp",
    "icon_src": [
     "assets/icon-192.png",
@@ -1438,10 +1438,11 @@
    "category": "productivity",
    "platforms": [
     "desktop",
-    "android"
+    "android",
+    "web"
    ],
    "repo": "https://github.com/SalehGNUTUX/GT-MARKDAWIN",
-   "web": "",
+   "web": "https://salehgnutux.github.io/GT-MARKDAWIN/GT-MARKDAWIN-v3.0/dist/",
    "page": "https://salehgnutux.github.io/GT-MARKDAWIN/",
    "icon": "media/gt-markdawin/icon.webp",
    "icon_src": [
