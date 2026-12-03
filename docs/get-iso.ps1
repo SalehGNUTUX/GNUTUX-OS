@@ -14,6 +14,8 @@ Write-Host "==> GNUTUX OS: looking for the newest $Edition ISO..."
 $releases = Invoke-RestMethod "https://api.github.com/repos/$repo/releases?per_page=30"
 # stable releases only: <city>-<month.year> (e.g. sale-12.2026) or the older date numbers
 $release = $releases | Where-Object { $_.tag_name -match ("^" + [regex]::Escape($prefix) + "([0-9][0-9.]*|[a-z]+-[0-9]+\.[0-9]+)$") } | Select-Object -First 1
+# no stable release yet (or only test releases left): the newest beta or alpha
+if (-not $release) { $release = $releases | Where-Object { $_.tag_name -match ("^" + [regex]::Escape($prefix) + "[a-z]+-[0-9]+\.[0-9]+-(alpha|beta)$") } | Select-Object -First 1 }
 if (-not $release) { throw "No $Edition ISO has been published yet." }
 
 $sum = $release.assets | Where-Object { $_.name -like "*.sha256" } | Select-Object -First 1

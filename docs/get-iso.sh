@@ -25,6 +25,8 @@ urls="$(curl -fsSL "https://api.github.com/repos/${REPO}/releases?per_page=30" |
 # Alpha/beta releases end in -alpha/-beta and are skipped; "gnutux-os-" + one
 # word excludes "gnutux-os-pro-..." and "gnutux-os-lite-...".
 tag="$(printf '%s\n' "$urls" | sed -n -E "s#.*/download/(${prefix}([0-9][0-9.]*|[a-z]+-[0-9]+\.[0-9]+))/.*#\1#p" | head -n1)"
+# No stable release yet (or only test releases left): the newest beta or alpha.
+[ -n "$tag" ] || tag="$(printf '%s\n' "$urls" | sed -n -E "s#.*/download/(${prefix}[a-z]+-[0-9]+\.[0-9]+-(alpha|beta))/.*#\1#p" | head -n1)"
 [ -n "$tag" ] || { echo "No ${edition} ISO has been published yet." >&2; exit 1; }
 files="$(printf '%s\n' "$urls" | grep "/download/${tag}/")"
 sumurl="$(printf '%s\n' "$files" | grep '\.sha256$')"
