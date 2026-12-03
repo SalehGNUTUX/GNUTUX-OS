@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T07:26Z",
+ "generated": "2026-12-03T10:49Z",
  "owner": "SalehGNUTUX",
  "apps": [
   {
@@ -27,8 +27,8 @@
    "shots": [],
    "shot_src": [],
    "qr": null,
-   "version": "gnutux-os-sale-12.2026",
-   "released": "2026-12-01",
+   "version": "gnutux-os-sale-12.2026-alpha",
+   "released": "2026-12-03",
    "updated": "2026-12-03",
    "license": "GPL-3.0",
    "language": "Python",
@@ -61,9 +61,9 @@
    "shots": [],
    "shot_src": [],
    "qr": "media/gt-bms/qr.svg",
-   "version": "v1.9.9",
-   "released": "2026-12-02",
-   "updated": "2026-12-02",
+   "version": "v2.1",
+   "released": "2026-12-03",
+   "updated": "2026-12-03",
    "license": "GPL-3.0",
    "language": "Kotlin",
    "stars": 2,
@@ -72,11 +72,74 @@
     {
      "kind": "apk",
      "platform": "android",
-     "name": "GT-BMS-v1.9.9-release.apk",
-     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/v1.9.9/GT-BMS-v1.9.9-release.apk",
-     "size": 7007496,
-     "sha256": "1cacf12193c384430dbd99d05dc380c40dfae4ac639bdb77f1237eece13fc661",
+     "name": "GT-BMS-v2.1-release.apk",
+     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/v2.1/GT-BMS-v2.1-release.apk",
+     "size": 7017020,
+     "sha256": "c4ec877876b35dd3ed031bb972b11388dfe34b2fb783780747a76ce46271ed85",
      "arch": ""
+    }
+   ]
+  },
+  {
+   "id": "GT-SHARIK",
+   "name": {
+    "ar": "شارك",
+    "en": "Sharik"
+   },
+   "desc": {
+    "ar": "شارك — GT-SHARIK: مشاركة الملفات بين أجهزتك مباشرة ومشفّرة",
+    "en": "Share files between your devices, directly and encrypted"
+   },
+   "category": "internet",
+   "platforms": [
+    "desktop",
+    "web"
+   ],
+   "repo": "https://github.com/SalehGNUTUX/GT-SHARIK",
+   "web": "https://salehgnutux.github.io/GT-SHARIK/web/",
+   "page": "https://salehgnutux.github.io/GT-SHARIK/",
+   "icon": "media/gt-sharik/icon.webp",
+   "icon_src": [
+    "web/icons/icon-192.png",
+    "912fbf64dd54125b139327bd2bae6d04ecf7c505"
+   ],
+   "shots": [],
+   "shot_src": [],
+   "qr": null,
+   "version": "v0.2.0",
+   "released": "2026-12-03",
+   "updated": "2026-12-03",
+   "license": "AGPL-3.0",
+   "language": "Kotlin",
+   "stars": 1,
+   "fork": false,
+   "assets": [
+    {
+     "kind": "appimage",
+     "platform": "desktop",
+     "name": "GT-SHARIK-0.2.0.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v0.2.0/GT-SHARIK-0.2.0.AppImage",
+     "size": 126521258,
+     "sha256": "08a3b0ce72b741353346d19ed316993fae9755a5b03481b3fb0c6306756fa0d2",
+     "arch": ""
+    },
+    {
+     "kind": "rpm",
+     "platform": "desktop",
+     "name": "gt-sharik-0.2.0.x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v0.2.0/gt-sharik-0.2.0.x86_64.rpm",
+     "size": 90949681,
+     "sha256": "ff86cc075acb7054867f302888f5dae8f8623d38203a37ba532e8655d31790b3",
+     "arch": "x86_64"
+    },
+    {
+     "kind": "deb",
+     "platform": "desktop",
+     "name": "gt-sharik_0.2.0_amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v0.2.0/gt-sharik_0.2.0_amd64.deb",
+     "size": 102589160,
+     "sha256": "869b06b3c84c433b320a53e47c4a1addb3b6f7a6b8e97af8df48eb8b48a864d4",
+     "arch": "amd64"
     }
    ]
   },
@@ -651,8 +714,8 @@
     "web"
    ],
    "repo": "https://github.com/SalehGNUTUX/GT-SIRM",
-   "web": "https://salehgnutux.github.io/GT-SIRM/",
-   "page": "",
+   "web": "https://salehgnutux.github.io/GT-SIRM/GT-SIRM-WEB/",
+   "page": "https://salehgnutux.github.io/GT-SIRM/",
    "icon": "media/gt-sirm/icon.webp",
    "icon_src": [
     "GT-SIRM-WEB/GT-SIRM-icons/icon-192.png",
@@ -1049,10 +1112,11 @@
    "category": "productivity",
    "platforms": [
     "desktop",
-    "android"
+    "android",
+    "web"
    ],
    "repo": "https://github.com/SalehGNUTUX/GT-DAYN",
-   "web": "",
+   "web": "https://salehgnutux.github.io/GT-DAYN/GT-DAYN/",
    "page": "https://salehgnutux.github.io/GT-DAYN/",
    "icon": "media/gt-dayn/icon.webp",
    "icon_src": [
@@ -1518,40 +1582,6 @@
    ]
   },
   {
-   "id": "GT-MOCHARAKA",
-   "name": {
-    "ar": "مُشاركة",
-    "en": "Mocharaka"
-   },
-   "desc": {
-    "ar": "تطبيق ويب خفيف لمشاركة الملفات: ارفع ملفاً واحصل على رابط تنزيل مباشر.",
-    "en": "A light file-sharing web app: upload a file and get a direct download link."
-   },
-   "category": "internet",
-   "platforms": [
-    "web"
-   ],
-   "repo": "https://github.com/SalehGNUTUX/GT-MOCHARAKA",
-   "web": "https://salehgnutux.github.io/GT-MOCHARAKA/",
-   "page": "",
-   "icon": "media/gt-mocharaka/icon.webp",
-   "icon_src": [
-    "icon.png",
-    "f6ebca84abf5b73efb58e5f41e67762d51274ac4"
-   ],
-   "shots": [],
-   "shot_src": [],
-   "qr": null,
-   "version": "",
-   "released": "",
-   "updated": "2026-09-04",
-   "license": "AGPL-3.0",
-   "language": "HTML",
-   "stars": 1,
-   "fork": false,
-   "assets": []
-  },
-  {
    "id": "GT-MuslimApp",
    "name": {
     "ar": "برنامج المسلم",
@@ -1852,10 +1882,11 @@
    "category": "education",
    "platforms": [
     "desktop",
-    "android"
+    "android",
+    "web"
    ],
    "repo": "https://github.com/SalehGNUTUX/GT-SARARIM",
-   "web": "",
+   "web": "https://salehgnutux.github.io/GT-SARARIM/web/",
    "page": "https://salehgnutux.github.io/GT-SARARIM/",
    "icon": "media/gt-sararim/icon.webp",
    "icon_src": [
@@ -2336,10 +2367,11 @@
    "category": "productivity",
    "platforms": [
     "desktop",
-    "android"
+    "android",
+    "web"
    ],
    "repo": "https://github.com/SalehGNUTUX/matjari",
-   "web": "",
+   "web": "https://salehgnutux.github.io/matjari/web/",
    "page": "https://salehgnutux.github.io/matjari/",
    "icon": "media/matjari/icon.webp",
    "icon_src": [
