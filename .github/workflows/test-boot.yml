@@ -52,6 +52,9 @@ jobs:
             ls -la /run/plasma-setup/.config /run/plasma-setup/.config/plasma-workspace/env
             cat /run/plasma-setup/.config/plasma-workspace/env/*.sh
             ls -la /usr/share/gnutux/plasma-setup/wallpapers/Next/contents/images
+            ls -la /usr/share/wallpapers/ /usr/share/wallpapers/Next/contents/images* 2>&1 | head -40
+            grep -A3 -i wallpaper /run/plasma-setup/.config/plasma-org.kde.plasma.desktop-appletsrc 2>&1 | head -20
+            journalctl -b _UID=$(id -u plasma-setup) --no-pager -o cat 2>&1 | grep -iE 'qml|image|wallpaper|landing|png' | head -30
             echo GNUTUX-SESSION-END
           } > /dev/ttyS0 2>&1
           EOF
