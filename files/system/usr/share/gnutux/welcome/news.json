@@ -1,5 +1,39 @@
 [
   {
+    "date": "2026-12-03",
+    "title": {
+      "ar": "GNUTUX OS سلا 12.2026 ألفا",
+      "en": "GNUTUX OS Salé 12.2026 Alpha",
+      "fr": "GNUTUX OS Salé 12.2026 Alpha"
+    },
+    "items": {
+      "ar": [
+        "ملفات تثبيت أصغر: الخفيف 3.3 جيجابايت بدل 5.6، والقياسي 7.0 بدل 8.6، والشامل 7.8 بدل 9.5. والخفيف صار بالعربية والإنجليزية والفرنسية فقط، ومعه GT-STACER وGT-SALAT وGMD، والباقي في المتجر.",
+        "الأسطوانة الحية تعمل من Ventoy، وتُقلع أسرع.",
+        "إقلاع أسرع بعد كل تحديث: سطح المكتب لا ينتظر فهرسة صفحات الدليل.",
+        "فحص العتاد بعد الدخول: إن احتاجت قطعة إلى تعريف ظهر إشعار يفتح «العتاد والتعريفات»، وفيها قسم «يحتاج إلى انتباهك» وزر للبحث عن التعريف.",
+        "شاشة الإعداد الأول (إنشاء الحساب الأول) بهوية GNUTUX.",
+        "المتجر يتزامن مع مشاريع GNUTUX كل نصف ساعة، ويكتشف بنفسه نسخ الويب للبرامج، ويقترح الحزمة المناسبة لتوزيعتك أولاً."
+      ],
+      "en": [
+        "Smaller ISOs: Lite 3.3 GB instead of 5.6, Standard 7.0 instead of 8.6, Pro 7.8 instead of 9.5. Lite now has Arabic, English and French only, with GT-STACER, GT-SALAT and GMD; the rest is in the Store.",
+        "The live system works from Ventoy and boots faster.",
+        "Faster boot after every update: the desktop no longer waits for the manual page index.",
+        "Hardware check after login: when a part needs a driver, a notification opens \"Hardware and drivers\", which has a \"Needs your attention\" section and a button to search for the driver.",
+        "The first-time setup screen (creating the first account) in the GNUTUX look.",
+        "The Store syncs with the GNUTUX projects every half hour, finds web versions of the apps by itself, and suggests the package for your distribution first."
+      ],
+      "fr": [
+        "ISO plus petites : Lite 3,3 Go au lieu de 5,6, Standard 7,0 au lieu de 8,6, Pro 7,8 au lieu de 9,5. Lite ne garde que l'arabe, l'anglais et le français, avec GT-STACER, GT-SALAT et GMD ; le reste est dans la boutique.",
+        "Le système live fonctionne depuis Ventoy et démarre plus vite.",
+        "Démarrage plus rapide après chaque mise à jour : le bureau n'attend plus l'index des pages de manuel.",
+        "Vérification du matériel après la connexion : quand un composant a besoin d'un pilote, une notification ouvre « Matériel et pilotes », avec une section « Demande votre attention » et un bouton pour chercher le pilote.",
+        "L'écran de première configuration (création du premier compte) aux couleurs de GNUTUX.",
+        "La boutique se synchronise avec les projets GNUTUX toutes les demi-heures, trouve d'elle-même les versions web des applications et propose d'abord le paquet adapté à votre distribution."
+      ]
+    }
+  },
+  {
     "date": "2026-12-01",
     "title": {
       "ar": "GNUTUX OS سلا 12.2026",

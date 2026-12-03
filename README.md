@@ -42,7 +42,7 @@
 - **برامج مستقلة مختارة:** ArtCraft Launcher، وXDM (مدير التنزيل)، وGear Lever.
 - **الألعاب وبرامج ويندوز:** Wine 11 مع DXVK، وSteam وProton وLutris وHeroic، وntsync وGameMode وMangoHud وGamescope.
 - **أندرويد:** Waydroid يُجهَّز تلقائياً عند أول إقلاع، ومعه متجر F-Droid.
-- **العتاد والتعريفات:** أداة تعرض كل قطعة في جهازك وتعريفها (حرّ أو مغلق)، وتثبّت تعريف NVIDIA بنقرة، ويُثبَّت DaVinci Resolve بشكل سليم.
+- **العتاد والتعريفات:** أداة تعرض كل قطعة في جهازك وتعريفها (حرّ أو مغلق)، وتثبّت تعريف NVIDIA بنقرة، ويُثبَّت DaVinci Resolve بشكل سليم. وبعد الدخول يفحص النظام العتاد، فإن احتاجت قطعة إلى تعريف (NVIDIA، أو قطعة بلا تعريف، أو بطاقة شبكة ينقصها firmware) ظهر إشعار يفتح الأداة، وفيها زر للبحث عن التعريف.
 
 ### التحويل من نسخة Fedora ذرية مثبّتة
 
@@ -166,7 +166,7 @@ rpm-ostree rebase ostree-image-signed:docker://ghcr.io/salehgnutux/gnutux-os-pro
 - **Selected independent apps:** ArtCraft Launcher, XDM (download manager), Gear Lever.
 - **Games and Windows programs:** Wine 11 with DXVK, Steam, Proton, Lutris, Heroic, ntsync, GameMode, MangoHud, Gamescope.
 - **Android:** Waydroid sets itself up on first boot, with the F-Droid store.
-- **Hardware and drivers:** a tool showing every part of your computer and its driver (free or proprietary), one-click NVIDIA driver, and a proper DaVinci Resolve install.
+- **Hardware and drivers:** a tool showing every part of your computer and its driver (free or proprietary), one-click NVIDIA driver, and a proper DaVinci Resolve install. After login the system checks the hardware: when a part needs a driver (NVIDIA, a part with no driver, a network card missing firmware), a notification opens the tool, which has a button to search for the driver.
 
 ### Switch from an installed Fedora Atomic system
 
