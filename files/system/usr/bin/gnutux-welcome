@@ -109,7 +109,7 @@ UI = {
         "nv_580": "بطاقة NVIDIA من جيل GTX 900 أو GTX 10: يناسبها التعريف المغلق 580.",
         "nv_free": "بطاقة NVIDIA قديمة لا يدعمها التعريف المغلق الحالي، والتعريف الحرّ nouveau هو الأنسب لها.",
         "nv_active": "تعريف NVIDIA المغلق مثبّت ويعمل.",
-        "nv_go": "تعريف NVIDIA",
+        "nv_go": "تعريف NVIDIA", "iss_title": "يحتاج إلى انتباهك", "iss_nodriver": "لا يعمل أي تعريف لهذه القطعة. قد يدعمها تحديث قادم للنواة، أو تجد طريقة تشغيلها بالبحث عن رقمها {id}.", "iss_nofirmware": "تعريف هذه القطعة يعمل، لكنها لا تتصل بالشبكة، وغالباً ينقصها ملف firmware. حدّث النظام، أو ابحث عن رقمها {id}. وإلى حين ذلك اتصل بكابل شبكة أو بقطعة Wi-Fi عبر USB.", "iss_search": "ابحث عن تعريف",
         "all_free": "كل قطع جهازك تعمل بتعريفات حرّة، ولا تحتاج إلى أي تعريف إضافي.",
         "fw_title": "تحديثات البرامج الثابتة (Firmware)", "fw_checking": "جارٍ الفحص…",
         "fw_none": "لا توجد تحديثات للبرامج الثابتة.", "fw_some": "تحديثات متاحة لـ {n} من القطع.",
@@ -199,7 +199,7 @@ UI = {
         "nv_580": "NVIDIA GTX 900 / GTX 10 card: the proprietary driver 580 suits it.",
         "nv_free": "Older NVIDIA card not supported by the current proprietary driver; the free nouveau driver is the right one.",
         "nv_active": "The NVIDIA proprietary driver is installed and running.",
-        "nv_go": "NVIDIA driver",
+        "nv_go": "NVIDIA driver", "iss_title": "Needs your attention", "iss_nodriver": "No driver is running for this part. A coming kernel update may support it, or search for its ID {id} to find how to run it.", "iss_nofirmware": "The driver for this part runs, but it brings up no network: usually a firmware file is missing. Update the system, or search for its ID {id}. Meanwhile, use a network cable or a USB Wi-Fi adapter.", "iss_search": "Search for a driver",
         "all_free": "Every part of your computer runs on free drivers; nothing else is needed.",
         "fw_title": "Firmware updates", "fw_checking": "Checking…",
         "fw_none": "No firmware updates.", "fw_some": "Updates available for {n} device(s).",
@@ -289,7 +289,7 @@ UI = {
         "nv_580": "Carte NVIDIA GTX 900 / GTX 10 : le pilote propriétaire 580 lui convient.",
         "nv_free": "Carte NVIDIA ancienne non prise en charge par le pilote propriétaire actuel ; le pilote libre nouveau est le bon choix.",
         "nv_active": "Le pilote propriétaire NVIDIA est installé et actif.",
-        "nv_go": "Pilote NVIDIA",
+        "nv_go": "Pilote NVIDIA", "iss_title": "Demande votre attention", "iss_nodriver": "Aucun pilote ne fonctionne pour ce composant. Une prochaine mise à jour du noyau pourra le prendre en charge, ou cherchez son identifiant {id} pour savoir comment le faire fonctionner.", "iss_nofirmware": "Le pilote de ce composant fonctionne, mais il n'active aucun réseau : il manque souvent un fichier firmware. Mettez le système à jour, ou cherchez son identifiant {id}. En attendant, utilisez un câble réseau ou un adaptateur Wi-Fi USB.", "iss_search": "Chercher un pilote",
         "all_free": "Tous vos composants fonctionnent avec des pilotes libres ; rien d'autre n'est nécessaire.",
         "fw_title": "Mises à jour du micrologiciel", "fw_checking": "Vérification…",
         "fw_none": "Aucune mise à jour du micrologiciel.", "fw_some": "Mises à jour disponibles pour {n} composant(s).",
@@ -1705,6 +1705,30 @@ class Welcome(Adw.Application):
                 ninner.append(go)
             ncard.append(ninner)
             box.append(ncard)
+        # parts that need something (no driver, no firmware)
+        issues = [i for i in hw.get("issues", []) if i.get("kind") in ("nodriver", "nofirmware")]
+        if issues:
+            box.append(label(tr("iss_title"), "news-date"))
+            icard = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+            icard.add_css_class("glass")
+            for i in issues:
+                row = Gtk.Box(spacing=14)
+                row.add_css_class("glass-row")
+                icon = Gtk.Image.new_from_icon_name(self.CAT_ICONS.get(i.get("category"), "computer"))
+                icon.set_pixel_size(36)
+                row.append(icon)
+                text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True)
+                text.append(label(i.get("name", ""), "app-name", ltr=True))
+                text.append(label(tr("iss_" + i["kind"], id=i.get("id", "")), "muted"))
+                row.append(text)
+                btn = Gtk.Button(label=tr("iss_search"), valign=Gtk.Align.CENTER)
+                btn.add_css_class("glass-btn")
+                query = GLib.uri_escape_string(f"Fedora Linux driver {i.get('name', '')} {i.get('id', '')}", None, False)
+                btn.connect("clicked", lambda _b, q=query: Gio.AppInfo.launch_default_for_uri(
+                    "https://duckduckgo.com/?q=" + q, None))
+                row.append(btn)
+                icard.append(row)
+            box.append(icard)
         # devices
         box.append(label(tr("hw_devices"), "news-date"))
         dcard = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
@@ -1729,7 +1753,7 @@ class Welcome(Adw.Application):
             dcard.append(row)
             all_free = all_free and lic == "free"
         box.append(dcard)
-        if all_free and not nv.get("present"):
+        if all_free and not nv.get("present") and not issues:
             box.append(self.tips_card([("all_free", None)]))
         # firmware (fwupd), checked in the background
         fcard = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)

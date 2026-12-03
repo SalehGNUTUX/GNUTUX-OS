@@ -12,6 +12,7 @@ modules:
     scripts:
       - branding.sh
       - welcome.sh
+      - plasma-setup-brand.sh   # first-time setup: GNUTUX title, background and logo
 
   # Library cache ready in the image, so the first boot does not wait for
   # ldconfig.service to rebuild it

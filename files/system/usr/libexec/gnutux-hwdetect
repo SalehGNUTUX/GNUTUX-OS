@@ -8,7 +8,11 @@
 #   "open"  RTX 20 / GTX 16 and newer (Turing+): NVIDIA open kernel driver
 #   "580"   GTX 900 / GTX 10 / Volta (Maxwell, Pascal): legacy driver 580
 #   "free"  older (Kepler and before): the free nouveau driver is the right choice
-# Used by GNUTUX Welcome (hardware page) and /usr/libexec/gnutux-bundle.
+# "issues" lists what needs the user: an NVIDIA card without its driver, a part
+# with no driver at all, or a network card whose driver runs but brings up no
+# interface (usually missing firmware).
+# Used by GNUTUX Welcome (hardware page), /usr/libexec/gnutux-hwcheck (login
+# notification) and /usr/libexec/gnutux-bundle.
 # SPDX-License-Identifier: GPL-3.0-or-later
 import json
 import os
@@ -99,6 +103,30 @@ def pci_devices():
     return devices
 
 
+def has_interface(slot):
+    """Whether a network card brought up an interface (sysfs .../net)."""
+    if slot.count(":") == 1:
+        slot = "0000:" + slot
+    return os.path.isdir(f"/sys/bus/pci/devices/{slot}/net")
+
+
+def issues_of(devices, recommend, nvidia_image):
+    issues = []
+    if recommend in ("open", "580") and not nvidia_image:
+        issues.append({"kind": "nvidia", "key": "nvidia-" + recommend, "recommend": recommend})
+    for d in devices:
+        if d["vendor_id"] == "10de" and d["category"] == "gpu" and d.get("nvidia_recommend") in ("open", "580"):
+            continue  # covered by the NVIDIA advice
+        ident = f"{d['vendor_id']}:{d['device_id']}"
+        base = {"slot": d["slot"], "category": d["category"], "name": f"{d['vendor']} {d['name']}".strip(),
+                "id": ident}
+        if not d["driver"]:
+            issues.append(dict(base, kind="nodriver", key="nodriver-" + ident))
+        elif d["category"] in ("wifi", "ethernet", "network") and not has_interface(d["slot"]):
+            issues.append(dict(base, kind="nofirmware", key="nofirmware-" + ident))
+    return issues
+
+
 def read_first(path, pattern):
     try:
         with open(path, encoding="utf-8") as fh:
@@ -142,6 +170,7 @@ def main():
         },
         "devices": devices,
     }
+    info["issues"] = issues_of(devices, recommend, info["nvidia_image"])
     json.dump(info, sys.stdout, ensure_ascii=False, indent=2)
     print()
 

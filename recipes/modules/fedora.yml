@@ -31,3 +31,4 @@ modules:
     user:
       enabled:
         - gnutux-update-check.timer
+        - gnutux-hwcheck.service   # a part needs a driver: notification after login

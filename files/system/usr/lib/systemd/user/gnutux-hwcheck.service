@@ -1,0 +1,14 @@
+[Unit]
+Description=GNUTUX OS: tell the user when a part of the computer needs a driver
+After=graphical-session.target
+# not in system accounts (first-time setup)
+ConditionUser=!@system
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStartPre=/usr/bin/sleep 45
+ExecStart=/usr/libexec/gnutux-hwcheck
+
+[Install]
+WantedBy=graphical-session.target
