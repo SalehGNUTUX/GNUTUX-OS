@@ -1,6 +1,7 @@
 name: update-store
 # GNUTUX store (docs/store, docs/en/store): rebuilt from the owner's GitHub
-# repositories every six hours and on demand, by tools/make-store.py.
+# repositories every 30 minutes and on demand, by tools/make-store.py (only
+# changed pictures are downloaded, so a run with no change is quick).
 # New projects, releases, icons and screenshots show up by themselves; deleted,
 # private, archived or "gnutux-hide" projects disappear with their pictures.
 # Another repository can ask for an update right after a release with
@@ -8,7 +9,7 @@ name: update-store
 # (needs a token with access to this repository).
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "7,37 * * * *"
   workflow_dispatch:
   repository_dispatch:
     types: [store-update]

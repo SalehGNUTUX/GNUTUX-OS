@@ -15,8 +15,9 @@ Which projects are listed:
   - a fork is listed only when it carries commits of the owner (or has the
     topic "gnutux-store"): untouched forks stay out.
 Details are detected (kind of app from the release files, icon, screenshots,
-category); a gnutux.json file in a repository, then tools/store-overrides.json,
-win over what is detected.
+category, and the web version: a Pages folder with its own index.html and
+web-app manifest); tools/store-overrides.json, then a gnutux.json file in the
+repository (the project's own, so the freshest), win over what is detected.
 """
 from pathlib import Path
 import datetime
@@ -116,6 +117,51 @@ def api_all(path):
         m = re.search(r'<([^>]+)>;\s*rel="next"', link)
         url = m.group(1) if m else None
     return out
+
+
+MANIFESTS = ("manifest.json", "manifest.webmanifest", "site.webmanifest")
+
+
+def web_app_url(files, pages):
+    """The web version of a project whose site is a presentation page: a folder
+    of the Pages site with its own index.html and web-app manifest (web/, app/,
+    GT-DAYN/...), preferably the one the site's front page links to."""
+    if not pages:
+        return ""
+    apps = set()
+    for prefix in ("", "docs/"):
+        for p in files:
+            if not p.startswith(prefix) or not p.endswith("/index.html"):
+                continue
+            d = p[len(prefix):-len("/index.html")]
+            if not d or d.count("/") > 1 or re.search(r"(^|/)(src|public|node_modules|assets)(/|$)", d):
+                continue
+            if any(f"{prefix}{d}/{m}" in files for m in MANIFESTS):
+                apps.add(d)
+    if not apps:
+        return ""
+    try:
+        front = get(pages, raw=True).decode("utf-8", "replace")
+    except (urllib.error.URLError, OSError, ValueError):
+        front = ""
+    for href in re.findall(r'href="([^"#?]+)', front):
+        url = urllib.parse.urljoin(pages, href)
+        if url.startswith(pages) and url.rstrip("/") != pages.rstrip("/"):
+            d = url[len(pages):].strip("/")
+            if d in apps:
+                return pages + d + "/"
+    for d in ("web", "app", "pwa"):
+        if d in apps:
+            return pages + d + "/"
+    return ""
+
+
+def split_bilingual(text):
+    """'Arabic text / English text' -> (ar, en); otherwise (text, text)."""
+    parts = [s.strip() for s in text.split(" / ")]
+    if len(parts) == 2 and re.search(r"[\u0600-\u06FF]", parts[0]) and not re.search(r"[\u0600-\u06FF]", parts[1]):
+        return parts[0], parts[1]
+    return text.strip(), text.strip()
 
 
 def raw_file(repo, ref, path):
@@ -312,7 +358,8 @@ def fetch():
                 manifest = json.loads(raw_file(name, ref, "gnutux.json"))
             except (ValueError, urllib.error.URLError):
                 print(f"  {name}: gnutux.json is not valid JSON, ignored")
-        ov = {**manifest, **overrides.get(name, {})}
+        # the project's own gnutux.json is the freshest, so it wins over the overrides file
+        ov = {**overrides.get(name, {}), **manifest}
         if ov.get("hide"):
             continue
         print("==>", name)
@@ -329,8 +376,9 @@ def fetch():
             or any(p.startswith("fastlane/metadata/android/") for p in files)
         desktop = bool(kinds & {"appimage", "deb", "rpm", "flatpak", "snap"})
         cli = r.get("language") == "Shell" and not desktop and not android
-        web_url = ov.get("web") or home or pages
-        web = bool(web_url) and (pwa or not (desktop or android or cli))
+        app_url = web_app_url(files, home or pages) if not pwa else ""
+        web_url = ov.get("web") or app_url or home or pages
+        web = bool(web_url) and (pwa or bool(ov.get("web") or app_url) or not (desktop or android or cli))
         plats = ov.get("platforms") or [p for p, on in
                                          (("desktop", desktop), ("android", android), ("web", web), ("cli", cli)) if on]
         text = " ".join([name, r.get("description") or "", " ".join(r.get("topics", []))])
@@ -382,11 +430,11 @@ def fetch():
             if f.name not in keep:
                 f.unlink()
 
-        desc = r.get("description") or ""
+        desc_ar, desc_en = split_bilingual(r.get("description") or "")
         apps.append({
             "id": name,
             "name": {"ar": ov.get("name", {}).get("ar") or name, "en": ov.get("name", {}).get("en") or name},
-            "desc": {"ar": ov.get("desc", {}).get("ar") or desc.strip(), "en": ov.get("desc", {}).get("en") or desc.strip()},
+            "desc": {"ar": ov.get("desc", {}).get("ar") or desc_ar, "en": ov.get("desc", {}).get("en") or desc_en},
             "category": ov.get("category") or category_of(r, text),
             "platforms": plats,
             "repo": r["html_url"],

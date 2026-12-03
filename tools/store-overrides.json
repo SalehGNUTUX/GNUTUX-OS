@@ -218,17 +218,6 @@
    "en": "The GNUTUX multimedia converter."
   }
  },
- "GT-MOCHARAKA": {
-  "name": {
-   "ar": "مُشاركة",
-   "en": "Mocharaka"
-  },
-  "category": "internet",
-  "desc": {
-   "ar": "تطبيق ويب خفيف لمشاركة الملفات: ارفع ملفاً واحصل على رابط تنزيل مباشر.",
-   "en": "A light file-sharing web app: upload a file and get a direct download link."
-  }
- },
  "GT-MuslimApp": {
   "name": {
    "ar": "برنامج المسلم",
@@ -329,6 +318,13 @@
    "ar": "سارة ريم: تطبيق تعليمي ممتع للأطفال، عالم من المعرفة والمرح.",
    "en": "A fun learning app for children: a world of knowledge and play."
   }
+ },
+ "GT-SHARIK": {
+  "name": {
+   "ar": "شارك",
+   "en": "Sharik"
+  },
+  "category": "internet"
  },
  "GT-SHI": {
   "name": {
