@@ -94,6 +94,15 @@ for f in /usr/share/wallpapers/Next/contents/images*/*.png; do
     ln -sf "$src" "$f"
 done
 
+# Fedora's default wallpaper (Default -> F45) is what sessions without the GNUTUX
+# theme get, the setup session among them: the default becomes the GNUTUX one.
+# (Lite then drops F45, which lite-trim.sh keeps only as the Default target.)
+ln -sfn GNUTUX-Login /usr/share/wallpapers/Default
+test -d /usr/share/wallpapers/Default/contents/images
+if [ "$(cat /usr/share/gnutux/edition 2>/dev/null)" = lite ]; then
+    rm -rf /usr/share/wallpapers/F45   # Fedora's wallpaper, now unused (~50 MB)
+fi
+
 # --- 3. last page picture --------------------------------------------------------------
 konqi=/usr/share/plasma/packages/org.kde.plasmasetup.finished/contents/ui/konqi-calling.png
 [ -f "$konqi" ] && cp /usr/share/pixmaps/gnutux-os-logo.png "$konqi"
