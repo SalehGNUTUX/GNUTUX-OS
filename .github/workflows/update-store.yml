@@ -48,9 +48,10 @@ jobs:
             echo "The store is up to date."
             exit 0
           fi
-          git -c user.name="github-actions[bot]" \
-              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-              commit -q -m "Store: update the app catalog from GitHub"
+          # the bot's identity also for the rebase below (main may have moved)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Store: update the app catalog from GitHub"
           git pull -q --rebase origin main
           git push -q origin HEAD:main
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || echo "::warning::Pages build not started"
