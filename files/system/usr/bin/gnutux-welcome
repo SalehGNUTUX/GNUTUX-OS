@@ -758,6 +758,10 @@ class Welcome(Adw.Application):
             if a == "--page" and i + 1 < len(args) and args[i + 1] in ("home", "news", "apps", "customize", "language", "games", "bundles", "editions",
                                                    "hardware", "updates", "system"):
                 start_page = args[i + 1]
+        if autostart and os.getuid() < 1000:
+            # System accounts (the login screen, first-time setup creating the
+            # first user) never get the welcome window.
+            return 0
         if autostart:
             newest = newest_news_date(self.news)
             if not self.state.get("seen"):
