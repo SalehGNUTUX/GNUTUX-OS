@@ -5,9 +5,10 @@
 #     a fixed string in the program, so its translations are changed (every
 #     language, plus British English, which the setup session uses in place of
 #     American English: see /usr/lib/tmpfiles.d/gnutux-plasma-setup.conf).
-#  2. The GNUTUX background: the wizard looks for Plasma's "Next" wallpaper; the
-#     setup session finds a GNUTUX one first (/usr/share/gnutux/plasma-setup,
-#     put in front of XDG_DATA_DIRS by the same tmpfiles file).
+#  2. The GNUTUX background: the wizard and the setup session's desktop use
+#     Plasma's "Next" wallpaper; a GNUTUX one is found first
+#     (/usr/share/gnutux/plasma-setup, put in front of XDG_DATA_DIRS by the same
+#     tmpfiles file), and Next's own pictures become the GNUTUX ones.
 #  3. The GNUTUX logo on the last page instead of KDE's mascot.
 set -euo pipefail
 
@@ -84,6 +85,14 @@ for theme in images images_dark; do
     ln -sf "$WP/1080x1920.png" "$d/1440x2960.png"
 done
 test -e "$WP/3840x2160.png" && test -e "$WP/1080x1920.png"
+# Plasma's stock "Next" wallpaper is only a fallback on GNUTUX OS (every user
+# gets the GNUTUX look), but the setup session's desktop shows it: its pictures
+# become the GNUTUX ones.
+for f in /usr/share/wallpapers/Next/contents/images*/*.png; do
+    [ -e "$f" ] || continue
+    case "${f##*/}" in 1440x2960.png|1080x1920.png) src="$WP/1080x1920.png" ;; *) src="$WP/3840x2160.png" ;; esac
+    ln -sf "$src" "$f"
+done
 
 # --- 3. last page picture --------------------------------------------------------------
 konqi=/usr/share/plasma/packages/org.kde.plasmasetup.finished/contents/ui/konqi-calling.png
