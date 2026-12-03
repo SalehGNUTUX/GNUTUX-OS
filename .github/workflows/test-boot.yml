@@ -44,10 +44,11 @@ jobs:
             systemctl --failed --no-legend; echo GNUTUX-BOOTTEST-END
             sleep 40
             echo GNUTUX-SESSION-BEGIN
-            for p in $(pgrep -u plasma-setup); do
+            for p in $(pgrep -f 'libexec/plasma-setup$') $(pgrep -u plasma-setup plasmashell); do
               echo "== $p $(tr '\0' ' ' < /proc/$p/cmdline | cut -c1-120)"
               tr '\0' '\n' < /proc/$p/environ | grep -E '^(XDG_DATA_DIRS|LANG|LANGUAGE|HOME)='
-            done | head -n 60
+            done 2>&1
+            runuser -u plasma-setup -- env XDG_RUNTIME_DIR=/run/user/$(id -u plasma-setup) systemctl --user show-environment 2>&1 | grep -E '^(XDG_DATA_DIRS|LANG|LANGUAGE)='
             ls -la /run/plasma-setup/.config /run/plasma-setup/.config/plasma-workspace/env
             cat /run/plasma-setup/.config/plasma-workspace/env/*.sh
             ls -la /usr/share/gnutux/plasma-setup/wallpapers/Next/contents/images
