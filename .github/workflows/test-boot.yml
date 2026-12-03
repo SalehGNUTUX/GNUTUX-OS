@@ -34,16 +34,37 @@ jobs:
         env:
           IMAGE: ${{ inputs.image }}
         run: |
-          mkdir ctx && cat > ctx/gnutux-boottest.service <<'EOF'
+          mkdir ctx && cat > ctx/gnutux-boottest <<'EOF'
+          #!/bin/sh
+          # Boot report on the serial console: timings, then the first-time setup session.
+          until systemd-analyze >/run/sa 2>&1; do sleep 2; done
+          {
+            echo GNUTUX-BOOTTEST-BEGIN; cat /run/sa
+            systemd-analyze blame | head -n 25; systemd-analyze critical-chain
+            systemctl --failed --no-legend; echo GNUTUX-BOOTTEST-END
+            sleep 40
+            echo GNUTUX-SESSION-BEGIN
+            for p in $(pgrep -u plasma-setup); do
+              echo "== $p $(tr '\0' ' ' < /proc/$p/cmdline | cut -c1-120)"
+              tr '\0' '\n' < /proc/$p/environ | grep -E '^(XDG_DATA_DIRS|LANG|LANGUAGE|HOME)='
+            done | head -n 60
+            ls -la /run/plasma-setup/.config /run/plasma-setup/.config/plasma-workspace/env
+            cat /run/plasma-setup/.config/plasma-workspace/env/*.sh
+            ls -la /usr/share/gnutux/plasma-setup/wallpapers/Next/contents/images
+            echo GNUTUX-SESSION-END
+          } > /dev/ttyS0 2>&1
+          EOF
+          cat > ctx/gnutux-boottest.service <<'EOF'
           [Unit]
           Description=GNUTUX boot test report (CI only)
           [Service]
           Type=simple
-          ExecStart=/bin/sh -c 'until systemd-analyze >/run/sa 2>&1; do sleep 2; done; { echo GNUTUX-BOOTTEST-BEGIN; cat /run/sa; systemd-analyze blame | head -n 25; systemd-analyze critical-chain; systemctl --failed --no-legend; echo GNUTUX-BOOTTEST-END; } > /dev/ttyS0 2>&1'
+          ExecStart=/usr/libexec/gnutux-boottest
           [Install]
           WantedBy=multi-user.target
           EOF
-          printf 'FROM %s\nCOPY gnutux-boottest.service /usr/lib/systemd/system/\nRUN systemctl enable gnutux-boottest.service\n' "$IMAGE" > ctx/Containerfile
+          chmod 755 ctx/gnutux-boottest
+          printf 'FROM %s\nCOPY gnutux-boottest /usr/libexec/\nCOPY gnutux-boottest.service /usr/lib/systemd/system/\nRUN systemctl enable gnutux-boottest.service\n' "$IMAGE" > ctx/Containerfile
           sudo podman build -q -t localhost/boottest ctx
 
       - name: Install it on a virtual disk
@@ -75,7 +96,8 @@ jobs:
           s = socket.socket(socket.AF_UNIX); s.connect("m.sock"); time.sleep(0.3); s.recv(65536)
           s.send(b"screendump screen.ppm\n"); time.sleep(2); s.send(b"quit\n"); time.sleep(1)
           EOF
-          sed -n '/GNUTUX-BOOTTEST-BEGIN/,/GNUTUX-BOOTTEST-END/p' serial.log | tr -d '\r' > report.txt || :
+          for i in $(seq 1 24); do grep -q GNUTUX-SESSION-END serial.log && break; sleep 5; done
+          sed -n '/GNUTUX-BOOTTEST-BEGIN/,/GNUTUX-SESSION-END/p' serial.log | tr -d '\r' > report.txt || :
           { echo '## Boot test: `${{ inputs.image }}`'; echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           cat report.txt
           grep -q GNUTUX-BOOTTEST-END report.txt
