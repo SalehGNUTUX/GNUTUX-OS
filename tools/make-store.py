@@ -120,12 +120,19 @@ def api_all(path):
 
 
 MANIFESTS = ("manifest.json", "manifest.webmanifest", "site.webmanifest")
+WORKERS = ("sw.js", "service-worker.js")
 
 
 def web_app_url(files, pages):
-    """The web version of a project whose site is a presentation page: a folder
-    of the Pages site with its own index.html and web-app manifest (web/, app/,
-    GT-DAYN/...), preferably the one the site's front page links to."""
+    """The web version of a project whose site is a presentation page.
+
+    Every folder of the Pages site (the branch root, or docs/) that holds a
+    runnable web app is a candidate: its own index.html next to a web-app
+    manifest or a service worker (source folders such as src/, public/ and
+    node_modules/ are left out). The project page decides among them: a
+    candidate it links to wins; among several, the newest version
+    (GT-MARKDAWIN-v3.0 over v2.0) and the built copy (dist/). Without such a
+    link, a folder named web, app or pwa, then the newest version."""
     if not pages:
         return ""
     apps = set()
@@ -134,26 +141,34 @@ def web_app_url(files, pages):
             if not p.startswith(prefix) or not p.endswith("/index.html"):
                 continue
             d = p[len(prefix):-len("/index.html")]
-            if not d or d.count("/") > 1 or re.search(r"(^|/)(src|public|node_modules|assets)(/|$)", d):
+            if not d or re.search(r"(^|/)(src|public|node_modules|assets)(/|$)", d):
                 continue
-            if any(f"{prefix}{d}/{m}" in files for m in MANIFESTS):
+            if any(f"{prefix}{d}/{m}" in files for m in MANIFESTS + WORKERS):
                 apps.add(d)
     if not apps:
         return ""
+
+    def rank(d):
+        version = tuple(int(n) for n in re.findall(r"\d+", d))
+        return (version, d.endswith("dist") or "/dist" in d)
+
     try:
         front = get(pages, raw=True).decode("utf-8", "replace")
     except (urllib.error.URLError, OSError, ValueError):
         front = ""
-    for href in re.findall(r'href="([^"#?]+)', front):
-        url = urllib.parse.urljoin(pages, href)
-        if url.startswith(pages) and url.rstrip("/") != pages.rstrip("/"):
-            d = url[len(pages):].strip("/")
-            if d in apps:
-                return pages + d + "/"
-    for d in ("web", "app", "pwa"):
+    linked = set()
+    for href in re.findall(r"""href=["']([^"'#?]+)""", front):
+        url = urllib.parse.urljoin(pages, href.strip())
+        if not url.startswith(pages):
+            continue
+        d = url[len(pages):]
+        d = re.sub(r"(^|/)index\.html?$", "", d).strip("/")
         if d in apps:
-            return pages + d + "/"
-    return ""
+            linked.add(d)
+    if linked:
+        return pages + max(linked, key=rank) + "/"
+    named = [d for d in apps if d.split("/")[0].lower() in ("web", "app", "pwa")]
+    return pages + max(named or apps, key=rank) + "/"
 
 
 def split_bilingual(text):
