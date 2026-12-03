@@ -25,28 +25,16 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-          sudo apt-get update -q && sudo apt-get install -yq qemu-system-x86 ovmf attr
+          sudo apt-get update -q && sudo apt-get install -yq qemu-system-x86 ovmf
           ls -l /dev/kvm /usr/share/OVMF/
 
-      - name: Install the image on a virtual disk
+      # The test image: the image plus a one-time service that writes
+      # systemd-analyze to the serial console once the boot is finished.
+      - name: Test image with the boot report service
         env:
           IMAGE: ${{ inputs.image }}
         run: |
-          sudo podman pull -q "$IMAGE"
-          truncate -s 30G disk.raw
-          sudo podman run --rm --privileged --pid=host -v /dev:/dev -v /var/lib/containers:/var/lib/containers \
-            -v "$PWD":/output --security-opt label=type:unconfined_t "$IMAGE" \
-            bootc install to-disk --via-loopback --generic-image --wipe --skip-fetch-check \
-              --filesystem xfs --karg console=ttyS0,115200 --karg console=tty0 /output/disk.raw
-
-      - name: Add the boot report service
-        run: |
-          dev="$(sudo losetup -fP --show disk.raw)"; lsblk -o NAME,SIZE,FSTYPE "$dev"
-          root="$(lsblk -lnpo NAME,FSTYPE "$dev" | awk '$2=="xfs"{print $1}' | tail -n1)"
-          sudo mkdir -p /mnt/r && sudo mount "$root" /mnt/r
-          etc="$(ls -d /mnt/r/ostree/deploy/*/deploy/*.0/etc | head -n1)"; echo "etc: $etc"
-          unit="$etc/systemd/system/gnutux-boottest.service"
-          sudo tee "$unit" >/dev/null <<'EOF'
+          mkdir ctx && cat > ctx/gnutux-boottest.service <<'EOF'
           [Unit]
           Description=GNUTUX boot test report (CI only)
           [Service]
@@ -55,10 +43,17 @@ jobs:
           [Install]
           WantedBy=multi-user.target
           EOF
-          sudo mkdir -p "$etc/systemd/system/multi-user.target.wants"
-          sudo ln -sf ../gnutux-boottest.service "$etc/systemd/system/multi-user.target.wants/gnutux-boottest.service"
-          sudo setfattr -n security.selinux -v system_u:object_r:systemd_unit_file_t:s0 "$unit"
-          sudo umount /mnt/r && sudo losetup -d "$dev"
+          printf 'FROM %s\nCOPY gnutux-boottest.service /usr/lib/systemd/system/\nRUN systemctl enable gnutux-boottest.service\n' "$IMAGE" > ctx/Containerfile
+          sudo podman build -q -t localhost/boottest ctx
+
+      - name: Install it on a virtual disk
+        run: |
+          truncate -s 30G disk.raw
+          sudo podman run --rm --privileged --pid=host -v /dev:/dev -v /var/lib/containers:/var/lib/containers \
+            -v "$PWD":/output --security-opt label=type:unconfined_t localhost/boottest \
+            bootc install to-disk --via-loopback --generic-image --wipe --skip-fetch-check \
+              --filesystem xfs --karg console=ttyS0,115200 --karg console=tty0 /output/disk.raw
+          sudo chown "$USER" disk.raw
 
       - name: Boot it
         run: |
