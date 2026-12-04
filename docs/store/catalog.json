@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T10:59Z",
+ "generated": "2026-12-04T07:20Z",
  "owner": "SalehGNUTUX",
  "apps": [
   {
@@ -93,6 +93,7 @@
    "category": "internet",
    "platforms": [
     "desktop",
+    "android",
     "web"
    ],
    "repo": "https://github.com/SalehGNUTUX/GT-SHARIK",
@@ -105,40 +106,49 @@
    ],
    "shots": [],
    "shot_src": [],
-   "qr": null,
-   "version": "v0.2.0",
+   "qr": "media/gt-sharik/qr.svg",
+   "version": "v1.0.0",
    "released": "2026-12-03",
    "updated": "2026-12-03",
    "license": "AGPL-3.0",
-   "language": "Kotlin",
+   "language": "JavaScript",
    "stars": 1,
    "fork": false,
    "assets": [
     {
+     "kind": "apk",
+     "platform": "android",
+     "name": "GT-SHARIK-1.0.0.apk",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.0.0/GT-SHARIK-1.0.0.apk",
+     "size": 5365577,
+     "sha256": "43040dd14f55831bb531522beb84d319afd329ceb0d9a50d11e237a37653155e",
+     "arch": ""
+    },
+    {
      "kind": "appimage",
      "platform": "desktop",
-     "name": "GT-SHARIK-0.2.0.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v0.2.0/GT-SHARIK-0.2.0.AppImage",
-     "size": 126521258,
-     "sha256": "08a3b0ce72b741353346d19ed316993fae9755a5b03481b3fb0c6306756fa0d2",
+     "name": "GT-SHARIK-1.0.0.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.0.0/GT-SHARIK-1.0.0.AppImage",
+     "size": 126529451,
+     "sha256": "20deb8f8b805071347c64154c94b24098194039d4318cc3825f1b54ca7b97f23",
      "arch": ""
     },
     {
      "kind": "rpm",
      "platform": "desktop",
-     "name": "gt-sharik-0.2.0.x86_64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v0.2.0/gt-sharik-0.2.0.x86_64.rpm",
-     "size": 90949681,
-     "sha256": "ff86cc075acb7054867f302888f5dae8f8623d38203a37ba532e8655d31790b3",
+     "name": "gt-sharik-1.0.0.x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.0.0/gt-sharik-1.0.0.x86_64.rpm",
+     "size": 90949025,
+     "sha256": "0a50e96e7c86550d70c1dd97e9f9f231f03c0386da0c3200e045f79007cb5b04",
      "arch": "x86_64"
     },
     {
      "kind": "deb",
      "platform": "desktop",
-     "name": "gt-sharik_0.2.0_amd64.deb",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v0.2.0/gt-sharik_0.2.0_amd64.deb",
-     "size": 102589160,
-     "sha256": "869b06b3c84c433b320a53e47c4a1addb3b6f7a6b8e97af8df48eb8b48a864d4",
+     "name": "gt-sharik_1.0.0_amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.0.0/gt-sharik_1.0.0_amd64.deb",
+     "size": 102593440,
+     "sha256": "4471db460e4b0d1c84a3eef3f320f62239f709934e7a6b64e7cc28e8de88426d",
      "arch": "amd64"
     }
    ]
@@ -388,7 +398,7 @@
    "updated": "2026-11-13",
    "license": "NOASSERTION",
    "language": "Kotlin",
-   "stars": 6,
+   "stars": 7,
    "fork": false,
    "assets": [
     {
@@ -441,7 +451,7 @@
    "updated": "2026-11-10",
    "license": "AGPL-3.0",
    "language": "C++",
-   "stars": 11,
+   "stars": 12,
    "fork": false,
    "assets": [
     {
@@ -558,7 +568,7 @@
    "updated": "2026-09-14",
    "license": "GPL-3.0",
    "language": "JavaScript",
-   "stars": 13,
+   "stars": 14,
    "fork": false,
    "assets": [
     {
@@ -729,7 +739,7 @@
    "updated": "2026-09-14",
    "license": "NOASSERTION",
    "language": "JavaScript",
-   "stars": 8,
+   "stars": 9,
    "fork": false,
    "assets": [
     {
@@ -1095,7 +1105,7 @@
    "updated": "2026-09-04",
    "license": "GPL-2.0",
    "language": "Shell",
-   "stars": 1,
+   "stars": 2,
    "fork": false,
    "assets": []
   },
@@ -2169,7 +2179,7 @@
    "updated": "2026-09-04",
    "license": "GPL-2.0",
    "language": "Shell",
-   "stars": 1,
+   "stars": 2,
    "fork": false,
    "assets": [
     {
