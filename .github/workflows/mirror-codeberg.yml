@@ -53,6 +53,15 @@ jobs:
         if: steps.check.outputs.skip != 'true'
         run: |
           git remote add codeberg "https://$OWNER:${CODEBERG_TOKEN}@codeberg.org/$OWNER/$REPO.git"
-          git push --force --prune codeberg 'refs/remotes/origin/*:refs/heads/*'
+          # The website: Codeberg Pages (git-pages) publishes the "pages" branch at
+          # https://gnutux.codeberg.page/GNUTUXOS/ once the repository has a git-pages
+          # webhook. That branch is docs/ of main as its own commit, dated like main,
+          # so an unchanged site gives the same commit and no new deployment. Named in
+          # the same push, so --prune keeps it although GitHub has no such branch.
+          when=$(git log -1 --format=%cI refs/remotes/origin/main)
+          site=$(GIT_AUTHOR_DATE="$when" GIT_COMMITTER_DATE="$when" \
+                 git -c user.name=SalehGNUTUX -c user.email=noreply@codeberg.org \
+                 commit-tree "refs/remotes/origin/main:docs" -m "Website (docs/ of main)")
+          git push --force --prune codeberg 'refs/remotes/origin/*:refs/heads/*' "$site:refs/heads/pages"
           git push --force --tags codeberg
           git push codeberg --delete HEAD 2>/dev/null || true

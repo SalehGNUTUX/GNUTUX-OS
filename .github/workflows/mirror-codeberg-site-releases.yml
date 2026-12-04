@@ -1,18 +1,11 @@
 name: mirror-codeberg-site-releases
-# 1) The website (docs/) on Codeberg Pages: https://gnutux.codeberg.page/
-#    It is the "pages" branch of the repository codeberg.org/gnutux/pages,
-#    One-time setup by hand on Codeberg: create that public repository and add
-#    a "git-pages" webhook to it (the API offers neither with a push token).
-# 2) Release pages on codeberg.org/gnutux/GNUTUXOS mirroring the GitHub
-#    releases. The ISOs themselves stay on SourceForge and GitHub: Codeberg
-#    takes at most 512 MB per file and is not a file host, so each release
-#    carries the download links and the .sha256 file only. Releases must be
-#    switched on once in the GNUTUXOS repository settings.
+# Release pages on codeberg.org/gnutux/GNUTUXOS mirroring the GitHub releases.
+# The ISOs themselves stay on SourceForge and GitHub: Codeberg takes at most
+# 512 MB per file and is not a file host, so each release carries the download
+# links and the .sha256 file only. (The website goes to Codeberg Pages through
+# the "pages" branch made by mirror-codeberg.yml.)
 # Uses the secret CODEBERG_TOKEN (see mirror-codeberg.yml). Skipped without it.
 on:
-  push:
-    branches: [main]
-    paths: ["docs/**"]
   workflow_run:
     workflows: ["publish-iso-release"]
     types: [completed]
@@ -32,36 +25,8 @@ env:
   OWNER: gnutux
 
 jobs:
-  site:
-    if: github.event_name != 'workflow_run'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Push docs/ to the pages branch of codeberg.org/gnutux/pages
-        run: |
-          if [ -z "$CODEBERG_TOKEN" ]; then echo "::notice::CODEBERG_TOKEN is not set; skipping"; exit 0; fi
-          auth=(-H "Authorization: token $CODEBERG_TOKEN" -H "Content-Type: application/json")
-          code=$(curl -s -o /dev/null -w '%{http_code}' "${auth[@]}" "$API/repos/$OWNER/pages")
-          if [ "$code" != 200 ]; then
-            # The token may only push; creating a repository needs the write:user scope.
-            echo "::warning::Create the public repository codeberg.org/$OWNER/pages once (Codeberg > New repository), then re-run"
-            exit 0
-          fi
-          site=$(mktemp -d)
-          cp -a docs/. "$site/"
-          rm -f "$site/.nojekyll"
-          cd "$site"
-          git init -q -b pages
-          git add -A
-          git -c user.name=SalehGNUTUX -c user.email=noreply@codeberg.org commit -qm "Website from GNUTUX-OS@${GITHUB_SHA::7}"
-          git push --force -q "https://$OWNER:${CODEBERG_TOKEN}@codeberg.org/$OWNER/pages.git" pages
-          echo "Site: https://$OWNER.codeberg.page/"
-
   releases:
-    if: github.event_name != 'push' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: read
