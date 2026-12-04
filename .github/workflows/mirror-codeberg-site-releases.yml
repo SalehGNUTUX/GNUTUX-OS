@@ -85,8 +85,13 @@ jobs:
           while IFS=$'\t' read -r tag name pre; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "${auth[@]}" "$API/repos/$OWNER/$REPO/releases/tags/$tag")
             if [ "$code" = 200 ]; then echo "$tag: already on Codeberg"; continue; fi
-            edition=${tag%-*}; ver=${tag##*-}
-            iso="$edition-$ver.iso"
+            # gnutux-os[-lite|-pro]-<version>, the version may hold dashes (sale-12.2026-alpha)
+            case "$tag" in
+              gnutux-os-lite-*|gnutux-os-pro-*) edition=$(echo "$tag" | cut -d- -f1-3) ;;
+              *) edition=gnutux-os ;;
+            esac
+            ver=${tag#"$edition"-}
+            iso="$tag.iso"
             sf="https://sourceforge.net/projects/gnutux-os/files/$edition/$ver/$iso/download"
             ghrel="https://github.com/$GITHUB_REPOSITORY/releases/tag/$tag"
             gh release download "$tag" -R "$GITHUB_REPOSITORY" -p '*.sha256' -D . --clobber
