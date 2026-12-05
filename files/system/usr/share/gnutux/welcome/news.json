@@ -1,295 +1,295 @@
 [
- {
-  "date": "2026-12-05",
-  "title": {
-   "ar": "GNUTUX OS سلا 12.2026 بيتا",
-   "en": "GNUTUX OS Salé 12.2026 Beta",
-   "fr": "GNUTUX OS Salé 12.2026 Bêta"
+  {
+    "date": "2026-12-05",
+    "title": {
+      "ar": "GNUTUX OS سلا 12.2026 بيتا",
+      "en": "GNUTUX OS Salé 12.2026 Beta",
+      "fr": "GNUTUX OS Salé 12.2026 Bêta"
+    },
+    "items": {
+      "ar": [
+        "إصلاحات من أول تجربة على جهاز حقيقي.",
+        "لوحة المفاتيح العربية تعمل بجانب لوحتك، والتبديل بينهما بـ Alt+Shift، في الجلسة الحية وبعد التثبيت.",
+        "تغيير لغة النظام من شاشة الترحيب يترجم سطح المكتب كله، ومعه قائمة البرامج والإعدادات، ويضبط التاريخ والأرقام.",
+        "أدوات GT-IpNet للشبكة وPhotoRec لاستعادة الملفات في GT-STACER وyt-dlp لبرنامج GMD صارت مثبّتة مع النظام.",
+        "زر التثبيت يُعلمك فوراً أن المثبّت يُحضَّر، ولا يفتح نسخة ثانية منه.",
+        "خط الطرفية DejaVu Sans Mono، بحروف عربية أوضح.",
+        "صفحة العتاد تذكر أن Secure Boot غير متاح على الأجهزة التي تُقلع بنظام BIOS القديم."
+      ],
+      "en": [
+        "Fixes from the first test on real hardware.",
+        "The Arabic keyboard works next to yours, switched with Alt+Shift, in the live session and after installation.",
+        "Changing the system language in the welcome screen now translates the whole desktop, the app menu and settings included, and sets dates and numbers.",
+        "GT-IpNet's network tools, PhotoRec for GT-STACER's file recovery and yt-dlp for GMD now come with the system.",
+        "The install button tells you at once that the installer is starting, and does not open a second one.",
+        "Terminal font: DejaVu Sans Mono, with clearer Arabic letters.",
+        "The hardware page says Secure Boot is not available on computers that start in legacy BIOS mode."
+      ],
+      "fr": [
+        "Corrections issues du premier essai sur un vrai ordinateur.",
+        "Le clavier arabe fonctionne à côté du vôtre, avec Alt+Maj pour passer de l'un à l'autre, en session live et après l'installation.",
+        "Changer la langue du système dans l'écran d'accueil traduit désormais tout le bureau, menu des applications et paramètres compris, et règle dates et nombres.",
+        "Les outils réseau de GT-IpNet, PhotoRec pour la récupération de fichiers de GT-STACER et yt-dlp pour GMD sont fournis avec le système.",
+        "Le bouton d'installation indique tout de suite que l'installateur démarre, et n'en ouvre pas un second.",
+        "Police du terminal : DejaVu Sans Mono, aux lettres arabes plus nettes.",
+        "La page matériel indique que Secure Boot n'est pas disponible sur les ordinateurs qui démarrent en mode BIOS."
+      ]
+    }
   },
-  "items": {
-   "ar": [
-    "إصلاحات من أول تجربة على جهاز حقيقي.",
-    "لوحة المفاتيح العربية تعمل بجانب لوحتك، والتبديل بينهما بـ Alt+Shift، في الجلسة الحية وبعد التثبيت.",
-    "تغيير لغة النظام من شاشة الترحيب يترجم سطح المكتب كله، ومعه قائمة البرامج والإعدادات، ويضبط التاريخ والأرقام.",
-    "أدوات GT-IpNet للشبكة وPhotoRec لاستعادة الملفات في GT-STACER وyt-dlp لبرنامج GMD صارت مثبّتة مع النظام.",
-    "زر التثبيت يُعلمك فوراً أن المثبّت يُحضَّر، ولا يفتح نسخة ثانية منه.",
-    "خط الطرفية DejaVu Sans Mono، بحروف عربية أوضح.",
-    "صفحة العتاد تذكر أن Secure Boot غير متاح على الأجهزة التي تُقلع بنظام BIOS القديم."
-   ],
-   "en": [
-    "Fixes from the first test on real hardware.",
-    "The Arabic keyboard works next to yours, switched with Alt+Shift, in the live session and after installation.",
-    "Changing the system language in the welcome screen now translates the whole desktop, the app menu and settings included, and sets dates and numbers.",
-    "GT-IpNet's network tools, PhotoRec for GT-STACER's file recovery and yt-dlp for GMD now come with the system.",
-    "The install button tells you at once that the installer is starting, and does not open a second one.",
-    "Terminal font: DejaVu Sans Mono, with clearer Arabic letters.",
-    "The hardware page says Secure Boot is not available on computers that start in legacy BIOS mode."
-   ],
-   "fr": [
-    "Corrections issues du premier essai sur un vrai ordinateur.",
-    "Le clavier arabe fonctionne à côté du vôtre, avec Alt+Maj pour passer de l'un à l'autre, en session live et après l'installation.",
-    "Changer la langue du système dans l'écran d'accueil traduit désormais tout le bureau, menu des applications et paramètres compris, et règle dates et nombres.",
-    "Les outils réseau de GT-IpNet, PhotoRec pour la récupération de fichiers de GT-STACER et yt-dlp pour GMD sont fournis avec le système.",
-    "Le bouton d'installation indique tout de suite que l'installateur démarre, et n'en ouvre pas un second.",
-    "Police du terminal : DejaVu Sans Mono, aux lettres arabes plus nettes.",
-    "La page matériel indique que Secure Boot n'est pas disponible sur les ordinateurs qui démarrent en mode BIOS."
-   ]
-  }
- },
- {
-  "date": "2026-12-03",
-  "title": {
-   "ar": "GNUTUX OS سلا 12.2026 ألفا",
-   "en": "GNUTUX OS Salé 12.2026 Alpha",
-   "fr": "GNUTUX OS Salé 12.2026 Alpha"
+  {
+    "date": "2026-12-03",
+    "title": {
+      "ar": "GNUTUX OS سلا 12.2026 ألفا",
+      "en": "GNUTUX OS Salé 12.2026 Alpha",
+      "fr": "GNUTUX OS Salé 12.2026 Alpha"
+    },
+    "items": {
+      "ar": [
+        "ملفات تثبيت أصغر: الخفيف 3.3 جيجابايت بدل 5.6، والقياسي 7.0 بدل 8.6، والشامل 7.8 بدل 9.5. والخفيف صار بالعربية والإنجليزية والفرنسية فقط، ومعه GT-STACER وGT-SALAT وGMD، والباقي في المتجر.",
+        "الأسطوانة الحية تعمل من Ventoy، وتُقلع أسرع.",
+        "إقلاع أسرع بعد كل تحديث: سطح المكتب لا ينتظر فهرسة صفحات الدليل.",
+        "فحص العتاد بعد الدخول: إن احتاجت قطعة إلى تعريف ظهر إشعار يفتح «العتاد والتعريفات»، وفيها قسم «يحتاج إلى انتباهك» وزر للبحث عن التعريف.",
+        "شاشة الإعداد الأول (إنشاء الحساب الأول) بهوية GNUTUX.",
+        "المتجر يتزامن مع مشاريع GNUTUX كل نصف ساعة، ويكتشف بنفسه نسخ الويب للبرامج، ويقترح الحزمة المناسبة لتوزيعتك أولاً."
+      ],
+      "en": [
+        "Smaller ISOs: Lite 3.3 GB instead of 5.6, Standard 7.0 instead of 8.6, Pro 7.8 instead of 9.5. Lite now has Arabic, English and French only, with GT-STACER, GT-SALAT and GMD; the rest is in the Store.",
+        "The live system works from Ventoy and boots faster.",
+        "Faster boot after every update: the desktop no longer waits for the manual page index.",
+        "Hardware check after login: when a part needs a driver, a notification opens \"Hardware and drivers\", which has a \"Needs your attention\" section and a button to search for the driver.",
+        "The first-time setup screen (creating the first account) in the GNUTUX look.",
+        "The Store syncs with the GNUTUX projects every half hour, finds web versions of the apps by itself, and suggests the package for your distribution first."
+      ],
+      "fr": [
+        "ISO plus petites : Lite 3,3 Go au lieu de 5,6, Standard 7,0 au lieu de 8,6, Pro 7,8 au lieu de 9,5. Lite ne garde que l'arabe, l'anglais et le français, avec GT-STACER, GT-SALAT et GMD ; le reste est dans la boutique.",
+        "Le système live fonctionne depuis Ventoy et démarre plus vite.",
+        "Démarrage plus rapide après chaque mise à jour : le bureau n'attend plus l'index des pages de manuel.",
+        "Vérification du matériel après la connexion : quand un composant a besoin d'un pilote, une notification ouvre « Matériel et pilotes », avec une section « Demande votre attention » et un bouton pour chercher le pilote.",
+        "L'écran de première configuration (création du premier compte) aux couleurs de GNUTUX.",
+        "La boutique se synchronise avec les projets GNUTUX toutes les demi-heures, trouve d'elle-même les versions web des applications et propose d'abord le paquet adapté à votre distribution."
+      ]
+    }
   },
-  "items": {
-   "ar": [
-    "ملفات تثبيت أصغر: الخفيف 3.3 جيجابايت بدل 5.6، والقياسي 7.0 بدل 8.6، والشامل 7.8 بدل 9.5. والخفيف صار بالعربية والإنجليزية والفرنسية فقط، ومعه GT-STACER وGT-SALAT وGMD، والباقي في المتجر.",
-    "الأسطوانة الحية تعمل من Ventoy، وتُقلع أسرع.",
-    "إقلاع أسرع بعد كل تحديث: سطح المكتب لا ينتظر فهرسة صفحات الدليل.",
-    "فحص العتاد بعد الدخول: إن احتاجت قطعة إلى تعريف ظهر إشعار يفتح «العتاد والتعريفات»، وفيها قسم «يحتاج إلى انتباهك» وزر للبحث عن التعريف.",
-    "شاشة الإعداد الأول (إنشاء الحساب الأول) بهوية GNUTUX.",
-    "المتجر يتزامن مع مشاريع GNUTUX كل نصف ساعة، ويكتشف بنفسه نسخ الويب للبرامج، ويقترح الحزمة المناسبة لتوزيعتك أولاً."
-   ],
-   "en": [
-    "Smaller ISOs: Lite 3.3 GB instead of 5.6, Standard 7.0 instead of 8.6, Pro 7.8 instead of 9.5. Lite now has Arabic, English and French only, with GT-STACER, GT-SALAT and GMD; the rest is in the Store.",
-    "The live system works from Ventoy and boots faster.",
-    "Faster boot after every update: the desktop no longer waits for the manual page index.",
-    "Hardware check after login: when a part needs a driver, a notification opens \"Hardware and drivers\", which has a \"Needs your attention\" section and a button to search for the driver.",
-    "The first-time setup screen (creating the first account) in the GNUTUX look.",
-    "The Store syncs with the GNUTUX projects every half hour, finds web versions of the apps by itself, and suggests the package for your distribution first."
-   ],
-   "fr": [
-    "ISO plus petites : Lite 3,3 Go au lieu de 5,6, Standard 7,0 au lieu de 8,6, Pro 7,8 au lieu de 9,5. Lite ne garde que l'arabe, l'anglais et le français, avec GT-STACER, GT-SALAT et GMD ; le reste est dans la boutique.",
-    "Le système live fonctionne depuis Ventoy et démarre plus vite.",
-    "Démarrage plus rapide après chaque mise à jour : le bureau n'attend plus l'index des pages de manuel.",
-    "Vérification du matériel après la connexion : quand un composant a besoin d'un pilote, une notification ouvre « Matériel et pilotes », avec une section « Demande votre attention » et un bouton pour chercher le pilote.",
-    "L'écran de première configuration (création du premier compte) aux couleurs de GNUTUX.",
-    "La boutique se synchronise avec les projets GNUTUX toutes les demi-heures, trouve d'elle-même les versions web des applications et propose d'abord le paquet adapté à votre distribution."
-   ]
-  }
- },
- {
-  "date": "2026-12-01",
-  "title": {
-   "ar": "GNUTUX OS سلا 12.2026",
-   "en": "GNUTUX OS Salé 12.2026",
-   "fr": "GNUTUX OS Salé 12.2026"
+  {
+    "date": "2026-12-01",
+    "title": {
+      "ar": "GNUTUX OS سلا 12.2026",
+      "en": "GNUTUX OS Salé 12.2026",
+      "fr": "GNUTUX OS Salé 12.2026"
+    },
+    "items": {
+      "ar": [
+        "صار لكل إصدار اسم مدينة مع شهره وسنته، وأولها «سلا 12.2026». والإصدارات التجريبية تحمل الاسم نفسه مع «ألفا» أو «بيتا».",
+        "يحدّث النظام نفسه دون ملف تثبيت جديد: يصلك إشعار حين يجهز تحديث أو إصدار جديد، فيه «أعد التشغيل الآن»، وفي الترحيب صفحة «التحديثات» للبحث عن تحديث والانتقال بين قناتي المستقر وبيتا.",
+        "نوافذ الترحيب والمتجر صارت على قدر الشاشة فوق الشريط، وأزرار تطبيق الخطوط ظاهرة دائماً أسفل النافذة، وفي المتجر زر للرجوع.",
+        "المتجر يتعرّف على البرامج المثبّتة مع النظام (مثل GT-STACER)، وتعمل GT-SALAT ومشكاة وGMD من الترحيب والقائمة.",
+        "خط النظام أكبر بدرجة، فالعربية أوضح في القوائم وقائمة البرامج.",
+        "المثبّت صار نافذة عادية تُحرَّك ويتغيّر حجمها وتُغلق، وعبارته «إعداد» بدل «تضبيط»، ولكلٍّ من الترحيب والمثبّت أيقونة تميّزه في شريط المهام.",
+        "الطرفية بمظهر GNUTUX وسطر أوامر Powerline.",
+        "علامة «مطبَّق حالياً» تبقى على النمط المستعمل وحده."
+      ],
+      "en": [
+        "Every release now carries a city name with its month and year, starting with \"Salé 12.2026\". Test releases keep the name with \"Alpha\" or \"Beta\".",
+        "The system updates itself without a new ISO: a notification tells you when an update or a new release is ready, with \"Restart now\", and the welcome app has an Updates page to check for updates and switch between the stable and beta channels.",
+        "The welcome and Store windows fit the screen above the panel, the font buttons always show at the bottom of the window, and the Store has a Back button.",
+        "The Store recognizes apps that come with the system (such as GT-STACER), and GT-SALAT, Mishkat and GMD start from the welcome app and the menu.",
+        "The system font is one step larger, so Arabic reads better in menus and the app list.",
+        "The installer is a normal window you can move, resize and close; the welcome app and the installer each have their own taskbar icon.",
+        "The terminal has the GNUTUX look and a Powerline prompt.",
+        "The \"Current\" mark stays only on the layout in use."
+      ],
+      "fr": [
+        "Chaque version porte désormais un nom de ville avec son mois et son année, à commencer par « Salé 12.2026 ». Les versions de test gardent le nom avec « Alpha » ou « Bêta ».",
+        "Le système se met à jour sans nouvelle ISO : une notification vous prévient quand une mise à jour ou une nouvelle version est prête, avec « Redémarrer », et l'accueil a une page Mises à jour pour chercher une mise à jour et passer du canal stable au canal bêta.",
+        "Les fenêtres d'accueil et de la boutique tiennent dans l'écran au-dessus du panneau, les boutons des polices restent visibles en bas, et la boutique a un bouton Retour.",
+        "La boutique reconnaît les applications fournies avec le système (comme GT-STACER), et GT-SALAT, Mishkat et GMD se lancent depuis l'accueil et le menu.",
+        "La police du système est un cran plus grande : l'arabe se lit mieux dans les menus et la liste des applications.",
+        "L'installateur est une fenêtre normale que l'on peut déplacer, redimensionner et fermer ; l'accueil et l'installateur ont chacun leur icône dans la barre des tâches.",
+        "Le terminal a l'apparence GNUTUX et une invite Powerline.",
+        "La marque « Actuel » ne reste que sur la disposition utilisée."
+      ]
+    }
   },
-  "items": {
-   "ar": [
-    "صار لكل إصدار اسم مدينة مع شهره وسنته، وأولها «سلا 12.2026». والإصدارات التجريبية تحمل الاسم نفسه مع «ألفا» أو «بيتا».",
-    "يحدّث النظام نفسه دون ملف تثبيت جديد: يصلك إشعار حين يجهز تحديث أو إصدار جديد، فيه «أعد التشغيل الآن»، وفي الترحيب صفحة «التحديثات» للبحث عن تحديث والانتقال بين قناتي المستقر وبيتا.",
-    "نوافذ الترحيب والمتجر صارت على قدر الشاشة فوق الشريط، وأزرار تطبيق الخطوط ظاهرة دائماً أسفل النافذة، وفي المتجر زر للرجوع.",
-    "المتجر يتعرّف على البرامج المثبّتة مع النظام (مثل GT-STACER)، وتعمل GT-SALAT ومشكاة وGMD من الترحيب والقائمة.",
-    "خط النظام أكبر بدرجة، فالعربية أوضح في القوائم وقائمة البرامج.",
-    "المثبّت صار نافذة عادية تُحرَّك ويتغيّر حجمها وتُغلق، وعبارته «إعداد» بدل «تضبيط»، ولكلٍّ من الترحيب والمثبّت أيقونة تميّزه في شريط المهام.",
-    "الطرفية بمظهر GNUTUX وسطر أوامر Powerline.",
-    "علامة «مطبَّق حالياً» تبقى على النمط المستعمل وحده."
-   ],
-   "en": [
-    "Every release now carries a city name with its month and year, starting with \"Salé 12.2026\". Test releases keep the name with \"Alpha\" or \"Beta\".",
-    "The system updates itself without a new ISO: a notification tells you when an update or a new release is ready, with \"Restart now\", and the welcome app has an Updates page to check for updates and switch between the stable and beta channels.",
-    "The welcome and Store windows fit the screen above the panel, the font buttons always show at the bottom of the window, and the Store has a Back button.",
-    "The Store recognizes apps that come with the system (such as GT-STACER), and GT-SALAT, Mishkat and GMD start from the welcome app and the menu.",
-    "The system font is one step larger, so Arabic reads better in menus and the app list.",
-    "The installer is a normal window you can move, resize and close; the welcome app and the installer each have their own taskbar icon.",
-    "The terminal has the GNUTUX look and a Powerline prompt.",
-    "The \"Current\" mark stays only on the layout in use."
-   ],
-   "fr": [
-    "Chaque version porte désormais un nom de ville avec son mois et son année, à commencer par « Salé 12.2026 ». Les versions de test gardent le nom avec « Alpha » ou « Bêta ».",
-    "Le système se met à jour sans nouvelle ISO : une notification vous prévient quand une mise à jour ou une nouvelle version est prête, avec « Redémarrer », et l'accueil a une page Mises à jour pour chercher une mise à jour et passer du canal stable au canal bêta.",
-    "Les fenêtres d'accueil et de la boutique tiennent dans l'écran au-dessus du panneau, les boutons des polices restent visibles en bas, et la boutique a un bouton Retour.",
-    "La boutique reconnaît les applications fournies avec le système (comme GT-STACER), et GT-SALAT, Mishkat et GMD se lancent depuis l'accueil et le menu.",
-    "La police du système est un cran plus grande : l'arabe se lit mieux dans les menus et la liste des applications.",
-    "L'installateur est une fenêtre normale que l'on peut déplacer, redimensionner et fermer ; l'accueil et l'installateur ont chacun leur icône dans la barre des tâches.",
-    "Le terminal a l'apparence GNUTUX et une invite Powerline.",
-    "La marque « Actuel » ne reste que sur la disposition utilisée."
-   ]
-  }
- },
- {
-  "date": "2026-11-30",
-  "title": {
-   "ar": "أول إصدار مستقر من GNUTUX OS (26.12.02)",
-   "en": "The first stable GNUTUX OS release (26.12.02)",
-   "fr": "La première version stable de GNUTUX OS (26.12.02)"
+  {
+    "date": "2026-11-30",
+    "title": {
+      "ar": "أول إصدار مستقر من GNUTUX OS (26.12.02)",
+      "en": "The first stable GNUTUX OS release (26.12.02)",
+      "fr": "La première version stable de GNUTUX OS (26.12.02)"
+    },
+    "items": {
+      "ar": [
+        "GNUTUX OS 26.12.02 هو أول إصدار مستقر، بعد الإصدارات التجريبية.",
+        "المثبّت صار بهوية GNUTUX: الشعار، وشريط علوي أسود بعنوان ذهبي، وأزرار ذهبية. والعربية والفرنسية ظاهرتان في اللغات المقترحة.",
+        "تحت الاسم والشعار في الترحيب والمتجر شارة ذهبية تبيّن إصدارك: خفيف أو قياسي أو شامل.",
+        "خط Markazi Text صار يظهر أيضاً في Firefox وصفحات الويب، والخط الذي تختاره من «اللغة والخطوط» يبقى مقدَّماً على الخط الافتراضي.",
+        "أُصلحت أيقونات كانت تظهر مربعات حمراء في المتجر والترحيب.",
+        "تصلك التحديثات تلقائياً مرتين في الأسبوع، وتُطبَّق عند إعادة التشغيل التالية."
+      ],
+      "en": [
+        "GNUTUX OS 26.12.02 is the first stable release, after the test releases.",
+        "The installer now carries the GNUTUX identity: the logo, a black header with a gold title, and gold buttons. Arabic and French are among the suggested languages.",
+        "Under the name and logo in the welcome app and the Store, a gold label shows your edition: Lite, Standard or Pro.",
+        "Markazi Text is now also used in Firefox and on web pages, and a font you choose under \"Language and fonts\" stays ahead of the default one.",
+        "Icons that showed as red squares in the Store and the welcome app are fixed.",
+        "Updates arrive automatically twice a week and apply at your next restart."
+      ],
+      "fr": [
+        "GNUTUX OS 26.12.02 est la première version stable, après les versions de test.",
+        "L'installateur porte l'identité GNUTUX : le logo, un bandeau noir au titre doré et des boutons dorés. L'arabe et le français figurent parmi les langues suggérées.",
+        "Sous le nom et le logo, dans l'accueil et la Boutique, une étiquette dorée indique votre édition : Lite, Standard ou Pro.",
+        "Markazi Text est désormais aussi utilisée dans Firefox et sur les pages web, et la police choisie dans « Langue et polices » reste prioritaire.",
+        "Les icônes qui s'affichaient en carrés rouges dans la Boutique et l'accueil sont corrigées.",
+        "Les mises à jour arrivent automatiquement deux fois par semaine et s'appliquent au prochain redémarrage."
+      ]
+    }
   },
-  "items": {
-   "ar": [
-    "GNUTUX OS 26.12.02 هو أول إصدار مستقر، بعد الإصدارات التجريبية.",
-    "المثبّت صار بهوية GNUTUX: الشعار، وشريط علوي أسود بعنوان ذهبي، وأزرار ذهبية. والعربية والفرنسية ظاهرتان في اللغات المقترحة.",
-    "تحت الاسم والشعار في الترحيب والمتجر شارة ذهبية تبيّن إصدارك: خفيف أو قياسي أو شامل.",
-    "خط Markazi Text صار يظهر أيضاً في Firefox وصفحات الويب، والخط الذي تختاره من «اللغة والخطوط» يبقى مقدَّماً على الخط الافتراضي.",
-    "أُصلحت أيقونات كانت تظهر مربعات حمراء في المتجر والترحيب.",
-    "تصلك التحديثات تلقائياً مرتين في الأسبوع، وتُطبَّق عند إعادة التشغيل التالية."
-   ],
-   "en": [
-    "GNUTUX OS 26.12.02 is the first stable release, after the test releases.",
-    "The installer now carries the GNUTUX identity: the logo, a black header with a gold title, and gold buttons. Arabic and French are among the suggested languages.",
-    "Under the name and logo in the welcome app and the Store, a gold label shows your edition: Lite, Standard or Pro.",
-    "Markazi Text is now also used in Firefox and on web pages, and a font you choose under \"Language and fonts\" stays ahead of the default one.",
-    "Icons that showed as red squares in the Store and the welcome app are fixed.",
-    "Updates arrive automatically twice a week and apply at your next restart."
-   ],
-   "fr": [
-    "GNUTUX OS 26.12.02 est la première version stable, après les versions de test.",
-    "L'installateur porte l'identité GNUTUX : le logo, un bandeau noir au titre doré et des boutons dorés. L'arabe et le français figurent parmi les langues suggérées.",
-    "Sous le nom et le logo, dans l'accueil et la Boutique, une étiquette dorée indique votre édition : Lite, Standard ou Pro.",
-    "Markazi Text est désormais aussi utilisée dans Firefox et sur les pages web, et la police choisie dans « Langue et polices » reste prioritaire.",
-    "Les icônes qui s'affichaient en carrés rouges dans la Boutique et l'accueil sont corrigées.",
-    "Les mises à jour arrivent automatiquement deux fois par semaine et s'appliquent au prochain redémarrage."
-   ]
-  }
- },
- {
-  "date": "2026-11-30",
-  "title": {
-   "ar": "متجر GNUTUX، وأنماط سطح مكتب مكتملة، وخط عربي جديد",
-   "en": "The GNUTUX Store, complete desktop layouts and a new Arabic font",
-   "fr": "La Boutique GNUTUX, des dispositions complètes et une nouvelle police arabe"
+  {
+    "date": "2026-11-30",
+    "title": {
+      "ar": "متجر GNUTUX، وأنماط سطح مكتب مكتملة، وخط عربي جديد",
+      "en": "The GNUTUX Store, complete desktop layouts and a new Arabic font",
+      "fr": "La Boutique GNUTUX, des dispositions complètes et une nouvelle police arabe"
+    },
+    "items": {
+      "ar": [
+        "متجر GNUTUX الجديد: كل مشاريع GNUTUX في مكان واحد، من برامج لينكس وتطبيقات الهاتف والويب وأدوات الطرفية، مقسّمة حسب المجال والمنصة، مع الصور والبحث.",
+        "ثبّت برامج لينكس بنقرة دون صلاحيات المدير، بعد التحقق من بصمة كل ملف، ثم حدّثها أو أزلها من المتجر نفسه.",
+        "تطبيقات الهاتف برمز QR تمسحه بكاميرا هاتفك، وتطبيقات الويب تفتحها أو تضيفها إلى قائمة التطبيقات.",
+        "شاشة تحميل سطح المكتب صارت بهوية GNUTUX الذهبية: الشعار والاسم وشريط تقدّم.",
+        "أنماط سطح المكتب أُعيد ضبطها لتكون مكتملة من أول نقرة: «عصري» بالأيقونات، و«كلاسيكي» بأزرار عريضة تحمل اسم البرنامج والنافذة، ونمط جديد «شريطان». وكل شريط علوي فيه القائمة الشاملة، تليها مسافة تدفع بقية العناصر إلى الطرف.",
+        "الخط العربي الافتراضي صار Markazi Text، ومعه خطوط Cairo وTajawal وAlmarai مضمّنة في النظام للاختيار من صفحة «اللغة والخطوط».",
+        "الأرقام في العربية صارت 0123456789 افتراضياً.",
+        "GT-STACER وGT-SALAT ومشكاة وGMD مثبّتة في كل الإصدارات، ومنها الخفيف.",
+        "لم تعد نافذة ترحيب KDE تظهر قبل ترحيب GNUTUX."
+      ],
+      "en": [
+        "The new GNUTUX Store: every GNUTUX project in one place, Linux apps, phone apps, web apps and terminal tools, sorted by topic and platform, with screenshots and search.",
+        "Install Linux apps with one click and without administrator rights, each file checked against its checksum, then update or remove them from the store.",
+        "Phone apps come with a QR code to scan with your phone's camera; web apps open in the browser or go into the application menu.",
+        "The desktop loading screen now wears the GNUTUX gold identity: logo, name and a progress bar.",
+        "Desktop layouts reworked to be complete from the first click: icon-based \"Modern\", \"Classic\" with wide buttons showing the app and window names, and a new \"Twin bars\". Every top bar has the global menu, followed by a spacer that pushes the rest to the far end.",
+        "The default Arabic font is now Markazi Text; Cairo, Tajawal and Almarai are also included, to pick in \"Language and fonts\".",
+        "Arabic now uses the digits 0123456789 by default.",
+        "GT-STACER, GT-SALAT, Mishkat and GMD come with every edition, Lite included.",
+        "KDE's own welcome window no longer opens before the GNUTUX one."
+      ],
+      "fr": [
+        "La nouvelle Boutique GNUTUX : tous les projets GNUTUX au même endroit, applications Linux, mobiles, web et outils en terminal, classés par thème et par plateforme, avec captures et recherche.",
+        "Installez les applications Linux en un clic, sans droits d'administrateur, chaque fichier vérifié par sa somme de contrôle, puis mettez-les à jour ou supprimez-les depuis la boutique.",
+        "Les applications mobiles ont un code QR à scanner avec l'appareil photo du téléphone ; les applications web s'ouvrent dans le navigateur ou s'ajoutent au menu.",
+        "L'écran de chargement du bureau prend l'identité dorée de GNUTUX : logo, nom et barre de progression.",
+        "Dispositions du bureau revues pour être complètes dès le premier clic : « Moderne » à icônes, « Classique » avec de larges boutons portant le nom de l'application et de la fenêtre, et une nouvelle « Deux barres ». Chaque barre du haut a le menu global, suivi d'un espace qui repousse le reste au bout.",
+        "La police arabe par défaut est désormais Markazi Text ; Cairo, Tajawal et Almarai sont aussi incluses, au choix dans « Langue et polices ».",
+        "L'arabe utilise désormais les chiffres 0123456789 par défaut.",
+        "GT-STACER, GT-SALAT, Mishkat et GMD sont livrées avec toutes les éditions, Lite compris.",
+        "La fenêtre d'accueil de KDE ne s'ouvre plus avant celle de GNUTUX."
+      ]
+    }
   },
-  "items": {
-   "ar": [
-    "متجر GNUTUX الجديد: كل مشاريع GNUTUX في مكان واحد، من برامج لينكس وتطبيقات الهاتف والويب وأدوات الطرفية، مقسّمة حسب المجال والمنصة، مع الصور والبحث.",
-    "ثبّت برامج لينكس بنقرة دون صلاحيات المدير، بعد التحقق من بصمة كل ملف، ثم حدّثها أو أزلها من المتجر نفسه.",
-    "تطبيقات الهاتف برمز QR تمسحه بكاميرا هاتفك، وتطبيقات الويب تفتحها أو تضيفها إلى قائمة التطبيقات.",
-    "شاشة تحميل سطح المكتب صارت بهوية GNUTUX الذهبية: الشعار والاسم وشريط تقدّم.",
-    "أنماط سطح المكتب أُعيد ضبطها لتكون مكتملة من أول نقرة: «عصري» بالأيقونات، و«كلاسيكي» بأزرار عريضة تحمل اسم البرنامج والنافذة، ونمط جديد «شريطان». وكل شريط علوي فيه القائمة الشاملة، تليها مسافة تدفع بقية العناصر إلى الطرف.",
-    "الخط العربي الافتراضي صار Markazi Text، ومعه خطوط Cairo وTajawal وAlmarai مضمّنة في النظام للاختيار من صفحة «اللغة والخطوط».",
-    "الأرقام في العربية صارت 0123456789 افتراضياً.",
-    "GT-STACER وGT-SALAT ومشكاة وGMD مثبّتة في كل الإصدارات، ومنها الخفيف.",
-    "لم تعد نافذة ترحيب KDE تظهر قبل ترحيب GNUTUX."
-   ],
-   "en": [
-    "The new GNUTUX Store: every GNUTUX project in one place, Linux apps, phone apps, web apps and terminal tools, sorted by topic and platform, with screenshots and search.",
-    "Install Linux apps with one click and without administrator rights, each file checked against its checksum, then update or remove them from the store.",
-    "Phone apps come with a QR code to scan with your phone's camera; web apps open in the browser or go into the application menu.",
-    "The desktop loading screen now wears the GNUTUX gold identity: logo, name and a progress bar.",
-    "Desktop layouts reworked to be complete from the first click: icon-based \"Modern\", \"Classic\" with wide buttons showing the app and window names, and a new \"Twin bars\". Every top bar has the global menu, followed by a spacer that pushes the rest to the far end.",
-    "The default Arabic font is now Markazi Text; Cairo, Tajawal and Almarai are also included, to pick in \"Language and fonts\".",
-    "Arabic now uses the digits 0123456789 by default.",
-    "GT-STACER, GT-SALAT, Mishkat and GMD come with every edition, Lite included.",
-    "KDE's own welcome window no longer opens before the GNUTUX one."
-   ],
-   "fr": [
-    "La nouvelle Boutique GNUTUX : tous les projets GNUTUX au même endroit, applications Linux, mobiles, web et outils en terminal, classés par thème et par plateforme, avec captures et recherche.",
-    "Installez les applications Linux en un clic, sans droits d'administrateur, chaque fichier vérifié par sa somme de contrôle, puis mettez-les à jour ou supprimez-les depuis la boutique.",
-    "Les applications mobiles ont un code QR à scanner avec l'appareil photo du téléphone ; les applications web s'ouvrent dans le navigateur ou s'ajoutent au menu.",
-    "L'écran de chargement du bureau prend l'identité dorée de GNUTUX : logo, nom et barre de progression.",
-    "Dispositions du bureau revues pour être complètes dès le premier clic : « Moderne » à icônes, « Classique » avec de larges boutons portant le nom de l'application et de la fenêtre, et une nouvelle « Deux barres ». Chaque barre du haut a le menu global, suivi d'un espace qui repousse le reste au bout.",
-    "La police arabe par défaut est désormais Markazi Text ; Cairo, Tajawal et Almarai sont aussi incluses, au choix dans « Langue et polices ».",
-    "L'arabe utilise désormais les chiffres 0123456789 par défaut.",
-    "GT-STACER, GT-SALAT, Mishkat et GMD sont livrées avec toutes les éditions, Lite compris.",
-    "La fenêtre d'accueil de KDE ne s'ouvre plus avant celle de GNUTUX."
-   ]
-  }
- },
- {
-  "date": "2026-11-30",
-  "title": {
-   "ar": "اللغة والخطوط، وقائمة إقلاع جديدة",
-   "en": "Language and fonts, and a new boot menu",
-   "fr": "Langue et polices, et un nouveau menu de démarrage"
+  {
+    "date": "2026-11-30",
+    "title": {
+      "ar": "اللغة والخطوط، وقائمة إقلاع جديدة",
+      "en": "Language and fonts, and a new boot menu",
+      "fr": "Langue et polices, et un nouveau menu de démarrage"
+    },
+    "items": {
+      "ar": [
+        "صفحة «اللغة والخطوط» الجديدة: غيّر لغة شاشة الترحيب فوراً، ولغة النظام كله، حتى في جلسة التجربة قبل التثبيت.",
+        "استعرض الخطوط العربية واللاتينية بنص تجريبي، واختر ما يريحك مع حجمه، أو ارجع إلى الافتراضي بنقرة.",
+        "خطوط جديدة: Noto Kufi وIBM Plex Sans Arabic وScheherazade New ولطيف وخطوط KACST وInter.",
+        "قائمة الإقلاع بتصميم GNUTUX تتّسع لكل الشاشات، وتظهر أيضاً عند الإقلاع من الأسطوانة الحية، التي صارت تعمل مع BIOS القديم أيضاً."
+      ],
+      "en": [
+        "New \"Language and fonts\" page: change the welcome screen's language at once, and the whole system's, even in the live session before installing.",
+        "Browse Arabic and Latin fonts with sample text, pick the ones and the size you like, or go back to the defaults with one click.",
+        "New fonts: Noto Kufi, IBM Plex Sans Arabic, Scheherazade New, Lateef, the KACST fonts and Inter.",
+        "The GNUTUX boot menu now fits every screen, and shows on the live ISO too, which now also boots on older BIOS computers."
+      ],
+      "fr": [
+        "Nouvelle page « Langue et polices » : changez aussitôt la langue de l'écran d'accueil, et celle de tout le système, même en session d'essai avant l'installation.",
+        "Parcourez les polices arabes et latines avec un texte d'exemple, choisissez celles et la taille qui vous conviennent, ou revenez aux valeurs par défaut en un clic.",
+        "Nouvelles polices : Noto Kufi, IBM Plex Sans Arabic, Scheherazade New, Lateef, les polices KACST et Inter.",
+        "Le menu de démarrage GNUTUX s'adapte à tous les écrans et s'affiche aussi sur l'ISO live, qui démarre désormais aussi sur les anciens ordinateurs BIOS."
+      ]
+    }
   },
-  "items": {
-   "ar": [
-    "صفحة «اللغة والخطوط» الجديدة: غيّر لغة شاشة الترحيب فوراً، ولغة النظام كله، حتى في جلسة التجربة قبل التثبيت.",
-    "استعرض الخطوط العربية واللاتينية بنص تجريبي، واختر ما يريحك مع حجمه، أو ارجع إلى الافتراضي بنقرة.",
-    "خطوط جديدة: Noto Kufi وIBM Plex Sans Arabic وScheherazade New ولطيف وخطوط KACST وInter.",
-    "قائمة الإقلاع بتصميم GNUTUX تتّسع لكل الشاشات، وتظهر أيضاً عند الإقلاع من الأسطوانة الحية، التي صارت تعمل مع BIOS القديم أيضاً."
-   ],
-   "en": [
-    "New \"Language and fonts\" page: change the welcome screen's language at once, and the whole system's, even in the live session before installing.",
-    "Browse Arabic and Latin fonts with sample text, pick the ones and the size you like, or go back to the defaults with one click.",
-    "New fonts: Noto Kufi, IBM Plex Sans Arabic, Scheherazade New, Lateef, the KACST fonts and Inter.",
-    "The GNUTUX boot menu now fits every screen, and shows on the live ISO too, which now also boots on older BIOS computers."
-   ],
-   "fr": [
-    "Nouvelle page « Langue et polices » : changez aussitôt la langue de l'écran d'accueil, et celle de tout le système, même en session d'essai avant l'installation.",
-    "Parcourez les polices arabes et latines avec un texte d'exemple, choisissez celles et la taille qui vous conviennent, ou revenez aux valeurs par défaut en un clic.",
-    "Nouvelles polices : Noto Kufi, IBM Plex Sans Arabic, Scheherazade New, Lateef, les polices KACST et Inter.",
-    "Le menu de démarrage GNUTUX s'adapte à tous les écrans et s'affiche aussi sur l'ISO live, qui démarre désormais aussi sur les anciens ordinateurs BIOS."
-   ]
-  }
- },
- {
-  "date": "2026-11-29",
-  "title": {
-   "ar": "الإصدار الخفيف، وصفحة «الإصدارات» للانتقال بينها",
-   "en": "GNUTUX OS Lite, and an \"Editions\" page to switch between editions",
-   "fr": "GNUTUX OS Lite, et une page « Éditions » pour passer de l'une à l'autre"
+  {
+    "date": "2026-11-29",
+    "title": {
+      "ar": "الإصدار الخفيف، وصفحة «الإصدارات» للانتقال بينها",
+      "en": "GNUTUX OS Lite, and an \"Editions\" page to switch between editions",
+      "fr": "GNUTUX OS Lite, et une page « Éditions » pour passer de l'une à l'autre"
+    },
+    "items": {
+      "ar": [
+        "إصدار ثالث: GNUTUX OS الخفيف، أصغر إصدار من النظام. فيه سطح المكتب بهوية GNUTUX، والعربية، وكل صيغ الوسائط، والتحديث التلقائي، وGT-STACER.",
+        "صفحة «الإصدارات» الجديدة: تنتقل بنقرة بين الخفيف والقياسي والشامل دون إعادة تثبيت، وتبقى ملفاتك وإعداداتك كما هي. وتعرض الصفحة أيضاً أمر الطرفية المقابل لكل إصدار.",
+        "في الإصدار الخفيف: «حزمة البرامج الأساسية» تضيف بنقرة برامج الإصدار القياسي (LibreOffice وVLC وOkular وغيرها)، وتتوفر فيه أيضاً حزم الإنتاج والألعاب وWine.",
+        "من يحتاج تعريف NVIDIA في الإصدار الخفيف ينتقل تلقائياً إلى صورة NVIDIA من الإصدار القياسي."
+      ],
+      "en": [
+        "A third edition: GNUTUX OS Lite, the smallest GNUTUX OS. It has the GNUTUX desktop, Arabic, every media format, automatic updates and GT-STACER.",
+        "New \"Editions\" page: switch between Lite, Standard and Pro with one click, without reinstalling; your files and settings stay. The page also shows the matching terminal command.",
+        "In Lite, the \"Essentials bundle\" adds the Standard edition's apps (LibreOffice, VLC, Okular and more) in one click; the production, gaming and Wine bundles are there too.",
+        "Lite users who need the NVIDIA driver move to the Standard edition's NVIDIA image automatically."
+      ],
+      "fr": [
+        "Une troisième édition : GNUTUX OS Lite, la plus petite. Elle comprend le bureau GNUTUX, l'arabe, tous les formats multimédia, les mises à jour automatiques et GT-STACER.",
+        "Nouvelle page « Éditions » : passez de Lite à Standard ou Pro en un clic, sans réinstaller ; vos fichiers et réglages restent. La page montre aussi la commande équivalente.",
+        "Dans Lite, le « Pack essentiel » ajoute en un clic les applications du Standard (LibreOffice, VLC, Okular…) ; les packs production, jeux et Wine sont aussi disponibles.",
+        "Avec Lite, le pilote NVIDIA fait passer à l'image NVIDIA de l'édition Standard."
+      ]
+    }
   },
-  "items": {
-   "ar": [
-    "إصدار ثالث: GNUTUX OS الخفيف، أصغر إصدار من النظام. فيه سطح المكتب بهوية GNUTUX، والعربية، وكل صيغ الوسائط، والتحديث التلقائي، وGT-STACER.",
-    "صفحة «الإصدارات» الجديدة: تنتقل بنقرة بين الخفيف والقياسي والشامل دون إعادة تثبيت، وتبقى ملفاتك وإعداداتك كما هي. وتعرض الصفحة أيضاً أمر الطرفية المقابل لكل إصدار.",
-    "في الإصدار الخفيف: «حزمة البرامج الأساسية» تضيف بنقرة برامج الإصدار القياسي (LibreOffice وVLC وOkular وغيرها)، وتتوفر فيه أيضاً حزم الإنتاج والألعاب وWine.",
-    "من يحتاج تعريف NVIDIA في الإصدار الخفيف ينتقل تلقائياً إلى صورة NVIDIA من الإصدار القياسي."
-   ],
-   "en": [
-    "A third edition: GNUTUX OS Lite, the smallest GNUTUX OS. It has the GNUTUX desktop, Arabic, every media format, automatic updates and GT-STACER.",
-    "New \"Editions\" page: switch between Lite, Standard and Pro with one click, without reinstalling; your files and settings stay. The page also shows the matching terminal command.",
-    "In Lite, the \"Essentials bundle\" adds the Standard edition's apps (LibreOffice, VLC, Okular and more) in one click; the production, gaming and Wine bundles are there too.",
-    "Lite users who need the NVIDIA driver move to the Standard edition's NVIDIA image automatically."
-   ],
-   "fr": [
-    "Une troisième édition : GNUTUX OS Lite, la plus petite. Elle comprend le bureau GNUTUX, l'arabe, tous les formats multimédia, les mises à jour automatiques et GT-STACER.",
-    "Nouvelle page « Éditions » : passez de Lite à Standard ou Pro en un clic, sans réinstaller ; vos fichiers et réglages restent. La page montre aussi la commande équivalente.",
-    "Dans Lite, le « Pack essentiel » ajoute en un clic les applications du Standard (LibreOffice, VLC, Okular…) ; les packs production, jeux et Wine sont aussi disponibles.",
-    "Avec Lite, le pilote NVIDIA fait passer à l'image NVIDIA de l'édition Standard."
-   ]
+  {
+    "date": "2026-11-28",
+    "title": {
+      "ar": "أول إصدار من GNUTUX OS بإصدارين: القياسي والشامل",
+      "en": "The first GNUTUX OS release, in two editions: Standard and Pro",
+      "fr": "La première version de GNUTUX OS, en deux éditions : Standard et Pro"
+    },
+    "items": {
+      "ar": [
+        "نظام ذري مبني على Fedora Kinoite 45 وسطح مكتب KDE Plasma: يُجهّز تحديثاته في الخلفية فتُطبَّق عند إعادة التشغيل التالية دون انتظار، ويمكنك الرجوع إلى النسخة السابقة من قائمة الإقلاع.",
+        "لوحة المفاتيح العربية جاهزة بجانب لوحتك (الفرنسية أو الإنجليزية أو غيرهما)، والتبديل بينهما بـ Alt+Shift.",
+        "هوية GNUTUX بالأسود والذهبي: قائمة الإقلاع، وشاشة الإقلاع، وشاشة الدخول، وسطح المكتب.",
+        "مجموعة خلفيات GNUTUX بالأسود والذهبي: ثلاثية الأبعاد (الافتراضية)، والزجاج الذهبي، والأرابيسك، والأمواج، وغيرها.",
+        "صفحة «التخصيص»: ستة أنماط جاهزة لسطح المكتب بألوان GNUTUX (كلاسيكي، وحديث بشريط القوائم الشاملة، والرصيف، وفي الوسط، ويونيتي، وعلوي بسيط)، ومعرض الخلفيات، كلها بنقرة.",
+        "برامج GNUTUX جاهزة: GT-STACER وGT-SALAT ومشكاة وGT-IpNet وGT-MARKDAWIN.",
+        "ألعاب وبرامج ويندوز: Bottles في كل الإصدارات. ويضيف الإصدار الشامل: Wine 11 وProton وSteam وLutris وHeroic، وبرامج الإنتاج Kdenlive وOBS وAudacity وGIMP وInkscape.",
+        "في الإصدار القياسي: أضف حزمة الإنتاج أو حزمة الألعاب أو حزمة Wine بنقرة واحدة من صفحة «حزم إضافية» في هذه الشاشة.",
+        "تطبيقات أندرويد عبر Waydroid مع متجر F-Droid.",
+        "أداة «العتاد والتعريفات»: تعرض قطع جهازك وتعريف كل منها (حرّ أو مغلق)، وتثبّت تعريف NVIDIA المغلق المناسب لبطاقتك بنقرة، وتنبّه إلى تحديثات البرامج الثابتة.",
+        "DaVinci Resolve يُثبَّت بشكل سليم من صفحة «حزم إضافية»: اختر الملف الذي نزّلته من Blackmagic، والباقي تلقائي."
+      ],
+      "en": [
+        "An atomic system built on Fedora Kinoite 45 and KDE Plasma: updates are prepared in the background and apply at your next restart with no waiting, and you can go back to the previous version from the boot menu.",
+        "The Arabic keyboard comes ready next to yours (French, English or any other); switch with Alt+Shift.",
+        "The GNUTUX black and gold identity: boot menu, boot splash, login screen and desktop.",
+        "A GNUTUX wallpaper collection in black and gold: 3D (the default), gold glass, arabesque, waves and more.",
+        "The \"Customize\" page: six ready-made desktop layouts in the GNUTUX colors (Classic, Modern with a global menu bar, Dock, Centered, Unity, Top minimal) and the wallpaper gallery, each one click away.",
+        "GNUTUX apps ready to use: GT-STACER, GT-SALAT, Mishkat, GT-IpNet and GT-MARKDAWIN.",
+        "Games and Windows programs: Bottles in every edition. GNUTUX OS Pro adds Wine 11, Proton, Steam, Lutris and Heroic, plus the production apps Kdenlive, OBS, Audacity, GIMP and Inkscape.",
+        "In the Standard edition, add the production, gaming or Wine bundle with one click from the \"Extra bundles\" page of this screen.",
+        "Android apps through Waydroid, with the F-Droid store.",
+        "\"Hardware and drivers\": see each part of your computer and its driver (free or proprietary), install the right NVIDIA driver for your card with one click, and get firmware update alerts.",
+        "DaVinci Resolve installs properly from \"Extra bundles\": choose the file you downloaded from Blackmagic and the rest is automatic."
+      ],
+      "fr": [
+        "Un système atomique basé sur Fedora Kinoite 45 et KDE Plasma : les mises à jour se préparent en arrière-plan et s'appliquent au prochain redémarrage sans attente, et vous pouvez revenir à la version précédente depuis le menu de démarrage.",
+        "Le clavier arabe est prêt à côté du vôtre (français, anglais ou autre) ; basculez avec Alt+Maj.",
+        "L'identité noir et or de GNUTUX : menu de démarrage, écran de démarrage, écran de connexion et bureau.",
+        "Une collection de fonds d'écran GNUTUX noir et or : 3D (par défaut), verre doré, arabesque, vagues et plus.",
+        "La page « Personnaliser » : six dispositions de bureau prêtes aux couleurs de GNUTUX (Classique, Moderne avec menu global, Dock, Centré, Unity, Haut minimal) et la galerie de fonds, en un clic.",
+        "Les applications GNUTUX prêtes à l'emploi : GT-STACER, GT-SALAT, Mishkat, GT-IpNet et GT-MARKDAWIN.",
+        "Jeux et programmes Windows : Bottles dans toutes les éditions. GNUTUX OS Pro ajoute Wine 11, Proton, Steam, Lutris et Heroic, ainsi que Kdenlive, OBS, Audacity, GIMP et Inkscape.",
+        "Dans l'édition Standard, ajoutez le pack production, jeux ou Wine en un clic depuis la page « Packs supplémentaires » de cet écran.",
+        "Applications Android via Waydroid, avec la boutique F-Droid.",
+        "« Matériel et pilotes » : voyez chaque composant et son pilote (libre ou propriétaire), installez en un clic le bon pilote NVIDIA, et soyez averti des mises à jour du micrologiciel.",
+        "DaVinci Resolve s'installe proprement depuis « Packs supplémentaires » : choisissez le fichier téléchargé chez Blackmagic, le reste est automatique."
+      ]
+    }
   }
- },
- {
-  "date": "2026-11-28",
-  "title": {
-   "ar": "أول إصدار من GNUTUX OS بإصدارين: القياسي والشامل",
-   "en": "The first GNUTUX OS release, in two editions: Standard and Pro",
-   "fr": "La première version de GNUTUX OS, en deux éditions : Standard et Pro"
-  },
-  "items": {
-   "ar": [
-    "نظام ذري مبني على Fedora Kinoite 45 وسطح مكتب KDE Plasma: يُجهّز تحديثاته في الخلفية فتُطبَّق عند إعادة التشغيل التالية دون انتظار، ويمكنك الرجوع إلى النسخة السابقة من قائمة الإقلاع.",
-    "لوحة المفاتيح العربية جاهزة بجانب لوحتك (الفرنسية أو الإنجليزية أو غيرهما)، والتبديل بينهما بـ Alt+Shift.",
-    "هوية GNUTUX بالأسود والذهبي: قائمة الإقلاع، وشاشة الإقلاع، وشاشة الدخول، وسطح المكتب.",
-    "مجموعة خلفيات GNUTUX بالأسود والذهبي: ثلاثية الأبعاد (الافتراضية)، والزجاج الذهبي، والأرابيسك، والأمواج، وغيرها.",
-    "صفحة «التخصيص»: ستة أنماط جاهزة لسطح المكتب بألوان GNUTUX (كلاسيكي، وحديث بشريط القوائم الشاملة، والرصيف، وفي الوسط، ويونيتي، وعلوي بسيط)، ومعرض الخلفيات، كلها بنقرة.",
-    "برامج GNUTUX جاهزة: GT-STACER وGT-SALAT ومشكاة وGT-IpNet وGT-MARKDAWIN.",
-    "ألعاب وبرامج ويندوز: Bottles في كل الإصدارات. ويضيف الإصدار الشامل: Wine 11 وProton وSteam وLutris وHeroic، وبرامج الإنتاج Kdenlive وOBS وAudacity وGIMP وInkscape.",
-    "في الإصدار القياسي: أضف حزمة الإنتاج أو حزمة الألعاب أو حزمة Wine بنقرة واحدة من صفحة «حزم إضافية» في هذه الشاشة.",
-    "تطبيقات أندرويد عبر Waydroid مع متجر F-Droid.",
-    "أداة «العتاد والتعريفات»: تعرض قطع جهازك وتعريف كل منها (حرّ أو مغلق)، وتثبّت تعريف NVIDIA المغلق المناسب لبطاقتك بنقرة، وتنبّه إلى تحديثات البرامج الثابتة.",
-    "DaVinci Resolve يُثبَّت بشكل سليم من صفحة «حزم إضافية»: اختر الملف الذي نزّلته من Blackmagic، والباقي تلقائي."
-   ],
-   "en": [
-    "An atomic system built on Fedora Kinoite 45 and KDE Plasma: updates are prepared in the background and apply at your next restart with no waiting, and you can go back to the previous version from the boot menu.",
-    "The Arabic keyboard comes ready next to yours (French, English or any other); switch with Alt+Shift.",
-    "The GNUTUX black and gold identity: boot menu, boot splash, login screen and desktop.",
-    "A GNUTUX wallpaper collection in black and gold: 3D (the default), gold glass, arabesque, waves and more.",
-    "The \"Customize\" page: six ready-made desktop layouts in the GNUTUX colors (Classic, Modern with a global menu bar, Dock, Centered, Unity, Top minimal) and the wallpaper gallery, each one click away.",
-    "GNUTUX apps ready to use: GT-STACER, GT-SALAT, Mishkat, GT-IpNet and GT-MARKDAWIN.",
-    "Games and Windows programs: Bottles in every edition. GNUTUX OS Pro adds Wine 11, Proton, Steam, Lutris and Heroic, plus the production apps Kdenlive, OBS, Audacity, GIMP and Inkscape.",
-    "In the Standard edition, add the production, gaming or Wine bundle with one click from the \"Extra bundles\" page of this screen.",
-    "Android apps through Waydroid, with the F-Droid store.",
-    "\"Hardware and drivers\": see each part of your computer and its driver (free or proprietary), install the right NVIDIA driver for your card with one click, and get firmware update alerts.",
-    "DaVinci Resolve installs properly from \"Extra bundles\": choose the file you downloaded from Blackmagic and the rest is automatic."
-   ],
-   "fr": [
-    "Un système atomique basé sur Fedora Kinoite 45 et KDE Plasma : les mises à jour se préparent en arrière-plan et s'appliquent au prochain redémarrage sans attente, et vous pouvez revenir à la version précédente depuis le menu de démarrage.",
-    "Le clavier arabe est prêt à côté du vôtre (français, anglais ou autre) ; basculez avec Alt+Maj.",
-    "L'identité noir et or de GNUTUX : menu de démarrage, écran de démarrage, écran de connexion et bureau.",
-    "Une collection de fonds d'écran GNUTUX noir et or : 3D (par défaut), verre doré, arabesque, vagues et plus.",
-    "La page « Personnaliser » : six dispositions de bureau prêtes aux couleurs de GNUTUX (Classique, Moderne avec menu global, Dock, Centré, Unity, Haut minimal) et la galerie de fonds, en un clic.",
-    "Les applications GNUTUX prêtes à l'emploi : GT-STACER, GT-SALAT, Mishkat, GT-IpNet et GT-MARKDAWIN.",
-    "Jeux et programmes Windows : Bottles dans toutes les éditions. GNUTUX OS Pro ajoute Wine 11, Proton, Steam, Lutris et Heroic, ainsi que Kdenlive, OBS, Audacity, GIMP et Inkscape.",
-    "Dans l'édition Standard, ajoutez le pack production, jeux ou Wine en un clic depuis la page « Packs supplémentaires » de cet écran.",
-    "Applications Android via Waydroid, avec la boutique F-Droid.",
-    "« Matériel et pilotes » : voyez chaque composant et son pilote (libre ou propriétaire), installez en un clic le bon pilote NVIDIA, et soyez averti des mises à jour du micrologiciel.",
-    "DaVinci Resolve s'installe proprement depuis « Packs supplémentaires » : choisissez le fichier téléchargé chez Blackmagic, le reste est automatique."
-   ]
-  }
- }
 ]
