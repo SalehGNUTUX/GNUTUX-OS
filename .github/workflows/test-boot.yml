@@ -111,6 +111,11 @@ jobs:
         if: inputs.session
         run: |
           sudo podman run --rm localhost/boottest sh -c '
+            echo "--- tools the GNUTUX apps need"
+            for t in photorec yt-dlp nmap arp-scan mtr traceroute iperf3 speedtest-cli netstat dig avahi-browse arpspoof; do
+              printf "%-14s %s\n" "$t" "$(command -v $t || echo MISSING)"; done
+            ls -l /etc/skel/.local/bin/ 2>&1; fc-match "monospace:lang=ar" family
+            grep -n Font= /usr/share/konsole/GNUTUX.profile
             ls /etc/plasmalogin* /usr/lib/plasmalogin* /usr/share/plasmalogin* 2>&1 | head -20
             grep -rs "" /usr/lib/plasmalogin.conf.d /etc/plasmalogin.conf.d | head -20
             dnf5 -q -y install livesys-scripts >/dev/null 2>&1 && cat /usr/libexec/livesys/sessions.d/livesys-kde' || :
