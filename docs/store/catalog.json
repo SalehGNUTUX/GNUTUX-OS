@@ -1,7 +1,41 @@
 {
- "generated": "2026-12-04T23:30Z",
+ "generated": "2026-12-05T09:14Z",
  "owner": "SalehGNUTUX",
  "apps": [
+  {
+   "id": "GNUTUX-OS",
+   "name": {
+    "ar": "نظام GNUTUX OS",
+    "en": "GNUTUX OS"
+   },
+   "desc": {
+    "ar": "توزيعة لينكس ذرّية بسطح مكتب KDE، مبنية على Fedora Kinoite، تأتي ببرامج GNUTUX.",
+    "en": "An atomic KDE Linux distribution built on Fedora Kinoite, shipping the GNUTUX apps."
+   },
+   "category": "system",
+   "platforms": [
+    "desktop"
+   ],
+   "repo": "https://github.com/SalehGNUTUX/GNUTUX-OS",
+   "web": "",
+   "page": "https://salehgnutux.github.io/GNUTUX-OS/",
+   "icon": "media/gnutux-os/icon.webp",
+   "icon_src": [
+    "docs/assets/favicon.png",
+    "e65c510ec5cd02c5e14ec0cd153bd7887845b1a4"
+   ],
+   "shots": [],
+   "shot_src": [],
+   "qr": null,
+   "version": "gnutux-os-sale-12.2026-alpha",
+   "released": "2026-12-03",
+   "updated": "2026-12-05",
+   "license": "GPL-3.0",
+   "language": "Python",
+   "stars": 1,
+   "fork": false,
+   "assets": []
+  },
   {
    "id": "GMD",
    "name": {
@@ -131,40 +165,6 @@
    "license": "GPL-3.0",
    "language": "HTML",
    "stars": 3,
-   "fork": false,
-   "assets": []
-  },
-  {
-   "id": "GNUTUX-OS",
-   "name": {
-    "ar": "نظام GNUTUX OS",
-    "en": "GNUTUX OS"
-   },
-   "desc": {
-    "ar": "توزيعة لينكس ذرّية بسطح مكتب KDE، مبنية على Fedora Kinoite، تأتي ببرامج GNUTUX.",
-    "en": "An atomic KDE Linux distribution built on Fedora Kinoite, shipping the GNUTUX apps."
-   },
-   "category": "system",
-   "platforms": [
-    "desktop"
-   ],
-   "repo": "https://github.com/SalehGNUTUX/GNUTUX-OS",
-   "web": "",
-   "page": "https://salehgnutux.github.io/GNUTUX-OS/",
-   "icon": "media/gnutux-os/icon.webp",
-   "icon_src": [
-    "docs/assets/logo.png",
-    "e22d6fd76a845eb4c1c1a42277de393e7e645b57"
-   ],
-   "shots": [],
-   "shot_src": [],
-   "qr": null,
-   "version": "gnutux-os-sale-12.2026-alpha",
-   "released": "2026-12-03",
-   "updated": "2026-12-04",
-   "license": "GPL-3.0",
-   "language": "Python",
-   "stars": 1,
    "fork": false,
    "assets": []
   },
@@ -370,8 +370,8 @@
    "page": "https://salehgnutux.github.io/GT-IconScaler/",
    "icon": "media/gt-iconscaler/icon.webp",
    "icon_src": [
-    "GT-IconScaler-GUI-ICON-icons/all/192x192/GT-IconScaler-GUI-ICON.png",
-    "7418c49e00b1f76728a56ebea16062027a4dac38"
+    "GT-IconScaler-GUI-ICON-icons/all/256x256/GT-IconScaler-GUI-ICON.png",
+    "50798786dd6d1a84a8ccae59f2374e410a16c276"
    ],
    "shots": [],
    "shot_src": [],
@@ -590,10 +590,10 @@
    "repo": "https://github.com/SalehGNUTUX/GT-NEWSTECH",
    "web": "https://salehgnutux.github.io/GT-NEWSTECH/",
    "page": "",
-   "icon": "media/gt-newstech/icon.svg",
+   "icon": "media/gt-newstech/icon.webp",
    "icon_src": [
-    "assets/icons/gt-newstech-icon.svg",
-    "9d13b07f9afac8f7c7e8b1d0407c9822989a1042"
+    "assets/icons/gt-newstech-icon.png",
+    "7bd4bf74b071cd8752e9d15dd942c219d7661832"
    ],
    "shots": [],
    "shot_src": [],
@@ -628,8 +628,8 @@
    "page": "",
    "icon": "media/gt-quranreader/icon.webp",
    "icon_src": [
-    "app/icons/icon-192x192.png",
-    "201a60e294b0062ce5805181afaa1ebceba2a590"
+    "logo.png",
+    "a66d1613005cfe57e72cd08a17ae314dbb632d3f"
    ],
    "shots": [
     "media/gt-quranreader/shot1.webp",
@@ -730,8 +730,8 @@
    "page": "",
    "icon": "media/gt-quranreader-web/icon.webp",
    "icon_src": [
-    "icons/icon-192x192.png",
-    "1b163f8454b23c24380ef0d145617847313420a4"
+    "icons/icon-512x512.png",
+    "8f7fb2fab8caf1ad9369e5c1e5dfa9ed4f9f44ff"
    ],
    "shots": [],
    "shot_src": [],
@@ -1006,8 +1006,8 @@
    "page": "https://salehgnutux.github.io/GT-SHARIK/",
    "icon": "media/gt-sharik/icon.webp",
    "icon_src": [
-    "web/icons/icon-192.png",
-    "912fbf64dd54125b139327bd2bae6d04ecf7c505"
+    "site/mark.png",
+    "58d8c2c6a40773d7cdad840135ae2bd026df14fd"
    ],
    "shots": [],
    "shot_src": [],
@@ -1077,8 +1077,8 @@
    "page": "",
    "icon": "media/gt-sqr/icon.webp",
    "icon_src": [
-    "GT-SQR-icons/all/192x192/gt-sqr-icon.png",
-    "8d3b3868dc71a8cb70fbda3769f37b6916301431"
+    "GT-SQR-icons/all/512x512/gt-sqr-icon.png",
+    "89c0cf49e8390cd60e1537242778f453191d0fc4"
    ],
    "shots": [
     "media/gt-sqr/shot1.webp",
@@ -1207,7 +1207,7 @@
    "page": "https://salehgnutux.github.io/GT-STACER/",
    "icon": "media/gt-stacer/icon.webp",
    "icon_src": [
-    "GT-STACER.png",
+    "images/GT-STACER.png",
     "18fdd9d4ec3f205223cf12261c890a8c4065e34c"
    ],
    "shots": [],
@@ -1278,8 +1278,8 @@
    "page": "",
    "icon": "media/gt-zakat/icon.webp",
    "icon_src": [
-    "GT-ZAKAT-logo-alpha/256x256/gt-zakat-logo.png",
-    "22d66b143db95a4200844da2816c3528515dfedd"
+    "GT-ZAKAT-logo/512x512/gt-zakat-logo.png",
+    "6d0b60eec8c8b158199e6561264c13ae71a0116f"
    ],
    "shots": [],
    "shot_src": [],
@@ -1312,8 +1312,8 @@
    "page": "",
    "icon": "media/gt_hisnmuslim/icon.webp",
    "icon_src": [
-    "assets/icons/icon-192.png",
-    "8d674d3ae2cd4051dd7ac9c1c67d45c0f575f310"
+    "assets/icons/icon-maskable-512.png",
+    "5db96e57d4e2f8e34ff914f839d8fc74adf3260c"
    ],
    "shots": [],
    "shot_src": [],
@@ -1494,10 +1494,10 @@
    "repo": "https://github.com/SalehGNUTUX/radiowayak",
    "web": "https://salehgnutux.github.io/radiowayak/",
    "page": "",
-   "icon": "media/radiowayak/icon.svg",
+   "icon": "media/radiowayak/icon.webp",
    "icon_src": [
-    "logo_w2_dMEr-CXiI7FcuA-HT2GJ5.svg",
-    "d29e2fc3a5325ffcc0605d400ea937a89c1c7491"
+    "album_art.1766384036.jpg",
+    "71cae7dba45af06a322b9e3353ac3b89b69e2eba"
    ],
    "shots": [],
    "shot_src": [],
@@ -1530,8 +1530,8 @@
    "page": "https://salehgnutux.github.io/GT-BMS/",
    "icon": "media/gt-bms/icon.webp",
    "icon_src": [
-    "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
-    "6c67f5eb0907b060de9267944b703fa8536ed307"
+    "site-assets/gt-bms-icon.png",
+    "3b44c0f0d726b76e6083b88c6bd6e0710ceb7175"
    ],
    "shots": [],
    "shot_src": [],
@@ -1576,8 +1576,8 @@
    "page": "https://salehgnutux.github.io/GT-MISHKATKIDS/",
    "icon": "media/gt-mishkatkids/icon.webp",
    "icon_src": [
-    "assets/icon-192.png",
-    "fa911451d0365eb533a454f860121192b5c26480"
+    "assets/apple-touch-icon.png",
+    "b7df7737c7b873407a6b8d5ab0a767ef2e1fa80f"
    ],
    "shots": [
     "media/gt-mishkatkids/shot1.webp",
@@ -1669,8 +1669,8 @@
    "page": "https://salehgnutux.github.io/GT-SALAT-PHONE/",
    "icon": "media/gt-salat-phone/icon.webp",
    "icon_src": [
-    "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
-    "814aed799d2dc8ec249266014edf5b397580ddb0"
+    "docs/logo.png",
+    "1bcdadd135632b2442e0aae6e5601b0d23b6afcf"
    ],
    "shots": [],
    "shot_src": [],
@@ -1722,7 +1722,7 @@
    "page": "https://salehgnutux.github.io/GMD-PHONE/",
    "icon": "media/gmd-phone/icon.webp",
    "icon_src": [
-    "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+    "site-assets/gmd-icon.png",
     "17f7ea365a23d9e4ec4eec406ee11cd657f8d244"
    ],
    "shots": [],
@@ -2473,8 +2473,8 @@
    "page": "https://salehgnutux.github.io/GT-TAHAKOM/",
    "icon": "media/gt-tahakom/icon.webp",
    "icon_src": [
-    "fastlane/metadata/android/en-US/images/icon.png",
-    "b85edbb3b04d2e7f7c68492e6ef8203144d36180"
+    "website/assets/icon.png",
+    "4157403fdc092d4692052071ee59dd1181202080"
    ],
    "shots": [
     "media/gt-tahakom/shot1.webp",
