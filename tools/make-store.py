@@ -203,6 +203,62 @@ def fork_is_ours(r):
 
 
 # ------------------------------------------------------------------ detection
+def declared_icon(files, repo, site):
+    """The icon the project itself names on its own site: the largest icon of
+    its web-app manifest, else apple-touch-icon, else <link rel="icon"> (not a
+    .ico). It is what the author chose, so it beats any guess from file names
+    (GT-NEWSTECH has an older, simpler SVG next to its real PNG logo). The URL
+    is mapped back to the file in the repository (site root, docs/ or public/);
+    None when the site names nothing found there."""
+    if not site:
+        return None
+    try:
+        page = get(site, raw=True).decode("utf-8", "replace")
+    except (urllib.error.URLError, OSError, ValueError):
+        return None
+
+    def to_path(url):
+        path = urllib.parse.urlparse(urllib.parse.urljoin(site, url)).path
+        path = urllib.parse.unquote(path).lstrip("/")
+        if path.lower().startswith(repo.lower() + "/"):
+            path = path[len(repo) + 1:]
+        for p in (path, "docs/" + path, "public/" + path):
+            if p in files and IMG.search(p) and not p.lower().endswith(".ico"):
+                return p
+        return None
+
+    def size_of(sizes):
+        nums = [int(n) for n in re.findall(r"(\d+)x\d+", sizes or "")]
+        return max(nums) if nums else 0
+
+    links = []  # (rank, size, href)
+    for tag in re.findall(r"<link\b[^>]*>", page, re.I):
+        rel = (re.search(r"""rel=["']([^"']+)""", tag, re.I) or [None, ""])[1].lower()
+        href = (re.search(r"""href=["']([^"']+)""", tag, re.I) or [None, ""])[1]
+        if not href:
+            continue
+        if "manifest" in rel:
+            try:
+                man_url = urllib.parse.urljoin(site, href)
+                man = json.loads(get(man_url, raw=True))
+                for ic in man.get("icons", []):
+                    if "monochrome" not in (ic.get("purpose") or ""):
+                        links.append((3, size_of(ic.get("sizes")), urllib.parse.urljoin(man_url, ic.get("src", ""))))
+            except (urllib.error.URLError, OSError, ValueError, AttributeError):
+                pass
+        elif "apple-touch-icon" in rel:
+            links.append((2, size_of(re.search(r"""sizes=["']([^"']+)""", tag, re.I) and
+                                     re.search(r"""sizes=["']([^"']+)""", tag, re.I)[1]), href))
+        elif re.search(r"(^|\s)icon(\s|$)", rel):
+            links.append((1, size_of(re.search(r"""sizes=["']([^"']+)""", tag, re.I) and
+                                     re.search(r"""sizes=["']([^"']+)""", tag, re.I)[1]), href))
+    for _rank, _size, href in sorted(links, reverse=True):
+        p = to_path(href)
+        if p:
+            return p
+    return None
+
+
 def pick_icon(files, repo):
     best, best_score = None, -999
     own = re.sub(r"[^a-z0-9]", "", repo.lower())
@@ -403,7 +459,7 @@ def fetch():
         d.mkdir(parents=True, exist_ok=True)
         prev = old.get(name, {})
         keep = set()
-        icon_src = ov.get("icon") or pick_icon(files, name)
+        icon_src = ov.get("icon") or declared_icon(files, name, pages) or pick_icon(files, name)
         icon = None
         if icon_src and icon_src in blob:
             if prev.get("icon_src") == [icon_src, blob[icon_src]] and prev.get("icon") and (OUT / prev["icon"]).exists():
