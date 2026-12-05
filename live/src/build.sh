@@ -87,6 +87,19 @@ install -m755 "$SRC/gnutux-liveinst" /usr/libexec/gnutux-liveinst
 # chosen in the welcome screen, and much of the desktop stayed in English.
 # (Live image only: the installer writes the installed system's locale.)
 echo 'LANG=en_US.UTF-8' > /etc/locale.conf
+# Keyboard of the live session: livesys makes KWin follow the system keyboard
+# (FollowLocale1, so the installer's choice applies at once), not the user's
+# kxkbrc. Give the system the GNUTUX default: English and Arabic, Alt+Shift
+# switches. (The installer offers it, and writes the installed system's own.)
+mkdir -p /etc/X11/xorg.conf.d
+cat > /etc/X11/xorg.conf.d/00-keyboard.conf <<'KBD'
+Section "InputClass"
+        Identifier "system-keyboard"
+        MatchIsKeyboard "on"
+        Option "XkbLayout" "us,ara"
+        Option "XkbOptions" "grp:alt_shift_toggle"
+EndSection
+KBD
 # Installer window: a normal KDE title bar (move, resize, maximize, close)
 # instead of Firefox's own client-side one, which the installer's Firefox
 # profile hides (the window could not be moved or closed). It opens maximized,

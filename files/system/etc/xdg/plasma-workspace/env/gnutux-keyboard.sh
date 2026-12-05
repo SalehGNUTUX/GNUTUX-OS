@@ -3,11 +3,19 @@
 # session. Only runs when the user has no keyboard settings yet; afterwards
 # System Settings > Keyboard is in charge. Switch layouts with Alt+Shift.
 gnutux_kxkb="${XDG_CONFIG_HOME:-$HOME/.config}/kxkbrc"
+# Repair the file earlier versions wrote when the system had no keyboard set:
+# localectl prints "(unset)", which was taken for a layout name, and KDE then
+# dropped the whole list (English only, Alt+Shift did nothing).
+if [ -e "$gnutux_kxkb" ] && grep -q '^LayoutList=(unset)' "$gnutux_kxkb"; then
+    rm -f "$gnutux_kxkb"
+fi
 if [ ! -e "$gnutux_kxkb" ]; then
     gnutux_status="$(localectl status 2>/dev/null)"
     gnutux_layouts="$(printf '%s\n' "$gnutux_status" | sed -n 's/^ *X11 Layout: *//p' | head -n1)"
     gnutux_variants="$(printf '%s\n' "$gnutux_status" | sed -n 's/^ *X11 Variant: *//p' | head -n1)"
-    [ -n "$gnutux_layouts" ] || gnutux_layouts=us
+    # "(unset)", "n/a": no keyboard chosen on this system
+    case "$gnutux_layouts" in *'('*|*/*|'') gnutux_layouts=us; gnutux_variants= ;; esac
+    case "$gnutux_variants" in *'('*|*/*) gnutux_variants= ;; esac
     case ",$gnutux_layouts," in
         *,ara,*)
             # Arabic already chosen: add a Latin layout if it is the only one

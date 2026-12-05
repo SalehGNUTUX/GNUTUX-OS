@@ -68,6 +68,7 @@ jobs:
               ps -eo user,comm | grep -E 'tester|plasma-setup' | sort | uniq -c | head -20
               p=$(pgrep -u tester plasmashell | head -1)
               [ -n "$p" ] && tr '\0' '\n' < /proc/$p/environ | grep -E '^(LANG|LANGUAGE|LC_[A-Z]+)='
+              echo "--- locales: $(locale -a 2>/dev/null | grep -E '^(ar_MA|en_US|fr_FR)' | tr '\n' ' ')"
               echo "--- kxkbrc"; cat /home/tester/.config/kxkbrc 2>&1
               echo "--- localectl"; localectl status 2>&1
               kb() { runuser -u tester -- env XDG_RUNTIME_DIR=/run/user/$uid DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$uid/bus \
@@ -98,7 +99,10 @@ jobs:
             cat >> ctx/Containerfile <<'EOF'
           RUN useradd -m -G wheel tester && echo tester:tester | chpasswd && touch /etc/gnutux-boottest-session \
               && mkdir -p /etc/plasmalogin.conf.d /etc/sddm.conf.d \
-              && printf '[Autologin]\nUser=tester\nSession=plasma\n' | tee /etc/plasmalogin.conf.d/zz-boottest.conf > /etc/sddm.conf.d/zz-boottest.conf
+              && printf '[Autologin]\nUser=tester\nSession=plasma\n' | tee /etc/plasmalogin.conf.d/zz-boottest.conf > /etc/sddm.conf.d/zz-boottest.conf \
+              && mkdir -p /home/tester/.config \
+              && printf '[Formats]\nLANG=ar_MA.UTF-8\n\n[Translations]\nLANGUAGE=ar:en_US\n' > /home/tester/.config/plasma-localerc \
+              && chown -R tester:tester /home/tester/.config
           EOF
           fi
           sudo podman build -q -t localhost/boottest ctx
