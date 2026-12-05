@@ -30,6 +30,9 @@ modules:
         - kacst-book-fonts
         - kacst-office-fonts
         - rsms-inter-vf-fonts
+        # Terminal font: DejaVu Sans Mono has Arabic letters made for fixed-width
+        # cells (Noto Sans Mono has none, so Arabic fell back to a proportional font)
+        - dejavu-sans-mono-fonts
         - ibm-plex-sans-fonts
         # Languages: Arabic and French (English is in the base)
         - langpacks-ar
