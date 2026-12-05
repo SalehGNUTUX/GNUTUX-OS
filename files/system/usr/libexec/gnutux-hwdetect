@@ -159,7 +159,9 @@ def main():
         "cpu": read_first("/proc/cpuinfo", r"model name\s*:\s*(.*)"),
         "ram_gb": round(int(mem_kb) / 1048576, 1) if mem_kb else None,
         "kernel": os.uname().release,
-        "secure_boot": "enabled" if "enabled" in sb else ("disabled" if "disabled" in sb else "unknown"),
+        # started in legacy BIOS mode: no UEFI, so no Secure Boot at all
+        "secure_boot": "legacy" if not os.path.isdir("/sys/firmware/efi") else
+                       ("enabled" if "enabled" in sb else ("disabled" if "disabled" in sb else "unknown")),
         "image": gnutux_file("image"),
         "edition": gnutux_file("edition") or "standard",
         "nvidia_image": os.path.exists("/usr/share/gnutux/nvidia"),

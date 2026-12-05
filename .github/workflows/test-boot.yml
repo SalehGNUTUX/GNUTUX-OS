@@ -10,6 +10,10 @@ on:
         description: "Image to install"
         default: ghcr.io/salehgnutux/gnutux-os-lite:alpha
         required: true
+      session:
+        description: "Log a user in (Plasma session): keyboard layouts, Alt+Shift, locale"
+        type: boolean
+        default: false
 
 jobs:
   boot:
@@ -55,6 +59,26 @@ jobs:
             ls -la /usr/share/wallpapers/ /usr/share/wallpapers/Next/contents/images* 2>&1 | head -40
             grep -A3 -i wallpaper /run/plasma-setup/.config/plasma-org.kde.plasma.desktop-appletsrc 2>&1 | head -20
             journalctl -b _UID=$(id -u plasma-setup) --no-pager -o cat 2>&1 | grep -iE 'qml|image|wallpaper|landing|png' | head -30
+            if [ -e /etc/gnutux-boottest-session ]; then
+              # a logged-in user: keyboard layouts and the Alt+Shift switch, locale
+              uid=$(id -u tester)
+              for i in $(seq 1 60); do pgrep -u tester plasmashell >/dev/null && break; sleep 3; done
+              sleep 20
+              echo GNUTUX-KBD-BEGIN
+              ps -eo user,comm | grep -E 'tester|plasma-setup' | sort | uniq -c | head -20
+              p=$(pgrep -u tester plasmashell | head -1)
+              [ -n "$p" ] && tr '\0' '\n' < /proc/$p/environ | grep -E '^(LANG|LANGUAGE|LC_[A-Z]+)='
+              echo "--- kxkbrc"; cat /home/tester/.config/kxkbrc 2>&1
+              echo "--- localectl"; localectl status 2>&1
+              kb() { runuser -u tester -- env XDG_RUNTIME_DIR=/run/user/$uid DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$uid/bus \
+                       gdbus call --session --dest org.kde.keyboard --object-path /Layouts --method "org.kde.KeyboardLayouts.$1" 2>&1; }
+              echo "--- layouts: $(kb getLayoutsList)"
+              echo "--- current before Alt+Shift: $(kb getLayout)"
+              echo GNUTUX-KBD-SEND
+              sleep 25
+              echo "--- current after Alt+Shift: $(kb getLayout)"
+              echo GNUTUX-KBD-END
+            fi
             echo GNUTUX-SESSION-END
           } > /dev/ttyS0 2>&1
           EOF
@@ -69,7 +93,23 @@ jobs:
           EOF
           chmod 755 ctx/gnutux-boottest
           printf 'FROM %s\nCOPY gnutux-boottest /usr/libexec/\nCOPY gnutux-boottest.service /usr/lib/systemd/system/\nRUN systemctl enable gnutux-boottest.service\n' "$IMAGE" > ctx/Containerfile
+          if [ "${{ inputs.session }}" = true ]; then
+            # a user logged in automatically, as after installation
+            cat >> ctx/Containerfile <<'EOF'
+          RUN useradd -m -G wheel tester && echo tester:tester | chpasswd && touch /etc/gnutux-boottest-session \
+              && mkdir -p /etc/plasmalogin.conf.d /etc/sddm.conf.d \
+              && printf '[Autologin]\nUser=tester\nSession=plasma\n' | tee /etc/plasmalogin.conf.d/zz-boottest.conf > /etc/sddm.conf.d/zz-boottest.conf
+          EOF
+          fi
           sudo podman build -q -t localhost/boottest ctx
+
+      - name: What the image's login and live-session setup do with keyboards
+        if: inputs.session
+        run: |
+          sudo podman run --rm localhost/boottest sh -c '
+            ls /etc/plasmalogin* /usr/lib/plasmalogin* /usr/share/plasmalogin* 2>&1 | head -20
+            grep -rs "" /usr/lib/plasmalogin.conf.d /etc/plasmalogin.conf.d | head -20
+            dnf5 -q -y install livesys-scripts >/dev/null 2>&1 && cat /usr/libexec/livesys/sessions.d/livesys-kde' || :
 
       - name: Install it on a virtual disk
         run: |
@@ -94,6 +134,14 @@ jobs:
             grep -q GNUTUX-BOOTTEST-END serial.log 2>/dev/null && break; sleep 5
           done
           echo "Report after $(( $(date +%s) - start )) s (from power-on, including firmware)"
+          if [ "${{ inputs.session }}" = true ]; then
+            for i in $(seq 1 60); do grep -q -e GNUTUX-KBD-SEND -e GNUTUX-SESSION-END serial.log && break; sleep 5; done
+            python3 - <<'EOF'
+          import socket, time
+          s = socket.socket(socket.AF_UNIX); s.connect("m.sock"); time.sleep(0.3); s.recv(65536)
+          s.send(b"sendkey alt-shift\n"); time.sleep(1); s.recv(65536)
+          EOF
+          fi
           # the setup-session part comes about 40 s later (and lets the screen settle)
           for i in $(seq 1 30); do grep -q GNUTUX-SESSION-END serial.log && break; sleep 5; done
           python3 - <<'EOF'

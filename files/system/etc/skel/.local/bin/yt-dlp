@@ -1,0 +1,6 @@
+#!/bin/sh
+# GNUTUX OS — GMD looks for yt-dlp only here (~/.local/bin/yt-dlp): this hands
+# it the system's copy (Fedora's yt-dlp package), so downloads work at once,
+# even offline. GMD's own "Update yt-dlp" replaces this file with the newest
+# upstream release, which then updates itself.
+exec /usr/bin/yt-dlp "$@"

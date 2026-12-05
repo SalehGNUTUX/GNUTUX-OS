@@ -1,0 +1,22 @@
+#!/usr/bin/bash
+# GNUTUX OS — start the installer (every "Install GNUTUX OS" button and icon).
+# Anaconda can take minutes to show its first page from a USB stick (a blank
+# "Initializing..." window until then): say so at once, and do not start a
+# second installer when it is clicked again meanwhile.
+case "${LANGUAGE:-${LANG:-en}}" in
+    ar*) title="جارٍ تشغيل مثبّت GNUTUX OS"
+         body="قد يستغرق ظهوره بضع دقائق عند التشغيل من فلاشة. لا داعي للنقر مرة أخرى."
+         again="المثبّت قيد التشغيل، سيظهر بعد قليل." ;;
+    fr*) title="Démarrage de l'installateur de GNUTUX OS"
+         body="Il peut mettre quelques minutes à apparaître depuis une clé USB. Inutile de cliquer à nouveau."
+         again="L'installateur démarre déjà, il va bientôt apparaître." ;;
+    *)   title="Starting the GNUTUX OS installer"
+         body="It can take a few minutes to appear when running from a USB stick. No need to click again."
+         again="The installer is already starting; it will appear shortly." ;;
+esac
+if pgrep -f '(^|/)(anaconda|webui-desktop)( |$)' >/dev/null 2>&1 || pgrep -x anaconda >/dev/null 2>&1; then
+    notify-send --app-name="GNUTUX OS" --icon=gnutux-installer "$title" "$again" 2>/dev/null
+    exit 0
+fi
+notify-send --app-name="GNUTUX OS" --icon=gnutux-installer --expire-time=60000 "$title" "$body" 2>/dev/null
+exec liveinst "$@"

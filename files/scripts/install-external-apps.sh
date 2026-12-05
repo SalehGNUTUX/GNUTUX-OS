@@ -117,6 +117,18 @@ for f in "${alias[@]}"; do
 done
 rpm -q gt-stacer gt-salat tilmithi gt-ipnet gt-markdawin artcraft-launcher xdm-app gmd-gui || true
 
+# GT-IpNet's network tools. The app offers to install the missing ones with
+# dnf, which cannot work on this read-only system (its "Install" buttons fell
+# back at once), so they come with the system wherever GT-IpNet does.
+# The list is GT-IpNet's own (src/main/utils/deps.ts), plus dsniff (arpspoof).
+if rpm -q gt-ipnet >/dev/null 2>&1; then
+    dnf5 -y install --setopt=install_weak_deps=False --skip-unavailable \
+        nmap arp-scan bind-utils mtr traceroute iperf3 speedtest-cli net-tools avahi-tools dsniff
+    for t in nmap arp-scan dig nslookup mtr traceroute iperf3 speedtest-cli netstat avahi-browse arpspoof; do
+        command -v "$t" >/dev/null 2>&1 && echo "==> GT-IpNet tool: $t" || echo "WARNING: GT-IpNet tool missing: $t" >&2
+    done
+fi
+
 # GMD's menu entry asks for the icon "gmd", but its package ships it as
 # hicolor/0x0/apps/gmd-gui.png (not a valid size folder): install it properly.
 if [ -f /usr/share/icons/hicolor/0x0/apps/gmd-gui.png ]; then

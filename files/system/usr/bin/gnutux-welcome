@@ -100,7 +100,7 @@ UI = {
         "hardware": "العتاد والتعريفات",
         "hw_sub": "ما في جهازك، والتعريف الذي يعمل لكل قطعة: حرّ أو مغلق، وما يمكن إضافته.",
         "hw_cpu": "المعالج", "hw_ram": "الذاكرة", "hw_kernel": "النواة", "hw_sb": "الإقلاع الآمن",
-        "sb_enabled": "مفعّل", "sb_disabled": "معطّل", "sb_unknown": "غير معروف",
+        "sb_enabled": "مفعّل", "sb_disabled": "معطّل", "sb_unknown": "غير معروف", "sb_legacy": "غير متاح (إقلاع BIOS قديم)",
         "hw_devices": "القطع وتعريفاتها", "hw_driver": "التعريف: {d}", "hw_nodriver": "لا يعمل أي تعريف لهذه القطعة",
         "lic_free": "حرّ", "lic_proprietary": "مغلق", "lic_none": "بلا تعريف", "lic_unknown": "غير معروف",
         "cat_gpu": "الرسوميات", "cat_wifi": "الشبكة اللاسلكية", "cat_ethernet": "الشبكة السلكية", "cat_network": "الشبكة",
@@ -190,7 +190,7 @@ UI = {
         "hardware": "Hardware and drivers",
         "hw_sub": "What is in your computer, the driver each part uses (free or proprietary), and what you can add.",
         "hw_cpu": "Processor", "hw_ram": "Memory", "hw_kernel": "Kernel", "hw_sb": "Secure Boot",
-        "sb_enabled": "Enabled", "sb_disabled": "Disabled", "sb_unknown": "Unknown",
+        "sb_enabled": "Enabled", "sb_disabled": "Disabled", "sb_unknown": "Unknown", "sb_legacy": "Not available (legacy BIOS boot)",
         "hw_devices": "Parts and their drivers", "hw_driver": "Driver: {d}", "hw_nodriver": "No driver is running for this part",
         "lic_free": "Free", "lic_proprietary": "Proprietary", "lic_none": "No driver", "lic_unknown": "Unknown",
         "cat_gpu": "Graphics", "cat_wifi": "Wireless", "cat_ethernet": "Wired network", "cat_network": "Network",
@@ -280,7 +280,7 @@ UI = {
         "hardware": "Matériel et pilotes",
         "hw_sub": "Le contenu de votre ordinateur, le pilote de chaque composant (libre ou propriétaire) et ce que vous pouvez ajouter.",
         "hw_cpu": "Processeur", "hw_ram": "Mémoire", "hw_kernel": "Noyau", "hw_sb": "Secure Boot",
-        "sb_enabled": "Activé", "sb_disabled": "Désactivé", "sb_unknown": "Inconnu",
+        "sb_enabled": "Activé", "sb_disabled": "Désactivé", "sb_unknown": "Inconnu", "sb_legacy": "Non disponible (démarrage BIOS)",
         "hw_devices": "Composants et pilotes", "hw_driver": "Pilote : {d}", "hw_nodriver": "Aucun pilote actif pour ce composant",
         "lic_free": "Libre", "lic_proprietary": "Propriétaire", "lic_none": "Sans pilote", "lic_unknown": "Inconnu",
         "cat_gpu": "Graphisme", "cat_wifi": "Sans fil", "cat_ethernet": "Réseau filaire", "cat_network": "Réseau",
@@ -615,6 +615,10 @@ def page_box(title, subtitle):
 # System language: per user, in ~/.config/plasma-localerc (what Plasma's own
 # "Region & Language" page writes). Plasma exports it as LANGUAGE at login.
 SYS_LANGS = (("ar", "العربية", "ar:en_US"), ("en", "English", "en_US"), ("fr", "Français", "fr:en_US"))
+# The locale (LANG) that goes with each: with LANG=C (the live session, or a
+# system set up without one) gettext ignores LANGUAGE, so much of the desktop
+# stayed in English; ar_MA keeps the 0123456789 digits.
+SYS_LOCALES = {"ar": "ar_MA.UTF-8", "en": "en_US.UTF-8", "fr": "fr_FR.UTF-8"}
 # Fonts offered first when installed; any other installed Arabic font follows.
 FONTS_AR = ("Markazi Text", "Noto Sans Arabic", "Noto Naskh Arabic", "Noto Kufi Arabic", "IBM Plex Sans Arabic", "Vazirmatn",
             "Cairo", "Tajawal", "Almarai",
@@ -948,7 +952,8 @@ class Welcome(Adw.Application):
         btn.set_child(inner)
         btn.add_css_class("gold")
         btn.add_css_class("pill")
-        btn.connect("clicked", lambda _b: subprocess.Popen(["liveinst"]))
+        btn.connect("clicked", lambda _b: subprocess.Popen(
+            ["/usr/libexec/gnutux-liveinst" if os.path.exists("/usr/libexec/gnutux-liveinst") else "liveinst"]))
         return btn
 
     def build_news(self):
@@ -1225,6 +1230,13 @@ class Welcome(Adw.Application):
             value = dict((c, v) for c, _n, v in SYS_LANGS)[code]
             subprocess.run(["kwriteconfig6", "--file", "plasma-localerc", "--group", "Translations",
                             "--key", "LANGUAGE", value], check=False)
+            # the locale too, unless the user chose one in Region & Language
+            # (one this page set before follows the new language)
+            cur = run_out(["kreadconfig6", "--file", "plasma-localerc", "--group", "Formats",
+                           "--key", "LANG"]).strip() or os.environ.get("LANG", "")
+            if not cur or cur.split(".")[0] in ("C", "POSIX") or cur in SYS_LOCALES.values():
+                subprocess.run(["kwriteconfig6", "--file", "plasma-localerc", "--group", "Formats",
+                                "--key", "LANG", SYS_LOCALES[code]], check=False)
             status.set_label(tr("sys_lang_done"))
             out_btn.set_visible(True)
         box.append(self.choice_row([(c, n) for c, n, _v in SYS_LANGS], current_sys_lang(), pick_sys))

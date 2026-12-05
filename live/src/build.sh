@@ -79,7 +79,14 @@ for d in /usr/share/applications/liveinst.desktop /usr/share/applications/org.fe
     # only in the [Desktop Entry] group, not in its actions
     sed -i '/^\[Desktop Entry\]/,/^\[/{/^Name\(\[[^]]*\]\)\?=/d;/^GenericName\(\[[^]]*\]\)\?=/d;s/^Icon=.*/Icon=gnutux-installer/}' "$d"
     sed -i "/^\[Desktop Entry\]/a Name=Install ${EDITION_NAME}\nName[ar]=ثبّت ${EDITION_NAME}\nName[fr]=Installer ${EDITION_NAME}" "$d"
+    # through the GNUTUX launcher: a "starting" notice, and one installer only
+    sed -i '/^\[Desktop Entry\]/,/^\[/{s|^Exec=.*|Exec=/usr/libexec/gnutux-liveinst|}' "$d"
 done
+install -m755 "$SRC/gnutux-liveinst" /usr/libexec/gnutux-liveinst
+# A real locale for the live session: with C.UTF-8 gettext ignores the language
+# chosen in the welcome screen, and much of the desktop stayed in English.
+# (Live image only: the installer writes the installed system's locale.)
+echo 'LANG=en_US.UTF-8' > /etc/locale.conf
 # Installer window: a normal KDE title bar (move, resize, maximize, close)
 # instead of Firefox's own client-side one, which the installer's Firefox
 # profile hides (the window could not be moved or closed). It opens maximized,

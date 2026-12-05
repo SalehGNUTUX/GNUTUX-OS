@@ -38,6 +38,11 @@ modules:
         - langpacks-ar
         - langpacks-fr
         - fastfetch
+        # Tools the GNUTUX apps call (the system is read-only, so the apps cannot
+        # install them themselves): PhotoRec for GT-STACER's file recovery,
+        # yt-dlp for GMD's downloads
+        - testdisk
+        - yt-dlp
         # Terminal: Powerline prompt (enabled in /etc/profile.d/gnutux-powerline.sh)
         - powerline
         - powerline-fonts

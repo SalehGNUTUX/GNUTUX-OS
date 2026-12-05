@@ -3,6 +3,6 @@
 # open the installer as soon as the desktop is up. "Try GNUTUX OS" opens the
 # welcome screen instead, which has an "Install GNUTUX OS" button.
 if grep -qw 'gnutux.install=1' /proc/cmdline; then
-    exec liveinst
+    exec /usr/libexec/gnutux-liveinst
 fi
 exec /usr/bin/gnutux-welcome
