@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T14:14Z",
+ "generated": "2026-12-05T22:00Z",
  "owner": "SalehGNUTUX",
  "apps": [
   {
@@ -63,48 +63,48 @@
    "shots": [],
    "shot_src": [],
    "qr": "media/gt-sharik/qr.svg",
-   "version": "v1.3.3",
+   "version": "v1.3.5",
    "released": "2026-12-05",
    "updated": "2026-12-05",
    "license": "AGPL-3.0",
    "language": "JavaScript",
-   "stars": 1,
+   "stars": 2,
    "fork": false,
    "assets": [
     {
      "kind": "apk",
      "platform": "android",
-     "name": "GT-SHARIK-1.3.3.apk",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.3.3/GT-SHARIK-1.3.3.apk",
-     "size": 5641886,
-     "sha256": "9f2d1a40b9b3cce90148a63492bf3ef30b640ce8e67deac6c42d0338e268d9bb",
+     "name": "GT-SHARIK-1.3.5.apk",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.3.5/GT-SHARIK-1.3.5.apk",
+     "size": 2463442,
+     "sha256": "6bdc63dc694cc0ac6f714518bf7eb8b023fd33a17ae576ae76d1cd345018ce8c",
      "arch": ""
     },
     {
      "kind": "appimage",
      "platform": "desktop",
-     "name": "GT-SHARIK-1.3.3.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.3.3/GT-SHARIK-1.3.3.AppImage",
-     "size": 126726264,
-     "sha256": "bb4dc0df3ad3c157b7fc5ba6f9cf91c1be8d391116c1b77d705757f0b75a66bc",
+     "name": "GT-SHARIK-1.3.5.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.3.5/GT-SHARIK-1.3.5.AppImage",
+     "size": 126730343,
+     "sha256": "11e6509a7110a64710bdc1adc192d6875668aff93311f974b38b88eddfaeb8a2",
      "arch": ""
     },
     {
      "kind": "rpm",
      "platform": "desktop",
-     "name": "gt-sharik-1.3.3.x86_64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.3.3/gt-sharik-1.3.3.x86_64.rpm",
-     "size": 91112945,
-     "sha256": "11a99f5d3d03fb2bc8527f977905630136b1263273362b199fe3c3109990e098",
+     "name": "gt-sharik-1.3.5.x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.3.5/gt-sharik-1.3.5.x86_64.rpm",
+     "size": 91126525,
+     "sha256": "cc8576ac6a536be1665c73dc273dc0b40d0d79322552d276a49959011b4a7742",
      "arch": "x86_64"
     },
     {
      "kind": "deb",
      "platform": "desktop",
-     "name": "gt-sharik_1.3.3_amd64.deb",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.3.3/gt-sharik_1.3.3_amd64.deb",
-     "size": 102405184,
-     "sha256": "2b3a3f006a943ce01a8836b728536ed32c99556fc733421074715a57205eb57a",
+     "name": "gt-sharik_1.3.5_amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.3.5/gt-sharik_1.3.5_amd64.deb",
+     "size": 102780380,
+     "sha256": "d5929e1b1daf99f08d758891902f396c3282acb2890daa608459beec7656aa88",
      "arch": "amd64"
     }
    ]
