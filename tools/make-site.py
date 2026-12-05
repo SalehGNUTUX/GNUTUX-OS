@@ -17,15 +17,15 @@ from fa import fa  # noqa: E402  Font Awesome Free icons, inlined
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 REPO = "https://github.com/SalehGNUTUX/GNUTUX-OS"
-ISO_STD = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os/sale-12.2026-alpha/gnutux-os-sale-12.2026-alpha.iso/download"
-ISO_STD_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-sale-12.2026-alpha"
+ISO_STD = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os/sale-12.2026-beta/gnutux-os-sale-12.2026-beta.iso/download"
+ISO_STD_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-sale-12.2026-beta"
 SF_FILES = "https://sourceforge.net/projects/gnutux-os/files/"
-ISO_PRO = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/sale-12.2026-alpha/gnutux-os-pro-sale-12.2026-alpha.iso/download"
-ISO_PRO_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-sale-12.2026-alpha"
-ISO_LITE = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/sale-12.2026-alpha/gnutux-os-lite-sale-12.2026-alpha.iso/download"
-ISO_LITE_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-sale-12.2026-alpha"
+ISO_PRO = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os-pro/sale-12.2026-beta/gnutux-os-pro-sale-12.2026-beta.iso/download"
+ISO_PRO_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-pro-sale-12.2026-beta"
+ISO_LITE = "https://sourceforge.net/projects/gnutux-os/files/gnutux-os-lite/sale-12.2026-beta/gnutux-os-lite-sale-12.2026-beta.iso/download"
+ISO_LITE_GH = "https://github.com/SalehGNUTUX/GNUTUX-OS/releases/tag/gnutux-os-lite-sale-12.2026-beta"
 LITE_GB = {"ar": "3.2", "en": "3.2"}
-ISO_FILE = "gnutux-os-sale-12.2026-alpha.iso"
+ISO_FILE = "gnutux-os-sale-12.2026-beta.iso"
 GNUTUX = "https://salehgnutux.github.io/gnutux/"
 LAYOUTS = json.loads((ROOT / "files/system/usr/share/gnutux/layouts/layouts.json").read_text(encoding="utf-8"))
 
@@ -41,7 +41,7 @@ T = {
   "title": "GNUTUX OS — نظام ذري بهوية عربية",
   "desc": "GNUTUX OS توزيعة لينكس ذرية مبنية على Fedora Kinoite وKDE Plasma، بهوية عربية بالأسود والذهبي، للعمل والدراسة والألعاب.",
   "nav": [("#features", "المزايا"), ("#editions", "الإصدارات"), ("#look", "المظهر"), ("#install", "التثبيت"), ("wiki/", "الويكي"), ("store/", "المتجر")],
-  "status": "الإصدار الجديد: سلا 12.2026 ألفا (تجريبي)",
+  "status": "الإصدار الجديد: سلا 12.2026 بيتا (تجريبي)",
   "hero_title": "GNUTUX OS",
   "hero_sub": "نظام ذري سريع وآمن بهوية عربية، بالأسود والذهبي. مبني على Fedora Kinoite وسطح مكتب KDE Plasma، جاهز للعمل والدراسة والألعاب منذ اللحظة الأولى.",
   "cta_install": "كيف أثبّته؟", "cta_github": "المشروع على GitHub",
@@ -95,7 +95,7 @@ T = {
   "walls": [("GNUTUX-3D", "ثلاثي الأبعاد"), ("GNUTUX", "الذهبي"), ("GNUTUX-Glass-Logo", "زجاجي بالشعار"),
             ("GNUTUX-Glass", "زجاجي"), ("GNUTUX-Arabesque", "أرابيسك"), ("GNUTUX-Waves", "أمواج"), ("GNUTUX-Minimal", "بسيط")],
   "install_title": "التثبيت",
-  "install_status": "الإصدار التجريبي «سلا 12.2026 ألفا» متاح للإصدارات الثلاثة، وهو أصغر حجماً وأسرع إقلاعاً ويعمل من Ventoy، وما زال في طور الاختبار: أقلع من الملف وجرّب النظام دون تثبيت، ثم ثبّته إن شئت. كل إصدار يحمل اسم مدينة مع شهره وسنته، والنظام المثبّت ينتقل إلى الإصدارات الجديدة بالتحديث التلقائي دون إعادة تثبيت.",
+  "install_status": "الإصدار التجريبي «سلا 12.2026 بيتا» متاح للإصدارات الثلاثة: أصغر حجماً وأسرع إقلاعاً ويعمل من Ventoy، ومعه إصلاحات أول تجربة على جهاز حقيقي (لوحة المفاتيح العربية بـ Alt+Shift، ولغة سطح المكتب كاملة، وأدوات برامج GNUTUX مثبّتة)، وما زال في طور الاختبار: أقلع من الملف وجرّب النظام دون تثبيت، ثم ثبّته إن شئت. كل إصدار يحمل اسم مدينة مع شهره وسنته، والنظام المثبّت ينتقل إلى الإصدارات الجديدة بالتحديث التلقائي دون إعادة تثبيت.",
   "iso_lite": "تنزيل GNUTUX OS الخفيف ({size} جيجابايت)", "iso_lite_gh": "الخفيف من GitHub (أجزاء)",
   "iso": "تنزيل ISO", "soon": "قريباً",
   "iso_std": "تنزيل GNUTUX OS القياسي (7.1 جيجابايت)", "iso_gh": "القياسي من GitHub (أجزاء)", "sf_files": "كل الملفات على SourceForge",
@@ -122,7 +122,7 @@ T = {
   "title": "GNUTUX OS — an atomic system with an Arabic identity",
   "desc": "GNUTUX OS is an atomic Linux distribution built on Fedora Kinoite and KDE Plasma, with an Arabic identity in black and gold, for work, study and games.",
   "nav": [("#features", "Features"), ("#editions", "Editions"), ("#look", "Look"), ("#install", "Install"), ("wiki/", "Wiki"), ("store/", "Store")],
-  "status": "New release: Salé 12.2026 Alpha (testing)",
+  "status": "New release: Salé 12.2026 Beta (testing)",
   "hero_title": "GNUTUX OS",
   "hero_sub": "A fast, safe atomic system with an Arabic identity, in black and gold. Built on Fedora Kinoite and KDE Plasma, ready for work, study and games from the very first boot.",
   "cta_install": "How to install", "cta_github": "Project on GitHub",
@@ -176,7 +176,7 @@ T = {
   "walls": [("GNUTUX-3D", "3D"), ("GNUTUX", "Gold"), ("GNUTUX-Glass-Logo", "Glass logo"),
             ("GNUTUX-Glass", "Glass"), ("GNUTUX-Arabesque", "Arabesque"), ("GNUTUX-Waves", "Waves"), ("GNUTUX-Minimal", "Minimal")],
   "install_title": "Install",
-  "install_status": "The test release \"Salé 12.2026 Alpha\" is available for all three editions; it is smaller, boots faster and works from Ventoy, and is still being tested: boot one and try the system without installing, then install it if you like. Each release is named after a city with its month and year, and an installed system moves to new releases through automatic updates, without reinstalling.",
+  "install_status": "The test release \"Salé 12.2026 Beta\" is available for all three editions: smaller, faster to boot, works from Ventoy, and brings the fixes from the first test on real hardware (the Arabic keyboard with Alt+Shift, a fully translated desktop, the tools GNUTUX apps need preinstalled); it is still being tested: boot one and try the system without installing, then install it if you like. Each release is named after a city with its month and year, and an installed system moves to new releases through automatic updates, without reinstalling.",
   "iso_lite": "Download GNUTUX OS Lite ({size} GB)", "iso_lite_gh": "Lite from GitHub (parts)",
   "iso": "Download ISO", "soon": "Soon",
   "iso_std": "Download GNUTUX OS Standard (7.1 GB)", "iso_gh": "Standard from GitHub (parts)", "sf_files": "All files on SourceForge",
