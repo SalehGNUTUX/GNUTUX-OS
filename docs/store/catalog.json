@@ -1,7 +1,41 @@
 {
- "generated": "2026-12-06T12:34Z",
+ "generated": "2026-12-06T20:55Z",
  "owner": "SalehGNUTUX",
  "apps": [
+  {
+   "id": "GNUTUX-OS",
+   "name": {
+    "ar": "نظام GNUTUX OS",
+    "en": "GNUTUX OS"
+   },
+   "desc": {
+    "ar": "توزيعة لينكس ذرّية بسطح مكتب KDE، مبنية على Fedora Kinoite، تأتي ببرامج GNUTUX.",
+    "en": "An atomic KDE Linux distribution built on Fedora Kinoite, shipping the GNUTUX apps."
+   },
+   "category": "system",
+   "platforms": [
+    "desktop"
+   ],
+   "repo": "https://github.com/SalehGNUTUX/GNUTUX-OS",
+   "web": "",
+   "page": "https://salehgnutux.github.io/GNUTUX-OS/",
+   "icon": "media/gnutux-os/icon.webp",
+   "icon_src": [
+    "docs/assets/favicon.png",
+    "e65c510ec5cd02c5e14ec0cd153bd7887845b1a4"
+   ],
+   "shots": [],
+   "shot_src": [],
+   "qr": null,
+   "version": "gnutux-os-sale-12.2026-beta",
+   "released": "2026-12-05",
+   "updated": "2026-12-06",
+   "license": "GPL-3.0",
+   "language": "Python",
+   "stars": 1,
+   "fork": false,
+   "assets": []
+  },
   {
    "id": "GT-SHARIK",
    "name": {
@@ -76,38 +110,59 @@
    ]
   },
   {
-   "id": "GNUTUX-OS",
+   "id": "matjari",
    "name": {
-    "ar": "نظام GNUTUX OS",
-    "en": "GNUTUX OS"
+    "ar": "متجري",
+    "en": "Matjari"
    },
    "desc": {
-    "ar": "توزيعة لينكس ذرّية بسطح مكتب KDE، مبنية على Fedora Kinoite، تأتي ببرامج GNUTUX.",
-    "en": "An atomic KDE Linux distribution built on Fedora Kinoite, shipping the GNUTUX apps."
+    "ar": "نظام نقاط بيع (POS) متكامل ومفتوح المصدر للمتاجر الصغيرة والمتوسطة.",
+    "en": "A complete open-source point-of-sale (POS) system for small and medium shops."
    },
-   "category": "system",
+   "category": "productivity",
    "platforms": [
-    "desktop"
+    "desktop",
+    "android",
+    "web"
    ],
-   "repo": "https://github.com/SalehGNUTUX/GNUTUX-OS",
-   "web": "",
-   "page": "https://salehgnutux.github.io/GNUTUX-OS/",
-   "icon": "media/gnutux-os/icon.webp",
+   "repo": "https://github.com/SalehGNUTUX/matjari",
+   "web": "https://salehgnutux.github.io/matjari/web/",
+   "page": "https://salehgnutux.github.io/matjari/",
+   "icon": "media/matjari/icon.webp",
    "icon_src": [
-    "docs/assets/favicon.png",
-    "e65c510ec5cd02c5e14ec0cd153bd7887845b1a4"
+    "web/icon.png",
+    "65cf5f37117a4ddfaf687063b6eecdb4c13c33b5"
    ],
    "shots": [],
    "shot_src": [],
-   "qr": null,
-   "version": "gnutux-os-sale-12.2026-beta",
-   "released": "2026-12-05",
-   "updated": "2026-12-05",
+   "qr": "media/matjari/qr.svg",
+   "version": "matjari-2.9.8-beta",
+   "released": "2026-12-06",
+   "updated": "2026-12-06",
    "license": "GPL-3.0",
-   "language": "Python",
-   "stars": 1,
+   "language": "TypeScript",
+   "stars": 7,
    "fork": false,
-   "assets": []
+   "assets": [
+    {
+     "kind": "apk",
+     "platform": "android",
+     "name": "matjari-2.9.8-beta.apk",
+     "url": "https://github.com/SalehGNUTUX/matjari/releases/download/matjari-2.9.8-beta/matjari-2.9.8-beta.apk",
+     "size": 13403755,
+     "sha256": "96be611bc38a6e08a89f8a39edce191d0d3b8c093f07b02d9c968374ebc05087",
+     "arch": ""
+    },
+    {
+     "kind": "appimage",
+     "platform": "desktop",
+     "name": "Matjari-2.9.8-x86_64.AppImage",
+     "url": "https://github.com/SalehGNUTUX/matjari/releases/download/matjari-2.9.8-beta/Matjari-2.9.8-x86_64.AppImage",
+     "size": 126174741,
+     "sha256": "2c0b66abe8ea0b32d9ab8089d140da6b43276754ae83661c9c94d5c59cc7a98c",
+     "arch": "x86_64"
+    }
+   ]
   },
   {
    "id": "GMD",
@@ -1418,61 +1473,6 @@
      "url": "https://github.com/SalehGNUTUX/GT_QURANRADIO/releases/download/QuranRadio-v2.1.0/QuranRadio-v2.1.0-debug.apk",
      "size": 6135616,
      "sha256": "4ce8d26c45572bf039c4e2cf81ec50a64324922964af191a0eb6b89a179a7bc1",
-     "arch": ""
-    }
-   ]
-  },
-  {
-   "id": "matjari",
-   "name": {
-    "ar": "متجري",
-    "en": "Matjari"
-   },
-   "desc": {
-    "ar": "نظام نقاط بيع (POS) متكامل ومفتوح المصدر للمتاجر الصغيرة والمتوسطة.",
-    "en": "A complete open-source point-of-sale (POS) system for small and medium shops."
-   },
-   "category": "productivity",
-   "platforms": [
-    "desktop",
-    "android",
-    "web"
-   ],
-   "repo": "https://github.com/SalehGNUTUX/matjari",
-   "web": "https://salehgnutux.github.io/matjari/web/",
-   "page": "https://salehgnutux.github.io/matjari/",
-   "icon": "media/matjari/icon.webp",
-   "icon_src": [
-    "web/icon.png",
-    "65cf5f37117a4ddfaf687063b6eecdb4c13c33b5"
-   ],
-   "shots": [],
-   "shot_src": [],
-   "qr": "media/matjari/qr.svg",
-   "version": "matjari-2.9.5-beta",
-   "released": "2026-04-17",
-   "updated": "2026-12-04",
-   "license": "GPL-3.0",
-   "language": "TypeScript",
-   "stars": 7,
-   "fork": false,
-   "assets": [
-    {
-     "kind": "appimage",
-     "platform": "desktop",
-     "name": "Matjari-2.9.5-x86_64.AppImage",
-     "url": "https://github.com/SalehGNUTUX/matjari/releases/download/matjari-2.9.5-beta/Matjari-2.9.5-x86_64.AppImage",
-     "size": 124333194,
-     "sha256": "d118c33813213ea01307b3230f55c703a40b50ae2d14435e6ba8ff47275bee73",
-     "arch": "x86_64"
-    },
-    {
-     "kind": "apk",
-     "platform": "android",
-     "name": "matjari-2.9.5.apk",
-     "url": "https://github.com/SalehGNUTUX/matjari/releases/download/matjari-2.9.5-beta/matjari-2.9.5.apk",
-     "size": 13422061,
-     "sha256": "3684602007b8e91506dbcc396db5a580376f540c073b5d82d73e6fef2d84621b",
      "arch": ""
     }
    ]
