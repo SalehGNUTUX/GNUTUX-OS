@@ -1,7 +1,188 @@
 {
- "generated": "2026-12-08T01:53Z",
+ "generated": "2026-12-08T13:06Z",
  "owner": "SalehGNUTUX",
  "apps": [
+  {
+   "id": "GMD",
+   "name": {
+    "ar": "GMD منزّل الوسائط",
+    "en": "GMD Media Downloader"
+   },
+   "desc": {
+    "ar": "أداة تنزيل الوسائط و تحويلها على غنو/لينكس",
+    "en": "Download and convert media on GNU/Linux."
+   },
+   "category": "media",
+   "platforms": [
+    "desktop"
+   ],
+   "repo": "https://github.com/SalehGNUTUX/GMD",
+   "web": "",
+   "page": "https://salehgnutux.github.io/GMD/",
+   "icon": "media/gmd/icon.webp",
+   "icon_src": [
+    "gmd-icon.png",
+    "2d01947a370363345a25f0c8f7cf0c83e01a4372"
+   ],
+   "shots": [
+    "media/gmd/shot1.webp",
+    "media/gmd/shot2.webp"
+   ],
+   "shot_src": [
+    [
+     "screenshot/gmd-gui-main-menu-ar.png",
+     "f652698a42b8975bead51edc4f5a58e3c657c682"
+    ],
+    [
+     "screenshot/gmd-gui-main-menu-en.png",
+     "445fe0efbcd77e7fa1c79b6420c347abe467ada3"
+    ]
+   ],
+   "qr": null,
+   "version": "v26.12.1",
+   "released": "2026-12-08",
+   "updated": "2026-12-08",
+   "license": "GPL-3.0",
+   "language": "JavaScript",
+   "stars": 14,
+   "fork": false,
+   "assets": [
+    {
+     "kind": "rpm",
+     "platform": "desktop",
+     "name": "GMD-26.12.1-aarch64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.1/GMD-26.12.1-aarch64.rpm",
+     "size": 87353737,
+     "sha256": "f61ffe169e4b44b8a7a1e6841f438d2aab8e3836619274d6701afc292b3a6a02",
+     "arch": "aarch64"
+    },
+    {
+     "kind": "deb",
+     "platform": "desktop",
+     "name": "GMD-26.12.1-amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.1/GMD-26.12.1-amd64.deb",
+     "size": 104620624,
+     "sha256": "f182f1cdb783239e33fc9ebd9e983a6ef69113f6446283d1457cffcf5d834fa6",
+     "arch": "amd64"
+    },
+    {
+     "kind": "appimage",
+     "platform": "desktop",
+     "name": "GMD-26.12.1-arm64.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.1/GMD-26.12.1-arm64.AppImage",
+     "size": 133468446,
+     "sha256": "43f7c6ad134d5b196427419f92a1844e6cc597bedd22bc3d4849e1da781ddc9e",
+     "arch": "arm64"
+    },
+    {
+     "kind": "deb",
+     "platform": "desktop",
+     "name": "GMD-26.12.1-arm64.deb",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.1/GMD-26.12.1-arm64.deb",
+     "size": 99302616,
+     "sha256": "6c222ced4a702287a4b1c9fd92cb538ba65243c941ea42f9bdcebded809af4ab",
+     "arch": "arm64"
+    },
+    {
+     "kind": "appimage",
+     "platform": "desktop",
+     "name": "GMD-26.12.1-x86_64.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.1/GMD-26.12.1-x86_64.AppImage",
+     "size": 132297320,
+     "sha256": "67e65cf65465bf118a7617b15c58bd1259a479c24caaf03c3bfc54ce4715d2da",
+     "arch": "x86_64"
+    },
+    {
+     "kind": "rpm",
+     "platform": "desktop",
+     "name": "GMD-26.12.1-x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.1/GMD-26.12.1-x86_64.rpm",
+     "size": 92424313,
+     "sha256": "cfc8eac94466ef342324d5ee400c0dacbffcd7d7159c7eed1225f8e12174d857",
+     "arch": "x86_64"
+    }
+   ]
+  },
+  {
+   "id": "GMD-PHONE",
+   "name": {
+    "ar": "GMD للهاتف",
+    "en": "GMD for Android"
+   },
+   "desc": {
+    "ar": "نسخة الهاتف من منزّل الوسائط GMD: تنزيل الوسائط وتحويلها على أندرويد.",
+    "en": "The phone edition of GNU Media Downloader: download and convert media on Android."
+   },
+   "category": "media",
+   "platforms": [
+    "android"
+   ],
+   "repo": "https://github.com/SalehGNUTUX/GMD-PHONE",
+   "web": "",
+   "page": "https://salehgnutux.github.io/GMD-PHONE/",
+   "icon": "media/gmd-phone/icon.webp",
+   "icon_src": [
+    "site-assets/gmd-icon.png",
+    "17f7ea365a23d9e4ec4eec406ee11cd657f8d244"
+   ],
+   "shots": [],
+   "shot_src": [],
+   "qr": "media/gmd-phone/qr.svg",
+   "version": "v26.12.1",
+   "released": "2026-12-08",
+   "updated": "2026-12-08",
+   "license": "GPL-3.0",
+   "language": "Kotlin",
+   "stars": 4,
+   "fork": false,
+   "assets": [
+    {
+     "kind": "apk",
+     "platform": "android",
+     "name": "GMD-PHONE-v26.12.1-arm64-v8a-release.apk",
+     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.12.1/GMD-PHONE-v26.12.1-arm64-v8a-release.apk",
+     "size": 42923812,
+     "sha256": "d11d223861ebe67d8747ef241226883494722b28718b093f1787b80f83603c43",
+     "arch": "arm64-v8a"
+    },
+    {
+     "kind": "apk",
+     "platform": "android",
+     "name": "GMD-PHONE-v26.12.1-armeabi-v7a-release.apk",
+     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.12.1/GMD-PHONE-v26.12.1-armeabi-v7a-release.apk",
+     "size": 40294950,
+     "sha256": "438f59afd41415eb7b19eb63f8a92903c946bcb89ac07770a2813ec0d91a5082",
+     "arch": "armeabi-v7a"
+    },
+    {
+     "kind": "apk",
+     "platform": "android",
+     "name": "GMD-PHONE-v26.12.1-universal-release.apk",
+     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.12.1/GMD-PHONE-v26.12.1-universal-release.apk",
+     "size": 155078752,
+     "sha256": "8502a0da0b302a95ed17051b6b523f5fa1b4de03c8d76b177e41544ff5f2b102",
+     "arch": "universal"
+    },
+    {
+     "kind": "apk",
+     "platform": "android",
+     "name": "GMD-PHONE-v26.12.1-x86-release.apk",
+     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.12.1/GMD-PHONE-v26.12.1-x86-release.apk",
+     "size": 44553980,
+     "sha256": "d6a221e744228a9adf33109ffbb27bf32605c5606ba4711eb7e63121db8cd6fe",
+     "arch": "x86"
+    },
+    {
+     "kind": "apk",
+     "platform": "android",
+     "name": "GMD-PHONE-v26.12.1-x86_64-release.apk",
+     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.12.1/GMD-PHONE-v26.12.1-x86_64-release.apk",
+     "size": 45339627,
+     "sha256": "957a48f6f0313dca1a458931062864044d38d3839e3a84bb1ebd79e6d500478c",
+     "arch": "x86_64"
+    }
+   ]
+  },
   {
    "id": "GNUTUX-OS",
    "name": {
@@ -29,7 +210,7 @@
    "qr": null,
    "version": "gnutux-os-sale-12.2026-beta",
    "released": "2026-12-05",
-   "updated": "2026-12-07",
+   "updated": "2026-12-08",
    "license": "GPL-3.0",
    "language": "Python",
    "stars": 1,
@@ -63,9 +244,9 @@
    "shots": [],
    "shot_src": [],
    "qr": "media/gt-sharik/qr.svg",
-   "version": "v1.4.0",
-   "released": "2026-12-07",
-   "updated": "2026-12-07",
+   "version": "v1.5.0",
+   "released": "2026-12-08",
+   "updated": "2026-12-08",
    "license": "AGPL-3.0",
    "language": "JavaScript",
    "stars": 2,
@@ -74,73 +255,73 @@
     {
      "kind": "apk",
      "platform": "android",
-     "name": "GT-SHARIK-1.4.0.apk",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.4.0/GT-SHARIK-1.4.0.apk",
-     "size": 2614864,
-     "sha256": "42204cb1634c781025aac406981257105df77f24d3113ec1008375d2082081e3",
+     "name": "GT-SHARIK-1.5.0.apk",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.5.0/GT-SHARIK-1.5.0.apk",
+     "size": 2620204,
+     "sha256": "0dc8d747d313aaab5d3ac376ae1601ab2f287a975bb898cc8c70164a003408ef",
      "arch": ""
     },
     {
      "kind": "appimage",
      "platform": "desktop",
-     "name": "GT-SHARIK-1.4.0.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.4.0/GT-SHARIK-1.4.0.AppImage",
-     "size": 126853366,
-     "sha256": "bf6a5880f06fb68acbba9bb479db0d0ba47cab0c09fd3f195f8a1ff33a9f1481",
+     "name": "GT-SHARIK-1.5.0.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.5.0/GT-SHARIK-1.5.0.AppImage",
+     "size": 126857496,
+     "sha256": "f991dce9664566bacdabadd8905b8c5bc7a23f221d3e337aae5d2b603fdf0a3a",
      "arch": ""
     },
     {
      "kind": "rpm",
      "platform": "desktop",
-     "name": "gt-sharik-1.4.0.x86_64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.4.0/gt-sharik-1.4.0.x86_64.rpm",
-     "size": 91217209,
-     "sha256": "440b6540a16da892ae209144d7792bd1d13f48b3bb92e7dda1625fc56791922e",
+     "name": "gt-sharik-1.5.0.x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.5.0/gt-sharik-1.5.0.x86_64.rpm",
+     "size": 91222369,
+     "sha256": "14326e52f86fd3ce88cf8df8659ea93049178639c73b6aa6dc1a14250c90ac57",
      "arch": "x86_64"
     },
     {
      "kind": "deb",
      "platform": "desktop",
-     "name": "gt-sharik_1.4.0_amd64.deb",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.4.0/gt-sharik_1.4.0_amd64.deb",
-     "size": 102288412,
-     "sha256": "cbeff40c030ed58a681d7526193ea491b72b4b940c45ff91b89ad308ae45b8f9",
+     "name": "gt-sharik_1.5.0_amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.5.0/gt-sharik_1.5.0_amd64.deb",
+     "size": 102292164,
+     "sha256": "c7152bcf184688f69705cdfbda55ee4ac9372b7f5f6194887980f0d69396d960",
      "arch": "amd64"
     },
     {
      "kind": "apk",
      "platform": "android",
-     "name": "Sharik-Global-1.4.0.apk",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.4.0/Sharik-Global-1.4.0.apk",
-     "size": 2614792,
-     "sha256": "167d1e69add18e314617742adffd5fdec170d5cb337369b9c296c71feb2b9e46",
+     "name": "Sharik-Global-1.5.0.apk",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.5.0/Sharik-Global-1.5.0.apk",
+     "size": 13719420,
+     "sha256": "a7a67f392422ae4fb06ecf58e07269819705348f5b149e01ee18ce1802b2b990",
      "arch": ""
     },
     {
      "kind": "appimage",
      "platform": "desktop",
-     "name": "Sharik-Global-1.4.0.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.4.0/Sharik-Global-1.4.0.AppImage",
-     "size": 126853391,
-     "sha256": "6e9dac5f17e948f083045052fbe5a5e10d504b7fd6d6fb10560b59b782c3126a",
+     "name": "Sharik-Global-1.5.0.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.5.0/Sharik-Global-1.5.0.AppImage",
+     "size": 134089055,
+     "sha256": "4170f186ac341a95265c1194631e6d0d779ca5f3113635c9fbc07078106fcf6e",
      "arch": ""
     },
     {
      "kind": "rpm",
      "platform": "desktop",
-     "name": "sharik-global-1.4.0.x86_64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.4.0/sharik-global-1.4.0.x86_64.rpm",
-     "size": 91222833,
-     "sha256": "71bdec16b0becf02358dd42dafef9b2273bb193c850762ec55e0655abb97384e",
+     "name": "sharik-global-1.5.0.x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.5.0/sharik-global-1.5.0.x86_64.rpm",
+     "size": 96179785,
+     "sha256": "88186222811db6f83be7edf62c84a59410893f62a104214accf6f7486893f8a1",
      "arch": "x86_64"
     },
     {
      "kind": "deb",
      "platform": "desktop",
-     "name": "sharik-global_1.4.0_amd64.deb",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.4.0/sharik-global_1.4.0_amd64.deb",
-     "size": 102288428,
-     "sha256": "4eac7f506f26bc8d05cadd14e35dc97299bba356443c6f69ac27d0504ad2d25e",
+     "name": "sharik-global_1.5.0_amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.5.0/sharik-global_1.5.0_amd64.deb",
+     "size": 107805996,
+     "sha256": "d7113f429b9e269c8175d5251da12c4f90a422e33e2ef3fd6b9eaf1d00e015c8",
      "arch": "amd64"
     }
    ]
@@ -215,107 +396,6 @@
      "size": 80571138,
      "sha256": "e3b1e0824f0bfde8b6ff0f737282ba273e2e965b8392221002cf0e6918999358",
      "arch": "amd64"
-    }
-   ]
-  },
-  {
-   "id": "GMD",
-   "name": {
-    "ar": "GMD منزّل الوسائط",
-    "en": "GMD Media Downloader"
-   },
-   "desc": {
-    "ar": "أداة تنزيل الوسائط و تحويلها على غنو/لينكس",
-    "en": "Download and convert media on GNU/Linux."
-   },
-   "category": "media",
-   "platforms": [
-    "desktop"
-   ],
-   "repo": "https://github.com/SalehGNUTUX/GMD",
-   "web": "",
-   "page": "https://salehgnutux.github.io/GMD/",
-   "icon": "media/gmd/icon.webp",
-   "icon_src": [
-    "gmd-icon.png",
-    "2d01947a370363345a25f0c8f7cf0c83e01a4372"
-   ],
-   "shots": [
-    "media/gmd/shot1.webp",
-    "media/gmd/shot2.webp"
-   ],
-   "shot_src": [
-    [
-     "screenshot/gmd-gui-main-menu-ar.png",
-     "f652698a42b8975bead51edc4f5a58e3c657c682"
-    ],
-    [
-     "screenshot/gmd-gui-main-menu-en.png",
-     "445fe0efbcd77e7fa1c79b6420c347abe467ada3"
-    ]
-   ],
-   "qr": null,
-   "version": "v26.9.1",
-   "released": "2026-09-09",
-   "updated": "2026-12-04",
-   "license": "GPL-3.0",
-   "language": "JavaScript",
-   "stars": 14,
-   "fork": false,
-   "assets": [
-    {
-     "kind": "rpm",
-     "platform": "desktop",
-     "name": "GMD-26.9.1-aarch64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.9.1/GMD-26.9.1-aarch64.rpm",
-     "size": 69737141,
-     "sha256": "8d9d5565e53becf83421b274e9894c7ab0e006a392323556ad048dd049f6e567",
-     "arch": "aarch64"
-    },
-    {
-     "kind": "deb",
-     "platform": "desktop",
-     "name": "GMD-26.9.1-amd64.deb",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.9.1/GMD-26.9.1-amd64.deb",
-     "size": 74672410,
-     "sha256": "e85354ba2b2ef10698b92158163a249eda6ea4200535f8544ef976c5f9135641",
-     "arch": "amd64"
-    },
-    {
-     "kind": "appimage",
-     "platform": "desktop",
-     "name": "GMD-26.9.1-arm64.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.9.1/GMD-26.9.1-arm64.AppImage",
-     "size": 110481180,
-     "sha256": "eec1fe369f26bde84a273657caea5537bdade9e9760ad9ff165b91a0b8de024d",
-     "arch": "arm64"
-    },
-    {
-     "kind": "deb",
-     "platform": "desktop",
-     "name": "GMD-26.9.1-arm64.deb",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.9.1/GMD-26.9.1-arm64.deb",
-     "size": 69839832,
-     "sha256": "dfbc5e06c618752aff06b2ac85f046f35bab77b18a1bfad83c9a0b364f52c1ea",
-     "arch": "arm64"
-    },
-    {
-     "kind": "appimage",
-     "platform": "desktop",
-     "name": "GMD-26.9.1-x86_64.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.9.1/GMD-26.9.1-x86_64.AppImage",
-     "size": 110368571,
-     "sha256": "e25ed77e6d620d4c10adf536180e146cc96e4aeefbf0d3e96365f8b6b6772d09",
-     "arch": "x86_64"
-    },
-    {
-     "kind": "rpm",
-     "platform": "desktop",
-     "name": "GMD-26.9.1-x86_64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GMD/releases/download/v26.9.1/GMD-26.9.1-x86_64.rpm",
-     "size": 74766357,
-     "sha256": "2586512123f0cc982574657d1ec83f3281edb9eaa3aa906101c8f8e103b3715d",
-     "arch": "x86_64"
     }
    ]
   },
@@ -1754,86 +1834,6 @@
      "size": 77421580,
      "sha256": "521eefd61b3412d55c98a24e472ab100ffe1c739b844ef3d5d4e024ee7cc119f",
      "arch": ""
-    }
-   ]
-  },
-  {
-   "id": "GMD-PHONE",
-   "name": {
-    "ar": "GMD للهاتف",
-    "en": "GMD for Android"
-   },
-   "desc": {
-    "ar": "نسخة الهاتف من منزّل الوسائط GMD: تنزيل الوسائط وتحويلها على أندرويد.",
-    "en": "The phone edition of GNU Media Downloader: download and convert media on Android."
-   },
-   "category": "media",
-   "platforms": [
-    "android"
-   ],
-   "repo": "https://github.com/SalehGNUTUX/GMD-PHONE",
-   "web": "",
-   "page": "https://salehgnutux.github.io/GMD-PHONE/",
-   "icon": "media/gmd-phone/icon.webp",
-   "icon_src": [
-    "site-assets/gmd-icon.png",
-    "17f7ea365a23d9e4ec4eec406ee11cd657f8d244"
-   ],
-   "shots": [],
-   "shot_src": [],
-   "qr": "media/gmd-phone/qr.svg",
-   "version": "v26.9.3",
-   "released": "2026-09-14",
-   "updated": "2026-09-14",
-   "license": "GPL-3.0",
-   "language": "Kotlin",
-   "stars": 4,
-   "fork": false,
-   "assets": [
-    {
-     "kind": "apk",
-     "platform": "android",
-     "name": "GMD-PHONE-v26.9.3-arm64-v8a-release.apk",
-     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.9.3/GMD-PHONE-v26.9.3-arm64-v8a-release.apk",
-     "size": 42985864,
-     "sha256": "ae4a07b8e4605b5a20010881a6635dbd5e5eb9fd9d841f1cde131c152b91c611",
-     "arch": "arm64-v8a"
-    },
-    {
-     "kind": "apk",
-     "platform": "android",
-     "name": "GMD-PHONE-v26.9.3-armeabi-v7a-release.apk",
-     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.9.3/GMD-PHONE-v26.9.3-armeabi-v7a-release.apk",
-     "size": 40357018,
-     "sha256": "0650edc5222f1fb818845af95612ac27c1cbd73ea0a88983ba5ecc0b78a3128d",
-     "arch": "armeabi-v7a"
-    },
-    {
-     "kind": "apk",
-     "platform": "android",
-     "name": "GMD-PHONE-v26.9.3-universal-release.apk",
-     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.9.3/GMD-PHONE-v26.9.3-universal-release.apk",
-     "size": 155140804,
-     "sha256": "952c122e528cff56ab9d58f130b72aabd2c1fd01753ee280651c9448b8951619",
-     "arch": "universal"
-    },
-    {
-     "kind": "apk",
-     "platform": "android",
-     "name": "GMD-PHONE-v26.9.3-x86-release.apk",
-     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.9.3/GMD-PHONE-v26.9.3-x86-release.apk",
-     "size": 44616033,
-     "sha256": "e15d59a06c4834e99c89a6038fa7b789cbdea862c5a5b092dbdfd18656f0bd7f",
-     "arch": "x86"
-    },
-    {
-     "kind": "apk",
-     "platform": "android",
-     "name": "GMD-PHONE-v26.9.3-x86_64-release.apk",
-     "url": "https://github.com/SalehGNUTUX/GMD-PHONE/releases/download/v26.9.3/GMD-PHONE-v26.9.3-x86_64-release.apk",
-     "size": 45401691,
-     "sha256": "6daa489d02440129b2b11732ab968f05174a0509636b1a34591b7eef87d51c5c",
-     "arch": "x86_64"
     }
    ]
   },
