@@ -1,7 +1,41 @@
 {
- "generated": "2026-12-07T12:02Z",
+ "generated": "2026-12-08T01:53Z",
  "owner": "SalehGNUTUX",
  "apps": [
+  {
+   "id": "GNUTUX-OS",
+   "name": {
+    "ar": "نظام GNUTUX OS",
+    "en": "GNUTUX OS"
+   },
+   "desc": {
+    "ar": "توزيعة لينكس ذرّية بسطح مكتب KDE، مبنية على Fedora Kinoite، تأتي ببرامج GNUTUX.",
+    "en": "An atomic KDE Linux distribution built on Fedora Kinoite, shipping the GNUTUX apps."
+   },
+   "category": "system",
+   "platforms": [
+    "desktop"
+   ],
+   "repo": "https://github.com/SalehGNUTUX/GNUTUX-OS",
+   "web": "",
+   "page": "https://salehgnutux.github.io/GNUTUX-OS/",
+   "icon": "media/gnutux-os/icon.webp",
+   "icon_src": [
+    "docs/assets/favicon.png",
+    "e65c510ec5cd02c5e14ec0cd153bd7887845b1a4"
+   ],
+   "shots": [],
+   "shot_src": [],
+   "qr": null,
+   "version": "gnutux-os-sale-12.2026-beta",
+   "released": "2026-12-05",
+   "updated": "2026-12-07",
+   "license": "GPL-3.0",
+   "language": "Python",
+   "stars": 1,
+   "fork": false,
+   "assets": []
+  },
   {
    "id": "GT-SHARIK",
    "name": {
@@ -29,7 +63,7 @@
    "shots": [],
    "shot_src": [],
    "qr": "media/gt-sharik/qr.svg",
-   "version": "v1.3.8",
+   "version": "v1.4.0",
    "released": "2026-12-07",
    "updated": "2026-12-07",
    "license": "AGPL-3.0",
@@ -40,37 +74,73 @@
     {
      "kind": "apk",
      "platform": "android",
-     "name": "GT-SHARIK-1.3.8.apk",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.3.8/GT-SHARIK-1.3.8.apk",
-     "size": 2608976,
-     "sha256": "39d4e0cf1ec2c9c5d72c2e33b3a0d7aaa2de6ad03ec2ed35fd04e4ac1d1269a0",
+     "name": "GT-SHARIK-1.4.0.apk",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.4.0/GT-SHARIK-1.4.0.apk",
+     "size": 2614864,
+     "sha256": "42204cb1634c781025aac406981257105df77f24d3113ec1008375d2082081e3",
      "arch": ""
     },
     {
      "kind": "appimage",
      "platform": "desktop",
-     "name": "GT-SHARIK-1.3.8.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.3.8/GT-SHARIK-1.3.8.AppImage",
-     "size": 126849254,
-     "sha256": "1312a2196983904a5a621720deb4df1aab29bf8c8458f5623857d7fbe2b4fe8c",
+     "name": "GT-SHARIK-1.4.0.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.4.0/GT-SHARIK-1.4.0.AppImage",
+     "size": 126853366,
+     "sha256": "bf6a5880f06fb68acbba9bb479db0d0ba47cab0c09fd3f195f8a1ff33a9f1481",
      "arch": ""
     },
     {
      "kind": "rpm",
      "platform": "desktop",
-     "name": "gt-sharik-1.3.8.x86_64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.3.8/gt-sharik-1.3.8.x86_64.rpm",
-     "size": 91222305,
-     "sha256": "d389cdb35e0010ac3b87c6141dbb190f276f12e3fd4d324e74b3c7ee1cb37349",
+     "name": "gt-sharik-1.4.0.x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.4.0/gt-sharik-1.4.0.x86_64.rpm",
+     "size": 91217209,
+     "sha256": "440b6540a16da892ae209144d7792bd1d13f48b3bb92e7dda1625fc56791922e",
      "arch": "x86_64"
     },
     {
      "kind": "deb",
      "platform": "desktop",
-     "name": "gt-sharik_1.3.8_amd64.deb",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.3.8/gt-sharik_1.3.8_amd64.deb",
-     "size": 102431764,
-     "sha256": "22f99fb4034746e36341edfaf01a798bf3526d983157a52d77d66c3a82334f8f",
+     "name": "gt-sharik_1.4.0_amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.4.0/gt-sharik_1.4.0_amd64.deb",
+     "size": 102288412,
+     "sha256": "cbeff40c030ed58a681d7526193ea491b72b4b940c45ff91b89ad308ae45b8f9",
+     "arch": "amd64"
+    },
+    {
+     "kind": "apk",
+     "platform": "android",
+     "name": "Sharik-Global-1.4.0.apk",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.4.0/Sharik-Global-1.4.0.apk",
+     "size": 2614792,
+     "sha256": "167d1e69add18e314617742adffd5fdec170d5cb337369b9c296c71feb2b9e46",
+     "arch": ""
+    },
+    {
+     "kind": "appimage",
+     "platform": "desktop",
+     "name": "Sharik-Global-1.4.0.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.4.0/Sharik-Global-1.4.0.AppImage",
+     "size": 126853391,
+     "sha256": "6e9dac5f17e948f083045052fbe5a5e10d504b7fd6d6fb10560b59b782c3126a",
+     "arch": ""
+    },
+    {
+     "kind": "rpm",
+     "platform": "desktop",
+     "name": "sharik-global-1.4.0.x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.4.0/sharik-global-1.4.0.x86_64.rpm",
+     "size": 91222833,
+     "sha256": "71bdec16b0becf02358dd42dafef9b2273bb193c850762ec55e0655abb97384e",
+     "arch": "x86_64"
+    },
+    {
+     "kind": "deb",
+     "platform": "desktop",
+     "name": "sharik-global_1.4.0_amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.4.0/sharik-global_1.4.0_amd64.deb",
+     "size": 102288428,
+     "sha256": "4eac7f506f26bc8d05cadd14e35dc97299bba356443c6f69ac27d0504ad2d25e",
      "arch": "amd64"
     }
    ]
@@ -147,40 +217,6 @@
      "arch": "amd64"
     }
    ]
-  },
-  {
-   "id": "GNUTUX-OS",
-   "name": {
-    "ar": "نظام GNUTUX OS",
-    "en": "GNUTUX OS"
-   },
-   "desc": {
-    "ar": "توزيعة لينكس ذرّية بسطح مكتب KDE، مبنية على Fedora Kinoite، تأتي ببرامج GNUTUX.",
-    "en": "An atomic KDE Linux distribution built on Fedora Kinoite, shipping the GNUTUX apps."
-   },
-   "category": "system",
-   "platforms": [
-    "desktop"
-   ],
-   "repo": "https://github.com/SalehGNUTUX/GNUTUX-OS",
-   "web": "",
-   "page": "https://salehgnutux.github.io/GNUTUX-OS/",
-   "icon": "media/gnutux-os/icon.webp",
-   "icon_src": [
-    "docs/assets/favicon.png",
-    "e65c510ec5cd02c5e14ec0cd153bd7887845b1a4"
-   ],
-   "shots": [],
-   "shot_src": [],
-   "qr": null,
-   "version": "gnutux-os-sale-12.2026-beta",
-   "released": "2026-12-05",
-   "updated": "2026-12-06",
-   "license": "GPL-3.0",
-   "language": "Python",
-   "stars": 1,
-   "fork": false,
-   "assets": []
   },
   {
    "id": "GMD",
