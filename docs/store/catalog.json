@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T13:06Z",
+ "generated": "2026-12-09T00:03Z",
  "owner": "SalehGNUTUX",
  "apps": [
   {
@@ -244,7 +244,7 @@
    "shots": [],
    "shot_src": [],
    "qr": "media/gt-sharik/qr.svg",
-   "version": "v1.5.0",
+   "version": "v1.6.0",
    "released": "2026-12-08",
    "updated": "2026-12-08",
    "license": "AGPL-3.0",
@@ -255,73 +255,73 @@
     {
      "kind": "apk",
      "platform": "android",
-     "name": "GT-SHARIK-1.5.0.apk",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.5.0/GT-SHARIK-1.5.0.apk",
-     "size": 2620204,
-     "sha256": "0dc8d747d313aaab5d3ac376ae1601ab2f287a975bb898cc8c70164a003408ef",
+     "name": "GT-SHARIK-1.6.0.apk",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.6.0/GT-SHARIK-1.6.0.apk",
+     "size": 2625402,
+     "sha256": "987f5b8250168930c7f7c6d010cd6d774cde3e0bc297223ff4828f8cd9cf758e",
      "arch": ""
     },
     {
      "kind": "appimage",
      "platform": "desktop",
-     "name": "GT-SHARIK-1.5.0.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.5.0/GT-SHARIK-1.5.0.AppImage",
-     "size": 126857496,
-     "sha256": "f991dce9664566bacdabadd8905b8c5bc7a23f221d3e337aae5d2b603fdf0a3a",
+     "name": "GT-SHARIK-1.6.0.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.6.0/GT-SHARIK-1.6.0.AppImage",
+     "size": 126861549,
+     "sha256": "5f55c3cd97106c4cfc7eeb35ac675b6575e3128d8ee5d09a0d7c2ee275cb6cd8",
      "arch": ""
     },
     {
      "kind": "rpm",
      "platform": "desktop",
-     "name": "gt-sharik-1.5.0.x86_64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.5.0/gt-sharik-1.5.0.x86_64.rpm",
-     "size": 91222369,
-     "sha256": "14326e52f86fd3ce88cf8df8659ea93049178639c73b6aa6dc1a14250c90ac57",
+     "name": "gt-sharik-1.6.0.x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.6.0/gt-sharik-1.6.0.x86_64.rpm",
+     "size": 91220413,
+     "sha256": "80ef51ba625f270de7422aacb052c3c9683e412e03cde8595ebe291abf0a038c",
      "arch": "x86_64"
     },
     {
      "kind": "deb",
      "platform": "desktop",
-     "name": "gt-sharik_1.5.0_amd64.deb",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.5.0/gt-sharik_1.5.0_amd64.deb",
-     "size": 102292164,
-     "sha256": "c7152bcf184688f69705cdfbda55ee4ac9372b7f5f6194887980f0d69396d960",
+     "name": "gt-sharik_1.6.0_amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.6.0/gt-sharik_1.6.0_amd64.deb",
+     "size": 102298776,
+     "sha256": "00dd044c397d4e29cad2789afb563b352a0df7904b9b540341361e31a3c751a5",
      "arch": "amd64"
     },
     {
      "kind": "apk",
      "platform": "android",
-     "name": "Sharik-Global-1.5.0.apk",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.5.0/Sharik-Global-1.5.0.apk",
-     "size": 13719420,
-     "sha256": "a7a67f392422ae4fb06ecf58e07269819705348f5b149e01ee18ce1802b2b990",
+     "name": "Sharik-Global-1.6.0.apk",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.6.0/Sharik-Global-1.6.0.apk",
+     "size": 13724614,
+     "sha256": "ced9daaab917f6c84859da1d3c81c8efba72b3de308a4dc5643e69760d240278",
      "arch": ""
     },
     {
      "kind": "appimage",
      "platform": "desktop",
-     "name": "Sharik-Global-1.5.0.AppImage",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.5.0/Sharik-Global-1.5.0.AppImage",
-     "size": 134089055,
-     "sha256": "4170f186ac341a95265c1194631e6d0d779ca5f3113635c9fbc07078106fcf6e",
+     "name": "Sharik-Global-1.6.0.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.6.0/Sharik-Global-1.6.0.AppImage",
+     "size": 134093235,
+     "sha256": "2451b00b34ac16355df64948a25309f4f19183cfee6c0345da448237eee2c135",
      "arch": ""
     },
     {
      "kind": "rpm",
      "platform": "desktop",
-     "name": "sharik-global-1.5.0.x86_64.rpm",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.5.0/sharik-global-1.5.0.x86_64.rpm",
-     "size": 96179785,
-     "sha256": "88186222811db6f83be7edf62c84a59410893f62a104214accf6f7486893f8a1",
+     "name": "sharik-global-1.6.0.x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.6.0/sharik-global-1.6.0.x86_64.rpm",
+     "size": 96182137,
+     "sha256": "24a07d13cffdd57ffe6a37dff5bd47911fd23331aafcef9584a9db933028ab76",
      "arch": "x86_64"
     },
     {
      "kind": "deb",
      "platform": "desktop",
-     "name": "sharik-global_1.5.0_amd64.deb",
-     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.5.0/sharik-global_1.5.0_amd64.deb",
-     "size": 107805996,
-     "sha256": "d7113f429b9e269c8175d5251da12c4f90a422e33e2ef3fd6b9eaf1d00e015c8",
+     "name": "sharik-global_1.6.0_amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/GT-SHARIK/releases/download/v1.6.0/sharik-global_1.6.0_amd64.deb",
+     "size": 107809956,
+     "sha256": "e323b425ff2a60bc2b8b068250cb4a139c4fa6101f137d019a7f0d2957078b58",
      "arch": "amd64"
     }
    ]
@@ -1512,7 +1512,7 @@
    "updated": "2026-12-04",
    "license": "AGPL-3.0",
    "language": "JavaScript",
-   "stars": 0,
+   "stars": 1,
    "fork": false,
    "assets": []
   },
