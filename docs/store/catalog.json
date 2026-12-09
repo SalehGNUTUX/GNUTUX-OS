@@ -1,7 +1,41 @@
 {
- "generated": "2026-12-09T00:03Z",
+ "generated": "2026-12-09T11:08Z",
  "owner": "SalehGNUTUX",
  "apps": [
+  {
+   "id": "GNUTUX-OS",
+   "name": {
+    "ar": "نظام GNUTUX OS",
+    "en": "GNUTUX OS"
+   },
+   "desc": {
+    "ar": "توزيعة لينكس ذرّية بسطح مكتب KDE، مبنية على Fedora Kinoite، تأتي ببرامج GNUTUX.",
+    "en": "An atomic KDE Linux distribution built on Fedora Kinoite, shipping the GNUTUX apps."
+   },
+   "category": "system",
+   "platforms": [
+    "desktop"
+   ],
+   "repo": "https://github.com/SalehGNUTUX/GNUTUX-OS",
+   "web": "",
+   "page": "https://salehgnutux.github.io/GNUTUX-OS/",
+   "icon": "media/gnutux-os/icon.webp",
+   "icon_src": [
+    "docs/assets/favicon.png",
+    "e65c510ec5cd02c5e14ec0cd153bd7887845b1a4"
+   ],
+   "shots": [],
+   "shot_src": [],
+   "qr": null,
+   "version": "gnutux-os-sale-12.2026-beta",
+   "released": "2026-12-05",
+   "updated": "2026-12-09",
+   "license": "GPL-3.0",
+   "language": "Python",
+   "stars": 1,
+   "fork": false,
+   "assets": []
+  },
   {
    "id": "GMD",
    "name": {
@@ -182,40 +216,6 @@
      "arch": "x86_64"
     }
    ]
-  },
-  {
-   "id": "GNUTUX-OS",
-   "name": {
-    "ar": "نظام GNUTUX OS",
-    "en": "GNUTUX OS"
-   },
-   "desc": {
-    "ar": "توزيعة لينكس ذرّية بسطح مكتب KDE، مبنية على Fedora Kinoite، تأتي ببرامج GNUTUX.",
-    "en": "An atomic KDE Linux distribution built on Fedora Kinoite, shipping the GNUTUX apps."
-   },
-   "category": "system",
-   "platforms": [
-    "desktop"
-   ],
-   "repo": "https://github.com/SalehGNUTUX/GNUTUX-OS",
-   "web": "",
-   "page": "https://salehgnutux.github.io/GNUTUX-OS/",
-   "icon": "media/gnutux-os/icon.webp",
-   "icon_src": [
-    "docs/assets/favicon.png",
-    "e65c510ec5cd02c5e14ec0cd153bd7887845b1a4"
-   ],
-   "shots": [],
-   "shot_src": [],
-   "qr": null,
-   "version": "gnutux-os-sale-12.2026-beta",
-   "released": "2026-12-05",
-   "updated": "2026-12-08",
-   "license": "GPL-3.0",
-   "language": "Python",
-   "stars": 1,
-   "fork": false,
-   "assets": []
   },
   {
    "id": "GT-SHARIK",
