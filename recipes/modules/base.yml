@@ -43,6 +43,14 @@ modules:
         # yt-dlp for GMD's downloads
         - testdisk
         - yt-dlp
+        # GMD's fast downloads; GT-STACER's disk image, live USB and local
+        # package pages (xorriso, unsquashfs, bsdtar, mkfs.f2fs). Not dpkg: where
+        # it exists GT-STACER asks it, not rpm, which files belong to a package.
+        - aria2
+        - xorriso
+        - squashfs-tools
+        - bsdtar
+        - f2fs-tools
         # Terminal: Powerline prompt (enabled in /etc/profile.d/gnutux-powerline.sh)
         - powerline
         - powerline-fonts

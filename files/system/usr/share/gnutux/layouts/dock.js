@@ -1,5 +1,5 @@
 // GNUTUX OS layout "Dock": top bar with the menu, the global menu, tray and clock;
-// a floating dock of icons centred at the bottom, always visible.
+// a floating dock of icons centred at the bottom; it hides while a window is maximized or over it.
 
 // Shared by every GNUTUX layout (each file stands alone)
 var LAUNCHERS = ["preferred://browser", "preferred://filemanager", "applications:org.gnutux.Store.desktop",
@@ -9,10 +9,22 @@ var LAUNCHERS = ["preferred://browser", "preferred://filemanager", "applications
 if (typeof applicationExists === "function" && applicationExists("liveinst")) {
     LAUNCHERS.unshift("applications:liveinst.desktop")
 }
-function menu(panel, plugin) {  // application menu with the GNUTUX logo
-    var w = panel.addWidget(plugin || "org.kde.plasma.kickoff")
+// Application menu with the GNUTUX logo; each layout has the one that suits it:
+//   "list"   Kickoff, programs in a list      "grid"     Kickoff, programs as icons
+//   "cascade" classic menu with submenus      "fullscreen" Application Dashboard
+// Categories open when the pointer passes over them, without a click (the last
+// two do so by themselves).
+function menu(panel, kind) {
+    var plugins = {cascade: "org.kde.plasma.kicker", fullscreen: "org.kde.plasma.kickerdash"}
+    var w = panel.addWidget(plugins[kind] || "org.kde.plasma.kickoff")
     w.currentConfigGroup = ["General"]
     w.writeConfig("icon", "gnutux-os")
+    if (kind === "cascade") {
+        w.writeConfig("showIconsRootLevel", true)
+    } else if (kind !== "fullscreen") {
+        w.writeConfig("switchCategoryOnHover", true)
+        w.writeConfig("applicationsDisplay", kind === "grid" ? 0 : 1)  // 0 grid, 1 list
+    }
     return w
 }
 function tasks(panel, plugin, fill, grouping) {  // task manager with the pinned apps
@@ -41,7 +53,7 @@ function bar(location, units, floating) {
 }
 
 var top = bar("top", 1.6, false)
-menu(top)
+menu(top, "fullscreen")
 globalMenu(top)
 spacer(top)
 top.addWidget("org.kde.plasma.systemtray")
@@ -50,7 +62,7 @@ top.addWidget("org.kde.plasma.digitalclock")
 var dock = bar("bottom", 3, true)
 dock.lengthMode = "fit"
 dock.alignment = "center"
-dock.hiding = "none"
+dock.hiding = "dodgewindows"  // visible, and hides when a window is maximized or passes over it
 tasks(dock, "org.kde.plasma.icontasks", true)
 
 // Keep the wallpaper plugin on every desktop

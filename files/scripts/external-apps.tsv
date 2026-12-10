@@ -1,11 +1,11 @@
 # GNUTUX OS — external RPMs baked into the image (pinned: name, sha256, url).
-# Updated by hand for now; phase 4 adds a sync workflow that bumps these lines.
+# Moved to the newest releases by tools/bump-apps.py (update-apps.yml, daily).
 # Lines starting with # are ignored. Fields are separated by a single TAB.
 gt-stacer	c6ab4700241bf067c94590a9777bcaabbd43ebc9d5d3eaf2e01b3f2a2501cf74	https://github.com/SalehGNUTUX/GT-STACER/releases/download/GT-STACER_26.12_STABLE/gt-stacer-26.12-1.x86_64.rpm
 gt-salat	ad8c912a423c66227c33277e7e69cd0c190314d341ec10a5910e8a0f601feb1b	https://github.com/SalehGNUTUX/GT-SALAT/releases/download/GT-SALAT-2.5.1/gt-salat-2.5.1-1.x86_64.rpm
 gt-mishkatkids	f423a9bcfd1c6b762552deb295baa17a50c33841c5494ebaf5eb69ba3598b18f	https://github.com/SalehGNUTUX/GT-MISHKATKIDS/releases/download/v1.10.0/GT-MISHKATKIDS-1.10.0-x86_64.rpm
-artcraft-launcher	d687ac0dbd4462df5e34a9fd866178575c683addcc7a707989cd24e4d74b778c	https://github.com/storytold/craft-launcher/releases/download/v0.20.3/artcraft-launcher-0.20.3-linux-x86_64.rpm
+artcraft-launcher	a40e7bdef55576ec3ec883b2800ce363bc5c1d05e6a88afe9ea8428ba3fb33cf	https://github.com/storytold/craft-launcher/releases/download/v0.20.9/artcraft-launcher-0.20.9-linux-x86_64.rpm
 xdm	e811d596ce1ca274e644df01c3db9ff0ebd374814af0ab9a9f2500049fe440a0	https://github.com/subhra74/xdm/releases/download/9.0.12/xdm-app-9.0.12-1.x86_64.rpm
 gt-ipnet	70c98b2dc3a84c0c166164bec6bc40bdc80f711d740c6eaca3f7051db66f547b	https://github.com/SalehGNUTUX/GT-IpNet/releases/download/GT-IpNet_2.0.0_amd64/GT-IpNet_2.0.0_amd64.rpm
 gt-markdawin	547d8672e96dada2e2b562b91526f65919e6c662aa4d3871a13cdcff72b3a026	https://github.com/SalehGNUTUX/GT-MARKDAWIN/releases/download/GT-MARKDAWIN-3.2/GT-MARKDAWIN-3.2.0-x86_64.rpm
-gmd	2586512123f0cc982574657d1ec83f3281edb9eaa3aa906101c8f8e103b3715d	https://github.com/SalehGNUTUX/GMD/releases/download/v26.9.1/GMD-26.9.1-x86_64.rpm
+gmd	cfc8eac94466ef342324d5ee400c0dacbffcd7d7159c7eed1225f8e12174d857	https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.1/GMD-26.12.1-x86_64.rpm

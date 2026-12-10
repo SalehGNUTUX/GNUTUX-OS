@@ -1,8 +1,13 @@
 name: build-gnutux-os
-# The seven images are rebuilt twice a week, so installed systems get Fedora's
-# fixes; a manual build is still possible from the Actions tab (workflow_dispatch;
-# "all" for the seven images, and the channel: stable, beta or alpha).
-# Push and pull-request builds stay off.
+# The images are rebuilt twice a week, so installed systems get Fedora's fixes:
+#   stable (tag latest) from the branch "stable": the code of the last stable
+#          release, moved forward only when a release has been tested;
+#   beta   (tag beta) from main, so beta systems are updated automatically too.
+# The apps baked into the image (external-apps.tsv, kept current on main by
+# update-apps.yml) reach stable three days after main.
+# A manual build is possible from the Actions tab (workflow_dispatch; "all" for
+# the seven images, and the channel: stable, beta or alpha); it uses the branch
+# it is started from. Push and pull-request builds stay off.
 on:
   schedule:
     - cron: "00 06 * * 1,4" # Mondays and Thursdays 06:00 UTC
@@ -17,16 +22,47 @@ on:
       channel:
         description: "Build type: stable (tag latest), beta or alpha (tags beta / alpha only)"
         type: choice
-        default: stable
-        options: [stable, beta, alpha]
+        default: beta
+        options: [beta, stable, alpha]
 
+# A scheduled build waits for a running manual one instead of cancelling it.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref || github.run_id }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
 
 jobs:
+  plan:
+    name: What to build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      recipes: ${{ steps.plan.outputs.recipes }}
+      channels: ${{ steps.plan.outputs.channels }}
+    steps:
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RECIPE: ${{ inputs.recipe }}
+          CHANNEL: ${{ inputs.channel }}
+        run: |
+          # Lite, Standard, Pro; then Standard and Pro for NVIDIA RTX 20 / GTX 16
+          # and newer, and for GTX 900 / GTX 10 (driver 580)
+          all='["recipe-lite.yml","recipe.yml","recipe-pro.yml","recipe-nvidia.yml","recipe-pro-nvidia.yml","recipe-nvidia-580.yml","recipe-pro-nvidia-580.yml"]'
+          if [ -z "$RECIPE" ] || [ "$RECIPE" = all ]; then recipes="$all"; else recipes="[\"$RECIPE\"]"; fi
+          if [ -n "$CHANNEL" ]; then
+            channels="[{\"name\":\"$CHANNEL\",\"ref\":\"\"}]"
+          elif gh api "repos/$GITHUB_REPOSITORY/branches/stable" >/dev/null 2>&1; then
+            channels='[{"name":"stable","ref":"stable"},{"name":"beta","ref":"main"}]'
+          else
+            channels='[{"name":"beta","ref":"main"}]'
+          fi
+          echo "recipes=$recipes" | tee -a "$GITHUB_OUTPUT"
+          echo "channels=$channels" | tee -a "$GITHUB_OUTPUT"
+
   bluebuild:
-    name: Build GNUTUX OS image
+    name: ${{ matrix.channel.name }} ${{ matrix.recipe }}
+    needs: plan
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -35,35 +71,42 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        recipe:
-          - recipe-lite.yml            # GNUTUX OS Lite
-          - recipe.yml                 # GNUTUX OS (Standard)
-          - recipe-pro.yml             # GNUTUX OS Pro
-          - recipe-nvidia.yml          # Standard, NVIDIA RTX 20 / GTX 16 and newer
-          - recipe-pro-nvidia.yml      # Pro, NVIDIA RTX 20 / GTX 16 and newer
-          - recipe-nvidia-580.yml      # Standard, NVIDIA GTX 900 / GTX 10 (driver 580)
-          - recipe-pro-nvidia-580.yml  # Pro, NVIDIA GTX 900 / GTX 10 (driver 580)
+        channel: ${{ fromJSON(needs.plan.outputs.channels) }}
+        recipe: ${{ fromJSON(needs.plan.outputs.recipes) }}
     steps:
       - uses: actions/checkout@v4
-        if: ${{ github.event_name != 'workflow_dispatch' || inputs.recipe == 'all' || inputs.recipe == matrix.recipe }}
+        with:
+          ref: ${{ matrix.channel.ref }}
 
-      # Release channel, chosen when the build starts (scheduled builds: CHANNEL
-      # in files/scripts/release). identity.sh reads files/scripts/channel.
+      - name: Apps of three days ago on main (scheduled stable builds)
+        if: ${{ github.event_name == 'schedule' && matrix.channel.name == 'stable' }}
+        run: |
+          list=files/scripts/external-apps.tsv
+          git fetch -q --shallow-since="30 days ago" origin main || git fetch -q origin main
+          commit="$(git rev-list -1 --before='3 days ago' FETCH_HEAD)"
+          if [ -n "$commit" ] && git show "$commit:$list" > "$RUNNER_TEMP/apps.tsv" \
+             && [ "$(grep -vc '^#' "$RUNNER_TEMP/apps.tsv")" -ge "$(grep -vc '^#' "$list")" ]; then
+            diff "$list" "$RUNNER_TEMP/apps.tsv" || true
+            # never go back to an older list than the stable branch's own
+            if [ "$(git log -1 --format=%ct "$commit" -- "$list")" -gt "$(git log -1 --format=%ct -- "$list")" ]; then
+              cp "$RUNNER_TEMP/apps.tsv" "$list"
+            fi
+          fi
+
+      # The channel goes to files/scripts/channel, read by identity.sh.
       # Stable builds get BlueBuild's usual tags (latest, ...); beta and alpha
       # builds only their own tag, so installed stable systems never get them.
       - name: Release channel
-        if: ${{ github.event_name != 'workflow_dispatch' || inputs.recipe == 'all' || inputs.recipe == matrix.recipe }}
         run: |
-          channel="${{ inputs.channel }}"
-          [ -n "$channel" ] || channel="$(. files/scripts/release && echo "${CHANNEL:-stable}")"
+          channel="${{ matrix.channel.name }}"
           echo "$channel" > files/scripts/channel
           if [ "$channel" != stable ]; then
             yq -i ".alt-tags = [\"$channel\"]" "recipes/${{ matrix.recipe }}"
           fi
-          echo "Channel: $channel"; grep -A2 '^alt-tags' "recipes/${{ matrix.recipe }}" || echo "tags: BlueBuild defaults (latest)"
+          echo "Channel: $channel ($(git log -1 --format='%h %s'))"
+          grep -A2 '^alt-tags' "recipes/${{ matrix.recipe }}" || echo "tags: BlueBuild defaults (latest)"
 
       - name: Build and push with BlueBuild
-        if: ${{ github.event_name != 'workflow_dispatch' || inputs.recipe == 'all' || inputs.recipe == matrix.recipe }}
         uses: blue-build/github-action@v1.14
         with:
           skip_checkout: true
@@ -74,5 +117,4 @@ jobs:
           maximize_build_space: true
           # Rechunk (rpm-ostree build-chunked-oci): no stale copies of replaced
           # files left in lower layers (smaller image, ISO and updates).
-          # Alpha and beta first; stable once tested.
-          build_chunked_oci: ${{ inputs.channel == 'alpha' || inputs.channel == 'beta' }}
+          build_chunked_oci: true

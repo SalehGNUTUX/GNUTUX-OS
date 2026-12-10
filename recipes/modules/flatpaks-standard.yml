@@ -11,7 +11,7 @@ modules:
           title: Flathub
           url: https://dl.flathub.org/repo/flathub.flatpakrepo
         install:
-          - org.libreoffice.LibreOffice
+          - org.onlyoffice.desktopeditors
           - org.videolan.VLC
           - org.kde.okular
           - org.kde.gwenview

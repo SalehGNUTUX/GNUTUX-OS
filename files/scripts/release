@@ -2,8 +2,8 @@
 # Arab and Muslim cities later) with its month and year, e.g. "Salé 12.2026".
 # Test builds keep the same name with "Alpha" or "Beta".
 # The channel (stable, beta, alpha) is chosen when a build starts: the build
-# workflow's "channel" input writes it to files/scripts/channel; scheduled
-# builds use CHANNEL below.
+# workflow writes it to files/scripts/channel (scheduled builds: stable from the
+# branch "stable", beta from main); CHANNEL below is only the fallback.
 CODENAME=sale
 NAME_AR=سلا
 NAME_EN=Salé

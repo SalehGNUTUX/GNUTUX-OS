@@ -16,13 +16,23 @@ if [ ! -e "$gnutux_kxkb" ]; then
     # "(unset)", "n/a": no keyboard chosen on this system
     case "$gnutux_layouts" in *'('*|*/*|'') gnutux_layouts=us; gnutux_variants= ;; esac
     case "$gnutux_variants" in *'('*|*/*) gnutux_variants= ;; esac
-    case ",$gnutux_layouts," in
-        *,ara,*)
-            # Arabic already chosen: add a Latin layout if it is the only one
-            if [ "$gnutux_layouts" = ara ]; then
-                gnutux_layouts="ara,us"
-                gnutux_variants="${gnutux_variants},"
-            fi
+    # Arabic already chosen? Besides "ara" the installer offers country layouts
+    # (Morocco: ma, Egypt: eg, ...), whose variants may be Latin, Tifinagh...
+    gnutux_arabic=no
+    gnutux_i=1
+    for gnutux_l in $(printf '%s' "$gnutux_layouts" | tr ',' ' '); do
+        gnutux_v="$(printf '%s,' "$gnutux_variants" | cut -d, -f"$gnutux_i")"
+        case "$gnutux_l:$gnutux_v" in
+            ara:*|eg:|iq:|ma:|sy:|dz:ar|pk:ara) gnutux_arabic=yes ;;
+        esac
+        gnutux_i=$((gnutux_i + 1))
+    done
+    case "$gnutux_arabic:$gnutux_layouts" in
+        yes:*,*) ;;   # next to another layout: nothing to add
+        yes:*)
+            # Arabic only: add a Latin layout (passwords, commands, addresses)
+            gnutux_layouts="${gnutux_layouts},us"
+            gnutux_variants="${gnutux_variants},"
             ;;
         *)
             # one variant slot per existing layout, then an empty one for Arabic
@@ -45,4 +55,4 @@ ResetOldOptions=true
 Options=grp:alt_shift_toggle
 KXKB
 fi
-unset gnutux_kxkb gnutux_status gnutux_layouts gnutux_variants gnutux_n
+unset gnutux_kxkb gnutux_status gnutux_layouts gnutux_variants gnutux_n gnutux_arabic gnutux_i gnutux_l gnutux_v

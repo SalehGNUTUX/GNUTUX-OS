@@ -40,13 +40,21 @@ install() {
 EOF
 chmod 755 /usr/lib/dracut/modules.d/99gnutux-ventoy/module-setup.sh
 # Smaller live initramfs, faster to load from USB: no network/SAN boot, and no
-# GPU drivers with their big firmware (the splash uses the firmware's
-# framebuffer; the GPU driver loads from the live system after switch-root).
+# GPU drivers with big firmware. i915 and radeon stay: on computers that start in
+# legacy BIOS mode the splash needs them (without a usable firmware framebuffer
+# Plymouth showed its text fallback, three dots, until the desktop's driver
+# loaded). The others are found on UEFI computers, whose framebuffer works.
 DRACUT_NO_XATTR=1 dracut -v --force --zstd --reproducible --no-hostonly \
     --add "dmsquash-live dmsquash-live-autooverlay gnutux-ventoy" \
     --omit "nfs iscsi fcoe fcoe-uefi nbd multipath network network-manager ifcfg url-lib livenet" \
-    --omit-drivers "amdgpu radeon nouveau i915 xe nvidia nvidia_drm nvidia_modeset nvidia_uvm" \
+    --omit-drivers "amdgpu nouveau xe nvidia nvidia_drm nvidia_modeset nvidia_uvm" \
     "/usr/lib/modules/${kernel}/initramfs.img" "${kernel}"
+ls -l "/usr/lib/modules/${kernel}/initramfs.img"
+# read the whole list first: "grep -q" on the pipe would stop lsinitrd early
+initrd_list="$(lsinitrd "/usr/lib/modules/${kernel}/initramfs.img")"
+for need in i915.ko radeon.ko plymouth/themes/gnutux/ two-step.so; do
+    grep -q "$need" <<<"$initrd_list" || { echo "ERROR: $need is not in the live initramfs" >&2; exit 1; }
+done
 
 # 4. Live user session (KDE, auto-login as liveuser)
 dnf5 install -y livesys-scripts

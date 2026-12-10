@@ -76,7 +76,7 @@ T = {
     ("الانتقال بين الإصدارات بنقرة", True, True, True),
     ("GT-STACER وGT-SALAT وGMD ومتجر GNUTUX", True, True, True),
     ("مِشكاة الطفل وGT-IpNet وGT-MARKDAWIN", "من المتجر", True, True),
-    ("LibreOffice وVLC وOkular وبرامج ويندوز عبر Bottles", "حزمة بنقرة", True, True),
+    ("ONLYOFFICE وVLC وOkular وبرامج ويندوز عبر Bottles", "حزمة بنقرة", True, True),
     ("تطبيقات أندرويد مع F-Droid", "بالانتقال إلى القياسي", True, True),
     ("Wine 11 أصلي مع DXVK", "حزمة بنقرة", "حزمة بنقرة", True),
     ("Steam وLutris وHeroic وProton", "حزمة بنقرة", "حزمة بنقرة", True),
@@ -112,7 +112,7 @@ T = {
   "rebase_note": "يمكنك التحويل إليه مباشرة بالأوامر الأربعة التالية. للإصدار الشامل ضع gnutux-os-pro مكان gnutux-os، وللخفيف gnutux-os-lite، ولبطاقات NVIDIA استعمل gnutux-os-nvidia أو gnutux-os-nvidia-580 (أو مثيليهما للشامل).",
   "req_title": "المتطلبات",
   "req": ["معالج 64 بت، وذاكرة 8 جيجابايت (4 جيجابايت كحد أدنى)", "مساحة 64 جيجابايت على الأقل", "إقلاع UEFI (والإقلاع الآمن مدعوم) أو BIOS قديم"],
-  "footer_credit": "مبني على Fedora Kinoite وKDE Plasma بأداة BlueBuild. خطة المشروع مستوحاة من توزيعة سديم.",
+  "footer_credit": "مبني على Fedora Kinoite وKDE Plasma بأداة BlueBuild. خطة المشروع مستوحاة من توزيعة <a href=\"https://github.com/saifdiv432/sadeem\" target=\"_blank\" rel=\"noopener\">سديم</a>.",
   "footer_license": "الرخصة: GPL-3.0",
   "footer_icons": "الرموز: Font Awesome Free (CC BY 4.0)",
   "gnutux_projects": "مشاريع GNUTUX",
@@ -157,7 +157,7 @@ T = {
     ("Switch editions in one click", True, True, True),
     ("GT-STACER, GT-SALAT, GMD and the GNUTUX Store", True, True, True),
     ("Mishkat Kids, GT-IpNet, GT-MARKDAWIN", "From the Store", True, True),
-    ("LibreOffice, VLC, Okular, Windows programs through Bottles", "One-click bundle", True, True),
+    ("ONLYOFFICE, VLC, Okular, Windows programs through Bottles", "One-click bundle", True, True),
     ("Android apps with F-Droid", "By switching to Standard", True, True),
     ("Native Wine 11 with DXVK", "One-click bundle", "One-click bundle", True),
     ("Steam, Lutris, Heroic, Proton", "One-click bundle", "One-click bundle", True),
@@ -193,7 +193,7 @@ T = {
   "rebase_note": "You can switch to it directly. Replace gnutux-os with gnutux-os-pro for the Pro edition or gnutux-os-lite for Lite, and add -nvidia or -nvidia-580 for NVIDIA cards:",
   "req_title": "Requirements",
   "req": ["64-bit processor and 8 GB of memory (4 GB minimum)", "At least 64 GB of storage", "UEFI boot (Secure Boot supported) or legacy BIOS"],
-  "footer_credit": "Built on Fedora Kinoite and KDE Plasma with BlueBuild. The project plan was inspired by the Sadeem distribution.",
+  "footer_credit": "Built on Fedora Kinoite and KDE Plasma with BlueBuild. The project plan was inspired by the <a href=\"https://github.com/saifdiv432/sadeem\" target=\"_blank\" rel=\"noopener\">Sadeem</a> distribution.",
   "footer_license": "License: GPL-3.0",
   "footer_icons": "Icons: Font Awesome Free (CC BY 4.0)",
   "gnutux_projects": "GNUTUX projects",
@@ -499,7 +499,7 @@ def page(k):
 </div></section>
 
 <footer><div class="wrap">
-  <span>{e(t['footer_credit'])}</span>
+  <span>{t['footer_credit']}</span>
   <span>{e(t['footer_license'])} · <a href="{REPO}">{gh}GitHub</a> · <a href="{GNUTUX}">{e(t['gnutux_projects'])}</a> · {e(t['footer_icons'])}</span>
 </div></footer>
 <script>

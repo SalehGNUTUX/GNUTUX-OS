@@ -1,0 +1,35 @@
+name: update-apps
+# Every day: the apps baked into the image (files/scripts/external-apps.tsv:
+# GMD, GT-STACER, GT-SALAT, ArtCraft...) move to their newest release, checked
+# by SHA-256 (tools/bump-apps.py). The next beta build has them; the stable
+# builds three days later (build.yml).
+on:
+  schedule:
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: bump
+        run: python3 tools/bump-apps.py
+      - name: Commit
+        if: steps.bump.outputs.changed != ''
+        env:
+          CHANGED: ${{ steps.bump.outputs.changed }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add files/scripts/external-apps.tsv
+          git commit -q -m "Apps in the image: $CHANGED"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main

@@ -129,14 +129,43 @@ if rpm -q gt-ipnet >/dev/null 2>&1; then
     done
 fi
 
-# GMD's menu entry asks for the icon "gmd", but its package ships it as
-# hicolor/0x0/apps/gmd-gui.png (not a valid size folder): install it properly.
-if [ -f /usr/share/icons/hicolor/0x0/apps/gmd-gui.png ]; then
+# GMD's menu entry asks for the icon "gmd", but its package ships it under the
+# name gmd-gui (older packages: in hicolor/0x0, not a valid size folder).
+for src in /usr/share/icons/hicolor/256x256/apps/gmd-gui.png /usr/share/icons/hicolor/0x0/apps/gmd-gui.png; do
+    [ -f "$src" ] || continue
     for n in gmd gmd-gui; do
-        install -Dm644 /usr/share/icons/hicolor/0x0/apps/gmd-gui.png "/usr/share/icons/hicolor/256x256/apps/$n.png"
+        dst="/usr/share/icons/hicolor/256x256/apps/$n.png"
+        [ "$src" = "$dst" ] || install -Dm644 "$src" "$dst"
     done
     gtk-update-icon-cache -f /usr/share/icons/hicolor 2>/dev/null || :
-fi
+    break
+done
+
+# The tools GT-STACER and GMD call come from recipes/modules/base.yml: stop the
+# build when one is missing rather than ship a page that cannot work.
+missing=""
+for t in photorec testdisk xorriso unsquashfs bsdtar mkfs.f2fs smartctl rsync 7z unzip \
+         yt-dlp ffmpeg wget aria2c curl; do
+    command -v "$t" >/dev/null 2>&1 || missing="$missing $t"
+done
+[ -z "$missing" ] || { echo "ERROR: tools the GNUTUX apps need are missing:$missing" >&2; exit 1; }
+echo "==> GT-STACER and GMD tools: all present"
+
+# Brave, next to Firefox (every edition), from Brave's own signed repository.
+# It installs under /opt, so it is moved below like the other /opt apps; it is
+# updated with the image, so its repository stays disabled on the system.
+cat > /etc/yum.repos.d/brave-browser.repo <<'REPO'
+[brave-browser]
+name=Brave Browser
+enabled=1
+gpgcheck=1
+gpgkey=https://brave-browser-rpm-release.s3.brave.com/brave-core.asc
+baseurl=https://brave-browser-rpm-release.s3.brave.com/$basearch
+REPO
+rpm --import https://brave-browser-rpm-release.s3.brave.com/brave-core.asc
+dnf5 -y install --setopt=install_weak_deps=False brave-browser
+for r in /etc/yum.repos.d/brave-browser*.repo; do sed -i 's/^enabled=.*/enabled=0/' "$r"; done
+rm -f /etc/cron.daily/brave-browser   # only re-adds the repository
 
 mkdir -p /usr/lib/opt /usr/lib/tmpfiles.d
 tmpconf=/usr/lib/tmpfiles.d/gnutux-opt.conf
@@ -173,6 +202,48 @@ for pair in GT-SALAT/gt-salat GT-MISHKATKIDS/tilmithi GMD/gmd-gui GT-IpNet/gt-ip
     src="/usr/lib/opt/$pair"; name="$(basename "$pair")"
     [ -x "$src" ] && [ ! -e "/usr/bin/$name" ] && ln -s "$src" "/usr/bin/$name" || :
 done
+
+# Commands in /usr/bin that are links into /opt: point them at /usr/lib/opt, for
+# the same reason as the menu entries.
+for l in /usr/bin/*; do
+    [ -L "$l" ] || continue
+    t="$(readlink "$l")"
+    case "$t" in
+        /opt/*) [ -e "/usr/lib$t" ] && ln -sfn "/usr/lib$t" "$l" && echo "==> $l -> /usr/lib$t" ;;
+        /etc/alternatives/*)
+            a="$(readlink "$t" || :)"
+            case "$a" in /opt/*) [ -e "/usr/lib$a" ] && ln -sfn "/usr/lib$a" "$l" && echo "==> $l -> /usr/lib$a" ;; esac ;;
+    esac
+done
+# Brave's icons are copied by its %post from /opt; install them if it could not.
+for s in 16 24 32 48 64 128 256; do
+    src="/usr/lib/opt/brave.com/brave/product_logo_$s.png"
+    dst="/usr/share/icons/hicolor/${s}x${s}/apps/brave-browser.png"
+    [ -f "$src" ] && [ ! -e "$dst" ] && install -Dm644 "$src" "$dst" || :
+done
+command -v brave-browser >/dev/null || { echo "ERROR: brave-browser is not in the PATH" >&2; exit 1; }
+[ -x "$(readlink -f "$(command -v brave-browser)")" ] || { echo "ERROR: brave-browser points nowhere" >&2; exit 1; }
+[ -f /usr/share/applications/brave-browser.desktop ] || { echo "ERROR: no Brave menu entry" >&2; exit 1; }
+rpm -q brave-browser firefox
+
+# Default browser: Brave; Firefox stays in the menu (System Settings > Default
+# applications changes it).
+python3 - <<'PY'
+import configparser, pathlib
+p = pathlib.Path("/etc/xdg/mimeapps.list")
+c = configparser.ConfigParser(interpolation=None, strict=False, delimiters=("=",))
+c.optionxform = str
+if p.exists():
+    c.read(p, encoding="utf-8")
+for s in ("Default Applications", "Added Associations"):
+    if not c.has_section(s):
+        c.add_section(s)
+for t in ("x-scheme-handler/http", "x-scheme-handler/https", "text/html", "application/xhtml+xml"):
+    c["Default Applications"][t] = "brave-browser.desktop;org.mozilla.firefox.desktop;firefox.desktop;"
+with p.open("w", encoding="utf-8") as f:
+    c.write(f, space_around_delimiters=False)
+PY
+cat /etc/xdg/mimeapps.list
 
 dnf5 clean all
 echo "==> external apps installed"

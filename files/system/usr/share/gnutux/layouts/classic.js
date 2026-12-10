@@ -9,10 +9,22 @@ var LAUNCHERS = ["preferred://browser", "preferred://filemanager", "applications
 if (typeof applicationExists === "function" && applicationExists("liveinst")) {
     LAUNCHERS.unshift("applications:liveinst.desktop")
 }
-function menu(panel, plugin) {  // application menu with the GNUTUX logo
-    var w = panel.addWidget(plugin || "org.kde.plasma.kickoff")
+// Application menu with the GNUTUX logo; each layout has the one that suits it:
+//   "list"   Kickoff, programs in a list      "grid"     Kickoff, programs as icons
+//   "cascade" classic menu with submenus      "fullscreen" Application Dashboard
+// Categories open when the pointer passes over them, without a click (the last
+// two do so by themselves).
+function menu(panel, kind) {
+    var plugins = {cascade: "org.kde.plasma.kicker", fullscreen: "org.kde.plasma.kickerdash"}
+    var w = panel.addWidget(plugins[kind] || "org.kde.plasma.kickoff")
     w.currentConfigGroup = ["General"]
     w.writeConfig("icon", "gnutux-os")
+    if (kind === "cascade") {
+        w.writeConfig("showIconsRootLevel", true)
+    } else if (kind !== "fullscreen") {
+        w.writeConfig("switchCategoryOnHover", true)
+        w.writeConfig("applicationsDisplay", kind === "grid" ? 0 : 1)  // 0 grid, 1 list
+    }
     return w
 }
 function tasks(panel, plugin, fill, grouping) {  // task manager with the pinned apps
@@ -41,7 +53,7 @@ function bar(location, units, floating) {
 }
 
 var p = bar("bottom", 2.4, false)
-menu(p)
+menu(p, "cascade")
 tasks(p, "org.kde.plasma.taskmanager", true, 0)
 p.addWidget("org.kde.plasma.marginsseparator")
 p.addWidget("org.kde.plasma.systemtray")

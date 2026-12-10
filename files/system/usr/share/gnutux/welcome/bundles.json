@@ -17,7 +17,7 @@
       "fr": "environ 2 Go"
     },
     "apps": [
-      "LibreOffice",
+      "ONLYOFFICE",
       "VLC",
       "Okular",
       "Gwenview",
@@ -27,7 +27,7 @@
       "BoxBuddy"
     ],
     "flatpaks": [
-      "org.libreoffice.LibreOffice",
+      "org.onlyoffice.desktopeditors",
       "org.videolan.VLC",
       "org.kde.okular",
       "org.kde.gwenview",
@@ -226,6 +226,7 @@
     "apps": [
       "KDE Plasma",
       "GT-STACER",
+      "Brave",
       "Firefox",
       "Discover"
     ],
@@ -249,7 +250,7 @@
       "GT-MISHKATKIDS",
       "GT-IpNet",
       "GT-MARKDAWIN",
-      "LibreOffice",
+      "ONLYOFFICE",
       "VLC",
       "Waydroid",
       "F-Droid",
