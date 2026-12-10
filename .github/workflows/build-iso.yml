@@ -15,6 +15,10 @@ on:
         description: "Image tag to package"
         required: true
         default: latest
+      publish:
+        description: "Upload to SourceForge at once (replaces a published ISO of the same release). Leave off, test the ISO, then run publish-iso-sourceforge"
+        type: boolean
+        default: false
 
 jobs:
   iso:
@@ -101,13 +105,13 @@ jobs:
           path: output/
           retention-days: 7
 
-      # Publish on SourceForge (files area) when configured:
+      # Publish on SourceForge (files area) only when asked to, and configured:
       #   repository variables SF_USER (SourceForge user) and SF_PROJECT (project
       #   name), and the secret SF_SSH_KEY (private key whose public half is added
       #   in SourceForge > Account Settings > SSH Settings).
       # Files land in /<edition image>/<version>/ of the project's Files page.
       - name: Publish on SourceForge
-        if: ${{ vars.SF_USER != '' && vars.SF_PROJECT != '' }}
+        if: ${{ inputs.publish && vars.SF_USER != '' && vars.SF_PROJECT != '' }}
         env:
           SF_SSH_KEY: ${{ secrets.SF_SSH_KEY }}
           SF_USER: ${{ vars.SF_USER }}
