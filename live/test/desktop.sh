@@ -39,8 +39,9 @@ for l in modern classic twin dock centered unity topbar; do
     snap "$l"
     bus org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell activateLauncherMenu; sleep 5
     snap "$l-menu"
-    read -r a b < <(sed -n "s/^$l //p" /run/gtest/hover.txt)
-    if [ -n "$b" ]; then mouse $a; mouse $b; sleep 2; snap "$l-hover"; fi
+    # two categories, per thousand of the screen (Arabic, 1280x800): the second must open without a click
+    read -r x1 y1 x2 y2 < <(sed -n "s/^$l //p" /run/gtest/hover.txt)
+    if [ -n "$y2" ]; then mouse $x1 $y1; mouse $x2 $y2; sleep 2; snap "$l-hover"; fi
     bus org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell activateLauncherMenu; sleep 3
     if [ "$l" = dock ]; then  # it must hide under a window, and come back
         run dolphin; sleep 10; pgrep -u $U dolphin >/dev/null || bad "no window to cover the dock"
@@ -60,6 +61,8 @@ for b in brave-browser firefox; do
     run $b --new-window about:blank; sleep 25; snap "$b"
     pkill -u $U -f "${b%-browser}" || bad "$b was not running"; sleep 4
 done
+echo "--- firefox language"; ls /usr/lib64/firefox/langpacks | grep -E "ar@|fr@" ; grep -rhs "intl.locale" /usr/lib64/firefox/defaults /usr/lib64/firefox/browser/defaults /etc/firefox; ls -R /etc/firefox 2>/dev/null | head; cat /etc/firefox/policies/policies.json 2>/dev/null
+run firefox --new-window about:support; sleep 20; snap firefox-second-start; pkill -u $U -f firefox; sleep 4
 echo "--- hardware check"; journalctl -b _UID=$(id -u $U) -o cat --no-pager | grep -i "hwcheck\|grub-boot\|bootflag" | head; ask systemctl --user show gnutux-hwcheck.service -p Result -p ExecMainStatus -p TimeoutStartUSec
 [ "$(ask systemctl --user show gnutux-hwcheck.service -P Result)" = success ] || bad "the hardware check did not run"
 echo "--- restart button"  # the updater's own code: Plasma's prompt must appear
