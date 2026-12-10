@@ -89,10 +89,6 @@ class Marionette:
         raise TimeoutError(f"{what}: {css} did not appear in {timeout} s")
 
 
-def uid():
-    return sh("id -u liveuser")
-
-
 def wrap_firefox():
     """The installer's Firefox, with its remote control on."""
     if not os.path.exists("/usr/bin/firefox.real"):
@@ -102,41 +98,65 @@ def wrap_firefox():
         os.chmod("/usr/bin/firefox", 0o755)
 
 
-def enter_firefox_network(timeout=600):
-    """Wait for the installer's Firefox; join its network namespace if it has its own."""
-    end = time.time() + timeout
-    while time.time() < end:
-        for p in glob.glob("/proc/[0-9]*/cmdline"):
-            try:
-                args = open(p, "rb").read().split(b"\0")
-            except OSError:
-                continue
-            if b"--marionette" in args and b"firefox" in args[0] and b"-contentproc" not in args:
-                pid = int(p.split("/")[2])
-                try:
-                    if os.readlink(f"/proc/{pid}/ns/net") != os.readlink("/proc/self/ns/net"):
-                        fd = os.open(f"/proc/{pid}/ns/net", os.O_RDONLY)
-                        os.setns(fd, os.CLONE_NEWNET)
-                    socket.create_connection(("127.0.0.1", 2828), timeout=2).close()
-                    return pid
-                except OSError:
-                    pass
-        time.sleep(2)
-    raise TimeoutError("the installer window never opened")
-
-
-def wait_installer_window():
-    end = time.time() + 600
-    while time.time() < end:
+def installer_firefox(remote):
+    """(pid, address) of the installer's Firefox; remote: the one with remote control."""
+    for p in glob.glob("/proc/[0-9]*/cmdline"):
         try:
-            m = Marionette()
-            if "anaconda-webui" in (m.cmd("WebDriver:GetCurrentURL").get("value") or ""):
+            args = [a.decode("utf-8", "replace") for a in open(p, "rb").read().split(b"\0") if a]
+        except OSError:
+            continue
+        if args and "firefox" in args[0] and "-contentproc" not in args and "anaconda-webui" in args[-1] \
+                and ("--marionette" in args) == remote:
+            return int(p.split("/")[2]), args[-1]
+    return None
+
+
+def start_installer():
+    """As the icon does: in the user's session (Plasma starts its apps there too)."""
+    subprocess.Popen(["systemd-run", "--machine=liveuser@.host", "--user", "--collect", "--unit=gtest-installer",
+                      "/usr/libexec/gnutux-liveinst"], stdout=open("/tmp/liveinst.log", "a"), stderr=subprocess.STDOUT)
+
+
+def look_then_close():
+    """The installer untouched, as the user gets it; then closed, to start it again with remote control."""
+    end = time.time() + 400
+    while not (found := installer_firefox(False)):
+        if time.time() > end:
+            raise TimeoutError("the installer window never opened by itself")
+        time.sleep(2)
+    say("installer window opened:", found[1])
+    time.sleep(60)
+    snap("installer-as-the-user-sees-it")
+    os.kill(found[0], 15)
+    end = time.time() + 90
+    while sh("pgrep -f '(^|/)(anaconda|webui-desktop)( |$)'"):
+        if time.time() > end:
+            say("still running after the window was closed:", sh("pgrep -af '(^|/)(anaconda|webui-desktop)( |$)'"))
+            raise TimeoutError("the installer did not end when its window was closed")
+        time.sleep(2)
+    say("installer closed")
+
+
+def wait_installer_window(timeout=600):
+    """Connect to the installer's Firefox (in its own network namespace if it has
+    one). With remote control on, Firefox does not load the address it is
+    started with, so it is opened from here."""
+    end, why = time.time() + timeout, "its window never opened"
+    while time.time() < end:
+        found = installer_firefox(True)
+        if found:
+            try:
+                if os.readlink(f"/proc/{found[0]}/ns/net") != os.readlink("/proc/self/ns/net"):
+                    fd = os.open(f"/proc/{found[0]}/ns/net", os.O_RDONLY)
+                    os.setns(fd, os.CLONE_NEWNET)
+                m = Marionette()
+                m.cmd("WebDriver:Navigate", {"url": found[1]})
+                say("address:", m.cmd("WebDriver:GetCurrentURL").get("value"))
                 return m
-            m.s.close()
-        except (OSError, RuntimeError, ValueError):
-            pass
+            except (OSError, RuntimeError, ValueError) as ex:
+                why = f"{type(ex).__name__}: {ex}"
         time.sleep(3)
-    raise TimeoutError("the installer page did not load")
+    raise TimeoutError("the installer could not be reached: " + why)
 
 
 SNAP = 0
@@ -160,7 +180,6 @@ def run():
     say("cmdline:", open("/proc/cmdline").read().strip())
     say("firmware:", "UEFI" if os.path.isdir("/sys/firmware/efi") else "BIOS")
     say("splash:", sh("journalctl -b -o cat --no-pager | grep -iE 'plymouth|simpledrm|bochs|i915|fb0' | head -12"))
-    wrap_firefox()
     end = time.time() + 400
     while time.time() < end and not sh("pgrep -u liveuser plasmashell"):
         time.sleep(2)
@@ -170,14 +189,11 @@ def run():
         "|", sh("rpm -q brave-browser firefox anaconda-webui anaconda-live | tr '\\n' ' '"))
     time.sleep(15)
     snap("desktop")
-    if "gnutux.install=1" not in open("/proc/cmdline").read():
-        u = uid()
-        env = sh("tr '\\0' '\\n' < /proc/$(pgrep -u liveuser plasmashell | head -1)/environ | "
-                 "grep -E '^(WAYLAND_DISPLAY|DISPLAY|XDG_|DBUS_|XAUTHORITY|LANG|PATH|HOME)'").split("\n")
-        subprocess.Popen(["runuser", "-u", "liveuser", "--", "env", *env, f"XDG_RUNTIME_DIR=/run/user/{u}",
-                          "/usr/libexec/gnutux-liveinst"], stdout=open("/tmp/liveinst.log", "w"), stderr=subprocess.STDOUT)
+    if "gnutux.install=1" in open("/proc/cmdline").read():  # "Install GNUTUX OS": it opens by itself
+        look_then_close()
+    wrap_firefox()
     t0 = time.time()
-    enter_firefox_network()
+    start_installer()
     m = wait_installer_window()
     m.wait("first page", "#installation-next-btn", 300)
     say(f"installer ready after {int(time.time() - t0)} s")
@@ -255,6 +271,9 @@ try:
     say("GNUTUX-INSTALL-OK")
 except Exception as ex:  # noqa: BLE001 - reported to the workflow
     say("GNUTUX-INSTALL-FAILED", type(ex).__name__, ex)
+    snap("at-the-failure")
+    say("--- processes\n" + sh("ps -eo user,pid,args | grep -iE 'anaconda|webui|firefox|liveinst|cockpit' | grep -v contentproc | cut -c1-220"))
+    say("--- journal\n" + sh("journalctl -b -o short-monotonic --no-pager | grep -iE 'anaconda|webui|cockpit|firefox|polkit|liveinst|gtest' | tail -40 | cut -c1-260"))
 for f in ("/tmp/anaconda.log", "/tmp/storage.log", "/tmp/gnutux-signed-origin.log", "/tmp/gnutux-flatpaks.log", "/tmp/liveinst.log"):
     say(f"--- {f}\n" + sh(f"tail -n 25 {f} 2>/dev/null | cut -c1-300"))
 say("GNUTUX-INSTALL-END")
