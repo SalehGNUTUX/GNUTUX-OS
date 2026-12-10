@@ -16,7 +16,7 @@ import subprocess
 import sys
 import time
 
-LOCALE = "ar_MA.UTF-8"
+LOCALE = "ar_MA"
 USER, PASSWORD = "tester", "Gnutux-12-2026"
 START = time.time()
 OUT = open("/dev/ttyS0", "w", buffering=1)
@@ -216,6 +216,9 @@ def run():
             opt = m.js("const o=[...document.querySelectorAll('[id*=language-option]')].find(e=>e.id.endsWith(arguments[0]));"
                        "if(o){const b=o.querySelector('button')||o; b.click(); return o.id} return ''", LOCALE)
             say("language option:", opt)
+            if not opt:
+                say("Arabic options:", m.js("return [...document.querySelectorAll('[id*=language-option]')].map(e=>e.id).filter(i=>i.includes('-ar')).join(' ')"))
+                raise RuntimeError("the installer does not offer Arabic (Morocco)")
             time.sleep(8)
             say("keyboards offered:", m.js("const e=document.querySelector('[id$=selected-keyboards]');return e?e.innerText:''"),
                 "|", sh("localectl status").replace("\n", " "))
@@ -232,6 +235,9 @@ def run():
         if page.endswith("accounts") and tried == 0:
             p = "anaconda-screen-accounts-create-account"
             m.type(f"#{p}-full-name", "مجرّب GNUTUX")
+            # leaving the full name, the installer proposes a user name; type ours after that
+            m.click(f"#{p}-user-name")
+            time.sleep(5)
             m.type(f"#{p}-user-name", USER)
             m.type(f"#{p}-password-field", PASSWORD)
             m.type(f"#{p}-password-confirm-field", PASSWORD)
