@@ -1,7 +1,13 @@
 [Unit]
 Description=GNUTUX OS: the first-time setup changes the system language
 ConditionPathExists=!/etc/plasma-setup-done
+# Without the default dependencies: they put every path unit before basic.target,
+# and the service below starts after it. systemd then dropped one of the two, so
+# the country was kept at some starts only.
+DefaultDependencies=no
 After=gnutux-setup-locale.service
+Before=plasma-setup.service shutdown.target
+Conflicts=shutdown.target
 
 [Path]
 PathChanged=/etc/locale.conf

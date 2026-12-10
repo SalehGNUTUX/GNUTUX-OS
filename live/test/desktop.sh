@@ -16,6 +16,8 @@ bus() { ask busctl --user call "$@" || bad "call $*"; }
 for i in $(seq 1 150); do systemd-analyze >/dev/null 2>&1 && break; sleep 2; done
 echo "GNUTUX-DESKTOP-BEGIN"
 echo "system language before: $(cat /etc/locale.conf | tr '\n' ' ')"
+grep -q '^LANG="\?ar_MA' /etc/locale.conf || bad "the country chosen in the installer (Morocco) was not kept"
+journalctl -b -o cat --no-pager | grep -i "ordering cycle\|deleted to break" && bad "units that wait for each other"
 touch /etc/plasma-setup-done
 mkdir -p /etc/plasmalogin.conf.d
 printf '[Autologin]\nUser=%s\nSession=plasma\nRelogin=true\n' $U | tee /etc/plasmalogin.conf.d/99-gtest.conf > /etc/plasmalogin.conf
