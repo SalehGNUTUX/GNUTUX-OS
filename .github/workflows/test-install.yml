@@ -1,0 +1,83 @@
+name: test-install
+# A real installation in a virtual machine, from the real ISO and through the
+# installer's own window (live/test/drive.py presses its buttons), then the
+# first boot of the installed disk (live/test/report.sh), with legacy BIOS and
+# with UEFI. The ISO and the installed system are not modified: the test unit is
+# handed to systemd as a firmware credential. Screenshots are in the artifacts.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run ID of the build-gnutux-os-iso run that built the ISO"
+        required: true
+      artifact:
+        description: "Artifact name (gnutux-os-lite-iso, gnutux-os-iso, gnutux-os-pro-iso)"
+        required: true
+        default: gnutux-os-lite-iso
+      firmware:
+        description: "Firmware"
+        type: choice
+        default: both
+        options: [both, bios, uefi]
+
+jobs:
+  install:
+    name: ${{ matrix.firmware }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        firmware: ${{ fromJSON(inputs.firmware == 'both' && '["bios","uefi"]' || format('["{0}"]', inputs.firmware)) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          sudo docker image prune --all --force >/dev/null || true
+          df -h /
+
+      - uses: actions/checkout@v4
+
+      - name: KVM and QEMU
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -q && sudo apt-get install -yq qemu-system-x86 qemu-utils ovmf genisoimage
+          ls -l /dev/kvm
+
+      - name: The ISO
+        run: |
+          mkdir iso && gh run download "${{ inputs.run_id }}" --name "${{ inputs.artifact }}" --dir iso
+          (cd iso && sha256sum -c ./*.sha256)
+
+      - name: Install
+        run: |
+          genisoimage -quiet -V GTEST -r -o gtest.iso live/test
+          qemu-img create -q -f qcow2 disk.qcow2 60G
+          cp /usr/share/OVMF/OVMF_VARS_4M.fd vars.fd
+          # BIOS: through "Install GNUTUX OS"; UEFI: "Try GNUTUX OS", then the installer
+          entry=0; [ "${{ matrix.firmware }}" = bios ] && entry=1
+          python3 live/test/host.py install 5400 "${{ matrix.firmware }}" "$(ls iso/*.iso)" $entry
+          grep -q GNUTUX-INSTALL-OK serial-install.log
+
+      - name: Boot the installed system
+        run: |
+          rm -rf iso
+          python3 live/test/host.py boot 900 "${{ matrix.firmware }}"
+          ls -lh disk.qcow2
+          { echo "## Installed system (${{ matrix.firmware }})"; echo '```'
+            sed -n '/GNUTUX-INSTALLED-BEGIN/,/GNUTUX-INSTALLED-END/p' serial-boot.log | tr -d '\r'; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          grep -q GNUTUX-INSTALLED-END serial-boot.log
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: install-test-${{ matrix.firmware }}
+          path: |
+            serial-*.log
+            shots/

@@ -145,6 +145,16 @@ for PO in /usr/share/cockpit/anaconda-webui/po.ar*.js.gz; do
     mv "$PO.new" "$PO"
     echo "==> $(basename "$PO"): $(zcat "$PO" | grep -c 'تضبيط' || :) left"
 done
+# Space the installer asks for: Anaconda counts 500 MB for every OSTree system,
+# whatever its size, so a too small disk or free space was accepted and the
+# installation failed halfway. Real need: the system, the preinstalled Flatpaks,
+# 10% for the file system, and 4 GB so the first update fits next to the system.
+image_bytes="$(podman image inspect --format '{{.Size}}' "${IMAGE_REF}:${IMAGE_TAG}")"
+flatpak_bytes="$(du -sb /var/lib/flatpak 2>/dev/null | cut -f1)"
+need_gib=$(( (image_bytes + ${flatpak_bytes:-0}) * 110 / 100 / 1073741824 + 5 ))
+OSTREE_SRC="$(echo /usr/lib*/python3*/site-packages/pyanaconda/modules/payloads/source/rpm_ostree/rpm_ostree.py)"
+sed -i "s/Size(\"500 MB\")/Size(\"${need_gib} GiB\")/" "$OSTREE_SRC"
+grep -n "Size(\"${need_gib} GiB\")" "$OSTREE_SRC" || { echo "ERROR: the installer's required space was not patched" >&2; exit 1; }
 # Installer look: GNUTUX gold and logo instead of Fedora's blue. Cockpit serves
 # branding.css and logo.png from the first of branding/<ID>-<VERSION_ID>,
 # branding/<ID>, branding/default holding them, so every Fedora folder gets both.
