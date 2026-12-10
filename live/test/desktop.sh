@@ -7,8 +7,11 @@ exec > /dev/ttyS0 2>&1
 U=tester
 snap() { N=$((N + 1)); printf 'GNUTUX-SNAP %02d-%s\n' "$N" "$1"; sleep 4; }
 mouse() { echo "GNUTUX-MOUSE $*"; sleep 2; }
-run() { systemd-run --quiet --machine=$U@.host --user --collect "$@"; }          # in the user's session
-ask() { systemd-run --quiet --machine=$U@.host --user --collect --pipe --wait "$@" 2>&1; }
+# Commands run as the user, with the environment of their desktop
+ask() { runuser -u $U -- env "${SESSION[@]}" timeout 60 "$@" 2>&1; }
+run() { runuser -u $U -- env "${SESSION[@]}" setsid "$@" >/dev/null 2>&1 & }
+bad() { FAILED=$((FAILED + 1)); echo "GNUTUX-DESKTOP-BAD $*"; }
+FAILED=0
 for i in $(seq 1 150); do systemd-analyze >/dev/null 2>&1 && break; sleep 2; done
 echo "GNUTUX-DESKTOP-BEGIN"
 echo "system language before: $(cat /etc/locale.conf | tr '\n' ' ')"
@@ -20,11 +23,17 @@ systemctl restart display-manager.service
 for i in $(seq 1 90); do pgrep -u $U plasmashell >/dev/null && break; sleep 2; done
 pgrep -u $U plasmashell >/dev/null || { echo "GNUTUX-DESKTOP-FAILED no desktop"; journalctl -b -u display-manager --no-pager | tail -20; snap failed; echo GNUTUX-DESKTOP-END; exit; }
 sleep 40
+mapfile -d '' -t SESSION < <(grep -zE '^(WAYLAND_DISPLAY|DISPLAY|XAUTHORITY|XDG_|DBUS_|KDE_|QT_|LANG|LC_|PATH=|HOME=)' /proc/$(pgrep -u $U plasmashell | head -1)/environ)
+ask kwriteconfig6 --file kscreenlockerrc --group Daemon --key Autolock false
+ask qdbus6 org.freedesktop.ScreenSaver /ScreenSaver org.kde.screensaver.configure
 tr '\0' '\n' < /proc/$(pgrep -u $U plasmashell | head -1)/environ | grep -E '^(LANG|LANGUAGE|LC_)'
 snap desktop
 pkill -u $U -f gnutux-welcome; sleep 3
 for l in modern classic twin dock centered unity topbar; do
     ask plasma-apply-lookandfeel --apply org.gnutux.$l.desktop --resetLayout | tail -2; sleep 14
+    now="$(ask kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage)"
+    [ "$now" = "org.gnutux.$l.desktop" ] || bad "layout $l was not applied (now: $now)"
+    grep -hE '^(plugin|switchCategoryOnHover|applicationsDisplay|panelVisibility)=' /home/$U/.config/plasma-org.kde.plasma.desktop-appletsrc /home/$U/.config/plasmashellrc | grep -E 'kick|switch|applicationsD|Visib' | tr '\n' ' '; echo "<- $l"
     mouse 500 300
     snap "$l"
     ask qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.activateLauncherMenu; sleep 5
@@ -33,21 +42,21 @@ for l in modern classic twin dock centered unity topbar; do
     if [ -n "$b" ]; then mouse $a; mouse $b; sleep 2; snap "$l-hover"; fi
     ask qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.activateLauncherMenu; sleep 3
     if [ "$l" = dock ]; then  # it must hide under a window, and come back
-        run --unit=gtest-win dolphin; sleep 10
+        run dolphin; sleep 10; pgrep -u $U dolphin >/dev/null || bad "no window to cover the dock"
         ask qdbus6 org.kde.kglobalaccel /component/kwin org.kde.kglobalaccel.Component.invokeShortcut "Window Maximize"; sleep 4
         snap dock-maximized-window
         ask qdbus6 org.kde.kglobalaccel /component/kwin org.kde.kglobalaccel.Component.invokeShortcut "Window Minimize"; sleep 4
         snap dock-window-gone
-        systemctl --machine=$U@.host --user stop gtest-win
+        pkill -u $U dolphin; sleep 3
     fi
 done
 ask plasma-apply-lookandfeel --apply org.gnutux.modern.desktop --resetLayout | tail -2; sleep 10
-run --unit=gtest-store gnutux-store; sleep 30; snap store; systemctl --machine=$U@.host --user stop gtest-store
-run --unit=gtest-updater gnutux-updater; sleep 45; snap updater; systemctl --machine=$U@.host --user stop gtest-updater
+run gnutux-store; sleep 30; snap store; pkill -u $U -f bin/gnutux-store || bad "the store was not running"
+run gnutux-updater; sleep 45; snap updater; pkill -u $U -f bin/gnutux-updater || bad "the updater was not running"
 ask gnutux-updater --check
 echo "--- update parts already here: $(ostree refs --list ostree/container/blob | wc -l)"; ostree refs --list ostree/container/blob | head -2
 echo "--- crashes"; coredumpctl --no-legend list 2>/dev/null | tail -5
 echo "--- the desktop's errors"; journalctl -b _UID=$(id -u $U) -p err -o cat --no-pager | sort | uniq -c | sort -rn | head -15 | cut -c1-200
-echo "GNUTUX-DESKTOP-OK"
+[ "$FAILED" = 0 ] && echo "GNUTUX-DESKTOP-OK"
 echo "GNUTUX-DESKTOP-END"
 systemctl poweroff
