@@ -156,8 +156,9 @@ done
 # installation failed halfway. Real need: the system, the preinstalled Flatpaks,
 # 10% for the file system, and 4 GB so the first update fits next to the system.
 image_bytes="$(podman image inspect --format '{{.Size}}' "${IMAGE_REF}:${IMAGE_TAG}")"
-flatpak_bytes="$(du -sb /var/lib/flatpak 2>/dev/null | cut -f1)"
-need_gib=$(( (image_bytes + ${flatpak_bytes:-0}) * 110 / 100 / 1073741824 + 5 ))
+flatpak_bytes=0  # Lite has no preinstalled Flatpaks
+[ ! -d /var/lib/flatpak ] || flatpak_bytes="$(du -sb /var/lib/flatpak | cut -f1)"
+need_gib=$(( (image_bytes + flatpak_bytes) * 110 / 100 / 1073741824 + 5 ))
 OSTREE_SRC="$(echo /usr/lib*/python3*/site-packages/pyanaconda/modules/payloads/source/rpm_ostree/rpm_ostree.py)"
 sed -i "s/Size(\"500 MB\")/Size(\"${need_gib} GiB\")/" "$OSTREE_SRC"
 grep -n "Size(\"${need_gib} GiB\")" "$OSTREE_SRC" || { echo "ERROR: the installer's required space was not patched" >&2; exit 1; }
