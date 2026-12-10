@@ -41,7 +41,7 @@ for l in modern classic twin dock centered unity topbar; do
     snap "$l-menu"
     # two categories, per thousand of the screen (Arabic, 1280x800): the second must open without a click
     read -r x1 y1 x2 y2 < <(sed -n "s/^$l //p" /run/gtest/hover.txt)
-    if [ -n "$y2" ]; then mouse $x1 $y1; mouse $x2 $y2; sleep 2; snap "$l-hover"; fi
+    if [ -n "$y2" ]; then mouse $x1 $y1; mouse $x2 $((y2 - 8)); mouse $((x2 + 4)) $y2; sleep 2; snap "$l-hover"; fi
     bus org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell activateLauncherMenu; sleep 3
     if [ "$l" = dock ]; then  # it must hide under a window, and come back
         run dolphin; sleep 10; pgrep -u $U dolphin >/dev/null || bad "no window to cover the dock"
