@@ -235,18 +235,26 @@ def run_job(argv, on_line=None):
 
 
 class Progress:
-    """Turns rpm-ostree's lines into a fraction: 'layers needed: 12 (310 MB)',
-    then one 'Fetching ...' line for each."""
+    """Where the download is, from rpm-ostree's lines: 'ostree chunk layers
+    needed: 12 (310 MB)', then '[3/12] Fetching ostree chunk sha256:... (30 MB)'
+    for each (older versions without the counter)."""
 
     def __init__(self):
-        self.total, self.done = 0, 0
+        self.total, self.seen = 0, set()
 
     def line(self, text):
-        for n in re.findall(r"(?:chunk |custom )?layers needed: (\d+)", text):
-            self.total += int(n)
-        if re.search(r"Fetch(ing|ed) (ostree chunk|layer|custom layer)", text):
-            self.done = min(self.done + 1, self.total or self.done + 1)
-        return (self.done, self.total) if self.total else None
+        """(part being downloaded, number of parts), or None when not known."""
+        m = re.search(r"layers needed: (\d+)", text)
+        if m:
+            self.total += int(m.group(1))
+        part = re.search(r"Fetching (?:ostree chunk|layer) (\S+)", text)
+        if part:
+            self.seen.add(part.group(1))
+            m = re.match(r"\[(\d+)/(\d+)\]", text)
+            if m:
+                self.total = int(m.group(2))
+                return int(m.group(1)), self.total
+        return (min(len(self.seen), self.total), self.total) if self.seen and self.total else None
 
 
 def update_argv():
@@ -523,7 +531,7 @@ class Updater(Adw.Application):
         def pulse():
             if done[0]:
                 return False
-            if not prog.total:
+            if not prog.seen:
                 self.bar.pulse()
             return True
         GLib.timeout_add(120, pulse)
@@ -536,7 +544,7 @@ class Updater(Adw.Application):
 
     def step(self, at):
         if at:
-            self.bar.set_fraction(min(1.0, at[0] / at[1]))
+            self.bar.set_fraction(max(0.0, min(1.0, (at[0] - 0.5) / at[1])))
             self.l_size.set_label(tr("parts", i=at[0], n=at[1]))
         return False
 
