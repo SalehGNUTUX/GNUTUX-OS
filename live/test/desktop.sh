@@ -12,6 +12,7 @@ ask() { runuser -u $U -- env "${SESSION[@]}" timeout 60 "$@" 2>&1; }
 run() { runuser -u $U -- env "${SESSION[@]}" setsid "$@" >/dev/null 2>&1 & }
 bad() { FAILED=$((FAILED + 1)); echo "GNUTUX-DESKTOP-BAD $*"; }
 FAILED=0
+bus() { ask busctl --user call "$@" || bad "call $*"; }
 for i in $(seq 1 150); do systemd-analyze >/dev/null 2>&1 && break; sleep 2; done
 echo "GNUTUX-DESKTOP-BEGIN"
 echo "system language before: $(cat /etc/locale.conf | tr '\n' ' ')"
@@ -25,7 +26,7 @@ pgrep -u $U plasmashell >/dev/null || { echo "GNUTUX-DESKTOP-FAILED no desktop";
 sleep 40
 mapfile -d '' -t SESSION < <(grep -zE '^(WAYLAND_DISPLAY|DISPLAY|XAUTHORITY|XDG_|DBUS_|KDE_|QT_|LANG|LC_|PATH=|HOME=)' /proc/$(pgrep -u $U plasmashell | head -1)/environ)
 ask kwriteconfig6 --file kscreenlockerrc --group Daemon --key Autolock false
-ask qdbus6 org.freedesktop.ScreenSaver /ScreenSaver org.kde.screensaver.configure
+bus org.freedesktop.ScreenSaver /ScreenSaver org.kde.screensaver configure
 tr '\0' '\n' < /proc/$(pgrep -u $U plasmashell | head -1)/environ | grep -E '^(LANG|LANGUAGE|LC_)'
 snap desktop
 pkill -u $U -f gnutux-welcome; sleep 3
@@ -36,16 +37,16 @@ for l in modern classic twin dock centered unity topbar; do
     grep -hE '^(plugin|switchCategoryOnHover|applicationsDisplay|panelVisibility)=' /home/$U/.config/plasma-org.kde.plasma.desktop-appletsrc /home/$U/.config/plasmashellrc | grep -E 'kick|switch|applicationsD|Visib' | tr '\n' ' '; echo "<- $l"
     mouse 500 300
     snap "$l"
-    ask qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.activateLauncherMenu; sleep 5
+    bus org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell activateLauncherMenu; sleep 5
     snap "$l-menu"
     read -r a b < <(sed -n "s/^$l //p" /run/gtest/hover.txt)
     if [ -n "$b" ]; then mouse $a; mouse $b; sleep 2; snap "$l-hover"; fi
-    ask qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.activateLauncherMenu; sleep 3
+    bus org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell activateLauncherMenu; sleep 3
     if [ "$l" = dock ]; then  # it must hide under a window, and come back
         run dolphin; sleep 10; pgrep -u $U dolphin >/dev/null || bad "no window to cover the dock"
-        ask qdbus6 org.kde.kglobalaccel /component/kwin org.kde.kglobalaccel.Component.invokeShortcut "Window Maximize"; sleep 4
+        bus org.kde.kglobalaccel /component/kwin org.kde.kglobalaccel.Component invokeShortcut s "Window Maximize"; sleep 4
         snap dock-maximized-window
-        ask qdbus6 org.kde.kglobalaccel /component/kwin org.kde.kglobalaccel.Component.invokeShortcut "Window Minimize"; sleep 4
+        bus org.kde.kglobalaccel /component/kwin org.kde.kglobalaccel.Component invokeShortcut s "Window Minimize"; sleep 4
         snap dock-window-gone
         pkill -u $U dolphin; sleep 3
     fi
@@ -55,6 +56,14 @@ run gnutux-store; sleep 30; snap store; pkill -u $U -f bin/gnutux-store || bad "
 run gnutux-updater; sleep 45; snap updater; pkill -u $U -f bin/gnutux-updater || bad "the updater was not running"
 ask gnutux-updater --check
 echo "--- update parts already here: $(ostree refs --list ostree/container/blob | wc -l)"; ostree refs --list ostree/container/blob | head -2
+for b in brave-browser firefox; do
+    run $b --new-window about:blank; sleep 25; snap "$b"
+    pkill -u $U -f "${b%-browser}" || bad "$b was not running"; sleep 4
+done
+echo "--- hardware check"; journalctl -b _UID=$(id -u $U) -o cat --no-pager | grep -i "hwcheck\|grub-boot\|bootflag" | head; ask systemctl --user show gnutux-hwcheck.service -p Result -p ExecMainStatus -p TimeoutStartUSec
+[ "$(ask systemctl --user show gnutux-hwcheck.service -P Result)" = success ] || bad "the hardware check did not run"
+echo "--- restart button"  # the updater's own code: Plasma's prompt must appear
+run python3 -c "import runpy; runpy.run_path('/usr/bin/gnutux-updater', run_name='test')['Updater'].restart()"; sleep 6; snap restart-prompt
 echo "--- crashes"; coredumpctl --no-legend list 2>/dev/null | tail -5
 echo "--- the desktop's errors"; journalctl -b _UID=$(id -u $U) -p err -o cat --no-pager | sort | uniq -c | sort -rn | head -15 | cut -c1-200
 [ "$FAILED" = 0 ] && echo "GNUTUX-DESKTOP-OK"

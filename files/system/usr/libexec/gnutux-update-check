@@ -122,7 +122,8 @@ def notify(info):
     choice = out.stdout.strip()
     if choice == "restart":
         # Plasma's own restart prompt (lets the user save work), else a plain restart
-        if subprocess.run(["qdbus6", "org.kde.LogoutPrompt", "/LogoutPrompt", "promptReboot"]).returncode != 0:
+        if subprocess.run(["busctl", "--user", "call", "org.kde.LogoutPrompt", "/LogoutPrompt",
+                           "org.kde.LogoutPrompt", "promptReboot"]).returncode != 0:
             subprocess.run(["systemctl", "reboot"])
     elif choice == "details":
         subprocess.Popen(["gnutux-updater"], start_new_session=True)

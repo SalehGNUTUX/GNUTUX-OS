@@ -20,6 +20,7 @@ import re
 import subprocess
 import sys
 import threading
+import time
 import urllib.request
 
 LIBEXEC = os.environ.get("GNUTUX_LIBEXEC", "/usr/libexec")
@@ -217,8 +218,26 @@ def news_of(state, tag):
     return (new[:3], True) if new else (mine[:1], False)
 
 
+# The server or the network failed for a moment: what was downloaded is kept, so
+# trying again goes on from there.
+PASSING = re.compile(r"HTTP status: (?:429|5\d\d)|timed? ?out|timeout|connection (?:reset|refused|closed)|"
+                     r"unexpected EOF|temporary failure|error sending request|TLS handshake|"
+                     r"network is unreachable|no such host", re.I)
+WAITS = (10, 30, 60)
+
+
 def run_job(argv, on_line=None):
-    """Run a command, hand over its output line by line; (exit code, last lines)."""
+    """run_once, again after a short wait when the download broke off."""
+    for wait in WAITS:
+        code, last = run_once(argv, on_line)
+        if not code or not PASSING.search(last):
+            return code, last
+        time.sleep(wait)
+    return run_once(argv, on_line)
+
+
+def run_once(argv, on_line=None):
+    """Run a command, hand over its output line by line; (exit code, last line)."""
     try:
         p = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                              errors="replace", env={**os.environ, "LC_ALL": "C.UTF-8"})
@@ -284,7 +303,14 @@ def cli(args):
         if not argv:
             print("gnutux-updater --channel stable|beta", file=sys.stderr)
             return 2
-    code = subprocess.run(argv).returncode
+    for wait in (*WAITS, None):
+        # the progress goes straight to the terminal; errors are read here
+        p = subprocess.run(argv, stderr=subprocess.PIPE, text=True, errors="replace")
+        code = p.returncode
+        sys.stderr.write(p.stderr)
+        if not code or wait is None or not PASSING.search(p.stderr):
+            break
+        time.sleep(wait)
     if code == 0:
         print(tr("back_done" if "--rollback" in args else "done"))
     return code
@@ -589,7 +615,8 @@ class Updater(Adw.Application):
     @staticmethod
     def restart():
         # Plasma's own prompt (it lets the user save work), else a plain restart
-        if subprocess.run(["qdbus6", "org.kde.LogoutPrompt", "/LogoutPrompt", "promptReboot"]).returncode != 0:
+        if subprocess.run(["busctl", "--user", "call", "org.kde.LogoutPrompt", "/LogoutPrompt",
+                           "org.kde.LogoutPrompt", "promptReboot"]).returncode != 0:
             subprocess.run(["systemctl", "reboot"])
 
 
