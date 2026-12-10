@@ -226,6 +226,18 @@ command -v brave-browser >/dev/null || { echo "ERROR: brave-browser is not in th
 [ -f /usr/share/applications/brave-browser.desktop ] || { echo "ERROR: no Brave menu entry" >&2; exit 1; }
 rpm -q brave-browser firefox
 
+# Firefox in the user's language: Fedora's launcher puts the language pack in
+# ~/.config/mozilla/extensions, but Firefox reads ~/.mozilla/extensions only, so
+# a new user got it in English whatever the system language is.
+FFX=/usr/bin/firefox
+if grep -q '^MOZ_EXTENSIONS_PROFILE_DIR="$MOZ_CONFIG_DIR/extensions/' "$FFX"; then
+    sed -i 's|^MOZ_EXTENSIONS_PROFILE_DIR="$MOZ_CONFIG_DIR/extensions/|MOZ_EXTENSIONS_PROFILE_DIR="$HOME/.mozilla/extensions/|' "$FFX"
+    bash -n "$FFX"
+    grep '^MOZ_EXTENSIONS_PROFILE_DIR="$HOME/.mozilla/extensions/{' "$FFX"
+else
+    echo "Firefox's launcher changed: check the place of its language packs"
+fi
+
 # Default browser: Brave; Firefox stays in the menu (System Settings > Default
 # applications changes it).
 python3 - <<'PY'

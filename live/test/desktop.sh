@@ -63,6 +63,8 @@ for b in brave-browser firefox; do
 done
 echo "--- firefox language"; ls /usr/lib64/firefox/langpacks | grep -E "ar@|fr@" ; grep -rhs "intl.locale" /usr/lib64/firefox/defaults /usr/lib64/firefox/browser/defaults /etc/firefox; ls -R /etc/firefox 2>/dev/null | head; cat /etc/firefox/policies/policies.json 2>/dev/null
 run firefox --new-window about:support; sleep 20; snap firefox-second-start; pkill -u $U -f firefox; sleep 4
+ls /home/$U/.mozilla/extensions/*/ 2>/dev/null
+grep -qs "langpack-ar@firefox" /home/$U/.config/mozilla/firefox/*/extensions.json || bad "Firefox did not take the Arabic language"
 echo "--- hardware check"; journalctl -b _UID=$(id -u $U) -o cat --no-pager | grep -i "hwcheck\|grub-boot\|bootflag" | head; ask systemctl --user show gnutux-hwcheck.service -p Result -p ExecMainStatus -p TimeoutStartUSec
 [ "$(ask systemctl --user show gnutux-hwcheck.service -P Result)" = success ] || bad "the hardware check did not run"
 echo "--- restart button"  # the updater's own code: Plasma's prompt must appear
