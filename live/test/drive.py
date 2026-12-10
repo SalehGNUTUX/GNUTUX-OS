@@ -278,6 +278,12 @@ try:
 except Exception as ex:  # noqa: BLE001 - reported to the workflow
     say("GNUTUX-INSTALL-FAILED", type(ex).__name__, ex)
     snap("at-the-failure")
+    say("--- program.log\n" + sh("grep -vE 'udevadm|lsblk' /tmp/program.log | tail -40 | cut -c1-300"))
+    if os.path.isdir("/mnt/sysroot/usr"):
+        say("--- the target's /var\n" + sh("namei -om /mnt/sysroot/var/home; findmnt -R /mnt/sysroot | cut -c1-150; ls -lanZ /mnt/sysroot/var"))
+        say("--- tmpfiles rules under /var/home\n" + sh("grep -rnE '^[^#]*[[:space:]]/(var/)?home' /mnt/sysroot/usr/lib/tmpfiles.d /mnt/sysroot/etc/tmpfiles.d"))
+        say("--- systemd-tmpfiles by hand\n" + sh("for d in home roothome opt srv usrlocal mnt media spool; do echo \"== $d\"; SYSTEMD_LOG_LEVEL=info "
+            "systemd-tmpfiles --create --boot --root=/mnt/sysroot --prefix=/var/$d; echo \"exit $?\"; done"))
     say("--- processes\n" + sh("ps -eo user,pid,args | grep -iE 'anaconda|webui|firefox|liveinst|cockpit' | grep -v contentproc | cut -c1-220"))
     say("--- journal\n" + sh("journalctl -b -o short-monotonic --no-pager | grep -iE 'anaconda|webui|cockpit|firefox|polkit|liveinst|gtest' | tail -40 | cut -c1-260"))
 for f in ("/tmp/anaconda.log", "/tmp/storage.log", "/tmp/gnutux-signed-origin.log", "/tmp/gnutux-flatpaks.log", "/tmp/liveinst.log"):
