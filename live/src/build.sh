@@ -242,6 +242,13 @@ cp -av /usr/lib/efi/*/*/EFI /boot/efi/
 cp -v /boot/efi/EFI/fedora/grubx64.efi /boot/efi/EFI/BOOT/fbx64.efi
 
 # 7. Live-session tweaks
+# Atomic systems have /mnt as a link to /var/mnt. The installer works in
+# /mnt/sysroot, and systemd 262's systemd-tmpfiles refuses a path under a link
+# ("not under root ... refusing SELinux label fix", exit code 73), which ended
+# every installation halfway (Fedora bug 2590518). Live system only.
+rm -f /mnt
+mkdir -m 0755 /mnt
+[ -d /mnt ] && [ ! -L /mnt ]
 rm -f /etc/localtime
 systemd-firstboot --timezone UTC
 # ostree/flatpak need more room than /run gives a live overlay
