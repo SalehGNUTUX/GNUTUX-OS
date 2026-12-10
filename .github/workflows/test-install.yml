@@ -80,6 +80,13 @@ jobs:
             sed -n '/GNUTUX-INSTALLED-BEGIN/,/GNUTUX-INSTALLED-END/p' serial-boot.log | tr -d '\r'; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           grep -q GNUTUX-INSTALLED-END serial-boot.log
 
+      - name: The desktop, its layouts and menus
+        run: |
+          cp disk.qcow2 desktop.qcow2 && mv disk.qcow2 installed.qcow2 && mv desktop.qcow2 disk.qcow2
+          python3 live/test/host.py desktop 1500 "${{ matrix.firmware }}" || echo "::warning::desktop test not finished"
+          mv installed.qcow2 disk.qcow2   # the next tests start from the system as installed
+          grep -q GNUTUX-DESKTOP-OK serial-desktop.log
+
       - name: Update it without an ISO, and go back
         if: inputs.update_to != 'none'
         run: |

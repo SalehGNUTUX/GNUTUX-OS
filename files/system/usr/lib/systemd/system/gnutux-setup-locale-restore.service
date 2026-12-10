@@ -1,0 +1,6 @@
+[Unit]
+Description=GNUTUX OS: keep the country chosen in the installer
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/gnutux-setup-locale restore

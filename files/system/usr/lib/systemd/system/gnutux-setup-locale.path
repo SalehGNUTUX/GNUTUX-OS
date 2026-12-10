@@ -1,0 +1,8 @@
+[Unit]
+Description=GNUTUX OS: the first-time setup changes the system language
+ConditionPathExists=!/etc/plasma-setup-done
+After=gnutux-setup-locale.service
+
+[Path]
+PathChanged=/etc/locale.conf
+Unit=gnutux-setup-locale-restore.service

@@ -1,0 +1,23 @@
+#!/usr/bin/bash
+# GNUTUX OS: keep the country chosen in the installer through the first-time
+# setup. KDE's Plasma Setup knows languages by their translation ("ar", "fr"),
+# so it replaces the system language ar_MA (Morocco) by ar_EG (Egypt), or fr_BE
+# by fr_FR, as soon as it starts.
+#   save     before it starts: remember the installer's choice
+#   restore  whenever /etc/locale.conf changes during the setup: same language,
+#            other country -> the remembered one; another language is the
+#            user's choice and is kept.
+saved=/run/gnutux-installer-locale
+current() { sed -n 's/^LANG="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' /etc/locale.conf 2>/dev/null | tail -n 1; }
+case "$1" in
+    save)
+        current >"$saved" ;;
+    restore)
+        want="$(cat "$saved" 2>/dev/null)"; now="$(current)"
+        [ -n "$want" ] && [ -n "$now" ] && [ "$want" != "$now" ] || exit 0
+        [ "${want%%_*}" = "${now%%_*}" ] || exit 0
+        # only Plasma Setup's generic country for that language, never a country
+        # the user asked for
+        case "$now" in ar_EG*|fr_FR*|en_US*|de_DE*|es_ES*|pt_BR*|it_IT*|nl_NL*) ;; *) exit 0 ;; esac
+        localectl set-locale "LANG=$want" ;;
+esac

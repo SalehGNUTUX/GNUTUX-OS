@@ -82,3 +82,4 @@ modules:
     system:
       enabled:
         - gnutux-boot-menu.service
+        - gnutux-setup-locale.service   # keep the installer's country through the first-time setup

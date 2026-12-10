@@ -156,8 +156,8 @@ def have_layers():
     try:
         out = subprocess.run(["ostree", "refs", "--list", "ostree/container/blob"], capture_output=True, text=True, timeout=30)
     except (OSError, subprocess.SubprocessError):
-        return set()
-    return set(re.findall(r"sha256(?:_3A_|:|/3A/)([0-9a-f]{64})", out.stdout))
+        return None
+    return None if out.returncode else set(re.findall(r"sha256(?:_3A_|:|/3A/)([0-9a-f]{64})", out.stdout))
 
 
 def look():
@@ -180,8 +180,8 @@ def look():
         return {**res, "state": "ready" if staged else "offline"}
     if remote.get("Digest") == newest.get("container-image-reference-digest"):
         return {**res, "state": "ready" if staged else "none"}
-    have = have_layers()
-    if have:
+    have = have_layers()  # none right after installing from the ISO: everything is downloaded once
+    if have is not None:
         res["size"] = sum(x.get("Size", 0) for x in remote.get("LayersData") or []
                           if x.get("Digest", "").split(":")[-1] not in have)
     return {**res, "state": "available", "version": (remote.get("Labels") or {}).get("org.opencontainers.image.version", "")}
@@ -250,7 +250,7 @@ class Progress:
         part = re.search(r"Fetching (?:ostree chunk|layer) (\S+)", text)
         if part:
             self.seen.add(part.group(1))
-            m = re.match(r"\[(\d+)/(\d+)\]", text)
+            m = re.search(r"\[(\d+)/(\d+)\] Fetching", text)
             if m:
                 self.total = int(m.group(2))
                 return int(m.group(1)), self.total

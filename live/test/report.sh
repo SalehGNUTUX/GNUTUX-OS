@@ -12,7 +12,7 @@ echo "--- storage"; findmnt -no SOURCE,FSTYPE,OPTIONS /sysroot; df -h /sysroot /
 echo "--- failed units"; systemctl --failed --no-legend
 echo "--- SELinux: $(getenforce)"
 echo "--- timers"; systemctl is-enabled rpm-ostreed-automatic.timer gnutux-flatpak-update.timer
-echo "--- locale"; localectl status; cat /etc/locale.conf
+echo "--- locale"; systemctl status --no-pager -n 5 gnutux-setup-locale-restore.service | tail -4; localectl status; cat /etc/locale.conf
 echo "--- users"; awk -F: '$3>=1000 && $3<60000 {print $1, $3, $6}' /etc/passwd
 echo "--- flatpaks"; flatpak list --system --app --columns=application 2>/dev/null
 echo "--- apps"; for t in brave-browser firefox gnutux-store gnutux-welcome gmd-gui gt-stacer gt-salat photorec aria2c xorriso unsquashfs bsdtar mkfs.f2fs yt-dlp ffmpeg wget nmap waydroid wine; do

@@ -1,0 +1,14 @@
+[Unit]
+Description=GNUTUX OS: remember the installer's language before the first-time setup
+ConditionPathExists=!/etc/plasma-setup-done
+ConditionKernelCommandLine=!rd.live.image
+Before=plasma-setup.service display-manager.service
+Wants=gnutux-setup-locale.path
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/gnutux-setup-locale save
+
+[Install]
+WantedBy=multi-user.target

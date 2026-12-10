@@ -4,6 +4,7 @@ take the screenshots it asks for.
 
     host.py install SECONDS bios|uefi ISO ENTRY     ENTRY: 0 Try, 1 Install
     host.py boot    SECONDS bios|uefi
+    host.py desktop SECONDS bios|uefi               live/test/desktop.sh: the user's desktop
     host.py update|updated SECONDS bios|uefi        live/test/update.sh
 """
 import json
@@ -20,12 +21,12 @@ serial = f"serial-{mode}.log"
 open(serial, "w").close()
 q = ["qemu-system-x86_64", "-enable-kvm", "-cpu", "host", "-m", "8192", "-smp", "4", "-machine", "q35",
      "-display", "none", "-vga", "std", "-serial", f"file:{serial}", "-qmp", "unix:qmp.sock,server,nowait",
-     "-nic", "user,model=virtio-net-pci",
+     "-nic", "user,model=virtio-net-pci", "-device", "qemu-xhci", "-device", "usb-tablet",
      "-drive", "file=disk.qcow2,format=qcow2,if=none,id=hd,cache=unsafe,discard=unmap", "-device", "virtio-blk-pci,drive=hd,bootindex=2"]
 if fw == "uefi":
     q += ["-drive", "if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd",
           "-drive", "if=pflash,format=raw,file=vars.fd"]
-script = {"install": "drive.py", "boot": "report.sh"}.get(mode, "update.sh")
+script = {"install": "drive.py", "boot": "report.sh", "desktop": "desktop.sh"}.get(mode, "update.sh")
 # The unit that runs the test reaches systemd as SMBIOS credentials: the ISO and
 # the installed system are the real ones, unchanged.
 unit = f"""[Unit]
@@ -71,7 +72,7 @@ qmp("qmp_capabilities")
 start, done, pos = time.time(), False, 0
 entry, next_shot, n = int(sys.argv[5]) if mode == "install" else 0, 2.0, 0
 pressed = entry == 0
-END = {"install": "GNUTUX-INSTALL-END", "boot": "GNUTUX-INSTALLED-END"}.get(mode, "GNUTUX-UPDATE-END")
+END = {"install": "GNUTUX-INSTALL-END", "boot": "GNUTUX-INSTALLED-END", "desktop": "GNUTUX-DESKTOP-END"}.get(mode, "GNUTUX-UPDATE-END")
 while time.time() - start < limit and p.poll() is None:
     t = time.time() - start
     if t >= next_shot and t < 120:  # the boot, frame by frame
@@ -86,6 +87,13 @@ while time.time() - start < limit and p.poll() is None:
         m = re.search(r"GNUTUX-SNAP (\S+)", line)
         if m:
             shot(m.group(1))
+        m = re.search(r"GNUTUX-MOUSE (\d+) (\d+)( click)?", line)  # per thousand of the screen
+        if m:
+            qmp("input-send-event", events=[{"type": "abs", "data": {"axis": a, "value": int(v) * 32767 // 1000}}
+                                            for a, v in (("x", m.group(1)), ("y", m.group(2)))])
+            for down in ((True, False) if m.group(3) else ()):
+                time.sleep(0.1)
+                qmp("input-send-event", events=[{"type": "btn", "data": {"button": "left", "down": down}}])
         if END in line:
             done = True
     if not pressed and t > 6:

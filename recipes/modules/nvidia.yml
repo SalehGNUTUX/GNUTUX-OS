@@ -11,3 +11,9 @@ modules:
       # same certificate as /usr/share/gnutux/secureboot/akmods-blue-build.der)
       - "ls -l /etc/pki/akmods/certs/akmods-blue-build.der"
       - "rpm -qa 'nvidia*' 'kmod-nvidia*' | sort"
+
+  # notification when a staged update is ready (the other images: fedora.yml)
+  - type: systemd
+    user:
+      enabled:
+        - gnutux-update-check.timer
