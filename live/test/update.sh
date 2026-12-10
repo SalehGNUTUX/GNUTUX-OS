@@ -29,7 +29,9 @@ else
     rpm-ostree status
     echo "--- failed units"; systemctl --failed --no-legend
     if [[ "$(booted)" == *":$tag "* && "$(booted)" != "$(cat /var/lib/gtest-before)" && -f /var/home/gtest-file ]]; then
-        gnutux-updater --rollback && rpm-ostree status | head -8 && echo GNUTUX-UPDATE-OK
+        # images older than the updater do not have it
+        if command -v gnutux-updater; then gnutux-updater --rollback; else rpm-ostree rollback; fi &&
+            rpm-ostree status | head -8 && echo GNUTUX-UPDATE-OK
     fi
 fi
 echo "GNUTUX-UPDATE-END"
