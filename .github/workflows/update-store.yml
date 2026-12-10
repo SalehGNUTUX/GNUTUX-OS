@@ -1,15 +1,13 @@
 name: update-store
-# GNUTUX store (docs/store, docs/en/store): rebuilt from the owner's GitHub
-# repositories every 30 minutes and on demand, by tools/make-store.py (only
-# changed pictures are downloaded, so a run with no change is quick).
-# New projects, releases, icons and screenshots show up by themselves; deleted,
-# private, archived or "gnutux-hide" projects disappear with their pictures.
-# Another repository can ask for an update right after a release with
-#   gh api repos/SalehGNUTUX/GNUTUX-OS/dispatches -f event_type=store-update
-# (needs a token with access to this repository).
+# The store is a project of its own, https://github.com/SalehGNUTUX/GNUTUX-STORE
+# (it reads GitHub and builds the catalog). Here its newest version is copied:
+#   docs/store, docs/en/store  the store with this site's look (tools/store.json)
+#   files/system/...           the desktop app shipped in the system image
+# New projects and releases do not wait for this: the pages and the app also ask
+# GitHub directly when they are opened.
 on:
   schedule:
-    - cron: "7,37 * * * *"
+    - cron: "47 */2 * * *"
   workflow_dispatch:
   repository_dispatch:
     types: [store-update]
@@ -19,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write   # commit the catalog
+  contents: write   # commit the copy
   pages: write      # start the Pages build (pushes by this token start no workflow)
   actions: write    # start the site mirrors (same reason)
 
@@ -34,16 +32,19 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: SalehGNUTUX/GNUTUX-STORE
+          path: .gnutux-store
 
-      - name: Tools
-        run: pip install --quiet --disable-pip-version-check pillow segno
-
-      - name: Build the store
-        run: python3 tools/make-store.py
+      - name: Copy the store
+        run: tools/sync-store.sh .gnutux-store
 
       - name: Publish if something changed
         run: |
-          git add -A docs/store docs/en/store docs/assets/store.css docs/assets/store.js
+          git add docs/store docs/en/store docs/assets/store.css docs/assets/store.js \
+            files/system/usr/bin/gnutux-store files/system/usr/share/applications/org.gnutux.Store.desktop \
+            files/system/usr/share/icons/hicolor/scalable/apps/org.gnutux.Store.svg
           if git diff --cached --quiet; then
             echo "The store is up to date."
             exit 0
@@ -51,7 +52,7 @@ jobs:
           # the bot's identity also for the rebase below (main may have moved)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -q -m "Store: update the app catalog from GitHub"
+          git commit -q -m "Store: newest version from GNUTUX-STORE"
           git pull -q --rebase origin main
           git push -q origin HEAD:main
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || echo "::warning::Pages build not started"

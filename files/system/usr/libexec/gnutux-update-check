@@ -5,11 +5,11 @@ rpm-ostreed-automatic.timer downloads a new image in the background and stages
 it (AutomaticUpdatePolicy=stage): it becomes the running system at the next
 restart. This user service (gnutux-update-check.timer) looks for a staged
 deployment and shows one notification per new build, with "Restart now" and
-"Details" (the Updates page of the welcome screen). A new release (a new city
+"Details" (GNUTUX Updater). A new release (a new city
 name) is announced as such; an update of the same release as an update.
 
   gnutux-update-check            notify if a new build is staged
-  gnutux-update-check --json     print the update state (used by the welcome screen)
+  gnutux-update-check --json     print the update state (used by the welcome screen and the updater)
 """
 import json
 import os
@@ -125,7 +125,7 @@ def notify(info):
         if subprocess.run(["qdbus6", "org.kde.LogoutPrompt", "/LogoutPrompt", "promptReboot"]).returncode != 0:
             subprocess.run(["systemctl", "reboot"])
     elif choice == "details":
-        subprocess.Popen(["gnutux-welcome", "--page", "updates"], start_new_session=True)
+        subprocess.Popen(["gnutux-updater"], start_new_session=True)
 
 
 def main():

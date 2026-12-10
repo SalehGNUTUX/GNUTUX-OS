@@ -1,0 +1,23 @@
+{
+ "_doc": "GNUTUX OS's copy of the store (docs/store): the GNUTUX-STORE project rendered with this site's look. Run by update-store.yml: tools/build.py of GNUTUX-STORE with --config tools/store.json. Paths are relative to this file.",
+ "owner": "SalehGNUTUX",
+ "title": {"ar": "متجر GNUTUX", "en": "GNUTUX Store"},
+ "subtitle": {
+  "ar": "كل مشاريع GNUTUX الحرة في مكان واحد: برامج لينكس، وتطبيقات الهاتف، وتطبيقات الويب والمواقع، وأدوات الطرفية.",
+  "en": "Every free GNUTUX project in one place: Linux apps, phone apps, web apps and websites, and terminal tools."
+ },
+ "note": {
+  "ar": "على نظام GNUTUX OS تجد كثيراً من هذه البرامج جاهزة، وغيرها بنقرة من برنامج الترحيب. والمتجر <a href=\"https://github.com/SalehGNUTUX/GNUTUX-STORE\" target=\"_blank\" rel=\"noopener\">مشروع مستقل</a> يمكن تضمينه في أي موقع.",
+  "en": "On GNUTUX OS many of these apps come ready, and others are one click away in the welcome app. The store is <a href=\"https://github.com/SalehGNUTUX/GNUTUX-STORE\" target=\"_blank\" rel=\"noopener\">a project of its own</a> that fits in any site."
+ },
+ "brand": {"name": {"ar": "GNUTUX OS", "en": "GNUTUX OS"}, "logo": "logo.png", "favicon": "favicon.png", "home": {"ar": "../docs/", "en": "../docs/en/"}},
+ "nav": [
+  {"label": {"ar": "الموقع", "en": "Website"}, "href": {"ar": "../docs/", "en": "../docs/en/"}},
+  {"label": {"ar": "الويكي", "en": "Wiki"}, "href": {"ar": "../docs/wiki/", "en": "../docs/en/wiki/"}},
+  {"label": {"ar": "المتجر", "en": "Store"}, "href": {"ar": "../docs/store/", "en": "../docs/en/store/"}}
+ ],
+ "catalog": "../docs/store",
+ "pages": {"ar": "../docs/store/index.html", "en": "../docs/en/store/index.html"},
+ "assets": "../docs/assets",
+ "styles": ["site.css"]
+}

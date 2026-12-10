@@ -69,10 +69,7 @@ UI = {
         "up_current": "الإصدار الحالي", "up_build": "البناء {b}", "up_checking": "جارٍ الفحص…",
         "up_ready": "جاهز للتطبيق: {name} (البناء {b}). أعد التشغيل ليصبح فعّالاً.", "up_new_release": "إصدار جديد جاهز: {name}. أعد التشغيل للانتقال إليه.",
         "up_none": "نظامك محدّث. يبحث النظام عن التحديثات وينزّلها تلقائياً.", "up_unknown": "تعذّر معرفة حالة التحديثات.",
-        "up_check": "ابحث عن تحديث الآن", "up_restart": "أعد التشغيل الآن", "up_working": "جارٍ البحث والتنزيل… قد يستغرق ذلك دقائق.",
-        "up_failed": "تعذّر التحديث: {e}", "up_channel": "قناة التحديثات", "up_stable": "مستقر", "up_beta": "بيتا (تجريبي)",
-        "up_channel_note": "قناة بيتا تجرّب الإصدار القادم قبل صدوره، وقد تحمل أخطاء. يمكنك العودة إلى المستقر في أي وقت، والإصدار السابق يبقى في قائمة الإقلاع.",
-        "up_switch": "انتقل إلى هذه القناة", "up_switched": "جُهّز الانتقال. أعد التشغيل ليصبح فعّالاً.",
+        "up_open": "افتح محدّث GNUTUX", "up_restart": "أعد التشغيل الآن",
         "up_apps": "تطبيقات Flatpak تُحدَّث تلقائياً كل يوم، ويمكنك رؤيتها في Discover.", "up_discover": "افتح Discover",
         "up_live": "التحديثات تعمل بعد تثبيت النظام.", "ch_alpha": "ألفا", "ch_beta": "بيتا",
         "intro": "نظام ذري سريع وآمن، بهوية عربية، جاهز للعمل والدراسة والألعاب منذ اللحظة الأولى.",
@@ -159,10 +156,7 @@ UI = {
         "up_current": "Current release", "up_build": "Build {b}", "up_checking": "Checking…",
         "up_ready": "Ready: {name} (build {b}). Restart to make it active.", "up_new_release": "New release ready: {name}. Restart to move to it.",
         "up_none": "Your system is up to date. Updates are found and downloaded automatically.", "up_unknown": "Could not read the update state.",
-        "up_check": "Check for an update now", "up_restart": "Restart now", "up_working": "Checking and downloading… this can take minutes.",
-        "up_failed": "Update failed: {e}", "up_channel": "Update channel", "up_stable": "Stable", "up_beta": "Beta (testing)",
-        "up_channel_note": "The beta channel tries the next release before it comes out and may have bugs. You can go back to stable at any time; the previous system stays in the boot menu.",
-        "up_switch": "Switch to this channel", "up_switched": "The switch is ready. Restart to make it active.",
+        "up_open": "Open GNUTUX Updater", "up_restart": "Restart now",
         "up_apps": "Flatpak apps are updated automatically every day; you can see them in Discover.", "up_discover": "Open Discover",
         "up_live": "Updates work once the system is installed.", "ch_alpha": "Alpha", "ch_beta": "Beta",
         "intro": "A fast, safe atomic system, ready for work, study and games from the very first boot.",
@@ -249,10 +243,7 @@ UI = {
         "up_current": "Version actuelle", "up_build": "Build {b}", "up_checking": "Vérification…",
         "up_ready": "Prête : {name} (build {b}). Redémarrez pour l'activer.", "up_new_release": "Nouvelle version prête : {name}. Redémarrez pour y passer.",
         "up_none": "Votre système est à jour. Les mises à jour sont trouvées et téléchargées automatiquement.", "up_unknown": "État des mises à jour illisible.",
-        "up_check": "Chercher une mise à jour", "up_restart": "Redémarrer", "up_working": "Recherche et téléchargement… cela peut prendre quelques minutes.",
-        "up_failed": "Échec de la mise à jour : {e}", "up_channel": "Canal de mises à jour", "up_stable": "Stable", "up_beta": "Bêta (test)",
-        "up_channel_note": "Le canal bêta essaie la prochaine version avant sa sortie et peut contenir des bogues. Vous pouvez revenir au stable à tout moment ; le système précédent reste dans le menu de démarrage.",
-        "up_switch": "Passer à ce canal", "up_switched": "Le changement est prêt. Redémarrez pour l'activer.",
+        "up_open": "Ouvrir Mises à jour GNUTUX", "up_restart": "Redémarrer",
         "up_apps": "Les applications Flatpak sont mises à jour chaque jour ; vous les voyez dans Discover.", "up_discover": "Ouvrir Discover",
         "up_live": "Les mises à jour fonctionnent une fois le système installé.", "ch_alpha": "Alpha", "ch_beta": "Bêta",
         "intro": "Un système atomique rapide et sûr, prêt pour le travail, les études et les jeux dès le premier démarrage.",
@@ -1833,30 +1824,18 @@ class Welcome(Adw.Application):
         self.up_status = label(tr("up_checking"), "muted")
         inner.append(self.up_status)
         btns = Gtk.Box(spacing=10)
-        self.up_check_btn = Gtk.Button(label=tr("up_check"))
-        self.up_check_btn.add_css_class("glass-btn")
-        self.up_check_btn.connect("clicked", lambda _b: self.run_update(["rpm-ostree", "upgrade"]))
-        btns.append(self.up_check_btn)
+        # search, download with progress, channel and going back: GNUTUX Updater
+        opener = Gtk.Button(label=tr("up_open"))
+        opener.add_css_class("gold")
+        opener.connect("clicked", lambda _b: subprocess.Popen(["gnutux-updater"], start_new_session=True))
+        btns.append(opener)
         self.up_restart_btn = Gtk.Button(label=tr("up_restart"), visible=False)
-        self.up_restart_btn.add_css_class("gold")
+        self.up_restart_btn.add_css_class("glass-btn")
         self.up_restart_btn.connect("clicked", lambda _b: self.restart())
         btns.append(self.up_restart_btn)
         inner.append(btns)
         card.append(inner)
         box.append(card)
-
-        # channel: stable (tag latest) or beta (tag beta)
-        box.append(label(tr("up_channel"), "news-date section"))
-        box.append(label(tr("up_channel_note"), "muted"))
-        self.up_image = ""
-        current = "beta" if rel.get("channel") in ("beta", "alpha") else "stable"
-        self.up_channel_pick = current
-        box.append(self.choice_row([("stable", tr("up_stable")), ("beta", tr("up_beta"))], current,
-                                   lambda c: setattr(self, "up_channel_pick", c)))
-        sw = Gtk.Button(label=tr("up_switch"), halign=Gtk.Align.START)
-        sw.add_css_class("glass-btn")
-        sw.connect("clicked", lambda _b: self.switch_channel(current))
-        box.append(sw)
 
         box.append(label(tr("up_apps"), "muted section"))
         disc = Gtk.Button(label=tr("up_discover"), halign=Gtk.Align.START)
@@ -1883,7 +1862,6 @@ class Welcome(Adw.Application):
         if not info:
             self.up_status.set_label(tr("up_unknown"))
             return False
-        self.up_image = info.get("current", {}).get("image", "")
         st = info.get("staged")
         if st:
             key = "up_new_release" if st.get("new_release") else "up_ready"
@@ -1892,41 +1870,6 @@ class Welcome(Adw.Application):
         else:
             self.up_status.set_label(tr("up_none"))
         return False
-
-    def run_update(self, argv, done_key=None):
-        self.up_check_btn.set_sensitive(False)
-        self.up_status.set_label(tr("up_working"))
-        try:  # rpm-ostree asks for the administrator password itself (polkit)
-            proc = Gio.Subprocess.new(argv, Gio.SubprocessFlags.STDOUT_SILENCE | Gio.SubprocessFlags.STDERR_PIPE)
-        except GLib.Error as err:
-            self.up_status.set_label(tr("up_failed", e=err.message))
-            self.up_check_btn.set_sensitive(True)
-            return
-
-        def finished(p, res):
-            try:
-                _ok, _out, err = p.communicate_utf8_finish(res)
-            except GLib.Error as e:
-                err = e.message
-            self.up_check_btn.set_sensitive(True)
-            if p.get_exit_status() != 0:
-                lines = (err or "").strip().splitlines()
-                self.up_status.set_label(tr("up_failed", e=lines[-1] if lines else "?"))
-                return
-            if done_key:
-                self.up_status.set_label(tr(done_key))
-                self.up_restart_btn.set_visible(True)
-            else:
-                self.refresh_updates()
-        proc.communicate_utf8_async(None, None, finished)
-
-    def switch_channel(self, current):
-        want = self.up_channel_pick
-        ref = self.up_image
-        if want == current or ":" not in ref.split("/")[-1]:
-            return
-        tag = "latest" if want == "stable" else "beta"
-        self.run_update(["rpm-ostree", "rebase", ref.rsplit(":", 1)[0] + ":" + tag], "up_switched")
 
     @staticmethod
     def restart():

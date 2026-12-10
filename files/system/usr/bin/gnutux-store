@@ -1,7 +1,8 @@
 #!/usr/bin/python3
-# GNUTUX OS — GNUTUX Store: every GNUTUX project in one place (Linux apps,
-# Android apps, web apps, terminal tools), from the catalog the website
-# publishes and refreshes from GitHub (tools/make-store.py, update-store.yml).
+# GNUTUX Store: every GNUTUX project in one place (Linux apps, Android apps, web
+# apps, terminal tools), from the catalog the store's website publishes
+# (tools/build.py) plus what GitHub has newer: new projects and releases show
+# as soon as they are published. https://github.com/SalehGNUTUX/GNUTUX-STORE
 #
 #   gnutux-store                open the store
 #   gnutux-store --app GT-SALAT open an app's page
@@ -15,7 +16,9 @@
 # State: ~/.local/share/gnutux-store/installed.json; cache: ~/.cache/gnutux-store
 # SPDX-License-Identifier: GPL-3.0-or-later
 
+import copy
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -23,6 +26,7 @@ import shutil
 import subprocess
 import sys
 import threading
+import time
 import urllib.request
 
 import gi
@@ -32,7 +36,24 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
 
 APP_ID = "org.gnutux.Store"
-SITE = os.environ.get("GNUTUX_STORE_URL", "https://salehgnutux.github.io/GNUTUX-OS/store/")
+
+
+def settings():
+    """Which store this is: /etc/gnutux-store.json {"site": ..., "owner": ...} for
+    another developer's store (README.md), GNUTUX_STORE_URL for a test copy."""
+    conf = {}
+    try:
+        with open("/etc/gnutux-store.json", encoding="utf-8") as f:
+            conf = json.load(f)
+    except (OSError, ValueError):
+        pass
+    return (os.environ.get("GNUTUX_STORE_URL") or conf.get("site") or "https://salehgnutux.github.io/GNUTUX-STORE/",
+            conf.get("owner") or "SalehGNUTUX")
+
+
+SITE, OWNER = settings()
+API = "https://api.github.com/"
+LIVE_KEEP, LIVE_MOST = 600, 8  # seconds a GitHub answer is kept; projects asked about at each start
 CACHE = os.path.join(GLib.get_user_cache_dir(), "gnutux-store")
 DATA_DIR = os.path.join(GLib.get_user_data_dir(), "gnutux-store")
 INSTALLED = os.path.join(DATA_DIR, "installed.json")
@@ -41,7 +62,7 @@ APPS_DIR = os.path.join(GLib.get_home_dir(), "Applications")
 DESKTOP_DIR = os.path.join(GLib.get_user_data_dir(), "applications")
 WELCOME_STATE = os.path.join(GLib.get_user_config_dir(), "gnutux", "welcome.json")
 # Files are downloaded only from the project's own GitHub releases.
-ALLOWED = ("https://github.com/SalehGNUTUX/",)
+ALLOWED = (f"https://github.com/{OWNER}/",)
 SAFE_ID = re.compile(r"^[A-Za-z0-9._-]{1,100}$")
 SAFE_MEDIA = re.compile(r"^media/[a-z0-9._-]+/[A-Za-z0-9._-]+$")
 
@@ -66,6 +87,7 @@ UI = {
         "appimage_note": "يُثبَّت لك وحدك دون صلاحيات المدير، في مجلد ~/Applications.",
         "flatpak_note": "يُثبَّت عبر Flatpak لك وحدك.",
         "pkg_note": "هذه الحزم لأنظمة أخرى؛ GNUTUX OS نظام ذرّي لا يثبّت حزم deb وrpm مباشرة.",
+        "pkg_note_other": "نزّل الحزمة المناسبة لتوزيعتك (deb أو rpm) وثبّتها بمدير الحزم.",
         "no_linux_file": "لا يوجد ملف تثبيت للينكس في آخر إصدار؛ راجع صفحة المشروع.",
         "open": "افتح", "add_menu": "أضف إلى القائمة", "remove_menu": "أزل من القائمة",
         "menu_added": "أُضيف {n} إلى قائمة التطبيقات.",
@@ -96,6 +118,7 @@ UI = {
         "appimage_note": "Installed for you only, without administrator rights, in ~/Applications.",
         "flatpak_note": "Installed with Flatpak, for you only.",
         "pkg_note": "These packages are for other systems; GNUTUX OS is atomic and does not install deb or rpm packages directly.",
+        "pkg_note_other": "Download the package for your distribution (deb or rpm) and install it with its package manager.",
         "no_linux_file": "The latest release has no Linux install file; see the project page.",
         "open": "Open", "add_menu": "Add to the menu", "remove_menu": "Remove from the menu",
         "menu_added": "{n} was added to the application menu.",
@@ -126,6 +149,7 @@ UI = {
         "appimage_note": "Installée pour vous seul, sans droits d'administrateur, dans ~/Applications.",
         "flatpak_note": "Installée avec Flatpak, pour vous seul.",
         "pkg_note": "Ces paquets sont pour d'autres systèmes ; GNUTUX OS est atomique et n'installe pas directement les paquets deb ou rpm.",
+        "pkg_note_other": "Téléchargez le paquet de votre distribution (deb ou rpm) et installez-le avec son gestionnaire de paquets.",
         "no_linux_file": "La dernière version n'a pas de fichier d'installation Linux ; voir la page du projet.",
         "open": "Ouvrir", "add_menu": "Ajouter au menu", "remove_menu": "Retirer du menu",
         "menu_added": "{n} a été ajoutée au menu des applications.",
@@ -286,9 +310,140 @@ SYSTEM_IDS = {"GT-MISHKATKIDS": ["tilmithi"], "GMD": ["gmd-gui"], "GT-STACER": [
               "GT-SALAT": ["gt-salat"], "GT-IpNet": ["gt-ipnet"], "GT-MARKDAWIN": ["gt-markdawin"]}
 
 
-def http(url, timeout=30):
+def fetch(url, timeout=30):
     return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "gnutux-store"}),
                                   timeout=timeout)
+
+
+class GitHub:
+    """What GitHub has newer than the published catalog, through its public API
+    and without a token: one request for the list of projects, one for the
+    releases of each project that changed. GitHub allows 60 requests an hour
+    that way, so answers are kept for 10 minutes; when it refuses or there is no
+    connection, the catalog stays as published. Same rules as web/store.js."""
+    FILE = os.path.join(CACHE, "github.json")
+
+    def __init__(self):
+        self.saved, self.lock = read_json(self.FILE, {}), threading.Lock()
+
+    def ask(self, path, stamp=""):
+        old = self.saved.get(path)
+        if old and (old["s"] == stamp if stamp else 0 <= time.time() - old["t"] < LIVE_KEEP):
+            return old["d"]
+        req = urllib.request.Request(API + path, headers={"User-Agent": "gnutux-store",
+                                                          "Accept": "application/vnd.github+json"})
+        try:
+            with urllib.request.urlopen(req, timeout=15) as r:
+                data = json.loads(r.read(20_000_000).decode("utf-8"))
+            if not isinstance(data, list):
+                return None
+        except (OSError, ValueError, http.client.HTTPException):
+            return None
+        data = [self.slim(x) for x in data]
+        with self.lock:
+            self.saved[path] = {"t": time.time(), "s": stamp, "d": data}
+            write_json(self.FILE, self.saved)
+        return data
+
+    @staticmethod
+    def slim(x):
+        if "full_name" in x:
+            topics = x.get("topics") or []
+            return {"name": x["name"], "pushed": x.get("pushed_at") or "", "desc": x.get("description") or "",
+                    "hide": bool(x.get("archived") or x.get("private") or "gnutux-hide" in topics),
+                    "fork": bool(x.get("fork")) and "gnutux-store" not in topics, "url": x["html_url"],
+                    "home": x.get("homepage") or "", "pages": bool(x.get("has_pages")), "lang": x.get("language") or "",
+                    "topics": " ".join(topics), "license": (x.get("license") or {}).get("spdx_id") or ""}
+        return {"tag": x.get("tag_name") or "", "draft": bool(x.get("draft")), "at": x.get("published_at") or "",
+                "assets": [{"name": f["name"], "size": f["size"], "url": f["browser_download_url"],
+                            "sha": (f.get("digest") or "").removeprefix("sha256:")} for f in x.get("assets", [])]}
+
+    @staticmethod
+    def files(rel, kinds):
+        out = []
+        for f in rel["assets"]:
+            for suffix, kind, plat in kinds:
+                if f["name"].lower().endswith(suffix):
+                    m = re.search(r"arm64-v8a|armeabi-v7a|aarch64|arm64|armv7l|armv7|armhf|x86_64|amd64|i386|x86|universal",
+                                  f["name"], re.I)
+                    out.append({"kind": kind, "platform": plat, "name": f["name"], "url": f["url"], "size": f["size"],
+                                "sha256": f["sha"], "arch": m.group(0) if m else ""})
+                    break
+
+        def test(a):
+            return bool(re.search("debug|unsigned", a["name"], re.I))
+        return [a for a in out if not test(a) or not any(b["kind"] == a["kind"] and not test(b) for b in out)]
+
+    def releases(self, a, kinds, stamp=""):
+        """Bring one app to its newest release; True when something changed."""
+        rels = [r for r in self.ask(f"repos/{OWNER}/{a['id']}/releases?per_page=20", stamp) or [] if not r["draft"]]
+        if not rels or not kinds:
+            return False
+        rels.sort(key=lambda r: r["at"], reverse=True)
+        rel = rels[0]
+        now, old = self.files(rel, kinds), a.get("assets", [])
+        for plat in ("desktop", "android"):  # released separately: all_assets() in tools/build.py
+            for r in rels[1:]:
+                if any(x["platform"] == plat for x in now):
+                    break
+                now += [{**x, "version": r["tag"]} for x in self.files(r, kinds) if x["platform"] == plat]
+        if rel["tag"] == a.get("version") and {(x["url"], x["size"]) for x in now} == {(x["url"], x["size"]) for x in old}:
+            return False
+        for x in now:  # checksums published in a separate file are only in the catalog
+            x["sha256"] = x["sha256"] or next((o["sha256"] for o in old if (o["url"], o["size"]) == (x["url"], x["size"])), "")
+        if [x["url"] for x in now if x["kind"] == "apk"][:1] != [x["url"] for x in old if x["kind"] == "apk"][:1]:
+            a["qr"] = None  # the code drawn for the old file
+        a.update(version=rel["tag"], released=rel["at"][:10], assets=now)
+        a["platforms"] = list(a.get("platforms", [])) + [p for p in dict.fromkeys(x["platform"] for x in now)
+                                                           if p and p not in a.get("platforms", [])]
+        return True
+
+    def merge(self, data):
+        """The catalog with GitHub's news in it; None when there is none."""
+        repos, rules = self.ask(f"users/{OWNER}/repos?per_page=100&type=owner&sort=pushed"), data.get("rules") or {}
+        if not repos or not rules:
+            return None
+        kinds, apps = rules.get("kinds", []), {a["id"]: a for a in data["apps"]}
+        seen, changed, work = {r["name"]: r for r in repos}, False, []
+        for aid in list(apps):  # deleted, private or hidden since (only when the list is complete)
+            if seen[aid]["hide"] if aid in seen else len(repos) < 100:
+                del apps[aid]
+                changed = True
+        for r in repos:
+            a = apps.get(r["name"])
+            if r["hide"] or not SAFE_ID.match(r["name"]):
+                continue
+            if a and r["pushed"] > (a.get("pushed") or a.get("updated", "")):
+                work.append((r, a))
+            elif not a and not r["fork"] and r["name"] not in data.get("skipped", []):
+                work.append((r, None))
+        for r, a in work[:LIVE_MOST]:
+            if a:
+                a["updated"] = r["pushed"][:10]
+                changed = self.releases(a, kinds, r["pushed"]) or changed
+                continue
+            text = f"{r['name']} {r['desc']} {r['topics']}"
+            two, arabic = r["desc"].split(" / "), re.compile("[\u0600-\u06FF]")
+            both = len(two) == 2 and arabic.search(two[0]) and not arabic.search(two[1])
+            home = r["home"] if r["home"].startswith("https://") else \
+                f"https://{OWNER.lower()}.github.io/{r['name']}/" if r["pages"] else ""
+            a = {"id": r["name"], "name": {"ar": r["name"], "en": r["name"]},
+                 "desc": {"ar": two[0] if both else r["desc"], "en": two[1] if both else r["desc"]},
+                 "category": next((c for c, rx in rules.get("keywords", []) if re.search(rx, text, re.I)), "utilities"),
+                 "platforms": [], "repo": r["url"], "web": "", "page": home, "icon": None, "shots": [], "qr": None,
+                 "version": "", "released": "", "updated": r["pushed"][:10], "pushed": r["pushed"],
+                 "license": r["license"], "fork": False, "assets": []}
+            self.releases(a, kinds, r["pushed"])
+            if not a["platforms"]:
+                if home:
+                    a.update(platforms=["web"], web=home, page="")
+                elif r["lang"] == "Shell":
+                    a["platforms"] = ["cli"]
+            apps[a["id"]] = a
+            changed = True
+        if not changed:
+            return None
+        return {**data, "apps": sorted(apps.values(), key=lambda a: a.get("updated", ""), reverse=True)}
 
 
 def human(n):
@@ -365,7 +520,7 @@ class Media:
         if not os.path.exists(p):
             try:
                 os.makedirs(os.path.dirname(p), exist_ok=True)
-                with http(SITE + rel) as r:
+                with fetch(SITE + rel) as r:
                     data = r.read(10_000_000)
                 with open(p + ".part", "wb") as f:
                     f.write(data)
@@ -394,6 +549,7 @@ class Store(Adw.Application):
         self.catalog = read_json(os.path.join(CACHE, "catalog.json"), {})
         self.installed = read_json(INSTALLED, {})
         self.media = Media()
+        self.github = GitHub()
         self.win = None
         self.list = "all"
         self.plat = "all"
@@ -441,7 +597,9 @@ class Store(Adw.Application):
             return "system"
         if not rec or rec.get("type") == "web":
             return ""
-        return "update" if a.get("version") and rec.get("version") != a["version"] and self.linux_asset(a) else "installed"
+        asset = self.linux_asset(a)
+        new = asset and (asset.get("version") or a.get("version"))
+        return "update" if new and rec.get("version") != new else "installed"
 
     def linux_asset(self, a):
         def ok(x):
@@ -457,12 +615,15 @@ class Store(Adw.Application):
 
         def work():
             try:
-                with http(SITE + "catalog.json") as r:
+                with fetch(SITE + "catalog.json") as r:
                     data = json.loads(r.read(20_000_000).decode("utf-8"))
                 if not isinstance(data.get("apps"), list):
                     raise ValueError("bad catalog")
                 write_json(os.path.join(CACHE, "catalog.json"), data)
                 GLib.idle_add(self.catalog_ready, data, True)
+                news = self.github.merge(copy.deepcopy(data))
+                if news:
+                    GLib.idle_add(self.catalog_ready, news, True)
             except (OSError, ValueError) as ex:
                 print("gnutux-store: catalog:", ex, file=sys.stderr)
                 GLib.idle_add(self.catalog_ready, None, False)
@@ -526,7 +687,7 @@ class Store(Adw.Application):
         side = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, width_request=250)
         side.add_css_class("gnutux-sidebar")
         # the GNUTUX OS logo, as in the welcome app (the bag is the store's menu icon)
-        logo = Gtk.Image.new_from_icon_name("gnutux-os")
+        logo = Gtk.Image.new_from_icon_name("gnutux-os" if EDITION else "org.gnutux.Store")
         logo.set_pixel_size(72)
         logo.set_margin_top(22)
         side.append(logo)
@@ -796,6 +957,18 @@ class Store(Adw.Application):
         self.detail = (aid, fill)
         self.nav.push(page)
 
+        def check():  # this app's newest release, straight from GitHub
+            fresh = copy.deepcopy(a)
+            if self.github.releases(fresh, (self.catalog.get("rules") or {}).get("kinds", [])):
+                GLib.idle_add(got, fresh)
+
+        def got(fresh):
+            self.catalog["apps"] = [fresh if x["id"] == aid else x for x in self.catalog.get("apps", [])]
+            if aid not in self.busy:
+                self.refresh_detail()
+            return False
+        threading.Thread(target=check, daemon=True).start()
+
     def refresh_detail(self):
         if self.detail:
             self.detail[1]()
@@ -893,7 +1066,7 @@ class Store(Adw.Application):
             specs = []
             if rec and rec.get("type") in ("appimage", "flatpak"):
                 if asset and self.state(a) == "update":
-                    specs.append((tr("update", v=a["version"]), "gold", lambda: self.install(a, asset)))
+                    specs.append((tr("update", v=asset.get("version") or a["version"]), "gold", lambda: self.install(a, asset)))
                 specs.append((tr("run"), "gold" if self.state(a) != "update" else "glass-btn", lambda: self.launch_app(a)))
                 specs.append((tr("remove"), "danger", lambda: self.remove(a)))
             else:
@@ -910,7 +1083,7 @@ class Store(Adw.Application):
         if others:
             exp = Gtk.Expander(label=tr("other_files"))
             ob = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, margin_top=8)
-            ob.append(label(tr("pkg_note"), "muted"))
+            ob.append(label(tr("pkg_note" if EDITION else "pkg_note_other"), "muted"))
             for x in others:
                 b = Gtk.Button(label=f'{tr("download")} {x["name"]} · {human(x["size"])}', halign=Gtk.Align.START)
                 b.add_css_class("glass-btn")
@@ -1042,7 +1215,7 @@ class Store(Adw.Application):
                     dest = os.path.join(CACHE, f"{aid}.flatpak")
                 part = dest + ".part"
                 h, got, total = hashlib.sha256(), 0, max(1, asset.get("size") or 1)
-                with http(asset["url"], 60) as r, open(part, "wb") as f:
+                with fetch(asset["url"], 60) as r, open(part, "wb") as f:
                     while chunk := r.read(262144):
                         f.write(chunk)
                         h.update(chunk)
@@ -1054,7 +1227,7 @@ class Store(Adw.Application):
                 if want and h.hexdigest() != want:
                     os.remove(part)
                     raise ValueError(tr("bad_sum"))
-                rec = {"type": asset["kind"], "version": a.get("version", ""), "sha256": h.hexdigest(),
+                rec = {"type": asset["kind"], "version": asset.get("version") or a.get("version", ""), "sha256": h.hexdigest(),
                        "asset": asset["name"], "verified": bool(want)}
                 if asset["kind"] == "appimage":
                     os.chmod(part, 0o755)

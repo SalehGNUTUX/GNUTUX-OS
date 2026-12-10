@@ -1,5 +1,45 @@
 [
   {
+    "date": "2026-12-10",
+    "title": {
+      "ar": "GNUTUX OS سلا 12.2026",
+      "en": "GNUTUX OS Salé 12.2026",
+      "fr": "GNUTUX OS Salé 12.2026"
+    },
+    "items": {
+      "ar": [
+        "«محدّث GNUTUX»: كل جديد يصل إلى نظامك مباشرة دون تنزيل ملف التثبيت من جديد. يعرض حجم التنزيل وما الجديد، ويتيح تبديل القناة والرجوع إلى النظام السابق.",
+        "لكل تخطيط من تخطيطات سطح المكتب قائمة تناسبه، وتُفتح الأقسام بمجرد مرور المؤشر عليها.",
+        "الشريط العائم يختفي حين تغطيه نافذة أو تُكبَّر، ويعود حين يخلو مكانه.",
+        "المتصفحان Brave وFirefox متوفران معاً في كل الطبعات.",
+        "ONLYOFFICE بدلاً من LibreOffice، لتوافق أفضل مع ملفات Word وExcel وPowerPoint.",
+        "متجر GNUTUX يعرض المشاريع والإصدارات الجديدة فور نشرها، وصار مشروعاً مستقلاً يعمل على أي توزيعة.",
+        "أحدث إصدارات برامج GNUTUX، ومعها الأدوات التي تحتاجها، ومنها GMD وGT-STACER.",
+        "لوحة المفاتيح المغربية ولوحات عربية أخرى تُعرف تلقائياً، وتُضاف بجانبها لوحة لاتينية حين يلزم."
+      ],
+      "en": [
+        "GNUTUX Updater: everything new reaches your system directly, without downloading the ISO again. It shows the download size and what's new, and lets you switch channel or go back to the previous system.",
+        "Each desktop layout has a menu that suits it, and categories open as the pointer passes over them.",
+        "The floating dock hides when a window covers it or is maximized, and comes back when its place is free.",
+        "Brave and Firefox both come with every edition.",
+        "ONLYOFFICE instead of LibreOffice, for better compatibility with Word, Excel and PowerPoint files.",
+        "GNUTUX Store shows new projects and releases as soon as they are published, and is now a project of its own that runs on any distribution.",
+        "The newest GNUTUX apps, with the tools they need, GMD and GT-STACER included.",
+        "The Moroccan keyboard and other Arabic layouts are recognised, and a Latin one is added next to them when needed."
+      ],
+      "fr": [
+        "Mises à jour GNUTUX : toutes les nouveautés arrivent directement, sans retélécharger l'ISO. L'application montre la taille et les nouveautés, et permet de changer de canal ou de revenir au système précédent.",
+        "Chaque disposition du bureau a un menu qui lui convient, et les catégories s'ouvrent au passage du pointeur.",
+        "Le dock flottant se cache quand une fenêtre le couvre ou est agrandie, et revient ensuite.",
+        "Brave et Firefox sont tous deux fournis dans chaque édition.",
+        "ONLYOFFICE remplace LibreOffice, pour une meilleure compatibilité avec Word, Excel et PowerPoint.",
+        "La boutique GNUTUX montre les nouveaux projets et versions dès leur publication ; c'est désormais un projet à part, utilisable sur toute distribution.",
+        "Les dernières applications GNUTUX, avec les outils dont elles ont besoin, dont GMD et GT-STACER.",
+        "Le clavier marocain et d'autres claviers arabes sont reconnus, et un clavier latin est ajouté au besoin."
+      ]
+    }
+  },
+  {
     "date": "2026-12-05",
     "title": {
       "ar": "GNUTUX OS سلا 12.2026 بيتا",

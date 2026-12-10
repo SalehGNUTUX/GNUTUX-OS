@@ -1,0 +1,589 @@
+#!/usr/bin/python3
+# GNUTUX OS — GNUTUX Updater: every change made to GNUTUX OS reaches an
+# installed system from here (and by itself in the background), without
+# downloading an ISO or installing again.
+#
+#   gnutux-updater              the window
+#   gnutux-updater --check      is there something newer? (exit code 0 yes, 1 no, 2 unknown)
+#   gnutux-updater --update     download and prepare it; active after a restart
+#   gnutux-updater --channel stable|beta    follow another channel
+#   gnutux-updater --rollback   back to the previous system at the next restart
+#
+# How it works: GNUTUX OS is published as a signed image (ghcr.io). An update
+# downloads only the parts that changed, is prepared next to the running system,
+# and becomes the system at the next restart; the old one stays in the boot menu.
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+import json
+import os
+import re
+import subprocess
+import sys
+import threading
+import urllib.request
+
+LIBEXEC = os.environ.get("GNUTUX_LIBEXEC", "/usr/libexec")
+NEWS_LOCAL = "/usr/share/gnutux/welcome/news.json"
+NEWS_URL = ("https://raw.githubusercontent.com/SalehGNUTUX/GNUTUX-OS/{branch}"
+            "/files/system/usr/share/gnutux/welcome/news.json")
+WELCOME_STATE = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "gnutux", "welcome.json")
+TAGS = {"stable": "latest", "beta": "beta"}
+
+UI = {
+    "ar": {
+        "title": "محدّث GNUTUX", "sub": "كل جديد يصل إلى نظامك هنا، دون تنزيل ملف التثبيت ودون إعادة تثبيت.",
+        "current": "نظامك الآن", "build": "البناء {b}", "checking": "جارٍ البحث عن جديد…",
+        "none": "نظامك محدّث.", "available": "يوجد تحديث للنظام.", "size": "حجم التنزيل قرابة {s}.",
+        "ready": "{name} (البناء {b}) جاهز. أعد التشغيل ليصبح فعّالاً.", "ready_new": "إصدار جديد جاهز: {name}. أعد التشغيل للانتقال إليه.",
+        "offline": "تعذّر الوصول إلى خادم التحديثات. تحقّق من الاتصال بالإنترنت.", "not_atomic": "التحديثات تعمل بعد تثبيت النظام.",
+        "check": "ابحث الآن", "update": "حدّث الآن", "restart": "أعد التشغيل الآن", "again": "أعد المحاولة",
+        "working": "جارٍ التنزيل والتجهيز… يمكنك متابعة عملك.", "parts": "الجزء {i} من {n}",
+        "failed": "تعذّر التحديث: {e}", "done": "اكتمل التجهيز. أعد التشغيل ليصبح فعّالاً.",
+        "news": "الجديد", "news_old": "آخر ما وصل إلى نظامك",
+        "auto": "يبحث النظام عن التحديثات وينزّلها في الخلفية كل بضع ساعات، ويُعلمك حين تجهز.",
+        "channel": "قناة التحديثات", "stable": "مستقرة", "beta": "بيتا (تجريبية)",
+        "channel_note": "قناة بيتا تصلها التغييرات أولاً لتجربتها، وقد تحمل أخطاء. تستطيع العودة إلى المستقرة في أي وقت.",
+        "switch": "انتقل إلى هذه القناة",
+        "back": "الرجوع إلى النظام السابق", "back_note": "إن ظهرت مشكلة بعد تحديث، ارجع إلى {name}. ملفاتك لا تتأثر.",
+        "back_none": "لا يوجد نظام سابق محفوظ بعد؛ يُحفظ تلقائياً مع أول تحديث.", "back_do": "ارجع إلى السابق", "back_done": "سيعود النظام السابق عند إعادة التشغيل.",
+        "apps": "التطبيقات", "apps_note": "تطبيقات Flatpak تُحدَّث تلقائياً كل يوم، وتطبيقات متجر GNUTUX من المتجر نفسه.",
+        "apps_now": "حدّث تطبيقات Flatpak الآن", "apps_store": "تحديثات المتجر", "apps_working": "جارٍ تحديث التطبيقات…",
+        "apps_done": "اكتمل تحديث التطبيقات.", "apps_failed": "تعذّر تحديث التطبيقات: {e}",
+    },
+    "en": {
+        "title": "GNUTUX Updater", "sub": "Everything new reaches your system here, without downloading an ISO or installing again.",
+        "current": "Your system now", "build": "Build {b}", "checking": "Looking for news…",
+        "none": "Your system is up to date.", "available": "A system update is available.", "size": "Download: about {s}.",
+        "ready": "{name} (build {b}) is ready. Restart to make it active.", "ready_new": "New release ready: {name}. Restart to move to it.",
+        "offline": "The update server could not be reached. Check the internet connection.", "not_atomic": "Updates work once the system is installed.",
+        "check": "Check now", "update": "Update now", "restart": "Restart now", "again": "Try again",
+        "working": "Downloading and preparing… you can keep working.", "parts": "Part {i} of {n}",
+        "failed": "Update failed: {e}", "done": "Ready. Restart to make it active.",
+        "news": "What's new", "news_old": "Latest changes in your system",
+        "auto": "The system looks for updates and downloads them in the background every few hours, and tells you when one is ready.",
+        "channel": "Update channel", "stable": "Stable", "beta": "Beta (testing)",
+        "channel_note": "Changes reach the beta channel first, to be tried, and may have bugs. You can go back to stable at any time.",
+        "switch": "Switch to this channel",
+        "back": "Back to the previous system", "back_note": "If something breaks after an update, go back to {name}. Your files are not affected.",
+        "back_none": "No previous system is kept yet; it is kept automatically from the first update on.", "back_do": "Go back", "back_done": "The previous system returns at the next restart.",
+        "apps": "Apps", "apps_note": "Flatpak apps are updated automatically every day; GNUTUX Store apps from the store itself.",
+        "apps_now": "Update Flatpak apps now", "apps_store": "Store updates", "apps_working": "Updating apps…",
+        "apps_done": "Apps are updated.", "apps_failed": "Apps could not be updated: {e}",
+    },
+    "fr": {
+        "title": "Mises à jour GNUTUX", "sub": "Toutes les nouveautés arrivent ici, sans télécharger d'ISO ni réinstaller.",
+        "current": "Votre système", "build": "Build {b}", "checking": "Recherche de nouveautés…",
+        "none": "Votre système est à jour.", "available": "Une mise à jour du système est disponible.", "size": "Téléchargement : environ {s}.",
+        "ready": "{name} (build {b}) est prête. Redémarrez pour l'activer.", "ready_new": "Nouvelle version prête : {name}. Redémarrez pour y passer.",
+        "offline": "Serveur de mises à jour injoignable. Vérifiez la connexion internet.", "not_atomic": "Les mises à jour fonctionnent une fois le système installé.",
+        "check": "Chercher", "update": "Mettre à jour", "restart": "Redémarrer", "again": "Réessayer",
+        "working": "Téléchargement et préparation… vous pouvez continuer à travailler.", "parts": "Partie {i} sur {n}",
+        "failed": "Échec de la mise à jour : {e}", "done": "Prête. Redémarrez pour l'activer.",
+        "news": "Nouveautés", "news_old": "Derniers changements de votre système",
+        "auto": "Le système cherche et télécharge les mises à jour en arrière-plan toutes les quelques heures, et vous prévient.",
+        "channel": "Canal de mises à jour", "stable": "Stable", "beta": "Bêta (test)",
+        "channel_note": "Les changements arrivent d'abord sur le canal bêta, pour essai, et peuvent contenir des bogues. Retour au stable possible à tout moment.",
+        "switch": "Passer à ce canal",
+        "back": "Revenir au système précédent", "back_note": "En cas de problème après une mise à jour, revenez à {name}. Vos fichiers ne sont pas touchés.",
+        "back_none": "Aucun système précédent pour l'instant ; il est conservé dès la première mise à jour.", "back_do": "Revenir", "back_done": "Le système précédent revient au prochain redémarrage.",
+        "apps": "Applications", "apps_note": "Les applications Flatpak sont mises à jour chaque jour ; celles de la boutique GNUTUX depuis la boutique.",
+        "apps_now": "Mettre à jour les Flatpak", "apps_store": "Mises à jour de la boutique", "apps_working": "Mise à jour des applications…",
+        "apps_done": "Applications à jour.", "apps_failed": "Échec de la mise à jour des applications : {e}",
+    },
+}
+
+
+def lang():
+    try:  # the language chosen in the welcome app wins
+        with open(WELCOME_STATE, encoding="utf-8") as f:
+            saved = json.load(f).get("ui_lang")
+        if saved in UI:
+            return saved
+    except (OSError, ValueError, AttributeError):
+        pass
+    for var in ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
+        for part in os.environ.get(var, "").split(":"):
+            if part[:2].lower() in UI:
+                return part[:2].lower()
+    return "en"
+
+
+L = lang()
+
+
+def tr(key, **kw):
+    s = UI[L].get(key) or UI["en"][key]
+    return s.format(**kw) if kw else s
+
+
+def human(n):
+    s = f"{n / 1e9:.1f} GB" if n >= 1e9 else f"{max(1, round(n / 1e6))} MB"
+    return f"\u2066{s}\u2069" if L == "ar" else s  # keep "312 MB" in order inside Arabic
+
+
+def mixed(s):
+    """Arabic text that starts with a Latin name still reads from the right."""
+    return "\u200f" + s if L == "ar" else s
+
+
+# ------------------------------------------------------------------ the system
+def deployments():
+    try:
+        out = subprocess.run(["rpm-ostree", "status", "--json"], capture_output=True, text=True, timeout=60)
+        return json.loads(out.stdout).get("deployments", [])
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return []
+
+
+def status():
+    """Names and builds of the running and the prepared system (gnutux-update-check)."""
+    try:
+        out = subprocess.run([os.path.join(LIBEXEC, "gnutux-update-check"), "--json"],
+                             capture_output=True, text=True, timeout=90)
+        return json.loads(out.stdout or "null")
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+
+
+def split_ref(ref):
+    """'ostree-image-signed:docker://ghcr.io/salehgnutux/gnutux-os:latest' -> (prefix, image, tag)"""
+    m = re.match(r"^(.*?docker://|.*?registry:)([^:@]+(?:/[^:@]+)*):([\w.-]+)", ref or "")
+    return m.groups() if m else ("", "", "")
+
+
+def have_layers():
+    """Parts of the image this computer already has (they are not downloaded again)."""
+    try:
+        out = subprocess.run(["ostree", "refs", "--list", "ostree/container/blob"], capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return set()
+    return set(re.findall(r"sha256(?:_3A_|:|/3A/)([0-9a-f]{64})", out.stdout))
+
+
+def look():
+    """What the server has: {"state": "none"|"available"|"ready"|"offline"|"not_atomic", ...}"""
+    deps = deployments()
+    booted = next((d for d in deps if d.get("booted")), None)
+    if not booted:
+        return {"state": "not_atomic"}
+    _prefix, image, tag = split_ref(booted.get("container-image-reference"))
+    res = {"state": "none", "tag": tag, "image": image, "size": 0}
+    if not image:
+        return {**res, "state": "not_atomic"}
+    staged = next((d for d in deps if d.get("staged")), None)
+    newest = staged or booted
+    try:
+        out = subprocess.run(["skopeo", "inspect", "--no-tags", "--retry-times", "2", f"docker://{image}:{split_ref(newest.get('container-image-reference'))[2] or tag}"],
+                             capture_output=True, text=True, timeout=90)
+        remote = json.loads(out.stdout)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return {**res, "state": "ready" if staged else "offline"}
+    if remote.get("Digest") == newest.get("container-image-reference-digest"):
+        return {**res, "state": "ready" if staged else "none"}
+    have = have_layers()
+    if have:
+        res["size"] = sum(x.get("Size", 0) for x in remote.get("LayersData") or []
+                          if x.get("Digest", "").split(":")[-1] not in have)
+    return {**res, "state": "available", "version": (remote.get("Labels") or {}).get("org.opencontainers.image.version", "")}
+
+
+def load_news(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, list) else []
+    except (OSError, ValueError):
+        return []
+
+
+def news_of(state, tag):
+    """(entries, are they new?): what the update brings, else the latest entry."""
+    mine = load_news(NEWS_LOCAL)
+    seen = {json.dumps(n, sort_keys=True) for n in mine}
+    theirs = []
+    if state == "ready":
+        staged = next((d for d in deployments() if d.get("staged")), None)
+        if staged:
+            theirs = load_news(f'/ostree/deploy/{staged.get("osname", "default")}/deploy/{staged["checksum"]}.'
+                               f'{staged.get("serial", 0)}{NEWS_LOCAL}')
+    elif state == "available":
+        try:
+            url = NEWS_URL.format(branch="stable" if tag == "latest" else "main")
+            with urllib.request.urlopen(url, timeout=15) as r:
+                theirs = json.loads(r.read(2_000_000).decode("utf-8"))
+        except (OSError, ValueError):
+            theirs = []
+    new = [n for n in theirs if isinstance(n, dict) and json.dumps(n, sort_keys=True) not in seen]
+    return (new[:3], True) if new else (mine[:1], False)
+
+
+def run_job(argv, on_line=None):
+    """Run a command, hand over its output line by line; (exit code, last lines)."""
+    try:
+        p = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                             errors="replace", env={**os.environ, "LC_ALL": "C.UTF-8"})
+    except OSError as ex:
+        return 1, str(ex)
+    tail = []
+    for line in p.stdout:
+        line = line.strip()
+        if line:
+            tail = (tail + [line])[-5:]
+            if on_line:
+                on_line(line)
+    return p.wait(), tail[-1] if tail else ""
+
+
+class Progress:
+    """Turns rpm-ostree's lines into a fraction: 'layers needed: 12 (310 MB)',
+    then one 'Fetching ...' line for each."""
+
+    def __init__(self):
+        self.total, self.done = 0, 0
+
+    def line(self, text):
+        for n in re.findall(r"(?:chunk |custom )?layers needed: (\d+)", text):
+            self.total += int(n)
+        if re.search(r"Fetch(ing|ed) (ostree chunk|layer|custom layer)", text):
+            self.done = min(self.done + 1, self.total or self.done + 1)
+        return (self.done, self.total) if self.total else None
+
+
+def update_argv():
+    return ["rpm-ostree", "upgrade"]
+
+
+def channel_argv(want):
+    booted = next((d for d in deployments() if d.get("booted")), {})
+    prefix, image, _tag = split_ref(booted.get("container-image-reference"))
+    return ["rpm-ostree", "rebase", f"{prefix}{image}:{TAGS[want]}"] if image else None
+
+
+# ---------------------------------------------------------------- command line
+def cli(args):
+    if "--check" in args:
+        r = look()
+        print(tr({"none": "none", "available": "available", "ready": "done", "offline": "offline"}.get(r["state"], "not_atomic")),
+              tr("size", s=human(r["size"])) if r.get("size") else "")
+        return {"available": 0, "ready": 0, "none": 1}.get(r["state"], 2)
+    if "--update" in args:
+        argv = update_argv()
+    elif "--rollback" in args:
+        argv = ["rpm-ostree", "rollback"]
+    else:
+        want = args[args.index("--channel") + 1] if len(args) > args.index("--channel") + 1 else ""
+        argv = channel_argv(want) if want in TAGS else None
+        if not argv:
+            print("gnutux-updater --channel stable|beta", file=sys.stderr)
+            return 2
+    code = subprocess.run(argv).returncode
+    if code == 0:
+        print(tr("back_done" if "--rollback" in args else "done"))
+    return code
+
+
+if __name__ == "__main__" and any(a in sys.argv for a in ("--check", "--update", "--channel", "--rollback")):
+    sys.exit(cli(sys.argv[1:]))
+if __name__ == "__main__" and any(a in sys.argv for a in ("-h", "--help")):
+    print("gnutux-updater [--check | --update | --channel stable|beta | --rollback]")
+    sys.exit(0)
+
+# ---------------------------------------------------------------------- window
+import gi  # noqa: E402
+
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
+
+CSS = """
+@define-color accent_bg_color #D9AA2A;
+@define-color accent_fg_color #120E05;
+@define-color accent_color #EED229;
+@define-color window_bg_color #0B0A07;
+.gnutux-bg { background-image: radial-gradient(circle at 75% 15%, rgba(217,170,42,0.20), transparent 50%),
+    radial-gradient(circle at 15% 95%, rgba(217,170,42,0.10), transparent 45%), linear-gradient(160deg, #0D0B07, #000000 55%, #120E05); }
+.glass { background-color: rgba(30,28,22,0.55); border: 1px solid rgba(217,170,42,0.32); border-radius: 16px; padding: 18px 20px;
+    box-shadow: inset 0 1px rgba(255,240,200,0.07), 0 10px 28px rgba(0,0,0,0.45); }
+.page-title { color: #EED229; font-weight: 800; font-size: 20pt; }
+.sec-title { color: #EED229; font-weight: 800; font-size: 13pt; }
+.big { font-weight: 700; font-size: 13pt; }
+.muted { color: #A39C8A; font-size: 11pt; }
+.item { font-size: 11pt; }
+button.gold { background: linear-gradient(180deg, #EED229, #D9AA2A); color: #120E05; font-weight: 700; border-radius: 10px; }
+button.gold:hover { background: linear-gradient(180deg, #F6E05A, #E0B437); }
+button.glass-btn { background: rgba(217,170,42,0.10); border: 1px solid rgba(217,170,42,0.45); color: #F1E9D2; border-radius: 10px; }
+button.glass-btn:hover { background: rgba(217,170,42,0.22); }
+button.glass-btn:checked { background: linear-gradient(180deg, #EED229, #D9AA2A); color: #120E05; font-weight: 700; border-color: transparent; }
+progressbar trough { background: rgba(255,255,255,0.08); min-height: 6px; border-radius: 3px; }
+progressbar progress { background: #D9AA2A; min-height: 6px; border-radius: 3px; }
+"""
+
+
+def text(s, css="", xalign=0.0):
+    lb = Gtk.Label(label=s, xalign=xalign, wrap=True, wrap_mode=Pango.WrapMode.WORD_CHAR)
+    for c in css.split():
+        lb.add_css_class(c)
+    return lb
+
+
+def button(s, css, cb):
+    b = Gtk.Button(label=s, halign=Gtk.Align.START)
+    b.add_css_class(css)
+    b.connect("clicked", lambda _b: cb())
+    return b
+
+
+def card(*children):
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+    box.add_css_class("glass")
+    for c in children:
+        box.append(c)
+    return box
+
+
+class Updater(Adw.Application):
+    def __init__(self):
+        super().__init__(application_id="org.gnutux.Updater", flags=Gio.ApplicationFlags.DEFAULT_FLAGS)
+        self.win, self.busy, self.state = None, False, "none"
+
+    def do_activate(self):
+        if not self.win:
+            self.build()
+        self.win.present()
+
+    def build(self):
+        Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.FORCE_DARK)
+        Gtk.Widget.set_default_direction(Gtk.TextDirection.RTL if L == "ar" else Gtk.TextDirection.LTR)
+        css = Gtk.CssProvider()
+        css.load_from_string(CSS)
+        Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 1)
+        if os.environ.get("GNUTUX_ICONS"):  # previews from the source tree
+            Gtk.IconTheme.get_for_display(Gdk.Display.get_default()).add_search_path(os.environ["GNUTUX_ICONS"])
+        self.win = Adw.ApplicationWindow(application=self, title=tr("title"), icon_name="org.gnutux.Updater",
+                                         default_width=760, default_height=680)
+        self.win.add_css_class("gnutux-bg")
+        col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16, margin_top=10, margin_bottom=28,
+                      margin_start=26, margin_end=26)
+
+        head = Gtk.Box(spacing=16)
+        logo = Gtk.Image.new_from_icon_name("org.gnutux.Updater")
+        logo.set_pixel_size(64)
+        head.append(logo)
+        words = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, valign=Gtk.Align.CENTER)
+        words.append(text(tr("title"), "page-title"))
+        words.append(text(tr("sub"), "muted"))
+        head.append(words)
+        col.append(head)
+
+        # the system, and what the server has
+        self.l_name, self.l_build = text("", "big"), text("", "muted")
+        self.l_state, self.l_size = text(tr("checking"), "big"), text("", "muted")
+        self.bar = Gtk.ProgressBar(visible=False)
+        self.b_update = button(tr("update"), "gold", self.update)
+        self.b_restart = button(tr("restart"), "gold", self.restart)
+        self.b_check = button(tr("check"), "glass-btn", self.check)
+        row = Gtk.Box(spacing=10)
+        for b in (self.b_update, self.b_restart, self.b_check):
+            row.append(b)
+        col.append(card(text(tr("current"), "sec-title"), self.l_name, self.l_build, Gtk.Separator(),
+                        self.l_state, self.l_size, self.bar, row, text(tr("auto"), "muted")))
+
+        # what's new
+        self.news_title = text(tr("news_old"), "sec-title")
+        self.news_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        self.news_card = card(self.news_title, self.news_box)
+        col.append(self.news_card)
+
+        # channel
+        self.pick, self.channel = None, None
+        self.ch = {}
+        chrow = Gtk.Box(spacing=10)
+        for key in ("stable", "beta"):
+            b = Gtk.ToggleButton(label=tr(key), group=self.ch.get("stable"))
+            b.add_css_class("glass-btn")
+            b.connect("toggled", self.picked, key)
+            self.ch[key] = b
+            chrow.append(b)
+        self.b_switch = button(tr("switch"), "gold", self.switch)
+        self.b_switch.set_visible(False)
+        chrow.append(self.b_switch)
+        self.ch_card = card(text(tr("channel"), "sec-title"), text(tr("channel_note"), "muted"), chrow)
+        col.append(self.ch_card)
+
+        # the previous system
+        self.l_back = text(tr("back_none"), "muted")
+        self.b_back = button(tr("back_do"), "glass-btn", self.rollback)
+        self.b_back.set_visible(False)
+        self.back_card = card(text(tr("back"), "sec-title"), self.l_back, self.b_back)
+        col.append(self.back_card)
+
+        # apps
+        self.l_apps = text(tr("apps_note"), "muted")
+        arow = Gtk.Box(spacing=10)
+        self.b_apps = button(tr("apps_now"), "glass-btn", self.flatpaks)
+        arow.append(self.b_apps)
+        arow.append(button(tr("apps_store"), "glass-btn", lambda: subprocess.Popen(
+            ["gnutux-store", "--page", "updates"], start_new_session=True)))
+        col.append(card(text(tr("apps"), "sec-title"), self.l_apps, arow))
+
+        clamp = Adw.Clamp(child=col, maximum_size=820)
+        scroll = Gtk.ScrolledWindow(child=clamp, hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True)
+        view = Adw.ToolbarView(content=scroll)
+        view.add_top_bar(Adw.HeaderBar())
+        self.win.set_content(view)
+        self.check()
+
+    # ---- state ---------------------------------------------------------------
+    def check(self):
+        if self.busy:
+            return
+        self.l_state.set_label(tr("checking"))
+        self.l_size.set_label("")
+        for b in (self.b_update, self.b_restart):
+            b.set_visible(False)
+        self.b_check.set_sensitive(False)
+
+        def work():
+            info, found = status(), look()
+            news = news_of(found["state"], found.get("tag", ""))
+            deps = deployments()
+            at = next((i for i, d in enumerate(deps) if d.get("booted")), None)
+            older = deps[at + 1] if at is not None and len(deps) > at + 1 else None
+            GLib.idle_add(self.show, info, found, news, older)
+        threading.Thread(target=work, daemon=True).start()
+
+    def show(self, info, found, news, older):
+        self.b_check.set_sensitive(True)
+        self.state = st = found["state"]
+        cur = (info or {}).get("current") or {}
+        self.l_name.set_label(mixed(f'GNUTUX OS {cur.get("label", "")}'.strip()))
+        self.l_build.set_label(tr("build", b=cur["build"]) if cur.get("build") else "")
+        self.l_build.set_visible(bool(cur.get("build")))
+        staged = (info or {}).get("staged")
+        if st == "ready" and staged:
+            self.l_state.set_label(tr("ready_new" if staged.get("new_release") else "ready",
+                                      name=staged.get("label", ""), b=staged.get("build", "")))
+        else:
+            self.l_state.set_label(tr({"ready": "done"}.get(st, st)))
+        self.l_size.set_label(tr("size", s=human(found["size"])) if found.get("size") else "")
+        self.l_size.set_visible(bool(found.get("size")))
+        self.b_update.set_visible(st == "available")
+        self.b_restart.set_visible(st == "ready")
+        self.b_check.set_label(tr("again" if st == "offline" else "check"))
+        installed = st != "not_atomic"
+        self.b_check.set_visible(installed)
+        self.ch_card.set_visible(installed)
+        self.back_card.set_visible(installed)
+        if installed:
+            self.channel = "stable" if found.get("tag") == "latest" else "beta"
+            self.ch[self.channel].set_active(True)
+            self.b_switch.set_visible(False)
+        if older and older.get("version"):
+            self.l_back.set_label(tr("back_note", name=older["version"]))
+        self.b_back.set_visible(bool(older))
+        if not older:
+            self.l_back.set_label(tr("back_none"))
+        entries, fresh = news
+        self.news_title.set_label(tr("news" if fresh else "news_old"))
+        while (c := self.news_box.get_first_child()):
+            self.news_box.remove(c)
+        for n in entries:
+            title = n.get("title", {})
+            self.news_box.append(text(mixed(title.get(L) or title.get("en", "")), "big"))
+            items = n.get("items", {})
+            for it in items.get(L) or items.get("en") or []:
+                self.news_box.append(text(mixed("•  " + it), "item"))
+        self.news_card.set_visible(bool(entries))
+        return False
+
+    def picked(self, b, key):
+        if b.get_active():
+            self.pick = key
+            self.b_switch.set_visible(self.channel is not None and key != self.channel and not self.busy)
+
+    # ---- actions ---------------------------------------------------------------
+    def job(self, argv, done_text):
+        """Download and prepare a system (update or another channel), with progress."""
+        if self.busy or not argv:
+            return
+        self.busy = True
+        for b in (self.b_update, self.b_switch, self.b_restart):
+            b.set_visible(False)
+        self.b_check.set_sensitive(False)
+        self.b_back.set_sensitive(False)
+        self.l_state.set_label(tr("working"))
+        self.l_size.set_visible(True)
+        self.bar.set_visible(True)
+        prog, done = Progress(), [False]
+
+        def line(s):
+            at = prog.line(s)
+            GLib.idle_add(self.step, at)
+
+        def pulse():
+            if done[0]:
+                return False
+            if not prog.total:
+                self.bar.pulse()
+            return True
+        GLib.timeout_add(120, pulse)
+
+        def work():
+            code, last = run_job(argv, line)
+            done[0] = True
+            GLib.idle_add(self.finished, code, last, done_text)
+        threading.Thread(target=work, daemon=True).start()
+
+    def step(self, at):
+        if at:
+            self.bar.set_fraction(min(1.0, at[0] / at[1]))
+            self.l_size.set_label(tr("parts", i=at[0], n=at[1]))
+        return False
+
+    def finished(self, code, last, done_text):
+        self.busy = False
+        self.bar.set_visible(False)
+        self.l_size.set_visible(False)
+        self.b_check.set_sensitive(True)
+        self.b_back.set_sensitive(True)
+        if code:
+            self.l_state.set_label(tr("failed", e=re.sub(r"^error: ", "", last) or "?"))
+            self.b_update.set_visible(self.state == "available")
+            self.ch[self.channel or "stable"].set_active(True)
+        else:
+            self.l_state.set_label(done_text)
+            self.b_restart.set_visible(True)
+        return False
+
+    def update(self):
+        self.job(update_argv(), tr("done"))
+
+    def switch(self):
+        self.job(channel_argv(self.pick), tr("done"))
+
+    def rollback(self):
+        self.job(["rpm-ostree", "rollback"], tr("back_done"))
+
+    def flatpaks(self):
+        self.b_apps.set_sensitive(False)
+        self.l_apps.set_label(tr("apps_working"))
+
+        def work():
+            code, last = run_job(["flatpak", "update", "-y", "--noninteractive"])
+            GLib.idle_add(show, code, last)
+
+        def show(code, last):
+            self.b_apps.set_sensitive(True)
+            self.l_apps.set_label(tr("apps_failed", e=last or "?") if code else tr("apps_done"))
+            return False
+        threading.Thread(target=work, daemon=True).start()
+
+    @staticmethod
+    def restart():
+        # Plasma's own prompt (it lets the user save work), else a plain restart
+        if subprocess.run(["qdbus6", "org.kde.LogoutPrompt", "/LogoutPrompt", "promptReboot"]).returncode != 0:
+            subprocess.run(["systemctl", "reboot"])
+
+
+if __name__ == "__main__":
+    sys.exit(Updater().run([sys.argv[0]]))

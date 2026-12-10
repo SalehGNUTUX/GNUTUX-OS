@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T01:29Z",
+ "generated": "2026-12-10T11:54Z",
  "owner": "SalehGNUTUX",
  "apps": [
   {
@@ -27,12 +27,49 @@
    "shots": [],
    "shot_src": [],
    "qr": null,
-   "version": "gnutux-os-sale-12.2026-beta",
+   "version": "gnutux-os-pro-sale-12.2026-beta",
    "released": "2026-12-05",
-   "updated": "2026-12-09",
+   "updated": "2026-12-10",
+   "pushed": "2026-12-10T11:32:49Z",
    "license": "GPL-3.0",
    "language": "Python",
    "stars": 1,
+   "fork": false,
+   "assets": []
+  },
+  {
+   "id": "GNUTUX-STORE",
+   "name": {
+    "ar": "متجر GNUTUX",
+    "en": "GNUTUX Store"
+   },
+   "desc": {
+    "ar": "كل مشاريع GNUTUX في متجر واحد يتحدث وحده، ويمكن تضمينه في أي موقع.",
+    "en": "Every GNUTUX project in one self-updating store that fits in any site."
+   },
+   "category": "system",
+   "platforms": [
+    "desktop",
+    "web"
+   ],
+   "repo": "https://github.com/SalehGNUTUX/GNUTUX-STORE",
+   "web": "https://salehgnutux.github.io/GNUTUX-STORE/",
+   "page": "",
+   "icon": "media/gnutux-store/icon.svg",
+   "icon_src": [
+    "app/org.gnutux.Store.svg",
+    "91851c163173e3cac7ea0951951b6d9fb99d6204"
+   ],
+   "shots": [],
+   "shot_src": [],
+   "qr": null,
+   "version": "",
+   "released": "",
+   "updated": "2026-12-10",
+   "pushed": "2026-12-10T11:52:46Z",
+   "license": "GPL-3.0",
+   "language": "Python",
+   "stars": 0,
    "fork": false,
    "assets": []
   },
@@ -66,9 +103,10 @@
    "version": "v1.8.0",
    "released": "2026-12-09",
    "updated": "2026-12-09",
+   "pushed": "2026-12-09T14:58:10Z",
    "license": "GPL-3.0",
    "language": "JavaScript",
-   "stars": 2,
+   "stars": 3,
    "fork": false,
    "assets": [
     {
@@ -185,6 +223,7 @@
    "version": "v26.12.1",
    "released": "2026-12-08",
    "updated": "2026-12-08",
+   "pushed": "2026-12-08T11:01:21Z",
    "license": "GPL-3.0",
    "language": "JavaScript",
    "stars": 14,
@@ -274,6 +313,7 @@
    "version": "v26.12.1",
    "released": "2026-12-08",
    "updated": "2026-12-08",
+   "pushed": "2026-12-08T21:19:03Z",
    "license": "GPL-3.0",
    "language": "Kotlin",
    "stars": 4,
@@ -353,48 +393,49 @@
    "shots": [],
    "shot_src": [],
    "qr": "media/matjari/qr.svg",
-   "version": "matjari-2.9.9-beta",
+   "version": "matjari-2.9.10",
    "released": "2026-12-07",
    "updated": "2026-12-07",
+   "pushed": "2026-12-07T12:29:52Z",
    "license": "GPL-3.0",
    "language": "TypeScript",
    "stars": 7,
    "fork": false,
    "assets": [
     {
-     "kind": "apk",
-     "platform": "android",
-     "name": "matjari-2.9.9-beta.apk",
-     "url": "https://github.com/SalehGNUTUX/matjari/releases/download/matjari-2.9.9-beta/matjari-2.9.9-beta.apk",
-     "size": 13439856,
-     "sha256": "7d9276f68af1e6d0bdd7161d4c24d48d41947a3567f1ebc40d262cf5f097083c",
-     "arch": ""
-    },
-    {
      "kind": "appimage",
      "platform": "desktop",
-     "name": "Matjari-2.9.9-x86_64.AppImage",
-     "url": "https://github.com/SalehGNUTUX/matjari/releases/download/matjari-2.9.9-beta/Matjari-2.9.9-x86_64.AppImage",
-     "size": 126170867,
-     "sha256": "5219833e3d90d887857c1a7d99110dc69d573a439d062bfaf5625f753c274f9b",
+     "name": "Matjari-2.9.10-x86_64.AppImage",
+     "url": "https://github.com/SalehGNUTUX/matjari/releases/download/matjari-2.9.10/Matjari-2.9.10-x86_64.AppImage",
+     "size": 132711797,
+     "sha256": "1845af65fad5d4bb4fc547dc5f38ae20ea8249f5cf04e9a37cb83460243b1aac",
      "arch": "x86_64"
+    },
+    {
+     "kind": "apk",
+     "platform": "android",
+     "name": "matjari-2.9.10.apk",
+     "url": "https://github.com/SalehGNUTUX/matjari/releases/download/matjari-2.9.10/matjari-2.9.10.apk",
+     "size": 12468751,
+     "sha256": "c9aa00f45cfc7a113e688b3e8bb08039b069762c70758db40a476744e3434396",
+     "arch": ""
     },
     {
      "kind": "rpm",
      "platform": "desktop",
-     "name": "matjari-2.9.9.x86_64.rpm",
-     "url": "https://github.com/SalehGNUTUX/matjari/releases/download/matjari-2.9.9-beta/matjari-2.9.9.x86_64.rpm",
-     "size": 81024101,
-     "sha256": "b69c6e8f13cef0ba277eb37877b44868dd7ea551998f65f6bdca14597b8e3beb",
+     "name": "matjari-2.9.10.x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/matjari/releases/download/matjari-2.9.10/matjari-2.9.10.x86_64.rpm",
+     "size": 85712841,
+     "sha256": "8066f0bc1ca72d7e77fa50af5cc664a66d91269f2dfac21ba7e289e8d2ae6b1c",
      "arch": "x86_64"
     },
     {
      "kind": "deb",
      "platform": "desktop",
-     "name": "matjari_2.9.9_amd64.deb",
-     "url": "https://github.com/SalehGNUTUX/matjari/releases/download/matjari-2.9.9-beta/matjari_2.9.9_amd64.deb",
-     "size": 80571138,
-     "sha256": "e3b1e0824f0bfde8b6ff0f737282ba273e2e965b8392221002cf0e6918999358",
+     "name": "matjari_2.9.10_amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/matjari/releases/download/matjari-2.9.10/matjari_2.9.10_amd64.deb",
+     "size": 82660488,
+     "sha256": "a5281a51335c0a8eec0d0c1e4fa0d026015eb35bda68262191a624df68bc1932",
      "arch": "amd64"
     }
    ]
@@ -424,6 +465,7 @@
    "version": "",
    "released": "",
    "updated": "2026-12-04",
+   "pushed": "2026-12-04T08:14:07Z",
    "license": "GPL-3.0",
    "language": "HTML",
    "stars": 3,
@@ -480,6 +522,7 @@
    "version": "GT-CLPM-2026-x86_64.AppImage",
    "released": "2026-03-01",
    "updated": "2026-12-04",
+   "pushed": "2026-12-04T08:14:14Z",
    "license": "GPL-2.0",
    "language": "Shell",
    "stars": 1,
@@ -557,6 +600,7 @@
    "version": "GT-DAYN-1.0.2",
    "released": "2026-04-23",
    "updated": "2026-12-04",
+   "pushed": "2026-12-04T08:14:04Z",
    "license": "GPL-3.0",
    "language": "HTML",
    "stars": 10,
@@ -607,6 +651,7 @@
    "version": "",
    "released": "",
    "updated": "2026-12-04",
+   "pushed": "2026-12-04T08:14:29Z",
    "license": "GPL-2.0",
    "language": "Shell",
    "stars": 1,
@@ -641,6 +686,7 @@
    "version": "",
    "released": "",
    "updated": "2026-12-04",
+   "pushed": "2026-12-04T08:14:21Z",
    "license": "GPL-3.0",
    "language": "Shell",
    "stars": 0,
@@ -697,6 +743,7 @@
    "version": "GT-IpNet_2.0.0_amd64",
    "released": "2026-05-03",
    "updated": "2026-12-04",
+   "pushed": "2026-12-04T08:14:04Z",
    "license": "GPL-2.0",
    "language": "JavaScript",
    "stars": 1,
@@ -783,6 +830,7 @@
    "version": "GT-MARKDAWIN-3.2",
    "released": "2026-06-22",
    "updated": "2026-12-04",
+   "pushed": "2026-12-04T08:13:58Z",
    "license": "GPL-3.0",
    "language": "TypeScript",
    "stars": 5,
@@ -863,6 +911,7 @@
    "version": "",
    "released": "",
    "updated": "2026-12-04",
+   "pushed": "2026-12-04T08:13:48Z",
    "license": "AGPL-3.0",
    "language": "JavaScript",
    "stars": 4,
@@ -921,6 +970,7 @@
    "version": "GT-QURANREADER-4.0.1",
    "released": "2026-05-24",
    "updated": "2026-12-04",
+   "pushed": "2026-12-04T08:14:34Z",
    "license": "GPL-3.0",
    "language": "TypeScript",
    "stars": 1,
@@ -1001,6 +1051,7 @@
    "version": "",
    "released": "",
    "updated": "2026-12-04",
+   "pushed": "2026-12-04T08:14:44Z",
    "license": "GPL-2.0",
    "language": "JavaScript",
    "stars": 4,
@@ -1057,6 +1108,7 @@
    "version": "GT-SALAT-2.5.1",
    "released": "2026-11-13",
    "updated": "2026-12-04",
+   "pushed": "2026-12-04T08:13:55Z",
    "license": "AGPL-3.0",
    "language": "TypeScript",
    "stars": 5,
@@ -1177,6 +1229,7 @@
    "version": "",
    "released": "",
    "updated": "2026-12-04",
+   "pushed": "2026-12-04T08:14:30Z",
    "license": "GPL-2.0",
    "language": "Shell",
    "stars": 5,
@@ -1213,6 +1266,7 @@
    "version": "GT-SARARIM-v2.3",
    "released": "2026-04-19",
    "updated": "2026-12-04",
+   "pushed": "2026-12-04T08:14:12Z",
    "license": "GPL-3.0",
    "language": "TypeScript",
    "stars": 3,
@@ -1292,6 +1346,7 @@
    "version": "v3.5.0",
    "released": "2026-09-02",
    "updated": "2026-12-04",
+   "pushed": "2026-12-04T08:13:52Z",
    "license": "AGPL-3.0",
    "language": "JavaScript",
    "stars": 4,
@@ -1343,6 +1398,7 @@
    "version": "v3.5.0",
    "released": "2026-09-02",
    "updated": "2026-12-04",
+   "pushed": "2026-12-04T08:13:49Z",
    "license": "GPL-3.0",
    "language": "JavaScript",
    "stars": 0,
@@ -1405,6 +1461,7 @@
    "version": "GT-STACER_26.12_STABLE",
    "released": "2026-11-10",
    "updated": "2026-12-04",
+   "pushed": "2026-12-04T08:13:55Z",
    "license": "AGPL-3.0",
    "language": "C++",
    "stars": 12,
@@ -1476,6 +1533,7 @@
    "version": "",
    "released": "",
    "updated": "2026-12-04",
+   "pushed": "2026-12-04T08:14:26Z",
    "license": "AGPL-3.0",
    "language": "HTML",
    "stars": 1,
@@ -1510,6 +1568,7 @@
    "version": "",
    "released": "",
    "updated": "2026-12-04",
+   "pushed": "2026-12-04T08:13:57Z",
    "license": "AGPL-3.0",
    "language": "JavaScript",
    "stars": 1,
@@ -1541,6 +1600,7 @@
    "version": "",
    "released": "",
    "updated": "2026-12-04",
+   "pushed": "2026-12-04T08:14:41Z",
    "license": "AGPL-3.0",
    "language": "HTML",
    "stars": 2,
@@ -1577,6 +1637,7 @@
    "version": "QuranRadio-v2.1.0",
    "released": "2026-04-02",
    "updated": "2026-12-04",
+   "pushed": "2026-12-04T08:14:17Z",
    "license": "AGPL-3.0",
    "language": "HTML",
    "stars": 1,
@@ -1639,6 +1700,7 @@
    "version": "",
    "released": "",
    "updated": "2026-12-04",
+   "pushed": "2026-12-04T08:14:27Z",
    "license": "",
    "language": "JavaScript",
    "stars": 1,
@@ -1657,6 +1719,7 @@
    },
    "category": "utilities",
    "platforms": [
+    "desktop",
     "android"
    ],
    "repo": "https://github.com/SalehGNUTUX/GT-BMS",
@@ -1670,14 +1733,42 @@
    "shots": [],
    "shot_src": [],
    "qr": "media/gt-bms/qr.svg",
-   "version": "v2.1",
+   "version": "desktop-v1.0.1",
    "released": "2026-12-03",
    "updated": "2026-12-03",
+   "pushed": "2026-12-03T09:24:15Z",
    "license": "GPL-3.0",
    "language": "Kotlin",
    "stars": 2,
    "fork": false,
    "assets": [
+    {
+     "kind": "rpm",
+     "platform": "desktop",
+     "name": "gt-bms-desktop-1.0.1-1.x86_64.rpm",
+     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v1.0.1/gt-bms-desktop-1.0.1-1.x86_64.rpm",
+     "size": 78034184,
+     "sha256": "2187ab9be35de0e8798dd0cd63f69c8b4237f9d0c2267bd397f92eb89686807f",
+     "arch": "x86_64"
+    },
+    {
+     "kind": "appimage",
+     "platform": "desktop",
+     "name": "GT-BMS-desktop-1.0.1-x86_64.AppImage",
+     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v1.0.1/GT-BMS-desktop-1.0.1-x86_64.AppImage",
+     "size": 75614712,
+     "sha256": "16a8a646a8265355bb9d716f2c41db45e09f698a0e56ce98df47362ad5052074",
+     "arch": "x86_64"
+    },
+    {
+     "kind": "deb",
+     "platform": "desktop",
+     "name": "gt-bms-desktop_1.0.1_amd64.deb",
+     "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/desktop-v1.0.1/gt-bms-desktop_1.0.1_amd64.deb",
+     "size": 65472544,
+     "sha256": "7dff20a73f5843cd6370af42306a70c193fcfddc7f953622cf4c782843900e4d",
+     "arch": "amd64"
+    },
     {
      "kind": "apk",
      "platform": "android",
@@ -1685,7 +1776,8 @@
      "url": "https://github.com/SalehGNUTUX/GT-BMS/releases/download/v2.1/GT-BMS-v2.1-release.apk",
      "size": 7017020,
      "sha256": "c4ec877876b35dd3ed031bb972b11388dfe34b2fb783780747a76ce46271ed85",
-     "arch": ""
+     "arch": "",
+     "version": "v2.1"
     }
    ]
   },
@@ -1741,6 +1833,7 @@
    "version": "v1.10.0",
    "released": "2026-11-19",
    "updated": "2026-11-19",
+   "pushed": "2026-11-19T12:23:47Z",
    "license": "GPL-3.0",
    "language": "JavaScript",
    "stars": 4,
@@ -1812,6 +1905,7 @@
    "version": "v2.3.1",
    "released": "2026-11-13",
    "updated": "2026-11-13",
+   "pushed": "2026-11-13T13:09:15Z",
    "license": "NOASSERTION",
    "language": "Kotlin",
    "stars": 7,
@@ -1867,9 +1961,10 @@
    "version": "v1.5.0",
    "released": "2026-09-14",
    "updated": "2026-09-14",
+   "pushed": "2026-09-14T22:34:58Z",
    "license": "NOASSERTION",
    "language": "JavaScript",
-   "stars": 9,
+   "stars": 10,
    "fork": false,
    "assets": [
     {
@@ -1938,6 +2033,7 @@
    "version": "v1.0.1",
    "released": "2026-09-12",
    "updated": "2026-09-12",
+   "pushed": "2026-09-12T11:07:05Z",
    "license": "GPL-3.0",
    "language": "Kotlin",
    "stars": 1,
@@ -1982,6 +2078,7 @@
    "version": "v1.0.0",
    "released": "2022-12-20",
    "updated": "2026-09-04",
+   "pushed": "2026-09-04T07:00:46Z",
    "license": "MIT",
    "language": "JavaScript",
    "stars": 13,
@@ -2086,6 +2183,7 @@
    "version": "v0.1",
    "released": "2023-04-29",
    "updated": "2026-09-04",
+   "pushed": "2026-09-04T07:00:48Z",
    "license": "GPL-2.0",
    "language": "",
    "stars": 1,
@@ -2127,6 +2225,7 @@
    "version": "",
    "released": "",
    "updated": "2026-09-04",
+   "pushed": "2026-09-04T07:00:29Z",
    "license": "GPL-2.0",
    "language": "Shell",
    "stars": 2,
@@ -2161,6 +2260,7 @@
    "version": "GT-GMT_Boot_Manager",
    "released": "2025-10-23",
    "updated": "2026-09-04",
+   "pushed": "2026-09-04T07:00:38Z",
    "license": "GPL-2.0",
    "language": "Shell",
    "stars": 3,
@@ -2217,6 +2317,7 @@
    "version": "GT-IMT-26.02",
    "released": "2026-02-24",
    "updated": "2026-09-04",
+   "pushed": "2026-09-04T07:00:27Z",
    "license": "GPL-2.0",
    "language": "Shell",
    "stars": 2,
@@ -2261,6 +2362,7 @@
    "version": "GT-MMC",
    "released": "2025-06-02",
    "updated": "2026-09-04",
+   "pushed": "2026-09-04T07:00:43Z",
    "license": "GPL-2.0",
    "language": "Shell",
    "stars": 1,
@@ -2333,6 +2435,7 @@
    "version": "gt-muslimapp",
    "released": "2025-05-30",
    "updated": "2026-09-04",
+   "pushed": "2026-09-04T07:00:45Z",
    "license": "GPL-2.0",
    "language": "Shell",
    "stars": 6,
@@ -2374,6 +2477,7 @@
    "version": "",
    "released": "",
    "updated": "2026-09-04",
+   "pushed": "2026-09-04T07:00:36Z",
    "license": "GPL-2.0",
    "language": "Shell",
    "stars": 1,
@@ -2430,6 +2534,7 @@
    "version": "GT-SHI",
    "released": "2025-06-10",
    "updated": "2026-09-04",
+   "pushed": "2026-09-04T07:00:40Z",
    "license": "GPL-2.0",
    "language": "Shell",
    "stars": 3,
@@ -2483,6 +2588,7 @@
    "version": "gt-usdr",
    "released": "2025-06-27",
    "updated": "2026-09-04",
+   "pushed": "2026-09-04T07:00:41Z",
    "license": "GPL-2.0",
    "language": "Shell",
    "stars": 2,
@@ -2558,6 +2664,7 @@
    "version": "v1.1.0",
    "released": "2026-07-28",
    "updated": "2026-07-28",
+   "pushed": "2026-07-28T11:52:08Z",
    "license": "GPL-3.0",
    "language": "Kotlin",
    "stars": 1,
@@ -2603,6 +2710,7 @@
    "version": "v1.0.0",
    "released": "2026-07-10",
    "updated": "2026-07-10",
+   "pushed": "2026-07-10T20:06:12Z",
    "license": "AGPL-3.0",
    "language": "HTML",
    "stars": 1,
@@ -2619,5 +2727,112 @@
     }
    ]
   }
- ]
+ ],
+ "skipped": [
+  "Awesome-Muslims",
+  "BashBard",
+  "Islamic-API",
+  "Pleroma_Bot",
+  "Quran-Data",
+  "Quran-PNG",
+  "SnapWrapDZ",
+  "Stacer",
+  "deyon",
+  "dots-hyprland",
+  "eqraa-desktop",
+  "farraghli",
+  "hybridsocial",
+  "image-converter",
+  "islamiaat.github.io",
+  "m3u-editor",
+  "md2pdf",
+  "mostalah",
+  "quran-json",
+  "quran_library",
+  "xdm"
+ ],
+ "rules": {
+  "kinds": [
+   [
+    ".apk",
+    "apk",
+    "android"
+   ],
+   [
+    ".appimage",
+    "appimage",
+    "desktop"
+   ],
+   [
+    ".deb",
+    "deb",
+    "desktop"
+   ],
+   [
+    ".rpm",
+    "rpm",
+    "desktop"
+   ],
+   [
+    ".flatpak",
+    "flatpak",
+    "desktop"
+   ],
+   [
+    ".flatpakref",
+    "flatpak",
+    "desktop"
+   ],
+   [
+    ".snap",
+    "snap",
+    "desktop"
+   ],
+   [
+    ".exe",
+    "windows",
+    null
+   ],
+   [
+    ".msi",
+    "windows",
+    null
+   ],
+   [
+    ".dmg",
+    "mac",
+    null
+   ]
+  ],
+  "keywords": [
+   [
+    "islamic",
+    "quran|qur'an|salat|prayer|muslim|islam|hisn|zakat|dhikr|dikr|adhkar|قرآن|القرآن|صلاة|إسلام|مسلم|زكاة|ذكر|أذكار"
+   ],
+   [
+    "education",
+    "kids|child|learn|educat|school|أطفال|الطفل|تعليم"
+   ],
+   [
+    "media",
+    "media|download|video|audio|radio|music|convert|وسائط|تنزيل|فيديو|صوت|إذاع"
+   ],
+   [
+    "network",
+    "network|wifi|bluetooth|\\bip\\b|شبكة|الشبكة"
+   ],
+   [
+    "system",
+    "system|grub|package|terminal|disk|usb|boot|kernel|نظام|الطرفية|حزم|أقراص"
+   ],
+   [
+    "productivity",
+    "markdown|editor|pos\\b|finance|invoice|notes|محرر|مالية|بيع"
+   ],
+   [
+    "internet",
+    "social|blog|news|site|web|fediverse|مدونة|موقع|أخبار|تواصل"
+   ]
+  ]
+ }
 }

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- GNUTUX Updater: gold arrow in a turning ring on black glass (GNUTUX OS identity) -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2A2312"/>
+      <stop offset=".55" stop-color="#0B0A07"/>
+      <stop offset="1" stop-color="#1A1408"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".72" cy=".2" r=".7">
+      <stop offset="0" stop-color="#D9AA2A" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#D9AA2A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E05A"/>
+      <stop offset=".5" stop-color="#EED229"/>
+      <stop offset="1" stop-color="#B8860B"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#bg)"/>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#glow)"/>
+  <rect x="6.75" y="6.75" width="114.5" height="114.5" rx="27.25" fill="none" stroke="#D9AA2A" stroke-opacity=".55" stroke-width="1.5"/>
+  <path d="M97.4 53 A35 35 0 0 0 33 48" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M30 31 V51 H50 Z" fill="#E6BC28"/>
+  <path d="M30.6 75 A35 35 0 0 0 95 80" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M98 97 V77 H78 Z" fill="#D9AA2A"/>
+  <path d="M58.5 45 h11 v19 h11.5 L64 83 L47 64 h11.5 Z" fill="url(#gold)"/>
+</svg>

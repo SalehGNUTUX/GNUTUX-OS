@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=GNUTUX Updater
+Name[ar]=محدّث GNUTUX
+Name[fr]=Mises à jour GNUTUX
+GenericName=System updates
+GenericName[ar]=تحديثات النظام
+GenericName[fr]=Mises à jour du système
+Comment=Update GNUTUX OS without downloading or installing it again
+Comment[ar]=حدّث نظام GNUTUX OS دون تنزيله أو تثبيته من جديد
+Comment[fr]=Mettre à jour GNUTUX OS sans le télécharger ni le réinstaller
+Exec=gnutux-updater
+Icon=org.gnutux.Updater
+Terminal=false
+Categories=System;Settings;
+Keywords=update;upgrade;system;rollback;beta;gnutux;تحديث;ترقية;النظام;mise à jour;
+StartupNotify=true
