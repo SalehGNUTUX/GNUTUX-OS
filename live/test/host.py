@@ -4,6 +4,7 @@ take the screenshots it asks for.
 
     host.py install SECONDS bios|uefi ISO ENTRY     ENTRY: 0 Try, 1 Install
     host.py boot    SECONDS bios|uefi
+    host.py update|updated SECONDS bios|uefi        live/test/update.sh
 """
 import json
 import os
@@ -24,14 +25,14 @@ q = ["qemu-system-x86_64", "-enable-kvm", "-cpu", "host", "-m", "8192", "-smp", 
 if fw == "uefi":
     q += ["-drive", "if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd",
           "-drive", "if=pflash,format=raw,file=vars.fd"]
-script = "drive.py" if mode == "install" else "report.sh"
+script = {"install": "drive.py", "boot": "report.sh"}.get(mode, "update.sh")
 # The unit that runs the test reaches systemd as SMBIOS credentials: the ISO and
 # the installed system are the real ones, unchanged.
 unit = f"""[Unit]
 Description=GNUTUX install test (CI)
 [Service]
 Type=simple
-ExecStart=/usr/bin/bash -c 'mkdir -p /run/gtest && mount -o ro /dev/disk/by-label/GTEST /run/gtest && cp /run/gtest/{script} /run/gtest-run && exec {"python3" if script.endswith("py") else "bash"} /run/gtest-run'
+ExecStart=/usr/bin/bash -c 'mkdir -p /run/gtest && mount -o ro /dev/disk/by-label/GTEST /run/gtest && cp /run/gtest/{script} /run/gtest-run && exec {"python3" if script.endswith("py") else "bash"} /run/gtest-run {mode}'
 """
 dropin = "[Unit]\nWants=gtest.service\n"
 import base64  # noqa: E402
@@ -70,7 +71,7 @@ qmp("qmp_capabilities")
 start, done, pos = time.time(), False, 0
 entry, next_shot, n = int(sys.argv[5]) if mode == "install" else 0, 2.0, 0
 pressed = entry == 0
-END = "GNUTUX-INSTALL-END" if mode == "install" else "GNUTUX-INSTALLED-END"
+END = {"install": "GNUTUX-INSTALL-END", "boot": "GNUTUX-INSTALLED-END"}.get(mode, "GNUTUX-UPDATE-END")
 while time.time() - start < limit and p.poll() is None:
     t = time.time() - start
     if t >= next_shot and t < 120:  # the boot, frame by frame

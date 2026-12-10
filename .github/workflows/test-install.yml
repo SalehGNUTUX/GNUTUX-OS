@@ -19,6 +19,11 @@ on:
         type: choice
         default: both
         options: [both, bios, uefi]
+      update_to:
+        description: "Then update the installed system to this channel with GNUTUX Updater, and go back"
+        type: choice
+        default: none
+        options: [none, stable, beta]
 
 jobs:
   install:
@@ -57,6 +62,7 @@ jobs:
 
       - name: Install
         run: |
+          echo "${{ inputs.update_to }}" > live/test/channel
           genisoimage -quiet -V GTEST -r -o gtest.iso live/test
           qemu-img create -q -f qcow2 disk.qcow2 60G
           cp /usr/share/OVMF/OVMF_VARS_4M.fd vars.fd
@@ -73,6 +79,23 @@ jobs:
           { echo "## Installed system (${{ matrix.firmware }})"; echo '```'
             sed -n '/GNUTUX-INSTALLED-BEGIN/,/GNUTUX-INSTALLED-END/p' serial-boot.log | tr -d '\r'; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           grep -q GNUTUX-INSTALLED-END serial-boot.log
+
+      - name: Update it without an ISO, and go back
+        if: inputs.update_to != 'none'
+        run: |
+          fw="${{ matrix.firmware }}"
+          for step in update updated; do
+            python3 live/test/host.py $step 3300 "$fw"
+            { echo "## $step ($fw)"; echo '```'
+              sed -n '/GNUTUX-UPDATE-BEGIN/,/GNUTUX-UPDATE-END/p' serial-$step.log | tr -d '\r' | tail -60; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            grep -q GNUTUX-UPDATE-OK serial-$step.log
+          done
+          mv serial-boot.log serial-first-boot.log
+          # back on the first system?
+          python3 live/test/host.py boot 900 "$fw"
+          before="$(sed -n 's/^before: //p' serial-updated.log | tr -d '\r')"; echo "before the update: $before"
+          grep -A6 '^Deployments:' serial-boot.log
+          grep -A1 '^● ' serial-boot.log | grep -q "${before%% *}" || { echo "::error::The previous system did not come back"; exit 1; }
 
       - uses: actions/upload-artifact@v4
         if: always()
