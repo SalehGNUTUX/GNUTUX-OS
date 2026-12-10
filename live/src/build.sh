@@ -51,10 +51,16 @@ DRACUT_NO_XATTR=1 dracut -v --force --zstd --reproducible --no-hostonly \
     "/usr/lib/modules/${kernel}/initramfs.img" "${kernel}"
 ls -l "/usr/lib/modules/${kernel}/initramfs.img"
 # read the whole list first: "grep -q" on the pipe would stop lsinitrd early
-initrd_list="$(lsinitrd "/usr/lib/modules/${kernel}/initramfs.img")"
+# (its exit code is not used: it is an error code whenever the image holds no
+# etc/cmdline.d files, as here; the files looked for below are the check)
+set +x
+initrd_list="$(lsinitrd "/usr/lib/modules/${kernel}/initramfs.img" || :)"
+echo "live initramfs: $(wc -l <<<"$initrd_list") lines listed"
 for need in i915.ko radeon.ko plymouth/themes/gnutux/ two-step.so; do
     grep -q "$need" <<<"$initrd_list" || { echo "ERROR: $need is not in the live initramfs" >&2; exit 1; }
 done
+grep -E '/(i915|radeon|two-step)\.(ko|so)' <<<"$initrd_list"
+set -x
 
 # 4. Live user session (KDE, auto-login as liveuser)
 dnf5 install -y livesys-scripts
