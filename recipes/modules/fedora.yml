@@ -4,12 +4,9 @@
 # update timers).
 modules:
   # Full codecs (Kinoite only has the *-free builds); RPM Fusion is set up in base.yml
-  - type: rpm-ostree
-    install:
-      - libavcodec-freeworld
-      - gstreamer1-plugins-bad-freeworld
-      - gstreamer1-plugins-ugly
-      - libheif-freeworld
+  - type: script
+    scripts:
+      - codecs.sh
 
   # Hardware video drivers from RPM Fusion: swap in place, never block the build
   # on a temporary Mesa/Intel version skew.
