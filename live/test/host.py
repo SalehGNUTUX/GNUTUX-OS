@@ -65,7 +65,10 @@ def qmp(cmd, **args):
 
 
 def shot(name):
-    qmp("screendump", filename=os.path.abspath(f"shots/{mode}-{name}.png"), format="png")
+    try:
+        qmp("screendump", filename=os.path.abspath(f"shots/{mode}-{name}.png"), format="png")
+    except (OSError, ValueError):  # the machine has just switched itself off
+        print(f"no picture {name}: the machine is off", flush=True)
 
 
 qmp("qmp_capabilities")
