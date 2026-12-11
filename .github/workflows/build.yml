@@ -103,10 +103,13 @@ jobs:
           if [ "$channel" != stable ]; then
             yq -i ".alt-tags = [\"$channel\"]" "recipes/${{ matrix.recipe }}"
           fi
+          date +%s > "$RUNNER_TEMP/started"
           echo "Channel: $channel ($(git log -1 --format='%h %s'))"
           grep -A2 '^alt-tags' "recipes/${{ matrix.recipe }}" || echo "tags: BlueBuild defaults (latest)"
 
       - name: Build and push with BlueBuild
+        id: build
+        continue-on-error: true  # the next step decides
         uses: blue-build/github-action@v1.14
         with:
           skip_checkout: true
@@ -118,3 +121,23 @@ jobs:
           # Rechunk (rpm-ostree build-chunked-oci): no stale copies of replaced
           # files left in lower layers (smaller image, ISO and updates).
           build_chunked_oci: true
+
+      # The image was pushed but the public signing log refused its signature:
+      # sign it, instead of leaving installed systems with an image they refuse.
+      # Any other failure (no new image under the tag) stays a failure.
+      - name: Sign again when only the signature failed
+        if: ${{ steps.build.outcome == 'failure' }}
+        env:
+          COSIGN_PRIVATE_KEY: ${{ secrets.SIGNING_SECRET }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$(yq '.name' "recipes/${{ matrix.recipe }}")"
+          channel="${{ matrix.channel.name }}"; [ "$channel" = stable ] && tag=latest || tag="$channel"
+          read -r digest created < <(skopeo inspect --no-tags --format '{{.Digest}} {{.Created.Unix}}' "docker://$image:$tag")
+          if [ "${created:-0}" -lt "$(cat "$RUNNER_TEMP/started")" ]; then
+            echo "::error::The build itself failed: $image:$tag is still the image of $(date -ud "@${created:-0}")"; exit 1
+          fi
+          script="$RUNNER_TEMP/sign-image.sh"  # the stable branch may be older than it
+          git show "$GITHUB_SHA:.github/scripts/sign-image.sh" > "$script" 2>/dev/null ||
+            curl -fsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/.github/scripts/sign-image.sh" > "$script"
+          bash "$script" "$image" "$digest"
