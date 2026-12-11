@@ -161,6 +161,20 @@ def have_layers():
     return None if out.returncode else set(re.findall(r"sha256(?:_3A_|:|/3A/)([0-9a-f]{64})", out.stdout))
 
 
+def same_image(remote, ref, mine):
+    """Is the server's image the one this system has? The tag may lead to a list
+    of images (one for each processor) with a digest of its own, while rpm-ostree
+    keeps the digest of the image taken from that list."""
+    if not mine or remote.get("Digest") == mine:
+        return bool(mine)
+    try:
+        out = subprocess.run(["skopeo", "inspect", "--raw", "--retry-times", "2", ref],
+                             capture_output=True, text=True, timeout=90)
+        return mine in [m.get("digest") for m in json.loads(out.stdout).get("manifests") or []]
+    except (OSError, ValueError, AttributeError, subprocess.SubprocessError):
+        return False
+
+
 def look():
     """What the server has: {"state": "none"|"available"|"ready"|"offline"|"not_atomic", ...}"""
     deps = deployments()
@@ -173,13 +187,14 @@ def look():
         return {**res, "state": "not_atomic"}
     staged = next((d for d in deps if d.get("staged")), None)
     newest = staged or booted
+    ref = f"docker://{image}:{split_ref(newest.get('container-image-reference'))[2] or tag}"
     try:
-        out = subprocess.run(["skopeo", "inspect", "--no-tags", "--retry-times", "2", f"docker://{image}:{split_ref(newest.get('container-image-reference'))[2] or tag}"],
+        out = subprocess.run(["skopeo", "inspect", "--no-tags", "--retry-times", "2", ref],
                              capture_output=True, text=True, timeout=90)
         remote = json.loads(out.stdout)
     except (OSError, ValueError, subprocess.SubprocessError):
         return {**res, "state": "ready" if staged else "offline"}
-    if remote.get("Digest") == newest.get("container-image-reference-digest"):
+    if same_image(remote, ref, newest.get("container-image-reference-digest")):
         return {**res, "state": "ready" if staged else "none"}
     have = have_layers()  # none right after installing from the ISO: everything is downloaded once
     if have is not None:

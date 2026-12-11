@@ -28,9 +28,10 @@ else
     echo "before: $(cat /var/lib/gtest-before)"
     rpm-ostree status
     echo "--- failed units"; systemctl --failed --no-legend
-    if [[ "$(booted)" == *":$tag "* && "$(booted)" != "$(cat /var/lib/gtest-before)" && -f /var/home/gtest-file ]]; then
-        # images older than the updater do not have it
-        if command -v gnutux-updater; then gnutux-updater --rollback; else rpm-ostree rollback; fi &&
+    # just updated: the updater must say that nothing newer is there (exit 1)
+    gnutux-updater --check; check=$?; echo "check after the update: exit $check"
+    if [[ $check = 1 && "$(booted)" == *":$tag "* && "$(booted)" != "$(cat /var/lib/gtest-before)" && -f /var/home/gtest-file ]]; then
+        gnutux-updater --rollback &&
             rpm-ostree status | head -8 && echo GNUTUX-UPDATE-OK
     fi
 fi
