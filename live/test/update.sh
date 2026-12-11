@@ -18,6 +18,7 @@ print(d["container-image-reference"], d["checksum"][:12])'; }
 echo "booted: $(booted)"
 if [ "$step" = update ]; then
     gnutux-updater --check; echo "check: exit $?"
+    cp /usr/bin/gnutux-updater /var/lib/gtest-updater
     booted > /var/lib/gtest-before; echo keep > /var/home/gtest-file
     if timeout 2400 gnutux-updater --channel "$want"; then
         rpm-ostree status
@@ -28,8 +29,9 @@ else
     echo "before: $(cat /var/lib/gtest-before)"
     rpm-ostree status
     echo "--- failed units"; systemctl --failed --no-legend
-    # just updated: the updater must say that nothing newer is there (exit 1)
-    gnutux-updater --check; check=$?; echo "check after the update: exit $check"
+    # just updated: the updater must say that nothing newer is there (exit 1);
+    # the ISO's own updater is asked, the other channel may have an older one
+    python3 /var/lib/gtest-updater --check; check=$?; echo "check after the update: exit $check"
     if [[ $check = 1 && "$(booted)" == *":$tag "* && "$(booted)" != "$(cat /var/lib/gtest-before)" && -f /var/home/gtest-file ]]; then
         gnutux-updater --rollback &&
             rpm-ostree status | head -8 && echo GNUTUX-UPDATE-OK
