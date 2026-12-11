@@ -30,9 +30,14 @@ jobs:
     steps:
       - name: Download the ISO from its build run
         run: |
-          mkdir output
-          gh run download "${{ inputs.run_id }}" --repo "$GITHUB_REPOSITORY" \
-            --name "${{ inputs.artifact }}" --dir output
+          # a download of several GB is sometimes cut off: start it again
+          for try in 1 2 3 4 5 6; do
+            rm -rf output && mkdir output
+            gh run download "${{ inputs.run_id }}" --repo "$GITHUB_REPOSITORY" \
+              --name "${{ inputs.artifact }}" --dir output && break
+            [ "$try" = 6 ] && exit 1
+            echo "::warning::The download was cut off, trying again"; sleep 20
+          done
           (cd output && sha256sum -c ./*.sha256)
           want="${{ inputs.sha256 }}"
           [ -z "$want" ] || grep -q "^$want " output/*.sha256 || { echo "::error::Not the expected ISO"; exit 1; }
