@@ -4,6 +4,7 @@ name: mirror-codeberg-site-releases
 # 512 MB per file and is not a file host, so each release carries the download
 # links and the .sha256 file only. (The website goes to Codeberg Pages through
 # the "pages" branch made by mirror-codeberg.yml.)
+# A release deleted on GitHub is removed here too (its git tag stays).
 # Uses the secret CODEBERG_TOKEN (see mirror-codeberg.yml). Skipped without it.
 on:
   workflow_run:
@@ -83,4 +84,22 @@ jobs:
             curl -sS --fail-with-body -X POST "${auth[@]}" -F "attachment=@$iso.sha256" \
               "$API/repos/$OWNER/$REPO/releases/$id/assets?name=$iso.sha256" | head -c 400; echo
             echo "$tag: created on Codeberg (release $id)"
+          done
+
+      - name: Remove Codeberg releases whose GitHub release was deleted
+        run: |
+          if [ -z "$CODEBERG_TOKEN" ]; then exit 0; fi
+          auth=(-H "Authorization: token $CODEBERG_TOKEN")
+          keep=$(gh release list -R "$GITHUB_REPOSITORY" --limit 100 --json tagName --jq '.[].tagName')
+          # never act on an empty or failed list: that would remove everything
+          [ -n "$keep" ] || { echo "::warning::no GitHub releases listed; nothing removed"; exit 0; }
+          curl -sS --fail-with-body "${auth[@]}" "$API/repos/$OWNER/$REPO/releases?limit=50" |
+          jq -r '.[] | [.id, .tag_name] | @tsv' |
+          while IFS=$'\t' read -r id tag; do
+            case "$tag" in gnutux-os-*) ;; *) continue ;; esac
+            if ! grep -qxF "$tag" <<<"$keep"; then
+              # the release page only; the git tag stays, as on GitHub
+              curl -sS --fail-with-body -X DELETE "${auth[@]}" "$API/repos/$OWNER/$REPO/releases/$id"
+              echo "$tag: removed from Codeberg (release $id)"
+            fi
           done
