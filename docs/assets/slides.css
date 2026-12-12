@@ -1,0 +1,44 @@
+/* GNUTUX OS slide shows (tools/slides.py). Works without JavaScript as a row
+   you can scroll or swipe; slides.js adds arrows, dots and auto-advance. */
+.slides { position:relative; margin:24px auto; max-width:960px; outline:none; }
+.slides .track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth;
+  scrollbar-width:none; border:1px solid rgba(217,170,42,.4); border-radius:14px; background:#0d0c10;
+  box-shadow:0 10px 32px rgba(0,0,0,.5); position:relative; }
+.slides .track::-webkit-scrollbar { display:none; }
+.slides .slide { flex:0 0 100%; margin:0; scroll-snap-align:start; scroll-snap-stop:always; }
+.slides .slide a { display:block; }
+.slides .slide img { display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; }
+.slides figcaption { display:flex; align-items:center; justify-content:center; gap:12px; min-height:3.6em;
+  padding:10px 16px; color:var(--ink,#F1E9D2); font-size:1.02rem; text-align:center; }
+.slides figcaption .n { flex:none; display:inline-grid; place-items:center; width:30px; height:30px; border-radius:50%;
+  background:var(--gold-hi,#EED229); color:#120E05; font-weight:800; font-size:.9rem; }
+.slides .arrow { position:absolute; top:calc(50% - 2.2em); transform:translateY(-50%); width:46px; height:46px;
+  border-radius:50%; border:1px solid rgba(238,210,41,.6); background:rgba(10,9,12,.72); color:var(--gold-hi,#EED229);
+  cursor:pointer; display:grid; place-items:center; font-size:0; transition:background .2s; }
+.slides .arrow:hover, .slides .arrow:focus-visible { background:rgba(217,170,42,.3); }
+.slides .arrow::before { content:""; width:12px; height:12px; border:solid currentColor; border-width:0 3px 3px 0; }
+.slides .prev { inset-inline-start:12px; }
+.slides .next { inset-inline-end:12px; }
+/* the arrow points to where the next picture comes from */
+.slides .prev::before { transform:translateX(2px) rotate(135deg); }
+.slides .next::before { transform:translateX(-2px) rotate(-45deg); }
+[dir="rtl"] .slides .prev::before { transform:translateX(-2px) rotate(-45deg); }
+[dir="rtl"] .slides .next::before { transform:translateX(2px) rotate(135deg); }
+.slides .bar { display:flex; align-items:center; justify-content:center; gap:14px; margin-top:12px; }
+.slides .dots { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
+.slides .dots button { width:10px; height:10px; padding:0; border-radius:50%; border:0; cursor:pointer;
+  background:rgba(241,233,210,.28); transition:background .2s, width .2s; }
+.slides .dots button[aria-current="true"] { background:var(--gold-hi,#EED229); width:24px; border-radius:5px; }
+.slides .toggle { width:30px; height:30px; border-radius:50%; border:1px solid rgba(238,210,41,.5); background:none;
+  color:var(--gold-hi,#EED229); cursor:pointer; position:relative; }
+.slides .toggle::before, .slides .toggle::after { content:""; position:absolute; top:9px; width:3px; height:10px; background:currentColor; }
+.slides .toggle::before { left:10px; }
+.slides .toggle::after { left:15px; }
+.slides.paused .toggle::after { display:none; }
+.slides.paused .toggle::before { left:11px; width:0; height:0; background:none; border-style:solid;
+  border-width:5px 0 5px 9px; border-color:transparent transparent transparent currentColor; }
+.slides .arrow, .slides .bar { display:none; }
+.slides.ready .arrow { display:grid; }
+.slides.ready .bar { display:flex; }
+@media (max-width:640px) { .slides .arrow { width:36px; height:36px; } .slides figcaption { font-size:.92rem; } }
+@media (prefers-reduced-motion:reduce) { .slides .track { scroll-behavior:auto; } }

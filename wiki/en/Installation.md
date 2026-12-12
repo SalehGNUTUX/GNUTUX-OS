@@ -2,6 +2,10 @@
 
 The pictures on this page come from the install test of the Standard edition "Salé 12.2026" in a virtual machine, with Arabic chosen as the language. The steps are the same for Lite and Pro and on a real computer; in English the screens look the same, left to right.
 
+The pictures move on by themselves; browse them with the arrows, the dots or a swipe. Each step is explained in detail below.
+
+<!-- slides: install -->
+
 ## Before you start
 
 - Download the ISO from the website: https://salehgnutux.github.io/GNUTUX-OS/en/#install and check its SHA-256 checksum.

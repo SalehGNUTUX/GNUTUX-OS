@@ -15,8 +15,10 @@ Only the Markdown the wiki uses is supported: headings, paragraphs, lists
 A picture is a line of its own: ![caption](../../docs/assets/wiki/name.jpg).
 The path is relative to wiki/{ar,en}/, so it also shows on GitHub; on the site
 it points into docs/assets. Pictures on consecutive lines form a gallery.
+A line "<!-- slides: install -->" (or tour) puts a slide show there.
 """
 from pathlib import Path
+import slides  # the slide shows (tools/slides.py)
 import html
 import re
 
@@ -89,6 +91,7 @@ class Doc:
     def __init__(self, lang):
         self.cp, self.done = L[lang]["copy"]
         self.root = L[lang]["root"]
+        self.lang, self.slides = lang, False
         self.title = None
 
     def code(self, text):
@@ -107,6 +110,10 @@ class Doc:
                     j += 1
                 out.append(self.code("\n".join(lines[i + 1:j])))
                 i = j + 1
+            elif m := re.fullmatch(r"<!-- slides: (\w+) -->", line.strip()):
+                out.append(slides.render(m.group(1), self.lang, self.root + "assets/"))
+                self.slides = True
+                i += 1
             elif IMG.fullmatch(line.strip()):
                 j = i
                 while j < len(lines) and IMG.fullmatch(lines[j].strip()):
@@ -202,7 +209,7 @@ def page(lang, md, name):
 <title>{html.escape(title)}</title>
 <link rel="icon" href="{a}favicon.png">
 <link rel="stylesheet" href="{a}site.css">
-<link rel="stylesheet" href="{a}wiki.css">
+<link rel="stylesheet" href="{a}wiki.css">{slides.HEAD.format(a=a) if doc.slides else ""}
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -226,7 +233,7 @@ document.querySelectorAll(".cmd .copy").forEach(function (b) {{
     }});
   }});
 }});
-</script>
+</script>{slides.SCRIPT.format(a=a) if doc.slides else ""}
 </body>
 </html>
 """

@@ -13,6 +13,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fa import fa  # noqa: E402  Font Awesome Free icons, inlined
+import slides  # noqa: E402  the slide show of the install section
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
@@ -95,6 +96,9 @@ T = {
   "walls": [("GNUTUX-3D", "ثلاثي الأبعاد"), ("GNUTUX", "الذهبي"), ("GNUTUX-Glass-Logo", "زجاجي بالشعار"),
             ("GNUTUX-Glass", "زجاجي"), ("GNUTUX-Arabesque", "أرابيسك"), ("GNUTUX-Waves", "أمواج"), ("GNUTUX-Minimal", "بسيط")],
   "install_title": "التثبيت",
+  "slides_title": "كيف يبدو التثبيت؟",
+  "slides_note": "صور من اختبار تثبيت «سلا 12.2026»: تمر وحدها، وتتنقل بينها بالأسهم أو النقاط أو بالسحب، وتنقر الصورة لتراها كاملة.",
+  "slides_more": "الشرح الكامل في الويكي",
   "install_status": "الإصدار المستقر «سلا 12.2026» متاح للإصدارات الثلاثة. أقلع من الملف وجرّب النظام دون تثبيت، ثم ثبّته إن شئت. كل إصدار يحمل اسم مدينة مع شهره وسنته، والنظام المثبّت ينتقل إلى الإصدارات الجديدة بالتحديث دون تنزيل ملف جديد ودون إعادة تثبيت.",
   "iso_lite": "تنزيل GNUTUX OS الخفيف ({size} جيجابايت)", "iso_lite_gh": "الخفيف من GitHub (أجزاء)",
   "iso": "تنزيل ISO", "soon": "قريباً",
@@ -176,6 +180,9 @@ T = {
   "walls": [("GNUTUX-3D", "3D"), ("GNUTUX", "Gold"), ("GNUTUX-Glass-Logo", "Glass logo"),
             ("GNUTUX-Glass", "Glass"), ("GNUTUX-Arabesque", "Arabesque"), ("GNUTUX-Waves", "Waves"), ("GNUTUX-Minimal", "Minimal")],
   "install_title": "Install",
+  "slides_title": "What installing looks like",
+  "slides_note": "Pictures from the install test of Salé 12.2026: they move on by themselves, and you can browse with the arrows, the dots or a swipe, and click a picture to see it in full.",
+  "slides_more": "The full guide is in the wiki",
   "install_status": "The stable release Salé 12.2026 is available for all three editions. Boot one and try the system without installing, then install it if you like. Each release is named after a city with its month and year, and an installed system moves to new releases through updates, without a new ISO and without reinstalling.",
   "iso_lite": "Download GNUTUX OS Lite ({size} GB)", "iso_lite_gh": "Lite from GitHub (parts)",
   "iso": "Download ISO", "soon": "Soon",
@@ -406,6 +413,7 @@ def page(k):
 <link rel="alternate" hreflang="ar" href="https://salehgnutux.github.io/GNUTUX-OS/">
 <link rel="alternate" hreflang="en" href="https://salehgnutux.github.io/GNUTUX-OS/en/">
 <link rel="stylesheet" href="{a}site.css">
+<link rel="stylesheet" href="{a}slides.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -491,6 +499,9 @@ def page(k):
   </details>
   </details>
   <p class="note">{e(t['usb_note'])}</p>
+  <h3 style="margin-top:36px">{e(t['slides_title'])}</h3>
+  <p class="note">{e(t['slides_note'])} <a href="wiki/Installation.html">{e(t['slides_more'])}</a></p>
+  {slides.render("install", k, a)}
   <h3 style="margin-top:36px">{e(t['rebase_title'])}</h3>
   <p class="note">{e(t['rebase_note'])}</p>
   {steps}
@@ -514,6 +525,7 @@ document.querySelectorAll(".cmd .copy").forEach(function (b) {{
   }});
 }});
 </script>
+<script src="{a}slides.js" defer></script>
 </body>
 </html>
 """
