@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installing GNUTUX OS step by step · GNUTUX OS</title>
+<link rel="icon" href="../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../en/"><img src="../../assets/logo.png" alt="">GNUTUX OS</a>
+  <nav><a href="../../en/">Website</a><a href="index.html">Wiki</a><a href="../store/">Store</a></nav>
+  <a class="lang" href="../../wiki/Installation.html">العربية</a>
+</div></header>
+<main class="wiki"><div class="wrap">
+<p class="crumbs"><a href="../../en/">Website</a> › <a href="index.html">Wiki</a></p>
+<h1>Installing GNUTUX OS step by step</h1>
+<p>The pictures on this page come from the install test of the Standard edition "Salé 12.2026" in a virtual machine, with Arabic chosen as the language. The steps are the same for Lite and Pro and on a real computer; in English the screens look the same, left to right.</p>
+<h2>Before you start</h2>
+<ul><li>Download the ISO from the website: <a dir="ltr" href="https://salehgnutux.github.io/GNUTUX-OS/en/#install">https://salehgnutux.github.io/GNUTUX-OS/en/#install</a> and check its SHA-256 checksum.</li><li>Write it to a USB stick of 8 GB or more for Lite (16 GB for Standard and Pro) with Fedora Media Writer or Ventoy.</li><li>You need at least 64 GB of disk and 8 GB of memory (4 GB minimum). UEFI (Secure Boot supported) and legacy BIOS both work.</li><li><b>Back up your important files first.</b> "Use entire disk" erases everything on the disk you choose.</li></ul>
+<h2>1. Boot from the stick</h2>
+<p>Boot the computer from the USB stick. The GNUTUX boot menu offers:</p>
+<ul><li><b>Try GNUTUX OS</b>: a live session to try the system without changing anything on your disk. It has an "Install GNUTUX OS" icon for whenever you want to install.</li><li><b>Install GNUTUX OS</b>: the same session, and the installer opens by itself once the desktop is up.</li><li><b>Try GNUTUX OS (basic graphics)</b>: if the first entry gives a black or garbled screen.</li></ul>
+<figure class="one"><a href="../../assets/wiki/live-desktop.jpg"><img loading="lazy" src="../../assets/wiki/live-desktop.jpg" alt="The live session, with the &quot;Install GNUTUX OS&quot; icon in its corner. The notice at the bottom says the installer can take a few minutes to appear from a USB stick, so there is no need to click again." width="1280" height="800"></a><figcaption>The live session, with the "Install GNUTUX OS" icon in its corner. The notice at the bottom says the installer can take a few minutes to appear from a USB stick, so there is no need to click again.</figcaption></figure>
+<h2>2. Language</h2>
+<p>The installer starts in English. Pick your language from the list; it also becomes the language of the installed system. Then press "Next".</p>
+<div class="gallery"><figure><a href="../../assets/wiki/install-1-welcome.jpg"><img loading="lazy" src="../../assets/wiki/install-1-welcome.jpg" alt="The installer&#x27;s welcome screen with the language list open" width="1280" height="800"></a><figcaption>The installer's welcome screen with the language list open</figcaption></figure><figure><a href="../../assets/wiki/install-2-language.jpg"><img loading="lazy" src="../../assets/wiki/install-2-language.jpg" alt="With Arabic chosen, the installer switches to right to left" width="1280" height="800"></a><figcaption>With Arabic chosen, the installer switches to right to left</figcaption></figure></div>
+<h2>3. Date and time</h2>
+<p>The installer sets the clock from the internet and suggests a time zone. Change it to your city if it is wrong (the test machine has no location, so it got Chicago).</p>
+<figure class="one"><a href="../../assets/wiki/install-3-date-time.jpg"><img loading="lazy" src="../../assets/wiki/install-3-date-time.jpg" alt="Date, time and time zone" width="1280" height="800"></a><figcaption>Date, time and time zone</figcaption></figure>
+<h2>4. Installation method</h2>
+<p>Choose the disk to install on, then:</p>
+<ul><li><b>Use entire disk</b>: erases the whole disk and partitions it automatically. The easiest choice, and the one tested for every release.</li><li>For your own partitioning or an install next to another system, use the link below the choices to open the partitioning tool, and check every partition you pick.</li></ul>
+<figure class="one"><a href="../../assets/wiki/install-4-method.jpg"><img loading="lazy" src="../../assets/wiki/install-4-method.jpg" alt="Choosing the disk and the method" width="1280" height="800"></a><figcaption>Choosing the disk and the method</figcaption></figure>
+<h2>5. Storage configuration (encryption)</h2>
+<p>You can encrypt the disk, so your data cannot be read without the passphrase if the computer is stolen. The passphrase is asked at every boot, <b>and if you forget it the data is lost</b>. Leave it off if you don't need it.</p>
+<figure class="one"><a href="../../assets/wiki/install-5-storage.jpg"><img loading="lazy" src="../../assets/wiki/install-5-storage.jpg" alt="The encryption option" width="1280" height="800"></a><figcaption>The encryption option</figcaption></figure>
+<h2>6. Create an account</h2>
+<p>Type your full name, a user name and the password twice. This account has administrator rights (sudo).</p>
+<figure class="one"><a href="../../assets/wiki/install-6-account.jpg"><img loading="lazy" src="../../assets/wiki/install-6-account.jpg" alt="Creating the user account" width="1280" height="800"></a><figcaption>Creating the user account</figcaption></figure>
+<h2>7. Review and install</h2>
+<p>This screen shows all your choices and the partitions to be made: <code>/boot</code> on ext4, and <code>/</code>, <code>/home</code> and <code>/var</code> on Btrfs. Check them, then press the install button. Installing takes a few minutes, depending on the speed of the disk and the USB stick.</p>
+<figure class="one"><a href="../../assets/wiki/install-7-review.jpg"><img loading="lazy" src="../../assets/wiki/install-7-review.jpg" alt="Reviewing the choices before installing" width="1280" height="800"></a><figcaption>Reviewing the choices before installing</figcaption></figure>
+<h2>8. Installed</h2>
+<p>When "Installation successful" appears, press "Restart", and take the USB stick out before the computer boots from it again.</p>
+<figure class="one"><a href="../../assets/wiki/install-8-done.jpg"><img loading="lazy" src="../../assets/wiki/install-8-done.jpg" alt="Installation successful" width="1280" height="800"></a><figcaption>Installation successful</figcaption></figure>
+<h2>9. First boot</h2>
+<p>On the first boot a "Welcome to GNUTUX OS" screen appears. Press "Start setup" and follow the steps; then the desktop and the welcome screen appear. From there you see "What's new", install GNUTUX apps, Windows programs and extra bundles, and choose the desktop layout under "Customize".</p>
+<div class="gallery"><figure><a href="../../assets/wiki/first-setup.jpg"><img loading="lazy" src="../../assets/wiki/first-setup.jpg" alt="The first-boot screen" width="1280" height="800"></a><figcaption>The first-boot screen</figcaption></figure><figure><a href="../../assets/wiki/welcome.jpg"><img loading="lazy" src="../../assets/wiki/welcome.jpg" alt="The welcome screen after logging in" width="1280" height="800"></a><figcaption>The welcome screen after logging in</figcaption></figure></div>
+<h2>After installing</h2>
+<ul><li><a href="Desktop-layouts.html">Desktop layouts</a>: the seven layouts and how to switch between them.</li><li><a href="Updates-and-Store.html">Updates and the Store</a>: how the system updates itself, how to go back to the previous system, and the GNUTUX Store.</li><li><a href="Testing-in-a-VM.html">Testing in a virtual machine</a>: to try it before installing it on your computer.</li></ul>
+<p class="edit"><a href="https://github.com/SalehGNUTUX/GNUTUX-OS/blob/main/wiki/en/Installation.md">Edit this page on GitHub</a></p>
+</div></main>
+<script>
+document.querySelectorAll(".cmd .copy").forEach(function (b) {
+  var label = b.textContent;
+  b.addEventListener("click", function () {
+    var text = b.parentElement.querySelector("pre").textContent;
+    navigator.clipboard.writeText(text).then(function () {
+      b.textContent = b.dataset.done;
+      setTimeout(function () { b.textContent = label; }, 1600);
+    });
+  });
+});
+</script>
+</body>
+</html>

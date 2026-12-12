@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desktop layouts · GNUTUX OS</title>
+<link rel="icon" href="../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../en/"><img src="../../assets/logo.png" alt="">GNUTUX OS</a>
+  <nav><a href="../../en/">Website</a><a href="index.html">Wiki</a><a href="../store/">Store</a></nav>
+  <a class="lang" href="../../wiki/Desktop-layouts.html">العربية</a>
+</div></header>
+<main class="wiki"><div class="wrap">
+<p class="crumbs"><a href="../../en/">Website</a> › <a href="index.html">Wiki</a></p>
+<h1>Desktop layouts</h1>
+<p>GNUTUX OS has seven complete desktop layouts in the GNUTUX colors, with Modern as the default. Every layout has the GNUTUX menu and your pinned apps, and every top bar has the global menu (the menu of the open app).</p>
+<p>The pictures come from the test of the Standard edition "Salé 12.2026", in Arabic, so the bars sit mirrored compared with an English desktop.</p>
+<h2>How do I switch?</h2>
+<p>Open <b>GNUTUX Welcome</b> from the menu, then <b>Customize</b>, and pick a layout. The desktop changes at once, the wallpaper you chose there stays, and you can switch to any other layout whenever you like. Note: a new layout puts its own bars in place, so changes you made to the bars by hand are lost.</p>
+<h2>Modern (default)</h2>
+<p>A floating bottom bar of icons: pinned apps open in their own icon, and apps opened from the menu show as icons you can pin. The bar hides when a maximized window covers it and comes back when its place is free.</p>
+<div class="gallery"><figure><a href="../../assets/wiki/layout-modern.jpg"><img loading="lazy" src="../../assets/wiki/layout-modern.jpg" alt="Modern" width="1280" height="800"></a><figcaption>Modern</figcaption></figure><figure><a href="../../assets/wiki/layout-modern-menu.jpg"><img loading="lazy" src="../../assets/wiki/layout-modern-menu.jpg" alt="The GNUTUX menu: favourites and categories, which open when the pointer passes over them" width="1280" height="800"></a><figcaption>The GNUTUX menu: favourites and categories, which open when the pointer passes over them</figcaption></figure></div>
+<h2>Classic</h2>
+<p>A traditional bottom bar: every open window is a wide button with the app's name and the window title.</p>
+<figure class="one"><a href="../../assets/wiki/layout-classic.jpg"><img loading="lazy" src="../../assets/wiki/layout-classic.jpg" alt="Classic" width="1280" height="800"></a><figcaption>Classic</figcaption></figure>
+<h2>Twin bars</h2>
+<p>A top bar with the menu, the global menu and the clock, and a bottom bar of open windows with their names.</p>
+<div class="gallery"><figure><a href="../../assets/wiki/layout-twin.jpg"><img loading="lazy" src="../../assets/wiki/layout-twin.jpg" alt="Twin bars" width="1280" height="800"></a><figcaption>Twin bars</figcaption></figure><figure><a href="../../assets/wiki/layout-twin-menu.jpg"><img loading="lazy" src="../../assets/wiki/layout-twin-menu.jpg" alt="The menu from the top bar" width="1280" height="800"></a><figcaption>The menu from the top bar</figcaption></figure></div>
+<h2>Dock</h2>
+<p>A top bar with the menu and the global menu, and a floating dock of icons at the bottom centre.</p>
+<div class="gallery"><figure><a href="../../assets/wiki/layout-dock.jpg"><img loading="lazy" src="../../assets/wiki/layout-dock.jpg" alt="Dock" width="1280" height="800"></a><figcaption>Dock</figcaption></figure><figure><a href="../../assets/wiki/layout-dock-dashboard.jpg"><img loading="lazy" src="../../assets/wiki/layout-dock-dashboard.jpg" alt="The full-screen app dashboard" width="1280" height="800"></a><figcaption>The full-screen app dashboard</figcaption></figure></div>
+<h2>Centered</h2>
+<p>A floating bottom bar with the menu and the icons in its middle.</p>
+<figure class="one"><a href="../../assets/wiki/layout-centered.jpg"><img loading="lazy" src="../../assets/wiki/layout-centered.jpg" alt="Centered" width="1280" height="800"></a><figcaption>Centered</figcaption></figure>
+<h2>Unity</h2>
+<p>A top bar with the global menu and the clock, and a vertical dock of icons on the side.</p>
+<figure class="one"><a href="../../assets/wiki/layout-unity.jpg"><img loading="lazy" src="../../assets/wiki/layout-unity.jpg" alt="Unity" width="1280" height="800"></a><figcaption>Unity</figcaption></figure>
+<h2>Top minimal</h2>
+<p>One top bar: the full-screen app dashboard, the global menu, then the icons and the clock at the end.</p>
+<figure class="one"><a href="../../assets/wiki/layout-topbar.jpg"><img loading="lazy" src="../../assets/wiki/layout-topbar.jpg" alt="Top minimal" width="1280" height="800"></a><figcaption>Top minimal</figcaption></figure>
+<h2>Other pages</h2>
+<ul><li><a href="Installation.html">Installing GNUTUX OS step by step</a></li><li><a href="Updates-and-Store.html">Updates and the Store</a></li></ul>
+<p class="edit"><a href="https://github.com/SalehGNUTUX/GNUTUX-OS/blob/main/wiki/en/Desktop-layouts.md">Edit this page on GitHub</a></p>
+</div></main>
+<script>
+document.querySelectorAll(".cmd .copy").forEach(function (b) {
+  var label = b.textContent;
+  b.addEventListener("click", function () {
+    var text = b.parentElement.querySelector("pre").textContent;
+    navigator.clipboard.writeText(text).then(function () {
+      b.textContent = b.dataset.done;
+      setTimeout(function () { b.textContent = label; }, 1600);
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -10,4 +10,11 @@
 .wiki .cmd { margin:.6em 0; }
 .wiki .edit { margin-top:48px; color:var(--muted); font-size:.92rem; }
 .crumbs { color:var(--muted); font-size:.95rem; }
+.wiki figure { margin:1.2em 0; }
+.wiki figure img { display:block; width:100%; height:auto; border:1px solid rgba(217,170,42,.35);
+  border-radius:12px; box-shadow:0 8px 28px rgba(0,0,0,.45); }
+.wiki figcaption { color:var(--muted); font-size:.92rem; margin-top:.5em; text-align:center; }
+.wiki .gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(420px,1fr)); gap:18px; margin:1.2em 0; }
+.wiki .gallery figure { margin:0; }
+.wiki .one { max-width:900px; margin-inline:auto; }
 .crumbs a { text-decoration:none; }

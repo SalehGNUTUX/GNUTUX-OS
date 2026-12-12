@@ -10,7 +10,11 @@ home page.
 
 Only the Markdown the wiki uses is supported: headings, paragraphs, lists
 (nested by indentation, with code blocks inside items), fenced code, tables,
-**bold**, `code`, [links](url) and bare https:// links.
+**bold**, `code`, [links](url), bare https:// links and pictures.
+
+A picture is a line of its own: ![caption](../../docs/assets/wiki/name.jpg).
+The path is relative to wiki/{ar,en}/, so it also shows on GitHub; on the site
+it points into docs/assets. Pictures on consecutive lines form a gallery.
 """
 from pathlib import Path
 import html
@@ -42,8 +46,18 @@ WIKI_CSS = """
 .wiki .cmd { margin:.6em 0; }
 .wiki .edit { margin-top:48px; color:var(--muted); font-size:.92rem; }
 .crumbs { color:var(--muted); font-size:.95rem; }
+.wiki figure { margin:1.2em 0; }
+.wiki figure img { display:block; width:100%; height:auto; border:1px solid rgba(217,170,42,.35);
+  border-radius:12px; box-shadow:0 8px 28px rgba(0,0,0,.45); }
+.wiki figcaption { color:var(--muted); font-size:.92rem; margin-top:.5em; text-align:center; }
+.wiki .gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(420px,1fr)); gap:18px; margin:1.2em 0; }
+.wiki .gallery figure { margin:0; }
+.wiki .one { max-width:900px; margin-inline:auto; }
 .crumbs a { text-decoration:none; }
 """
+
+
+IMG = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)\)")
 
 
 def inline(s):
@@ -74,6 +88,7 @@ def fmt(s):
 class Doc:
     def __init__(self, lang):
         self.cp, self.done = L[lang]["copy"]
+        self.root = L[lang]["root"]
         self.title = None
 
     def code(self, text):
@@ -92,6 +107,14 @@ class Doc:
                     j += 1
                 out.append(self.code("\n".join(lines[i + 1:j])))
                 i = j + 1
+            elif IMG.fullmatch(line.strip()):
+                j = i
+                while j < len(lines) and IMG.fullmatch(lines[j].strip()):
+                    j += 1
+                figs = [self.figure(*IMG.fullmatch(l.strip()).groups()) for l in lines[i:j]]
+                out.append(figs[0].replace("<figure>", '<figure class="one">', 1) if len(figs) == 1
+                           else f'<div class="gallery">{"".join(figs)}</div>')
+                i = j
             elif m := re.match(r"(#{1,3}) (.*)", line):
                 n = len(m.group(1))
                 if n == 1 and self.title is None:
@@ -108,11 +131,18 @@ class Doc:
                 i = self.lst(lines, i, out)
             else:
                 j = i
-                while j < len(lines) and lines[j].strip() and not re.match(r"(#|```|\||- |\d+\. )", lines[j]):
+                while j < len(lines) and lines[j].strip() and not re.match(r"(#|```|\||- |\d+\. |!\[)", lines[j]):
                     j += 1
                 out.append(f"<p>{inline(' '.join(l.strip() for l in lines[i:j]))}</p>")
                 i = j
         return "\n".join(out)
+
+    def figure(self, cap, src):
+        if src.startswith("../../docs/"):
+            src = self.root + src[len("../../docs/"):]
+        src, cap_t = html.escape(src), html.escape(cap)
+        return (f'<figure><a href="{src}"><img loading="lazy" src="{src}" alt="{cap_t}" width="1280" height="800"></a>'
+                f"<figcaption>{inline(cap)}</figcaption></figure>")
 
     def lst(self, lines, i, out):
         ordered = bool(re.match(r"\d+\. ", lines[i]))

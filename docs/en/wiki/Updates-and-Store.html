@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Updates and the Store · GNUTUX OS</title>
+<link rel="icon" href="../../assets/favicon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/wiki.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../en/"><img src="../../assets/logo.png" alt="">GNUTUX OS</a>
+  <nav><a href="../../en/">Website</a><a href="index.html">Wiki</a><a href="../store/">Store</a></nav>
+  <a class="lang" href="../../wiki/Updates-and-Store.html">العربية</a>
+</div></header>
+<main class="wiki"><div class="wrap">
+<p class="crumbs"><a href="../../en/">Website</a> › <a href="index.html">Wiki</a></p>
+<h1>Updates and the Store</h1>
+<p>GNUTUX OS is an atomic system: the system is one complete image whose parts are never changed one by one. An update prepares a new image next to the running system, and you move to it only when you restart. So the system cannot break halfway through an update, and the previous version stays kept to go back to.</p>
+<p>The pictures come from the test of the Standard edition "Salé 12.2026", in Arabic.</p>
+<h2>GNUTUX Updater</h2>
+<p>The system looks for updates and downloads them in the background every few hours, and a notification tells you when one is ready. Every new release, such as moving from one release to the next, arrives the same way, without downloading an ISO and without installing again.</p>
+<p>Open <b>GNUTUX Updater</b> from the menu to see:</p>
+<ul><li><b>Your system now</b>: the release name and build number, and whether something newer exists. "Check now" looks right away; "Update now" downloads and prepares the update while you keep working, then "Restart now" makes it active.</li><li><b>What's new</b>: what changed in the latest update to reach your system.</li><li><b>Update channel</b>: stable (the default) or beta. Changes reach the beta channel first, to be tried, and may have bugs; you can go back to stable at any time.</li><li><b>Back to the previous system</b>: if something breaks after an update, press "Go back" and the previous system returns at the next restart. Your files are not affected.</li><li><b>Apps</b>: Flatpak apps are updated automatically every day; GNUTUX Store apps from the store itself.</li></ul>
+<figure class="one"><a href="../../assets/wiki/updater.jpg"><img loading="lazy" src="../../assets/wiki/updater.jpg" alt="GNUTUX Updater on an up-to-date system" width="1280" height="800"></a><figcaption>GNUTUX Updater on an up-to-date system</figcaption></figure>
+<h2>Going back from the boot menu</h2>
+<p>If you cannot reach the desktop after an update, pick the boot menu line that ends in <b>(previous)</b>, such as "GNUTUX OS 26.12.11 (previous)", which carries the build date of the previous system. It boots the previous system as it was. The menu shows for 5 seconds on every boot.</p>
+<figure class="one"><a href="../../assets/shots/grub.jpg"><img loading="lazy" src="../../assets/shots/grub.jpg" alt="The boot menu: the current and the previous system" width="1280" height="800"></a><figcaption>The boot menu: the current and the previous system</figcaption></figure>
+<h2>From the terminal</h2>
+<p>The same actions the window uses:</p>
+<div class="cmd"><pre>gnutux-updater --check
+gnutux-updater --update
+gnutux-updater --channel beta
+gnutux-updater --channel stable
+gnutux-updater --rollback</pre><button type="button" class="copy" data-done="Copied ✓">Copy</button></div>
+<p><code>--check</code> tells you whether something newer exists, <code>--update</code> downloads and prepares it, <code>--channel</code> moves you to another channel, and <code>--rollback</code> takes you back to the previous system at the next restart.</p>
+<h2>GNUTUX Store</h2>
+<p>Every GNUTUX project in one place: Linux apps installed and updated with one click and checked against their checksum, Android apps through a QR code, web apps and terminal tools. It has search and categories, a page for what you have installed and one for updates. The same store is on the website: <a dir="ltr" href="https://salehgnutux.github.io/GNUTUX-OS/en/store/">https://salehgnutux.github.io/GNUTUX-OS/en/store/</a></p>
+<figure class="one"><a href="../../assets/wiki/store.jpg"><img loading="lazy" src="../../assets/wiki/store.jpg" alt="GNUTUX Store" width="1280" height="800"></a><figcaption>GNUTUX Store</figcaption></figure>
+<h2>Other pages</h2>
+<ul><li><a href="Installation.html">Installing GNUTUX OS step by step</a></li><li><a href="Desktop-layouts.html">Desktop layouts</a></li></ul>
+<p class="edit"><a href="https://github.com/SalehGNUTUX/GNUTUX-OS/blob/main/wiki/en/Updates-and-Store.md">Edit this page on GitHub</a></p>
+</div></main>
+<script>
+document.querySelectorAll(".cmd .copy").forEach(function (b) {
+  var label = b.textContent;
+  b.addEventListener("click", function () {
+    var text = b.parentElement.querySelector("pre").textContent;
+    navigator.clipboard.writeText(text).then(function () {
+      b.textContent = b.dataset.done;
+      setTimeout(function () { b.textContent = label; }, 1600);
+    });
+  });
+});
+</script>
+</body>
+</html>

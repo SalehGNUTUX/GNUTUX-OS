@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التحديث والمتجر · GNUTUX OS</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><img src="../assets/logo.png" alt="">GNUTUX OS</a>
+  <nav><a href="../">الموقع</a><a href="index.html">الويكي</a><a href="../store/">المتجر</a></nav>
+  <a class="lang" href="../en/wiki/Updates-and-Store.html">English</a>
+</div></header>
+<main class="wiki"><div class="wrap">
+<p class="crumbs"><a href="../">الموقع</a> › <a href="index.html">الويكي</a></p>
+<h1>التحديث والمتجر</h1>
+<p>GNUTUX OS نظام ذري: النظام صورة واحدة كاملة لا تُعدَّل أجزاؤها. التحديث يجهّز صورة جديدة بجانب النظام الذي يعمل، ولا تنتقل إليها إلا عند إعادة التشغيل. لذلك لا ينكسر النظام في منتصف تحديث، وتبقى النسخة السابقة محفوظة للرجوع إليها.</p>
+<p>الصور من اختبار الإصدار القياسي «سلا 12.2026».</p>
+<h2>محدّث GNUTUX</h2>
+<p>يبحث النظام عن التحديثات وينزّلها في الخلفية كل بضع ساعات، ويصلك إشعار حين تجهز. وكل إصدار جديد، مثل الانتقال من إصدار إلى الذي يليه، يصل بالطريقة نفسها دون تنزيل ملف ISO ودون إعادة تثبيت.</p>
+<p>افتح <b>محدّث GNUTUX</b> من القائمة لترى:</p>
+<ul><li><b>نظامك الآن</b>: اسم الإصدار ورقم البناء، وهل يوجد جديد. زر «ابحث الآن» يبحث في الحال، و«حدّث الآن» ينزّل التحديث ويجهّزه وأنت تتابع عملك، ثم «أعد التشغيل الآن» ليصبح فعّالاً.</li><li><b>الجديد</b>: ما تغيّر في آخر ما وصل إلى نظامك.</li><li><b>قناة التحديثات</b>: المستقرة (الافتراضية) أو بيتا. قناة بيتا تصلها التغييرات أولاً لتجربتها، وقد تحمل أخطاء، وتستطيع العودة إلى المستقرة في أي وقت.</li><li><b>الرجوع إلى النظام السابق</b>: إن ظهرت مشكلة بعد تحديث، اضغط «ارجع إلى السابق» فيعود النظام السابق عند إعادة التشغيل. ملفاتك لا تتأثر.</li><li><b>التطبيقات</b>: تطبيقات Flatpak تُحدَّث تلقائياً كل يوم، وتطبيقات متجر GNUTUX من المتجر نفسه.</li></ul>
+<figure class="one"><a href="../assets/wiki/updater.jpg"><img loading="lazy" src="../assets/wiki/updater.jpg" alt="محدّث GNUTUX على نظام محدَّث" width="1280" height="800"></a><figcaption>محدّث GNUTUX على نظام محدَّث</figcaption></figure>
+<h2>الرجوع من قائمة الإقلاع</h2>
+<p>إن لم تستطع الوصول إلى سطح المكتب بعد تحديث، اختر من قائمة الإقلاع السطر الذي ينتهي بـ <b>(previous)</b>، مثل «GNUTUX OS 26.12.11 (previous)»، وفيه تاريخ بناء النظام السابق. فيُقلع النظام السابق كما كان. وتظهر القائمة 5 ثوانٍ عند كل إقلاع.</p>
+<figure class="one"><a href="../assets/shots/grub.jpg"><img loading="lazy" src="../assets/shots/grub.jpg" alt="قائمة الإقلاع: النظام الحالي والسابق" width="1280" height="800"></a><figcaption>قائمة الإقلاع: النظام الحالي والسابق</figcaption></figure>
+<h2>من الطرفية</h2>
+<p>الأوامر نفسها التي تستعملها النافذة:</p>
+<div class="cmd"><pre>gnutux-updater --check
+gnutux-updater --update
+gnutux-updater --channel beta
+gnutux-updater --channel stable
+gnutux-updater --rollback</pre><button type="button" class="copy" data-done="نُسخ ✓">نسخ</button></div>
+<p>‏<code>--check</code> يخبرك هل يوجد جديد، و<code>--update</code> ينزّله ويجهّزه، و<code>--channel</code> ينقلك إلى قناة أخرى، و<code>--rollback</code> يرجعك إلى النظام السابق عند إعادة التشغيل التالية.</p>
+<h2>متجر GNUTUX</h2>
+<p>كل مشاريع GNUTUX في مكان واحد: برامج لينكس تُثبَّت وتُحدَّث بنقرة ويُتحقَّق من بصمتها، وتطبيقات أندرويد برمز QR، وتطبيقات الويب، وأدوات الطرفية. فيه بحث وأقسام، وصفحة للمثبّت عندك وأخرى للتحديثات. وتجد المتجر نفسه على الموقع: <a dir="ltr" href="https://salehgnutux.github.io/GNUTUX-OS/store/">https://salehgnutux.github.io/GNUTUX-OS/store/</a></p>
+<figure class="one"><a href="../assets/wiki/store.jpg"><img loading="lazy" src="../assets/wiki/store.jpg" alt="متجر GNUTUX" width="1280" height="800"></a><figcaption>متجر GNUTUX</figcaption></figure>
+<h2>صفحات أخرى</h2>
+<ul><li><a href="Installation.html">تثبيت GNUTUX OS خطوة بخطوة</a></li><li><a href="Desktop-layouts.html">أشكال سطح المكتب</a></li></ul>
+<p class="edit"><a href="https://github.com/SalehGNUTUX/GNUTUX-OS/blob/main/wiki/ar/Updates-and-Store.md">عدّل هذه الصفحة على GitHub</a></p>
+</div></main>
+<script>
+document.querySelectorAll(".cmd .copy").forEach(function (b) {
+  var label = b.textContent;
+  b.addEventListener("click", function () {
+    var text = b.parentElement.querySelector("pre").textContent;
+    navigator.clipboard.writeText(text).then(function () {
+      b.textContent = b.dataset.done;
+      setTimeout(function () { b.textContent = label; }, 1600);
+    });
+  });
+});
+</script>
+</body>
+</html>
