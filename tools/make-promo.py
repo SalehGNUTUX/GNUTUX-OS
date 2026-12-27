@@ -159,7 +159,7 @@ def encode(frames, clip, out):
     n = len(frames)
     for i, f in enumerate(frames):
         dur = SLIDE + (1.2 if i in (0, n - 1) else 0)
-        inputs += ["-loop", "1", "-t", f"{dur:.2f}", "-i", str(f)]
+        inputs += ["-i", str(f)]  # one frame: zoompan makes the d frames of the slide from it
         frames_n = int(dur * FPS)
         parts.append(f"[{i}:v]scale=2304:1296,zoompan=z='min(1+0.0006*on,1.05)':x='iw/2-(iw/zoom/2)':"
                      f"y='ih/2-(ih/zoom/2)':d={frames_n}:s={W}x{H}:fps={FPS},format=yuv420p,setsar=1[v{i}]")
@@ -178,7 +178,7 @@ def encode(frames, clip, out):
         parts.append(f"[{cur}][{lab}]xfade=transition=fade:duration={FADE}:offset={off:.2f}[x{j}]")
         cur, t = f"x{j}", off + durs[j]
     cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(parts), "-map", f"[{cur}]",
-           "-c:v", "libx264", "-preset", "slow", "-crf", "21", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)]
+           "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)]
     subprocess.run(cmd, check=True)
 
 
