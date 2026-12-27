@@ -6,6 +6,10 @@ take the screenshots it asks for.
     host.py boot    SECONDS bios|uefi
     host.py desktop SECONDS bios|uefi               live/test/desktop.sh: the user's desktop
     host.py update|updated SECONDS bios|uefi        live/test/update.sh
+
+With GNUTUX_RECORD=1 the screen is also recorded (install and desktop): a
+frame a second in rec/<mode>/, which the workflow turns into rec-<mode>.mp4
+(tools/make-promo.py uses it in the promotional video).
 """
 import json
 import os
@@ -74,10 +78,21 @@ def shot(name):
 qmp("qmp_capabilities")
 start, done, pos = time.time(), False, 0
 entry, next_shot, n = int(sys.argv[5]) if mode == "install" else 0, 2.0, 0
+RECORD = os.environ.get("GNUTUX_RECORD") == "1" and mode in ("install", "desktop")
+next_frame, frame = 0.0, 0
+if RECORD:
+    os.makedirs(f"rec/{mode}", exist_ok=True)
 pressed = entry == 0
 END = {"install": "GNUTUX-INSTALL-END", "boot": "GNUTUX-INSTALLED-END", "desktop": "GNUTUX-DESKTOP-END"}.get(mode, "GNUTUX-UPDATE-END")
 while time.time() - start < limit and p.poll() is None:
     t = time.time() - start
+    if RECORD and t >= next_frame:
+        try:
+            qmp("screendump", filename=os.path.abspath(f"rec/{mode}/{frame:06d}.png"), format="png")
+            frame += 1
+        except (OSError, ValueError):
+            pass
+        next_frame = t + 1.0
     if t >= next_shot and t < 120:  # the boot, frame by frame
         shot(f"boot-{int(t):03d}s")
         next_shot += 1.5

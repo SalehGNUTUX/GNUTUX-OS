@@ -24,6 +24,10 @@ on:
         type: choice
         default: none
         options: [none, stable, beta]
+      record:
+        description: "Record the screen of the install and the desktop (videos in the artifacts, for tools/make-promo.py)"
+        type: boolean
+        default: false
 
 jobs:
   install:
@@ -39,6 +43,7 @@ jobs:
         firmware: ${{ fromJSON(inputs.firmware == 'both' && '["bios","uefi"]' || format('["{0}"]', inputs.firmware)) }}
     env:
       GH_TOKEN: ${{ github.token }}
+      GNUTUX_RECORD: ${{ inputs.record && '1' || '0' }}
     steps:
       - name: Free disk space
         run: |
@@ -53,6 +58,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           sudo apt-get update -q && sudo apt-get install -yq qemu-system-x86 qemu-utils ovmf genisoimage
+          [ "$GNUTUX_RECORD" != 1 ] || sudo apt-get install -yq ffmpeg
           ls -l /dev/kvm
 
       - name: The ISO
@@ -104,6 +110,19 @@ jobs:
           grep -A6 '^Deployments:' serial-boot.log
           grep -A1 '^● ' serial-boot.log | grep -q "${before%% *}" || { echo "::error::The previous system did not come back"; exit 1; }
 
+      - name: The screen recordings (a frame a second, played 10 times faster)
+        if: always() && env.GNUTUX_RECORD == '1'
+        run: |
+          for d in rec/*/; do
+            [ -n "$(ls "$d" 2>/dev/null)" ] || continue
+            m="$(basename "$d")"
+            ffmpeg -y -loglevel error -framerate 10 -i "$d/%06d.png" \
+              -vf "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,format=yuv420p" \
+              -c:v libx264 -preset slow -crf 22 -movflags +faststart "rec-$m.mp4"
+            rm -rf "$d"
+            ls -lh "rec-$m.mp4"
+          done
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -111,3 +130,4 @@ jobs:
           path: |
             serial-*.log
             shots/
+            rec-*.mp4

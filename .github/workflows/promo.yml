@@ -1,0 +1,45 @@
+name: promo-video
+# The promotional videos (Arabic and English) and the website's slides, from a
+# test-install run's pictures and screen recording (test-install with
+# record = true): tools/make-promo.py. The result is an artifact only: the
+# videos are shown to the user before anything is published.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run ID of the test-install run (with record = true)"
+        required: true
+
+jobs:
+  promo:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+          python3 -m pip install --quiet --user pillow
+          python3 -c 'from PIL import features; import sys; sys.exit(0 if features.check("raqm") else 1)' \
+            || python3 -m pip install --quiet --user arabic-reshaper python-bidi
+      - name: The test's pictures and recordings
+        run: |
+          mkdir -p test
+          for fw in bios uefi; do
+            gh run download "${{ inputs.run_id }}" --name "install-test-$fw" --dir "test/$fw" || echo "no $fw pictures"
+          done
+          find test -name '*.mp4' -exec ls -lh {} +
+          ls test/*/shots | head -80
+      - name: The videos
+        run: |
+          clip="$(ls test/bios/rec-desktop.mp4 test/uefi/rec-desktop.mp4 2>/dev/null | head -1)"
+          python3 tools/make-promo.py test promo ${clip:+--clip "$clip"}
+          ls -lh promo promo/slides
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gnutux-os-promo
+          path: promo/
