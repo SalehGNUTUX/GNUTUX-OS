@@ -6,7 +6,7 @@
 # unverified binary.
 #
 # Atomic images have /opt -> /var/opt, and /var is not part of the image on
-# updates. Packages that install under /opt (Electron apps, XDM) are therefore
+# updates. Packages that install under /opt (Electron apps) are therefore
 # moved to /usr/lib/opt (read-only, updated with the image) and linked back with
 # systemd-tmpfiles so /opt/<App> keeps working at runtime.
 set -euo pipefail
@@ -22,7 +22,9 @@ trap 'rm -rf "$WORK"' EXIT
 EDITION="$(cat /usr/share/gnutux/edition 2>/dev/null || echo standard)"
 # The three apps every edition ships (user decisions 2026-11-30, 2026-12-03:
 # Mishkat Kids, ~540 MB, left Lite; it is one click away in the Store).
-LITE_APPS=" gt-stacer gt-salat gmd "
+# Rumman and Sadeem Atomic Tools (Sadeem's projects, saifdiv432, independent of
+# GNUTUX) are small and come with every edition too (user decision 2026-12-27).
+LITE_APPS=" gt-stacer gt-salat gmd rumman sadeem-atomic-tools "
 
 # Make /opt a writable target during the build (it points into /var).
 mkdir -p /var/opt
@@ -115,7 +117,43 @@ for f in "${alias[@]}"; do
     rpm -Uvh --nodeps --replacefiles --nosignature --noscripts "$f"
     run_post "$f"
 done
-rpm -q gt-stacer gt-salat tilmithi gt-ipnet gt-markdawin artcraft-launcher xdm-app gmd-gui || true
+rpm -q gt-stacer gt-salat tilmithi gt-ipnet gt-markdawin artcraft-launcher gmd-gui rumman sadeem-atomic-tools || true
+
+# Rumman converts files with these tools when they are there (weak dependencies,
+# which this build leaves out). Pandoc (documents, ~200 MB) is left out.
+if rpm -q rumman >/dev/null 2>&1; then
+    dnf5 -y install --setopt=install_weak_deps=False --skip-unavailable \
+        ImageMagick ghostscript poppler-utils qpdf pngquant p7zip p7zip-plugins
+fi
+
+# Sadeem Atomic Tools, fitted to GNUTUX OS: its package installer (.rpm/.deb
+# in a container), uninstaller, app doctor and disk housekeeping stay; the parts
+# that would compete with GNUTUX's own tools are switched off:
+#  - sadeem-flatpak-setup.service (every boot, as root): installs Sadeem's
+#    default Flatpak list and system-wide Flatpak overrides; GNUTUX has its own;
+#  - sadeem-init-sandbox (every login): creates a Fedora container (a download
+#    of hundreds of MB) and Sadeem's download-manager browser bridge; the
+#    package installer creates its container itself when it is first used;
+#  - its binfmt rule, which would run every Windows .exe through Sadeem's
+#    handler; .exe files open as GNUTUX sets them (Wine where it is installed,
+#    otherwise Bottles), and Sadeem's handler stays in "Open with";
+#  - its updater's menu entry: GNUTUX Updater updates the system.
+if rpm -q sadeem-atomic-tools >/dev/null 2>&1; then
+    rm -f /usr/lib/systemd/system/multi-user.target.wants/sadeem-flatpak-setup.service \
+          /usr/lib/systemd/user/default.target.wants/sadeem-init-sandbox.service \
+          /usr/lib/binfmt.d/sadeem-windows-exe.conf
+    systemctl disable sadeem-flatpak-setup.service 2>/dev/null || :
+    systemctl --global disable sadeem-init-sandbox.service 2>/dev/null || :
+    d=/usr/share/applications/sadeem-updater.desktop
+    if [ -f "$d" ]; then
+        sed -i '/^NoDisplay=/d' "$d"
+        sed -i '0,/^\[Desktop Entry\]/s//[Desktop Entry]\nNoDisplay=true/' "$d"
+    fi
+    [ ! -e /usr/lib/systemd/user/default.target.wants/sadeem-init-sandbox.service ]
+    [ ! -e /usr/lib/binfmt.d/sadeem-windows-exe.conf ]
+    grep -q '^NoDisplay=true' "$d"
+    echo "==> Sadeem Atomic Tools: fitted to GNUTUX OS"
+fi
 
 # GT-IpNet's network tools. The app offers to install the missing ones with
 # dnf, which cannot work on this read-only system (its "Install" buttons fell
@@ -198,7 +236,7 @@ done
 # Links in /usr/bin for the GNUTUX apps installed under /opt, so they also start
 # from a terminal by name.
 for pair in GT-SALAT/gt-salat GT-MISHKATKIDS/tilmithi GMD/gmd-gui GT-IpNet/gt-ipnet \
-            GT-MARKDAWIN/gt-markdawin xdm-app/bin/xdm-app; do
+            GT-MARKDAWIN/gt-markdawin; do
     src="/usr/lib/opt/$pair"; name="$(basename "$pair")"
     [ -x "$src" ] && [ ! -e "/usr/bin/$name" ] && ln -s "$src" "/usr/bin/$name" || :
 done
@@ -252,10 +290,28 @@ for s in ("Default Applications", "Added Associations"):
         c.add_section(s)
 for t in ("x-scheme-handler/http", "x-scheme-handler/https", "text/html", "application/xhtml+xml"):
     c["Default Applications"][t] = "brave-browser.desktop;org.mozilla.firefox.desktop;firefox.desktop;"
+# .rpm and .deb packages cannot be installed directly on this atomic system:
+# Sadeem's package installer puts them in a container and adds their menu entry.
+if pathlib.Path("/usr/share/applications/sadeem-pkg-installer.desktop").exists():
+    for t in ("application/x-rpm", "application/vnd.debian.binary-package", "application/x-deb"):
+        c["Default Applications"][t] = "sadeem-pkg-installer.desktop;"
 with p.open("w", encoding="utf-8") as f:
     c.write(f, space_around_delimiters=False)
 PY
 cat /etc/xdg/mimeapps.list
+
+# GNUTUX Store: a copy of its app list, shown on a new system until the store
+# can download the current one (a first start without a connection showed an
+# empty window). A failure here does not stop the build.
+store=/usr/share/gnutux-store/catalog.json
+mkdir -p "$(dirname "$store")"
+if curl -fsSL --retry 4 --retry-delay 5 -o "$WORK/catalog.json" https://salehgnutux.github.io/GNUTUX-STORE/catalog.json &&
+   python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); assert isinstance(d["apps"], list) and d["apps"]' "$WORK/catalog.json"; then
+    install -m644 "$WORK/catalog.json" "$store"
+    echo "==> GNUTUX Store: app list of $(date -u +%F) included"
+else
+    echo "WARNING: the GNUTUX Store app list could not be included" >&2
+fi
 
 dnf5 clean all
 echo "==> external apps installed"

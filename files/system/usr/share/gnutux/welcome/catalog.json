@@ -480,22 +480,20 @@
     },
     {
       "ids": [
-        "xdm-app.desktop",
-        "xdman.desktop",
-        "xdm.desktop"
+        "io.github.Rumman.desktop"
       ],
-      "keyword": "xdm",
-      "rpm": "xdm-app",
-      "icon": "xdm-app",
+      "keyword": "rumman",
+      "rpm": "rumman",
+      "icon": "io.github.Rumman",
       "name": {
-        "ar": "XDM",
-        "en": "XDM",
-        "fr": "XDM"
+        "ar": "رُمّان",
+        "en": "Rumman",
+        "fr": "Rumman"
       },
       "desc": {
-        "ar": "مدير تنزيل سريع",
-        "en": "Fast download manager",
-        "fr": "Gestionnaire de téléchargement rapide"
+        "ar": "تحويل الملفات وضغطها بالسحب والإفلات (من مشاريع سديم)",
+        "en": "Convert and compress files by drag and drop (a Sadeem project)",
+        "fr": "Convertir et compresser des fichiers par glisser-déposer (un projet Sadeem)"
       },
       "fallback_icon": "application-x-executable"
     },

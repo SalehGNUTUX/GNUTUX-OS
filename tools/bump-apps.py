@@ -21,7 +21,12 @@ import subprocess
 import sys
 import urllib.request
 
-LIST = Path(__file__).resolve().parent.parent / "files" / "scripts" / "external-apps.tsv"
+ROOT = Path(__file__).resolve().parent.parent
+# Baked into the image, and installed by the optional bundles (gnutux-bundle).
+LISTS = (ROOT / "files" / "scripts" / "external-apps.tsv", ROOT / "files" / "system" / "usr" / "share" / "gnutux" / "optional-apps.tsv")
+# Copies under a fixed name ("rumman-latest.noarch.rpm") and GNOME-only extras
+# that some projects attach next to the versioned package.
+EXTRA = re.compile(r"-latest[.-]|gnome-helper", re.I)
 OTHER_CPU = re.compile(r"aarch64|arm64|armv|armhf|riscv|i386|i686|ppc64|s390", re.I)
 
 
@@ -44,12 +49,16 @@ def api(path, tok):
         return json.load(r)
 
 
-def newest_rpm(repo, tok):
+def newest_rpm(repo, tok, name=""):
     """(release tag, asset) of the newest finished release with an x86_64 RPM."""
     rels = [r for r in api(f"repos/{repo}/releases?per_page=20", tok) if not r["draft"] and not r["prerelease"]]
     for rel in sorted(rels, key=lambda r: r["published_at"], reverse=True):
         rpms = [a for a in rel["assets"] if a["name"].endswith(".rpm") and not a["name"].endswith(".src.rpm")
-                and not OTHER_CPU.search(a["name"]) and a.get("state", "uploaded") == "uploaded"]
+                and not OTHER_CPU.search(a["name"]) and a.get("state", "uploaded") == "uploaded"
+                and not EXTRA.search(a["name"])]
+        if len(rpms) > 1 and name:  # the package named in the list
+            own = [a for a in rpms if re.match(re.escape(name) + r"-\d", a["name"], re.I)]
+            rpms = own or rpms
         if len(rpms) == 1:
             return rel["tag_name"], rpms[0]
         if rpms:
@@ -68,7 +77,14 @@ def sha256_of(url):
 
 
 def main():
-    check, tok, out, changed = "--check" in sys.argv, token(), [], []
+    check, tok, changed = "--check" in sys.argv, token(), []
+    for LIST in LISTS:
+        bump(LIST, check, tok, changed)
+    finish(changed)
+
+
+def bump(LIST, check, tok, changed):
+    out, before = [], len(changed)
     for line in LIST.read_text(encoding="utf-8").splitlines():
         fields = line.split("\t")
         m = re.match(r"https://github\.com/([^/]+/[^/]+)/releases/download/([^/]+)/", fields[2]) if len(fields) == 3 else None
@@ -77,7 +93,7 @@ def main():
             continue
         name, _sha, url = fields
         try:
-            found = newest_rpm(m.group(1), tok)
+            found = newest_rpm(m.group(1), tok, name)
             if found and found[1]["browser_download_url"] != url:
                 tag, asset = found
                 print(f"{name}: {m.group(2)} -> {tag}")
@@ -91,8 +107,11 @@ def main():
         except (OSError, ValueError, KeyError) as ex:
             print(f"::warning::{name}: {ex}; left as it is")
         out.append(line)
-    if not check and changed:
+    if not check and len(changed) > before:
         LIST.write_text("\n".join(out) + "\n", encoding="utf-8")
+
+
+def finish(changed):
     print("changed: " + ", ".join(changed) if changed else "every app is at its newest release")
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:

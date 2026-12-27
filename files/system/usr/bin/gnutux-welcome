@@ -1433,7 +1433,8 @@ class Welcome(Adw.Application):
         for d in st.get("deployments", []):
             if d.get("booted"):
                 return False  # reached the booted deployment: nothing newer is staged
-            if set(rpms) <= set(d.get("requested-packages", [])):
+            local = [n.rsplit("-", 2)[0] for n in d.get("requested-local-packages", [])]  # name-version-release.arch
+            if set(rpms) <= set(d.get("requested-packages", []) + local):
                 return True
         return False
 

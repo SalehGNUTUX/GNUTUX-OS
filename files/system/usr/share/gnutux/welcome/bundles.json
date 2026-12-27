@@ -82,6 +82,38 @@
       "standard"
     ]
   },
+  "videoeditor": {
+    "icon": "applications-multimedia",
+    "name": {
+      "ar": "محرر الفيديو من سديم",
+      "en": "Sadeem Video Editor",
+      "fr": "Éditeur vidéo Sadeem"
+    },
+    "desc": {
+      "ar": "محرر فيديو خفيف بخط زمني، من مشاريع سديم (مشروع مستقل عن GNUTUX). يلزم إعادة التشغيل بعد التثبيت.",
+      "en": "A light timeline video editor from the Sadeem projects (independent of GNUTUX). Needs a restart.",
+      "fr": "Un éditeur vidéo léger à ligne temporelle, des projets Sadeem (indépendants de GNUTUX). Redémarrage nécessaire."
+    },
+    "size": {
+      "ar": "أقل من 1 ميجابايت",
+      "en": "under 1 MB",
+      "fr": "moins de 1 Mo"
+    },
+    "apps": [
+      "Sadeem Video Editor"
+    ],
+    "flatpaks": [],
+    "rpms": [
+      "sadeem-video-editor"
+    ],
+    "pinned": true,
+    "post": "",
+    "editions": [
+      "lite",
+      "standard",
+      "pro"
+    ]
+  },
   "gaming": {
     "icon": "input-gaming",
     "name": {

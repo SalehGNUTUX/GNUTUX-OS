@@ -17,7 +17,14 @@ cd "$work"
 
 # -e must come last: mksquashfs reads every argument after it as a name to
 # exclude (the compressor options used to be swallowed there: gzip, not zstd).
-mksquashfs /rootfs "$iso/LiveOS/squashfs.img" -all-root -noappend -comp zstd -Xcompression-level 19 -e sysroot ostree
+# Compression (2026-12-27, to make the ISOs as small as possible): xz with the
+# x86 filter (BCJ, which makes machine code compress better) and 1 MiB blocks
+# with a dictionary as large as the block. That is the smallest squashfs the
+# Fedora kernel reads (CONFIG_SQUASHFS_XZ); zstd -19 with 128 KiB blocks was
+# larger. Identical files (the live system and the embedded image to install
+# share most of theirs) are stored once, as before.
+mksquashfs /rootfs "$iso/LiveOS/squashfs.img" -all-root -noappend -processors "$(nproc)" \
+    -comp xz -Xbcj x86 -Xdict-size 100% -b 1M -e sysroot ostree
 
 cfg=/rootfs/usr/lib/bootc-image-builder/iso.yaml
 [ -f "$cfg" ] || { echo >&2 "ERROR: missing $cfg"; exit 1; }

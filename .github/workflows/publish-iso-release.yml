@@ -51,10 +51,10 @@ jobs:
           version="${iso#"$image"-}"; version="${version%.iso}"
           # Title: "GNUTUX OS Pro Salé 12.2026 Beta" from the release file
           label="$version"
-          if [[ "$version" =~ ^([a-z]+)-([0-9]+\.[0-9]+)(-(alpha|beta))?$ ]]; then
+          if [[ "$version" =~ ^([a-z]+)-([0-9]+\.[0-9]+(\.[0-9]+)?)(-(alpha|beta))?$ ]]; then  # sale-12.2026, sale-26.12.27
             city="$(. "$GITHUB_WORKSPACE/files/scripts/release" 2>/dev/null; [ "$CODENAME" = "${BASH_REMATCH[1]}" ] && echo "$NAME_EN")"
             label="${city:-${BASH_REMATCH[1]^}} ${BASH_REMATCH[2]}"
-            case "${BASH_REMATCH[4]}" in alpha) label="$label Alpha" ;; beta) label="$label Beta" ;; esac
+            case "${BASH_REMATCH[5]}" in alpha) label="$label Alpha" ;; beta) label="$label Beta" ;; esac
           fi
           case "$image" in
             gnutux-os) title="GNUTUX OS $label" ;;

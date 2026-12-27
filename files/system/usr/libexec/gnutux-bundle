@@ -1,6 +1,6 @@
 #!/usr/bin/bash
 # GNUTUX OS — install or remove an optional bundle, or switch edition.
-#   pkexec /usr/libexec/gnutux-bundle install|remove basics|production|gaming|wine|nvidia
+#   pkexec /usr/libexec/gnutux-bundle install|remove basics|production|videoeditor|gaming|wine|nvidia
 #   pkexec /usr/libexec/gnutux-bundle install lite|standard|pro     (switch edition)
 # Runs as root through polkit (org.gnutux.bundle). It only accepts bundle names
 # defined in the root-owned /usr/share/gnutux/welcome/bundles.json and reads the
@@ -10,6 +10,9 @@
 # key was queued: at the next boot choose "Enroll MOK" and type the password gnutux.
 set -euo pipefail
 BUNDLES=/usr/share/gnutux/welcome/bundles.json
+# RPMs from a project's GitHub release ("pinned": true): url and SHA-256 come
+# from this root-owned list, which is updated with the image.
+PINNED=/usr/share/gnutux/optional-apps.tsv
 FLATHUB=https://dl.flathub.org/repo/flathub.flatpakrepo
 action="${1:-}"; name="${2:-}"
 case "$action" in install|remove) ;; *) echo "usage: $0 install|remove <bundle>" >&2; exit 2 ;; esac
@@ -24,7 +27,7 @@ data = json.load(open(sys.argv[1], encoding="utf-8"))
 if sys.argv[2] not in data:
     sys.exit(3)
 val = data[sys.argv[2]].get(sys.argv[3], [])
-for v in ([val] if isinstance(val, str) else val):
+for v in ([val] if isinstance(val, (str, bool)) else val):
     if v:
         print(v)
 PY
@@ -100,6 +103,22 @@ field name >/dev/null 2>&1 || { echo "unknown bundle: $name" >&2; exit 2; }
 mapfile -t flatpaks < <(field flatpaks)
 mapfile -t rpms < <(field rpms)
 post="$(field post)"
+pinned="$(field pinned 2>/dev/null || :)"
+
+# pinned_files <names...>: download each package listed in $PINNED, check its
+# SHA-256 and print the local file; stop at the first problem.
+pinned_files() {
+    local n sha url f dir=/var/cache/gnutux-bundle
+    mkdir -p "$dir"
+    for n in "$@"; do
+        sha="" url=""; read -r sha url < <(awk -F'\t' -v n="$n" '$1 == n {print $2, $3}' "$PINNED") || :
+        [[ "${sha:-}" =~ ^[0-9a-f]{64}$ && "${url:-}" == https://github.com/* ]] || { echo "$n is not in $PINNED" >&2; exit 7; }
+        f="$dir/$(basename "$url")"
+        curl -fsSL --retry 3 -o "$f" "$url" >&2
+        echo "$sha  $f" | sha256sum -c - >&2 || { rm -f "$f"; echo "$n: wrong SHA-256, not installed" >&2; exit 8; }
+        echo "$f"
+    done
+}
 
 if [ "$action" = install ]; then
     if [ "${#flatpaks[@]}" -gt 0 ]; then
@@ -112,7 +131,12 @@ if [ "$action" = install ]; then
     fi
     if [ "${#rpms[@]}" -gt 0 ]; then
         echo "STEP: ${rpms[*]}"
-        run rpm-ostree install --idempotent --allow-inactive "${rpms[@]}"
+        if [ "$pinned" = True ] || [ "$pinned" = true ]; then
+            mapfile -t files < <(pinned_files "${rpms[@]}")
+            run rpm-ostree install --idempotent "${files[@]}"
+        else
+            run rpm-ostree install --idempotent --allow-inactive "${rpms[@]}"
+        fi
         echo "REBOOT"
     fi
     case "$post" in

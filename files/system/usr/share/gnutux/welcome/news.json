@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-27",
+    "title": {
+      "ar": "GNUTUX OS سلا 26.12.27",
+      "en": "GNUTUX OS Salé 26.12.27",
+      "fr": "GNUTUX OS Salé 26.12.27"
+    },
+    "items": {
+      "ar": [
+        "المتجر: قسم «أحدث الإصدارات» يعرض البرامج بترتيب صدورها، مع وسم «جديد» لإصدارات آخر أسبوعين.",
+        "المتجر لا يظهر فارغاً بعد الآن: تأتي معه نسخة من قائمة البرامج، ويعيد المحاولة وحده، ويقول سبب الفشل (لا اتصال، أو تاريخ الجهاز خاطئ، أو الخادم). وأُصلحت أزرار النافذة التي كانت تبتعد عن الزاوية.",
+        "رُمّان من مشاريع سديم: حوّل الصور والفيديو والصوت والمستندات واضغطها بالسحب والإفلات.",
+        "Sadeem Atomic Tools: افتح ملف ‎.rpm أو ‎.deb فيُثبَّت في حاوية ويظهر في قائمة التطبيقات.",
+        "محرر الفيديو Sadeem Video Editor حزمة اختيارية في صفحة «الحزم الإضافية».",
+        "GMD هو مدير التنزيل الآن، وخرج XDM من النظام.",
+        "كل الحزم محدّثة من مستودعات Fedora الرسمية، وملفات ISO أصغر بضغط أقوى (xz)."
+      ],
+      "en": [
+        "Store: a “Latest releases” section lists apps by release date, with a “New” label on releases from the last two weeks.",
+        "The Store is never empty any more: a copy of the app list comes with it, it retries by itself and says why it failed (no connection, wrong date on the computer, or the server). The window buttons that moved away from the corner are fixed.",
+        "Rumman, a Sadeem project: convert and compress pictures, video, audio and documents by drag and drop.",
+        "Sadeem Atomic Tools: open an .rpm or .deb file and it is installed in a container, with its menu entry.",
+        "Sadeem Video Editor is an optional bundle on the “Extra bundles” page.",
+        "GMD is now the download manager; XDM left the system.",
+        "Every package is up to date from Fedora's official repositories, and the ISO files are smaller with stronger compression (xz)."
+      ],
+      "fr": [
+        "Boutique : une section « Dernières versions » classe les applications par date de version, avec l'étiquette « Nouveau » pour les deux dernières semaines.",
+        "La boutique n'est plus jamais vide : une copie de la liste l'accompagne, elle réessaie seule et indique la cause d'un échec (pas de connexion, mauvaise date, serveur). Les boutons de la fenêtre qui s'éloignaient du coin sont corrigés.",
+        "Rumman, un projet Sadeem : convertir et compresser images, vidéos, sons et documents par glisser-déposer.",
+        "Sadeem Atomic Tools : ouvrez un fichier .rpm ou .deb, il est installé dans un conteneur avec son entrée de menu.",
+        "Sadeem Video Editor est un pack optionnel de la page « Packs supplémentaires ».",
+        "GMD est désormais le gestionnaire de téléchargement ; XDM quitte le système.",
+        "Tous les paquets sont à jour depuis les dépôts officiels de Fedora, et les ISO sont plus petites grâce à une compression plus forte (xz)."
+      ]
+    }
+  },
+  {
     "date": "2026-12-10",
     "title": {
       "ar": "GNUTUX OS سلا 12.2026",

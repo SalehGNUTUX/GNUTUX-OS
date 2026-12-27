@@ -59,7 +59,7 @@ modules:
         - steam-devices
 
   # 3. Default GNUTUX and third-party apps (pinned + SHA-256 verified):
-  #    GT-STACER, GT-SALAT, GT-MISHKATKIDS, GMD, GT-IpNet, GT-MARKDAWIN, ArtCraft Launcher, XDM
+  #    GT-STACER, GT-SALAT, GT-MISHKATKIDS, GMD, GT-IpNet, GT-MARKDAWIN, ArtCraft Launcher, Rumman, Sadeem Atomic Tools
   #    (the Lite edition keeps GT-STACER, GT-SALAT, GT-MISHKATKIDS and GMD; see install-external-apps.sh)
   - type: script
     scripts:
