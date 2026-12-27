@@ -3,6 +3,10 @@
 
 Run from the repository root:  python3 tools/make-wallpapers.py
 Output: files/system/usr/share/wallpapers/GNUTUX-*/
+  (python3 tools/make-wallpapers.py GNUTUX-Sale ...: only the packages named)
+  GNUTUX-Sale       the default of the Salé 26.12.27 release: the user's picture
+                    branding/GNUTUX-OS-SALÉ-26.12.27.jpeg (1344x756; a larger
+                    copy under the same name makes every size sharper)
   GNUTUX-3D         the default: branding/gnutux-3d.png (replace with a larger
                     render, ideally 3840x2160 or more, and re-run for 4K sharpness)
   GNUTUX-Arabesque  gold eight-point star pattern (Islamic geometric art)
@@ -13,7 +17,7 @@ Generated designs are drawn at 3840x2160, so they stay sharp on 4K screens.
 """
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
-import json, math, random
+import json, math, random, sys
 
 ROOT = Path(__file__).resolve().parent.parent
 WP = ROOT / "files/system/usr/share/wallpapers"
@@ -37,7 +41,7 @@ def package(pid, names, images, screenshot):
     for f in (d / "contents/images").glob("*"):
         f.unlink()
     for img in images:
-        ext = "jpg" if img.mode == "RGB" and pid == "GNUTUX-3D" else "png"
+        ext = "jpg" if img.mode == "RGB" and pid in PHOTOS else "png"
         path = d / f"contents/images/{img.width}x{img.height}.{ext}"
         if ext == "jpg":
             img.save(path, quality=92, optimize=True, progressive=True)
@@ -79,7 +83,26 @@ def disc_logo(size):
     return src.crop((CX - R, CY - R, CX + R, CY + R)).resize((size, size), Image.LANCZOS)
 
 
-# ---- 1. GNUTUX 3D (the default) ------------------------------------------------
+PHOTOS = ("GNUTUX-3D", "GNUTUX-Sale")  # pictures, saved as JPEG
+
+
+# ---- 0. Salé 26.12.27 (the default of this release) ------------------------------
+def sale():
+    from PIL import ImageFilter as F
+    src = Image.open(ROOT / "branding/GNUTUX-OS-SALÉ-26.12.27.jpeg").convert("RGB")
+    print("GNUTUX-Sale source:", src.size)
+    out = []
+    # 16:9 sizes; larger than the picture they are upscaled with Lanczos and a
+    # light unsharp mask, which keeps the text and the coin's edges crisp.
+    for w, h in ((2560, 1440), (1920, 1080), (1366, 768)):
+        img = ImageOps.fit(src, (w, h), Image.LANCZOS)
+        if w > src.width:
+            img = img.filter(F.UnsharpMask(radius=2, percent=60, threshold=2))
+        out.append(img)
+    package("GNUTUX-Sale", {"ar": "سلا 26.12.27", "en": "Salé 26.12.27", "fr": "Salé 26.12.27"}, out, out[1])
+
+
+# ---- 1. GNUTUX 3D ------------------------------------------------------------------
 def gnutux_3d():
     # Prefer an AI-upscaled copy when present (branding/gnutux-3d-hd.jpg, see README note)
     hd = ROOT / "branding/gnutux-3d-hd.jpg"
@@ -169,7 +192,7 @@ def minimal():
 
 
 if __name__ == "__main__":
-    gnutux_3d()
-    arabesque()
-    waves()
-    minimal()
+    ALL = {"GNUTUX-Sale": sale, "GNUTUX-3D": gnutux_3d, "GNUTUX-Arabesque": arabesque,
+           "GNUTUX-Waves": waves, "GNUTUX-Minimal": minimal}
+    for pid in (sys.argv[1:] or ALL):
+        ALL[pid]()

@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Id": "GNUTUX-Sale",
+    "Name": "Salé 26.12.27",
+    "License": "CC-BY-SA-4.0",
+    "Authors": [
+      {
+        "Name": "SalehGNUTUX"
+      }
+    ],
+    "Name[ar]": "سلا 26.12.27",
+    "Name[fr]": "Salé 26.12.27"
+  }
+}

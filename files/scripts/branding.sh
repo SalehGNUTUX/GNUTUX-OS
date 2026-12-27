@@ -43,7 +43,7 @@ put("kdeglobals][General", "ColorScheme", "GNUTUXGold")
 put("kdeglobals][Icons", "Theme", "breeze-dark")
 put("kdeglobals][KDE", "widgetStyle", "Breeze")
 put("plasmarc][Theme", "name", "default")
-put("Wallpaper", "Image", "GNUTUX-3D")
+put("Wallpaper", "Image", "GNUTUX-Sale")  # the default of Salé 26.12.27
 put("ksplashrc][KSplash", "Engine", "KSplashQML")
 put("ksplashrc][KSplash", "Theme", "org.gnutux.desktop")
 dpath.parent.mkdir(parents=True, exist_ok=True)
