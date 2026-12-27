@@ -1,0 +1,53 @@
+name: wallpapers
+# Every picture added to branding/ becomes a wallpaper (user rule 2026-12-27):
+# tools/make-wallpapers.py photos makes its Plasma wallpaper package (16:9
+# sizes) and its preview, the website lists it, and the next image build ships
+# it. Names: PHOTO_NAMES in the script, else the file name.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "branding/**"
+      - "tools/make-wallpapers.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write      # start the Pages build (pushes by this token start no workflow)
+  actions: write    # start the site mirrors (same reason)
+
+concurrency:
+  group: wallpapers
+  cancel-in-progress: false
+
+jobs:
+  wallpapers:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Wallpaper packages from branding/
+        run: |
+          python3 -m pip install --quiet --user pillow
+          python3 tools/make-wallpapers.py photos
+          python3 tools/make-site.py
+          python3 tools/make-wiki.py
+      - name: Publish if something changed
+        run: |
+          git add files/system/usr/share/wallpapers docs
+          if git diff --cached --quiet; then
+            echo "Every picture of branding/ is already a wallpaper."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Wallpapers: pictures added to branding/"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || echo "::warning::Pages build not started"
+          for w in mirror-site-sourceforge.yml mirror-codeberg.yml mirror-codeberg-site-releases.yml; do
+            gh workflow run "$w" --ref main || echo "::warning::$w not started"
+          done

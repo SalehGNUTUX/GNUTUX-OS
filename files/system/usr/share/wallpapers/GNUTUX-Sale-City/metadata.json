@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Id": "GNUTUX-Sale-City",
+    "Name": "Salé 26.12.27: the city",
+    "License": "CC-BY-SA-4.0",
+    "Authors": [
+      {
+        "Name": "SalehGNUTUX"
+      }
+    ],
+    "Name[ar]": "سلا 26.12.27: المدينة",
+    "Name[fr]": "Salé 26.12.27 : la ville"
+  }
+}

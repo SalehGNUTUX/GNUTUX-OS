@@ -8,7 +8,7 @@
     },
     "items": {
       "ar": [
-        "خلفية جديدة «سلا 26.12.27» هي الافتراضية في هذا الإصدار، وتجدها مع بقية الخلفيات في «التخصيص».",
+        "خلفيتان جديدتان من سلا: «سلا 26.12.27» وهي الافتراضية في هذا الإصدار، و«سلا 26.12.27: المدينة». تجدهما مع بقية الخلفيات في «التخصيص».",
         "المتجر: قسم «أحدث الإصدارات» يعرض البرامج بترتيب صدورها، مع وسم «جديد» لإصدارات آخر أسبوعين.",
         "المتجر لا يظهر فارغاً بعد الآن: تأتي معه نسخة من قائمة البرامج، ويعيد المحاولة وحده، ويقول سبب الفشل (لا اتصال، أو تاريخ الجهاز خاطئ، أو الخادم). وأُصلحت أزرار النافذة التي كانت تبتعد عن الزاوية.",
         "رُمّان من مشاريع سديم: حوّل الصور والفيديو والصوت والمستندات واضغطها بالسحب والإفلات.",
@@ -18,7 +18,7 @@
         "كل الحزم محدّثة من مستودعات Fedora الرسمية، وملفات ISO أصغر بضغط أقوى (xz)."
       ],
       "en": [
-        "A new wallpaper, “Salé 26.12.27”, is the default of this release; it is with the others under “Customize”.",
+        "Two new wallpapers from Salé: “Salé 26.12.27”, the default of this release, and “Salé 26.12.27: the city”. They are with the others under “Customize”.",
         "Store: a “Latest releases” section lists apps by release date, with a “New” label on releases from the last two weeks.",
         "The Store is never empty any more: a copy of the app list comes with it, it retries by itself and says why it failed (no connection, wrong date on the computer, or the server). The window buttons that moved away from the corner are fixed.",
         "Rumman, a Sadeem project: convert and compress pictures, video, audio and documents by drag and drop.",
@@ -28,7 +28,7 @@
         "Every package is up to date from Fedora's official repositories, and the ISO files are smaller with stronger compression (xz)."
       ],
       "fr": [
-        "Un nouveau fond d'écran, « Salé 26.12.27 », est celui par défaut de cette version ; il est avec les autres dans « Personnaliser ».",
+        "Deux nouveaux fonds d'écran de Salé : « Salé 26.12.27 », celui par défaut de cette version, et « Salé 26.12.27 : la ville ». Ils sont avec les autres dans « Personnaliser ».",
         "Boutique : une section « Dernières versions » classe les applications par date de version, avec l'étiquette « Nouveau » pour les deux dernières semaines.",
         "La boutique n'est plus jamais vide : une copie de la liste l'accompagne, elle réessaie seule et indique la cause d'un échec (pas de connexion, mauvaise date, serveur). Les boutons de la fenêtre qui s'éloignaient du coin sont corrigés.",
         "Rumman, un projet Sadeem : convertir et compresser images, vidéos, sons et documents par glisser-déposer.",

@@ -3,10 +3,13 @@
 
 Run from the repository root:  python3 tools/make-wallpapers.py
 Output: files/system/usr/share/wallpapers/GNUTUX-*/
-  (python3 tools/make-wallpapers.py GNUTUX-Sale ...: only the packages named)
-  GNUTUX-Sale       the default of the Salé 26.12.27 release: the user's picture
-                    branding/GNUTUX-OS-SALÉ-26.12.27.jpeg (1344x756; a larger
-                    copy under the same name makes every size sharper)
+  (python3 tools/make-wallpapers.py photos: only the pictures of branding/)
+  Every picture in branding/ (jpg, jpeg, png, webp), except the logo and the
+  3D source below, becomes a wallpaper of its own (user rule 2026-12-27);
+  .github/workflows/wallpapers.yml runs this when one is added. Names come
+  from PHOTO_NAMES, else from the file name. A larger copy under the same
+  name makes every size sharper.
+  GNUTUX-Sale       the default of the Salé 26.12.27 release
   GNUTUX-3D         the default: branding/gnutux-3d.png (replace with a larger
                     render, ideally 3840x2160 or more, and re-run for 4K sharpness)
   GNUTUX-Arabesque  gold eight-point star pattern (Islamic geometric art)
@@ -17,7 +20,7 @@ Generated designs are drawn at 3840x2160, so they stay sharp on 4K screens.
 """
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
-import json, math, random, sys
+import json, math, random, re, sys
 
 ROOT = Path(__file__).resolve().parent.parent
 WP = ROOT / "files/system/usr/share/wallpapers"
@@ -47,7 +50,10 @@ def package(pid, names, images, screenshot):
             img.save(path, quality=92, optimize=True, progressive=True)
         else:
             img.save(path, optimize=True)
-    screenshot.convert("RGB").resize((800, 450), Image.LANCZOS).save(d / "contents/screenshot.png", optimize=True)
+    shot = screenshot.convert("RGB").resize((800, 450), Image.LANCZOS)
+    shot.save(d / "contents/screenshot.png", optimize=True)
+    SITE_WALLS.mkdir(parents=True, exist_ok=True)
+    shot.save(SITE_WALLS / f"{pid}.jpg", quality=85, optimize=True)
     kp = {"Id": pid, "Name": names["en"], "License": "CC-BY-SA-4.0", "Authors": [{"Name": "SalehGNUTUX"}]}
     kp["Name[ar]"] = names["ar"]
     kp["Name[fr]"] = names["fr"]
@@ -83,23 +89,56 @@ def disc_logo(size):
     return src.crop((CX - R, CY - R, CX + R, CY + R)).resize((size, size), Image.LANCZOS)
 
 
-PHOTOS = ("GNUTUX-3D", "GNUTUX-Sale")  # pictures, saved as JPEG
+SITE_WALLS = ROOT / "docs/assets/wallpapers"   # 800x450 previews for the website
+BRANDING = ROOT / "branding"
+NOT_WALLPAPERS = {"gnutux-os.jpeg", "gnutux-3d.png", "gnutux-3d-hd.jpg"}  # the logo; GNUTUX-3D's source
+# file -> (package id, names); other pictures get both from their file name
+PHOTO_NAMES = {
+    "GNUTUX-OS-SALÉ-26.12.27.jpeg": ("GNUTUX-Sale", {"ar": "سلا 26.12.27", "en": "Salé 26.12.27", "fr": "Salé 26.12.27"}),
+    "GNUTUX-OS-SALÉ-26.12.27-FULL-BG.jpeg": ("GNUTUX-Sale-City",
+        {"ar": "سلا 26.12.27: المدينة", "en": "Salé 26.12.27: the city", "fr": "Salé 26.12.27 : la ville"}),
+}
+PHOTOS = {"GNUTUX-3D"}  # pictures, saved as JPEG (the photos() packages are added)
 
 
-# ---- 0. Salé 26.12.27 (the default of this release) ------------------------------
-def sale():
+def photo_id(path):
+    """Package id and names of a picture of branding/."""
+    if path.name in PHOTO_NAMES:
+        return PHOTO_NAMES[path.name]
+    import unicodedata
+    stem = unicodedata.normalize("NFKD", path.stem).encode("ascii", "ignore").decode()
+    stem = re.sub(r"[^A-Za-z0-9.]+", "-", stem).strip("-")
+    stem = re.sub(r"^(GNUTUX(-OS)?-)", "", stem, flags=re.I) or "Picture"
+    name = path.stem.replace("_", " ").replace("-", " ").strip()
+    return "GNUTUX-" + stem, {"ar": name, "en": name, "fr": name}
+
+
+# ---- 0. The user's pictures in branding/ -----------------------------------------
+def photos():
     from PIL import ImageFilter as F
-    src = Image.open(ROOT / "branding/GNUTUX-OS-SALÉ-26.12.27.jpeg").convert("RGB")
-    print("GNUTUX-Sale source:", src.size)
-    out = []
-    # 16:9 sizes; larger than the picture they are upscaled with Lanczos and a
-    # light unsharp mask, which keeps the text and the coin's edges crisp.
-    for w, h in ((2560, 1440), (1920, 1080), (1366, 768)):
-        img = ImageOps.fit(src, (w, h), Image.LANCZOS)
-        if w > src.width:
-            img = img.filter(F.UnsharpMask(radius=2, percent=60, threshold=2))
-        out.append(img)
-    package("GNUTUX-Sale", {"ar": "سلا 26.12.27", "en": "Salé 26.12.27", "fr": "Salé 26.12.27"}, out, out[1])
+    done = []
+    for path in sorted(BRANDING.iterdir()):
+        if path.suffix.lower() not in (".jpg", ".jpeg", ".png", ".webp") or path.name in NOT_WALLPAPERS:
+            continue
+        pid, names = photo_id(path)
+        PHOTOS.add(pid)
+        src = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
+        print(pid, "source:", path.name, src.size)
+        out = []
+        # 16:9 sizes up to twice the picture's width; larger than the picture
+        # they are upscaled with Lanczos and a light unsharp mask, which keeps
+        # text and edges crisp.
+        for w, h in ((3840, 2160), (2560, 1440), (1920, 1080), (1366, 768)):
+            if w > 2 * src.width and w != 1920:
+                continue
+            img = ImageOps.fit(src, (w, h), Image.LANCZOS)
+            if w > src.width:
+                img = img.filter(F.UnsharpMask(radius=2, percent=60, threshold=2))
+            out.append(img)
+        full = next(i for i in out if i.width == 1920)
+        package(pid, names, out, full)
+        done.append(pid)
+    return done
 
 
 # ---- 1. GNUTUX 3D ------------------------------------------------------------------
@@ -192,7 +231,7 @@ def minimal():
 
 
 if __name__ == "__main__":
-    ALL = {"GNUTUX-Sale": sale, "GNUTUX-3D": gnutux_3d, "GNUTUX-Arabesque": arabesque,
+    ALL = {"photos": photos, "GNUTUX-3D": gnutux_3d, "GNUTUX-Arabesque": arabesque,
            "GNUTUX-Waves": waves, "GNUTUX-Minimal": minimal}
     for pid in (sys.argv[1:] or ALL):
         ALL[pid]()

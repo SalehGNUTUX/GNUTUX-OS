@@ -31,6 +31,19 @@ GNUTUX = "https://salehgnutux.github.io/gnutux/"
 LAYOUTS = json.loads((ROOT / "files/system/usr/share/gnutux/layouts/layouts.json").read_text(encoding="utf-8"))
 
 
+def more_walls(k, known):
+    """Wallpaper packages not listed by hand (pictures added to branding/, see
+    tools/make-wallpapers.py): their names from metadata.json."""
+    out = []
+    base = ROOT / "files/system/usr/share/wallpapers"
+    for d in sorted(base.glob("GNUTUX*")):
+        if d.name in known or d.name == "GNUTUX-Login" or not (ROOT / f"docs/assets/wallpapers/{d.name}.jpg").exists():
+            continue
+        kp = json.loads((d / "metadata.json").read_text(encoding="utf-8"))["KPlugin"]
+        out.append((d.name, kp.get(f"Name[{k}]") or kp["Name"]))
+    return out
+
+
 def icon(spec, cls="fa"):
     """'name' (solid) or 'name:brands'."""
     name, _, style = spec.partition(":")
@@ -384,7 +397,7 @@ def page(k):
                    + (f'<span class="tag">{e(t["default"])}</span>' if L["id"] == "modern" else "")
                    + f'</b>{e(L["desc"][k])}</figcaption></figure>' for L in LAYOUTS)
     walls = "".join(f'<figure><img loading="lazy" src="{a}wallpapers/{i}.jpg" alt="{e(n)}"><figcaption>{e(n)}</figcaption></figure>'
-                    for i, n in t["walls"])
+                    for i, n in t["walls"] + more_walls(k, [i for i, _n in t["walls"]]))
     req = "".join(f"<li>{e(r)}</li>" for r in t["req"])
     cp, done = COPY[k]
     copy_ic = icon("copy")
