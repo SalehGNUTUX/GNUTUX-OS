@@ -27,6 +27,9 @@ FONTS = ROOT / "files/system/usr/share/fonts/gnutux-arabic"
 WALL = ROOT / "files/system/usr/share/wallpapers"
 W, H, FPS = 1920, 1080, 30
 SLIDE, FADE = 3.4, 0.6          # seconds a picture stays; cross-fade
+# the part of the desktop recording (10x speed) with the menus, the store and the
+# updater; its first seconds are the wait while the test logs in
+CLIP_START, CLIP_LEN = 8, 18
 GOLD, GOLD_HI, INK = (217, 170, 42), (238, 210, 41), (245, 238, 220)
 RELEASE = {"ar": "سلا 26.12.27", "en": "Salé 26.12.27"}  # under "GNUTUX OS" (one script per line)
 SITE = "salehgnutux.github.io/GNUTUX-OS"
@@ -169,9 +172,9 @@ def encode(frames, clip, out):
         inputs += ["-i", str(clip)]
         ci = n
         parts.append(f"[{ci}:v]scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=black,"
-                     f"fps={FPS},format=yuv420p,setsar=1,trim=duration=14,setpts=PTS-STARTPTS[vc]")
+                     f"fps={FPS},format=yuv420p,setsar=1,trim=start={CLIP_START}:duration={CLIP_LEN},setpts=PTS-STARTPTS[vc]")
         labels.insert(n - 1, "vc")
-        durs.insert(n - 1, 14.0)
+        durs.insert(n - 1, float(CLIP_LEN))
     cur, t = labels[0], durs[0]
     for j, lab in enumerate(labels[1:], 1):
         off = t - FADE
