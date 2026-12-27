@@ -4,7 +4,7 @@ GNUTUX OS is an atomic KDE Plasma distribution built on Fedora Kinoite, with an 
 
 ## A tour in pictures
 
-From installing Salé 12.2026 to the desktop, the updater and the store:
+From installing Salé 26.12.27 to the desktop, the updater and the store:
 
 <!-- slides: tour -->
 

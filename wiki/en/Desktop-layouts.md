@@ -2,7 +2,7 @@
 
 GNUTUX OS has seven complete desktop layouts in the GNUTUX colors, with Modern as the default. Every layout has the GNUTUX menu and your pinned apps, and every top bar has the global menu (the menu of the open app).
 
-The pictures come from the test of the Standard edition "Salé 12.2026", in Arabic, so the bars sit mirrored compared with an English desktop.
+The pictures come from the test of the Standard edition "Salé 26.12.27", in Arabic, so the bars sit mirrored compared with an English desktop.
 
 ## How do I switch?
 

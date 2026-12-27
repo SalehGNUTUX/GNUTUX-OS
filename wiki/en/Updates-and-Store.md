@@ -2,7 +2,7 @@
 
 GNUTUX OS is an atomic system: the system is one complete image whose parts are never changed one by one. An update prepares a new image next to the running system, and you move to it only when you restart. So the system cannot break halfway through an update, and the previous version stays kept to go back to.
 
-The pictures come from the test of the Standard edition "Salé 12.2026", in Arabic.
+The pictures come from the test of the Standard edition "Salé 26.12.27", in Arabic.
 
 ## GNUTUX Updater
 
@@ -40,7 +40,7 @@ gnutux-updater --rollback
 
 ## GNUTUX Store
 
-Every GNUTUX project in one place: Linux apps installed and updated with one click and checked against their checksum, Android apps through a QR code, web apps and terminal tools. It has search and categories, a page for what you have installed and one for updates. The same store is on the website: https://salehgnutux.github.io/GNUTUX-OS/en/store/
+Every GNUTUX project in one place: Linux apps installed and updated with one click and checked against their checksum, Android apps through a QR code, web apps and terminal tools. It has search and categories, a page for what you have installed and one for updates, and a "Latest releases" section that lists apps by release date with a "New" label on releases from the last two weeks. Without a connection on the first start, it shows the list that came with the system, tries again by itself and says why: no connection, a wrong date on the computer, or the server. The same store is on the website: https://salehgnutux.github.io/GNUTUX-OS/en/store/
 
 ![GNUTUX Store](../../docs/assets/wiki/store.jpg)
 
