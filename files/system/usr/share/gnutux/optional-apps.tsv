@@ -1,4 +1,4 @@
 # GNUTUX OS — RPMs from their projects' GitHub releases that the optional bundles
 # install (gnutux-bundle, bundles.json "pinned"): name, sha256, url. Moved to
 # the newest releases by tools/bump-apps.py, like files/scripts/external-apps.tsv.
-sadeem-video-editor	45af90490c3dc1c72fbd42eff98f3826733a332325ed2158fdfe37d069cb57d7	https://github.com/saifdiv432/sadeem-video-editor/releases/download/v1.0.4/sadeem-video-editor-1.0.4-1.noarch.rpm
+sadeem-video-editor	d0c6b2046ca3c92d83762205a887d8c3efed129204020bf55aca7e8345e1d8dd	https://github.com/saifdiv432/sadeem-video-editor/releases/download/v1.0.6/sadeem-video-editor-1.0.6-1.noarch.rpm

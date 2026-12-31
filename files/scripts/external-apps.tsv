@@ -8,5 +8,5 @@ artcraft-launcher	4f096e87f14eab3ebed88108acde4a78d8a6c94746a3f13426f9b9b22a9c9e
 gt-ipnet	70c98b2dc3a84c0c166164bec6bc40bdc80f711d740c6eaca3f7051db66f547b	https://github.com/SalehGNUTUX/GT-IpNet/releases/download/GT-IpNet_2.0.0_amd64/GT-IpNet_2.0.0_amd64.rpm
 gt-markdawin	547d8672e96dada2e2b562b91526f65919e6c662aa4d3871a13cdcff72b3a026	https://github.com/SalehGNUTUX/GT-MARKDAWIN/releases/download/GT-MARKDAWIN-3.2/GT-MARKDAWIN-3.2.0-x86_64.rpm
 gmd	55de84acd2429e84063b2395b336e68fcd00ef98330bfb44fee81b6c2cb0237d	https://github.com/SalehGNUTUX/GMD/releases/download/v26.12.6/GMD-26.12.6-x86_64.rpm
-rumman	3a65d2173b63dcdd4783c823a5f34745df205789dc8382b1f2a8c5e580d03c35	https://github.com/saifdiv432/rumman/releases/download/v1.1.1/rumman-1.1.1-1.noarch.rpm
-sadeem-atomic-tools	e44aee04921e32a2c0fe7609d4b297aa4961dc2688dcf28cd05dbdf833bd8875	https://github.com/saifdiv432/sadeem-atomic-tools/releases/download/v1.0.9/sadeem-atomic-tools-1.0.9-1.noarch.rpm
+rumman	792e6fd820f99cf0ea76e649ea01748d46e5f24aff6ea0b4ebfb3e3dd8873b34	https://github.com/saifdiv432/rumman/releases/download/v1.1.3/rumman-1.1.3-1.noarch.rpm
+sadeem-atomic-tools	42b460761309ebddaa12163b1df12e7c523265b98c8d7a20c90689356cbf6f27	https://github.com/saifdiv432/sadeem-atomic-tools/releases/download/v1.0.11/sadeem-atomic-tools-1.0.11-1.noarch.rpm
